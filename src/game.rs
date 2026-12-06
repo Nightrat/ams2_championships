@@ -2,4 +2,5 @@
 
 pub mod recorder;
 pub mod shared_memory;
+pub mod speech;
 pub mod spotter;

@@ -1397,3 +1397,54 @@ fn test_deleting_a_started_season_keeps_its_contract_as_a_deleted_row() {
     assert_eq!(row.bought_for, 30135);
     std::fs::remove_dir_all(&root).ok();
 }
+
+#[test]
+fn test_the_race_brief_carries_the_active_seasons_target_teammate_and_title_fight() {
+    let (app, root) = story_app("brief", CareerMode::Singleplayer, Some("Osella"));
+    let b = app.race_brief().expect("an Active season");
+    // The roster's spelling: the spotter matches it to the telemetry's "Allen Berg" itself.
+    assert_eq!(b.teammates, vec!["Allan Berg".to_string()]);
+    // Round 2's target, as the Paddock words it after "The team's target for round 2: ".
+    let next = app.season_story("c1").unwrap().targets.next.unwrap();
+    let target = b.target.clone().expect("a target for round 2");
+    assert!(next.ends_with(&format!("{target}.")), "{next} / {target}");
+    assert_eq!(b.beat_teammates, target.starts_with("finish ahead of"));
+    // One race run: too soon for a rival.
+    assert_eq!(b.rival, None);
+    // The player won the only race of ten: 9 against Berg's 6 and Ghinzani's 4.
+    let t = b.title.expect("still a title fight");
+    assert_eq!(t.player_points, 9);
+    assert_eq!(
+        t.rivals,
+        vec![("Allen Berg".to_string(), 6), ("Piercarlo Ghinzani".to_string(), 4)]
+    );
+    assert_eq!(t.races_left_after, 8);
+    assert_eq!(t.points_system, vec![9, 6, 4]);
+    std::fs::remove_dir_all(&root).ok();
+}
+
+#[test]
+fn test_no_race_brief_without_an_active_season() {
+    let (app, root) = story_app("brief_none", CareerMode::Singleplayer, Some("Osella"));
+    app.store.write().unwrap().championships[0].status = ChampionshipStatus::Progress;
+    assert_eq!(app.race_brief(), None);
+    std::fs::remove_dir_all(&root).ok();
+}
+
+#[test]
+fn test_a_multiplayer_race_brief_has_no_team_but_keeps_the_title_fight() {
+    let (app, root) = story_app("brief_mp", CareerMode::Multiplayer, None);
+    let b = app.race_brief().expect("an Active season");
+    assert!(b.teammates.is_empty() && b.target.is_none() && !b.beat_teammates);
+    assert!(b.title.is_some());
+    std::fs::remove_dir_all(&root).ok();
+}
+
+#[test]
+fn test_a_race_brief_has_no_title_fight_once_the_player_is_out_of_it() {
+    let (app, root) = story_app("brief_out", CareerMode::Singleplayer, Some("Osella"));
+    // One race planned and run: nothing left to race for.
+    app.store.write().unwrap().championships[0].planned_rounds = Some(1);
+    assert_eq!(app.race_brief().unwrap().title, None);
+    std::fs::remove_dir_all(&root).ok();
+}

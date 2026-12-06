@@ -350,7 +350,9 @@ function processLiveData(d) {
 var spotterActive = false;
 
 (function () {
-  fetch('/api/spotter/voices').then(function (r) { return r.json(); }).then(function (voices) {
+  // The saved voice can only be selected once the list holds it, and the list (a PowerShell
+  // call) usually arrives after the status — so the selection waits for both.
+  var voicesReq = fetch('/api/spotter/voices').then(function (r) { return r.json(); }).then(function (voices) {
     var sel = document.getElementById('spotter-voice');
     if (!sel) return;
     sel.innerHTML = '<option value="">Default voice</option>';
@@ -362,16 +364,21 @@ var spotterActive = false;
     });
   }).catch(function () {});
 
-  fetch('/api/spotter').then(function (r) { return r.json(); }).then(function (d) {
+  var statusReq = fetch('/api/spotter').then(function (r) { return r.json(); }).then(function (d) {
     spotterActive = !!d.enabled;
     var btn = document.getElementById('spotter-btn');
     if (btn) {
       btn.classList.toggle('spotter-active', spotterActive);
       btn.title = spotterActive ? 'Spotter on — click to disable' : 'Enable voice spotter';
     }
+    return d;
+  }).catch(function () { return null; });
+
+  Promise.all([voicesReq, statusReq]).then(function (res) {
+    var d = res[1];
     var sel = document.getElementById('spotter-voice');
-    if (sel && d.voice) sel.value = d.voice;
-  }).catch(function () {});
+    if (sel && d && d.voice) sel.value = d.voice;
+  });
 
   var btn = document.getElementById('spotter-btn');
   if (!btn) return;

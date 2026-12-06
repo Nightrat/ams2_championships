@@ -45,7 +45,7 @@ HTTP request
 
 | Folder | Subject | Modules |
 |---|---|---|
-| `game/` | The running AMS2 process — the only Windows-specific and `unsafe` code | `shared_memory`, `recorder`, `spotter` |
+| `game/` | The running AMS2 process — the only Windows-specific and `unsafe` code | `shared_memory`, `recorder`, `spotter`, `speech` |
 | `roster/` | The AI grid AMS2 can field, read from its install | `custom_ai`, `liveries`, `livery_image`, `season_years` |
 | `career/` | The save and everything judged on it | `data_store`, `lap_charts`, `saves`, `signed_rosters`, `driver_rating`, `contracts`, `lineage`, `story`, `seed` |
 | `config.rs` | `config.json` — top-level because every folder reads it | |
@@ -102,7 +102,7 @@ Test files live in `src/tests/` and are wired into their parent module with `#[p
 
 - `src/tests/career/` — `data_store` (standings, countback, track stats), `saves`, `lap_charts`, `signed_rosters`, `driver_rating` (incl. `test_reference_career_rating_snapshot`), `contracts` (incl. the reference-career offer tests), `lineage`, `seed` (`hash64`, pinned: salaries and headline wording hang off it)
 - `src/tests/career/story/` — one file per story module; facts are built by hand through `story::test_support` (`support.rs`), no roster file
-- `src/tests/roster/`, `src/tests/game/recorder.rs`, `src/tests/config.rs`, `src/tests/format.rs`, `src/tests/web/assets.rs` (every script loads)
+- `src/tests/roster/`, `src/tests/game/recorder.rs`, `src/tests/game/spotter.rs`, `src/tests/game/speech.rs`, `src/tests/config.rs`, `src/tests/format.rs`, `src/tests/web/assets.rs` (every script loads)
 - `src/tests/service.rs` — `App` called directly; `src/tests/server.rs` — HTTP routes over real TCP loopback (`TcpListener::bind("127.0.0.1:0")`)
 
 ## Career mode (`CareerMode` in `career/data_store.rs`)

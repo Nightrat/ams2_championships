@@ -343,7 +343,7 @@ impl Config {
 /// Machine-specific settings stay unset here on purpose: `saves_dir` (falls back to
 /// `championships` beside the executable), `active_career` (picked from the saves folder at
 /// startup), `custom_ai_dir`, and `spotter_voice` — unset means the system default voice,
-/// whereas naming one that is not installed silently mutes the spotter.
+/// and one that is not installed on this machine falls back to that default.
 impl Default for Config {
     fn default() -> Self {
         Config {

@@ -20,12 +20,13 @@ use crate::career::story::{
     review,
     rival::Rival,
     tally::SeasonSoFar,
-    targets::{self, Verdict},
+    targets::{self, TargetKind, Verdict},
     teammate::{self, HeadToHead},
     templates,
     title::{self, TitleFight, TitleStatus},
 };
 use crate::format::ordinal;
+use crate::game::spotter::{RaceBrief, TitleBrief};
 
 /// Everything the story says about one season. Each part carries its own reason for being empty,
 /// so a part with nothing to show says why instead of rendering a blank card.
@@ -910,4 +911,48 @@ fn news_view(facts: &SeasonFacts) -> NewsView {
         .is_empty()
         .then(|| "Nothing to report yet. The news fills in as rounds are raced.".to_string());
     NewsView { rounds, reason }
+}
+
+impl App {
+    /// What the career says about the race being driven, for the voice spotter: the `Active`
+    /// season's target for this weekend (the next unraced round's), the rival and teammates, and
+    /// the title fight while the player can still win it. `None` without an `Active` season.
+    ///
+    /// The spotter asks once per race session, so this works the story out the same way the
+    /// Paddock does — the rating included — rather than keeping a copy of it anywhere.
+    pub fn race_brief(&self) -> Option<RaceBrief> {
+        let data = self.data();
+        let champ = data
+            .championships
+            .iter()
+            .find(|c| c.status == crate::career::data_store::ChampionshipStatus::Active)?;
+        let facts = self.season_facts(&data, champ);
+        let so_far = SeasonSoFar::whole(&facts);
+        let next = targets::season(&facts).next;
+        let title = title::fight(&facts, &so_far).and_then(|fight| {
+            let me = fight.player()?;
+            if me.status != TitleStatus::InContention || fight.races_left == 0 {
+                return None;
+            }
+            Some(TitleBrief {
+                player_points: me.points,
+                rivals: fight
+                    .table
+                    .iter()
+                    .filter(|c| !c.player && c.status != TitleStatus::Eliminated)
+                    .map(|c| (c.name.clone(), c.points))
+                    .collect(),
+                races_left_after: fight.races_left - 1,
+                points_system: facts.points_system.clone(),
+            })
+        });
+        Some(RaceBrief {
+            target: next.as_ref().map(|t| t.text.clone()),
+            target_place: next.as_ref().and_then(|t| t.place),
+            beat_teammates: next.as_ref().is_some_and(|t| t.kind == targets::BeatTeammate.id()),
+            teammates: teammate::teammates(&facts).into_iter().map(String::from).collect(),
+            rival: so_far.rivalry.current().map(|r| r.name),
+            title,
+        })
+    }
 }

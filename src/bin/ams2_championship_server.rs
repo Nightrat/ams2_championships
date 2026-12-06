@@ -275,7 +275,7 @@ fn handle(mut stream: TcpStream, html: Arc<Vec<u8>>, app: &App, poll_ms: u64) {
         }
 
         ("GET", "/api/spotter/voices") => {
-            let voices = ams2_championship::game::spotter::list_voices();
+            let voices = ams2_championship::game::speech::list_voices();
             let json = serde_json::to_vec(&voices).unwrap_or_else(|_| b"[]".to_vec());
             return json_ok(&mut stream, &json);
         }
