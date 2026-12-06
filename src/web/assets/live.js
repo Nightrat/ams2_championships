@@ -74,6 +74,7 @@ var liveTeamsKey = null; // track at the last lookup, used to refresh the team n
 // to be re-asked when that changes — a lobby fills up, and an AI grid is only complete once the
 // session loads.
 var liveGridSize = -1;
+var liveViewed = null; // the car AMS2's camera was on at the last lookup
 
 function loadLiveTeams() {
   fetch('/api/live-teams')
@@ -272,9 +273,15 @@ function processLiveData(d) {
       // Resolved server-side from the active championship's Custom AI Driver file; refreshed when
       // the session moves to another track, since that is when the active championship is likely
       // to have been switched too.
-      if (liveTeamsKey !== d.track_location || liveGridSize !== d.participants.length) {
+      // The viewed car too: AMS2 can point it at an AI while the session loads, and the
+      // server falls back to it for a career that has not yet recorded the player's name.
+      var viewed = d.participants.filter(function (p) { return p.is_player; })
+        .map(function (p) { return p.name; })[0] || '';
+      if (liveTeamsKey !== d.track_location || liveGridSize !== d.participants.length ||
+          liveViewed !== viewed) {
         liveTeamsKey = d.track_location;
         liveGridSize = d.participants.length;
+        liveViewed = viewed;
         loadLiveTeams();
       }
 
@@ -343,7 +350,9 @@ function processLiveData(d) {
 var spotterActive = false;
 
 (function () {
-  fetch('/api/spotter/voices').then(function (r) { return r.json(); }).then(function (voices) {
+  // The saved voice can only be selected once the list holds it, and the list (a PowerShell
+  // call) usually arrives after the status — so the selection waits for both.
+  var voicesReq = fetch('/api/spotter/voices').then(function (r) { return r.json(); }).then(function (voices) {
     var sel = document.getElementById('spotter-voice');
     if (!sel) return;
     sel.innerHTML = '<option value="">Default voice</option>';
@@ -355,16 +364,21 @@ var spotterActive = false;
     });
   }).catch(function () {});
 
-  fetch('/api/spotter').then(function (r) { return r.json(); }).then(function (d) {
+  var statusReq = fetch('/api/spotter').then(function (r) { return r.json(); }).then(function (d) {
     spotterActive = !!d.enabled;
     var btn = document.getElementById('spotter-btn');
     if (btn) {
       btn.classList.toggle('spotter-active', spotterActive);
       btn.title = spotterActive ? 'Spotter on — click to disable' : 'Enable voice spotter';
     }
+    return d;
+  }).catch(function () { return null; });
+
+  Promise.all([voicesReq, statusReq]).then(function (res) {
+    var d = res[1];
     var sel = document.getElementById('spotter-voice');
-    if (sel && d.voice) sel.value = d.voice;
-  }).catch(function () {});
+    if (sel && d && d.voice) sel.value = d.voice;
+  });
 
   var btn = document.getElementById('spotter-btn');
   if (!btn) return;

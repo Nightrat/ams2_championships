@@ -56,7 +56,9 @@ function renderChampList() {
     }
     return '<div class="champ-list-item' + sel + '" data-id="' + esc(c.id) + '">' +
       '<span class="champ-list-name">' + esc(c.name) + '</span>' +
-      '<button class="champ-rename-btn" data-cid="' + esc(c.id) + '" title="Rename">&#9998;</button>' +
+      // A finished season is read-only, its name included.
+      (c.status === 'Final' ? '' :
+        '<button class="champ-rename-btn" data-cid="' + esc(c.id) + '" title="Rename">&#9998;</button>') +
       control +
       '</div>';
   }).join('');
@@ -134,6 +136,9 @@ function renderChampDetail(id) {
   // The roster and the seat are both committed once the championship has a session: either
   // change would rewrite the meaning of results already scored, so the server refuses them too.
   var started = rounds.some(function (r) { return (r.session_ids || []).length > 0; });
+  // A finished season is read-only — the server refuses every change but its status — so it is
+  // shown as values, with no inputs and no buttons.
+  var finished = champ.status === 'Final';
 
   // The server only lists files whose name AMS2 recognises as a car class, so an assigned file can
   // be absent from it — one assigned before this filter existed, or renamed since. Dropping it
@@ -180,6 +185,8 @@ function renderChampDetail(id) {
   var roundsHtml = rounds.length === 0
     ? '<div class="manage-empty">No rounds yet. Click \u201c+ Add Round\u201d to create one.</div>'
     : rounds.map(function (round, rIdx) {
+        // A finished season keeps only the rounds that were run.
+        if (finished && !(round.session_ids || []).length) return '';
         var roundSessions = (round.session_ids || [])
           .map(function (sid) { return manageState.sessions.find(function (s) { return s.id === sid; }); })
           .filter(Boolean);
@@ -196,8 +203,9 @@ function renderChampDetail(id) {
               '<span class="session-drivers">' + s.results.length + ' drivers</span>' +
               '<span class="session-winner">\u{1f3c6} ' + esc(s.winner || '—') + '</span>' +
             '</div>' +
+            (finished ? '' :
             '<button class="manage-btn manage-btn-danger session-remove-btn"' +
-              ' data-cid="' + esc(champ.id) + '" data-ridx="' + rIdx + '" data-sid="' + esc(s.id) + '">Remove</button>' +
+              ' data-cid="' + esc(champ.id) + '" data-ridx="' + rIdx + '" data-sid="' + esc(s.id) + '">Remove</button>') +
             '<div class="session-grid-note" hidden></div>' +
             '</div>';
         }).join('') || '<div class="manage-empty">No sessions in this round.</div>';
@@ -205,12 +213,20 @@ function renderChampDetail(id) {
         return '<div class="round-block">' +
           '<div class="round-block-header">' +
             '<span class="round-block-title">Round ' + (rIdx + 1) + '</span>' +
+            (finished ? '' :
             '<button class="manage-btn manage-btn-primary show-sessions-btn" data-ridx="' + rIdx + '">+ Add Session</button>' +
-            '<button class="manage-btn manage-btn-danger round-remove-btn" data-cid="' + esc(champ.id) + '" data-ridx="' + rIdx + '">Remove Round</button>' +
+            '<button class="manage-btn manage-btn-danger round-remove-btn" data-cid="' + esc(champ.id) + '" data-ridx="' + rIdx + '">Remove Round</button>') +
           '</div>' +
           '<div class="round-block-sessions">' + sessionCards + '</div>' +
           '</div>';
       }).join('');
+
+  if (finished) {
+    renderFinishedChampDetail(right, champ, roundsHtml, mpCareer);
+    loadGridCheck(champ.id);
+    if (spCareer) loadOffers(champ.id);
+    return;
+  }
 
   right.innerHTML =
     '<div class="champ-detail">' +
@@ -223,10 +239,12 @@ function renderChampDetail(id) {
       // Not locked by the first session the way the roster and the seat are: the wage is capped
       // and never topped up, so resizing the calendar only changes the instalments still to
       // come. It is also how a season created before calendars existed starts paying per race.
-      (mpCareer ? '' :
-      '<label title="How many races the season runs. Your salary is paid out across them, one instalment per race.">Races&nbsp;' +
+      // Every mode gets it: the title fight on the Paddock needs to know how many races are left.
+      '<label title="' + (spCareer
+        ? 'How many races the season runs. Your salary is paid out across them, one instalment per race, and the Paddock works out the title fight from it.'
+        : 'How many races the season runs. The Paddock works out the title fight from it.') + '">Races&nbsp;' +
         '<input type="number" min="1" max="99" class="manage-input manage-input-num champ-races-input" value="' + (champ.planned_rounds || '') + '" placeholder="—">' +
-      '</label>') +
+      '</label>' +
       '<label class="manage-checkbox-label"><input type="checkbox" class="champ-manufacturer-check"' + (champ.manufacturer_scoring ? ' checked' : '') + '> Constructor Scoring</label>' +
       // A multiplayer career has no roster and no team, so both pickers are left out rather
       // than shown disabled — a dead control that explains why it is dead is still dead.
@@ -259,6 +277,9 @@ function renderChampDetail(id) {
     '</div>' +
     // Filled by loadOffers when contracts are switched on; empty otherwise, so the team picker
     // above stays the whole story for anyone not using them.
+    // Which team of this grid continues which of last season's, filled by loadLineage. Sits above
+    // the offers because they are built on it: it decides whether last season's team renews.
+    (spCareer ? '<div id="champ-lineage-panel"></div>' : '') +
     '<div id="champ-contract-panel"></div>' +
     // Whether this season's recorded sessions were actually raced on its roster. Empty when
     // there is nothing to say, so a season raced properly shows no panel at all.
@@ -282,7 +303,6 @@ function renderChampDetail(id) {
   right.querySelector('.champ-manufacturer-check').addEventListener('change', function () {
     patchChamp(champ.id, { manufacturer_scoring: this.checked });
   });
-  // Absent in a multiplayer career, which has no salary to pay out across a calendar.
   var racesInput = right.querySelector('.champ-races-input');
   if (racesInput) racesInput.addEventListener('blur', function () {
     var n = parseInt(this.value, 10);
@@ -310,6 +330,7 @@ function renderChampDetail(id) {
     });
   });
   loadPlayerTeamOptions(champ.id);
+  if (spCareer) loadLineage(champ.id);
   loadOffers(champ.id);
   loadGridCheck(champ.id);
   right.querySelector('.champ-delete-btn').addEventListener('click', function () {
@@ -348,6 +369,40 @@ function renderChampDetail(id) {
       if (panel) panel.style.display = '';
     });
   });
+}
+
+// A finished season, read-only: what it was raced on and what it ran, nothing to change. The
+// contract panel (singleplayer) still shows the deal it was raced under; the grid panel still
+// says whether its sessions were raced on its roster.
+function renderFinishedChampDetail(right, champ, roundsHtml, mpCareer) {
+  function field(label, value) {
+    return '<span class="champ-readonly-field">' + label + '&nbsp;<strong>' + esc(value) + '</strong></span>';
+  }
+  var run = (champ.rounds || []).filter(function (r) { return (r.session_ids || []).length; }).length;
+  right.innerHTML =
+    '<div class="champ-detail">' +
+    '<div class="champ-detail-header">' +
+      '<span class="champ-readonly-name">' + esc(champ.name) + '</span>' +
+      '<span class="champ-list-status status-final">Finished</span>' +
+    '</div>' +
+    '<div class="champ-detail-meta">' +
+      field('Points', champ.points_system.join(',')) +
+      (champ.planned_rounds ? field('Races', champ.planned_rounds) : '') +
+      (champ.manufacturer_scoring ? field('Constructor Scoring', 'on') : '') +
+      (mpCareer ? '' : field('Custom AI Drivers', champ.custom_ai_file || 'None')) +
+      (mpCareer || !champ.player_team ? '' : field('My Team', champ.player_team)) +
+      (champ.player_seat
+        ? field('My Car', champ.player_seat.seat +
+            (champ.player_seat.replaces ? ' in place of ' + champ.player_seat.replaces : ''))
+        : '') +
+    '</div>' +
+    '<div id="champ-contract-panel"></div>' +
+    '<div id="champ-grid-panel"></div>' +
+    '<div class="champ-rounds-header"><span>Rounds&nbsp;(' + run + ')</span></div>' +
+    '<div class="champ-rounds-list">' +
+      (run ? roundsHtml : '<div class="manage-empty">No rounds were run.</div>') +
+    '</div>' +
+    '</div>';
 }
 
 function loadPlayerTeamOptions(champId) {
@@ -483,9 +538,10 @@ if (addChampBtn && newForm) {
   addChampBtn.addEventListener('click', function () {
     newForm.style.display = '';
     var ai = document.getElementById('new-champ-ai');
-    // The calendar is only asked for where a salary is paid out across it.
+    // Asked for in every mode — the title fight needs it — but required only where a salary is
+    // paid out across it.
     var racesLabel = document.getElementById('new-champ-races-label');
-    if (racesLabel) racesLabel.style.display = careerMode === 'singleplayer' ? '' : 'none';
+    if (racesLabel) racesLabel.style.display = '';
     if (ai) {
       var sp = careerMode === 'singleplayer';
       ai.style.display = sp ? '' : 'none';
@@ -523,13 +579,17 @@ if (addChampBtn && newForm) {
     if (careerMode === 'singleplayer') {
       if (!aiEl || !aiEl.value) { alert('Choose a Custom AI Drivers file for the season.'); return; }
       body.custom_ai_file = aiEl.value;
-      // Declared up front because nothing later can supply it: rounds appear as they are raced,
-      // so a season in progress cannot say how far through it is. It is what a salary is split
-      // across, so a season without one could only ever pay in one lump at the end.
-      var racesEl = document.getElementById('new-champ-races');
-      var races = racesEl ? parseInt(racesEl.value, 10) : NaN;
-      if (!races || races < 1) { alert('Enter how many races the season runs.'); return; }
+    }
+    // Declared up front because nothing later can supply it: rounds appear as they are raced,
+    // so a season in progress cannot say how far through it is. It is what a salary is split
+    // across — so singleplayer must give it — and what the title fight counts the races left by.
+    var racesEl = document.getElementById('new-champ-races');
+    var races = racesEl ? parseInt(racesEl.value, 10) : NaN;
+    if (races > 0) {
       body.planned_rounds = races;
+    } else if (careerMode === 'singleplayer') {
+      alert('Enter how many races the season runs.');
+      return;
     }
     fetch('/api/championships', {
       method: 'POST',

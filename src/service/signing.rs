@@ -34,6 +34,10 @@ pub struct OffersView {
     pub rated: bool,
     /// Whether a seat may still be taken for this season.
     pub open: bool,
+    /// Whether the signed contract may still be torn up: unraced and unfinished.
+    pub releasable: bool,
+    /// Why no seat can be taken, for an unsigned season that is not `open`.
+    pub closed: Option<String>,
     pub reputation: f32,
     /// This season's car class. Shown so a client can explain why an incumbency did not carry:
     /// a seat is only held inside the series it was held in.
@@ -112,14 +116,23 @@ pub(super) fn offer_why(
              which only teams this far back do"
         )
     } else if o.renewal {
-        format!(
-            "your own team: they re-sign you whatever the rating says{}",
-            if standing.delivered == Some(true) {
-                ", and pay more for the seasons you have served"
-            } else {
-                ""
-            }
-        )
+        let delighted = standing.mood == Some(contracts::TeamMood::Delighted);
+        if standing.delivered == Some(false) {
+            // Only a delighted team renews a missed target — say so, or it looks like a bug.
+            "your own team: you missed the target, but they are delighted enough with you to \
+             keep you"
+                .to_string()
+        } else {
+            format!(
+                "your own team: they re-sign you whatever the rating says{}{}",
+                if standing.delivered == Some(true) {
+                    ", and pay more for the seasons you have served"
+                } else {
+                    ""
+                },
+                if delighted { ", with a little extra because they are delighted with you" } else { "" }
+            )
+        }
     } else if you > asks {
         format!("wants {asks} and you have {you} — clear of their bar, so they pay over their rate")
     } else if you < asks {
@@ -144,8 +157,16 @@ pub(super) fn offer_why(
 }
 
 /// The line above the offers. A seat is only held inside the series it was held in, so it says
-/// when the last one was another series — otherwise the missing renewal looks like a bug.
-pub(super) fn offers_summary(reputation: f32, balance: i64, standing: &Standing, class: &str) -> String {
+/// when the last one was another series — otherwise the missing renewal looks like a bug. And it
+/// says which team of this grid continues it (`link`), when the roster renamed it or nobody does.
+pub(super) fn offers_summary(
+    reputation: f32,
+    balance: i64,
+    standing: &Standing,
+    class: &str,
+    link: Option<&(String, Option<String>)>,
+    mood: Option<contracts::TeamMood>,
+) -> String {
     let mut bits = vec![
         format!("Rating {}/100", reputation.round()),
         format!("Balance {}", crate::format::credits(balance)),
@@ -160,7 +181,25 @@ pub(super) fn offers_summary(reputation: f32, balance: i64, standing: &Standing,
                 None => String::new(),
             }
         };
-        bits.push(format!("Last seat: {incumbent}{why}"));
+        let continued = match link {
+            Some((_, Some(to))) if to != incumbent => format!(", now {to}"),
+            Some((_, None)) => ", which no team on this grid continues".into(),
+            _ => String::new(),
+        };
+        bits.push(format!("Last seat: {incumbent}{continued}{why}"));
+        if standing.class == class {
+            if let Some(m) = mood {
+                bits.push(
+                    match m {
+                        contracts::TeamMood::Delighted => "the team ended it delighted with you",
+                        contracts::TeamMood::Content => "the team ended it content",
+                        contracts::TeamMood::Concerned => "the team ended it concerned",
+                        contracts::TeamMood::LosingPatience => "the team ended it losing patience",
+                    }
+                    .to_string(),
+                );
+            }
+        }
     }
     bits.join(" · ")
 }
@@ -217,9 +256,23 @@ impl App {
         // first-session rule that locks the team picker. A `player_team` picked directly is not
         // a commitment and does not close it: signing may still replace it, exactly as a patch
         // may before the first session.
-        let open = signed.is_none() && champ.rounds.iter().all(|r| r.session_ids.is_empty());
+        // A finished season takes none either: it is read-only.
+        let finished = champ.status == crate::career::data_store::ChampionshipStatus::Final;
+        let open = signed.is_none() && !finished && champ.rounds.iter().all(|r| r.session_ids.is_empty());
+        // The contract can be torn up on the same terms it could have been signed on, bar the
+        // contract itself.
+        let releasable = signed.is_some() && !finished && champ.rounds.iter().all(|r| r.session_ids.is_empty());
+        let closed = (signed.is_none() && !open).then(|| {
+            if finished {
+                "This season is finished without a contract.".to_string()
+            } else {
+                "This season has started, so its seat is settled.".to_string()
+            }
+        });
 
         let (ledger, standing) = career_standing(&cfg, &data);
+        // A team renamed between rosters is still the team being renewed.
+        let carried = super::lineage::carried(self, &data, &ledger, &standing, champ);
         let rated = self.champ_eligibility(&career, champ, &data);
         let previews = champ_previews(&self.config_path, &career, champ);
         Ok(match &rated {
@@ -230,7 +283,7 @@ impl App {
                     rep.value,
                     ledger.balance,
                     eligibility,
-                    &standing,
+                    &carried.standing,
                     &cfg.offer_params(),
                 );
                 let roster = champ_roster_seats(&self.config_path, &career, champ);
@@ -244,16 +297,18 @@ impl App {
                 let notes = offers
                     .iter()
                     .map(|o| {
-                        let note = offer_why(o, rep.value, eligibility.len(), &standing, ledger.balance);
+                        let note = offer_why(o, rep.value, eligibility.len(), &carried.standing, ledger.balance);
                         (o.team.clone(), note)
                     })
                     .collect();
                 OffersView {
-                    summary: offers_summary(rep.value, ledger.balance, &standing, &class),
+                    summary: offers_summary(rep.value, ledger.balance, &standing, &class, carried.link.as_ref(), carried.standing.mood),
                     notes,
                     enabled: data.mode.uses_contracts(),
                     rated: true,
                     open,
+                    releasable,
+                    closed: closed.clone(),
                     reputation: rep.value,
                     balance: ledger.balance,
                     class: class.clone(),
@@ -266,11 +321,13 @@ impl App {
                 }
             }
             None => OffersView {
-                summary: offers_summary(0.0, ledger.balance, &standing, &class),
+                summary: offers_summary(0.0, ledger.balance, &standing, &class, carried.link.as_ref(), carried.standing.mood),
                 notes: Default::default(),
                 enabled: data.mode.uses_contracts(),
                 rated: false,
                 open,
+                releasable,
+                closed,
                 reputation: 0.0,
                 balance: ledger.balance,
                 class,
@@ -313,6 +370,7 @@ impl App {
                 data.mode.label()
             )));
         }
+        super::championships::refuse_if_finished(&current, data.mode)?;
         if contracts::for_championship(&data.contracts, id).is_some() {
             return Err(conflict(
                 "This season is already signed. Tear up the contract first to change seat.",
@@ -340,13 +398,14 @@ impl App {
         };
         let cfg = self.config();
         let (ledger, standing) = career_standing(&cfg, &data);
+        let carried = super::lineage::carried(self, &data, &ledger, &standing, &current);
         let offers = contracts::offers_for_with(
             id,
             &champ_class(&current),
             reputation.value,
             ledger.balance,
             &eligibility,
-            &standing,
+            &carried.standing,
             &cfg.offer_params(),
         );
         let wanted = req.team.trim();
@@ -464,6 +523,7 @@ impl App {
             .iter()
             .find(|c| c.id == id)
             .ok_or_else(|| not_found("not found"))?;
+        super::championships::refuse_if_finished(champ, data.mode)?;
         if champ.rounds.iter().any(|r| !r.session_ids.is_empty()) {
             return Err(conflict(
                 "The season has already started, so its contract stands. Remove its assigned \

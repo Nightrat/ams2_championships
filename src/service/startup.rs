@@ -92,17 +92,21 @@ pub fn startup(exe_dir: &Path) -> Result<Startup, String> {
         voice: cfg.spotter_voice.clone(),
         name: cfg.spotter_name.clone(),
     }));
-    spotter::start(cfg.poll_ms, spotter_focus.clone());
+    let app = App::new(
+        store,
+        data_path,
+        champ_dir,
+        layouts_dir,
+        config_path,
+        spotter_focus.clone(),
+    );
+    // The spotter asks the career what it says about each race through a clone of the app: the
+    // handles are shared, so a save switch reaches it too.
+    let briefer = app.clone();
+    spotter::start(cfg.poll_ms, spotter_focus, move || briefer.race_brief());
 
     Ok(Startup {
-        app: App::new(
-            store,
-            data_path,
-            champ_dir,
-            layouts_dir,
-            config_path,
-            spotter_focus,
-        ),
+        app,
         config: cfg,
         lock,
     })

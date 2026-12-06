@@ -5,8 +5,9 @@ use crate::career::data_store::{
     saving, LapChartEntry, RecordedSession, SavePath, SessionResult, SharedStore,
 };
 
+/// AMS2's state codes, shared with the spotter so the two read the game the same way.
 #[allow(dead_code)]
-mod ams2 {
+pub(crate) mod ams2 {
     /// session_state values
     pub const SESSION_PRACTICE: u32 = 1;
     pub const SESSION_QUALIFY: u32 = 3;
