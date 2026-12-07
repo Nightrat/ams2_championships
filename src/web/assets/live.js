@@ -84,6 +84,7 @@ function loadLiveTeams() {
       renderGridStatus(t.grid);
       renderSeatStatus(t.seat);
       renderRosterStatus(t.roster);
+      renderLiveryStatus(t.liveries);
     })
     .catch(function () {});
 }
@@ -121,6 +122,65 @@ function renderRosterStatus(roster) {
   box.hidden = true;
   box.textContent = '';
 }
+
+// Set once the season's livery files have been written back, until dismissed: AMS2 reads them
+// when it starts, which the server cannot see.
+var liveLiveriesRestored = false;
+
+// The banner saying the game's livery files are not the ones the active season's prepared F1
+// season ships, with the button that writes them back when the app can. The sentence is the
+// server's.
+function renderLiveryStatus(liveries) {
+  var box = document.getElementById('live-livery-warning');
+  if (!box) return;
+  if (liveries && liveries.text) {
+    liveLiveriesRestored = false;
+    box.hidden = false;
+    box.className = 'live-grid-warning live-roster-warning';
+    box.innerHTML = '<span class="live-grid-warning-icon">&#9888;</span>' +
+      '<span class="live-grid-warning-text">' + esc(liveries.text) + '</span>' +
+      (liveries.restorable
+        ? '<button class="manage-btn live-livery-btn" data-champ="' + esc(liveries.champ_id) + '">' +
+            'Restore season liveries</button>'
+        : '');
+    return;
+  }
+  if (liveLiveriesRestored) {
+    box.hidden = false;
+    box.className = 'live-grid-warning live-grid-ok live-roster-warning';
+    box.innerHTML = '<span class="live-grid-warning-icon">&#10003;</span>' +
+      '<span class="live-grid-warning-text">The season’s livery files are back in the game. ' +
+        '<strong>Restart AMS2</strong> — it only reads liveries when it starts.</span>' +
+      '<button class="manage-btn live-livery-dismiss">OK</button>';
+    return;
+  }
+  box.hidden = true;
+  box.textContent = '';
+}
+
+// Delegated: the banner is rebuilt on every lookup.
+document.addEventListener('click', function (e) {
+  var restore = e.target.closest && e.target.closest('.live-livery-btn');
+  if (restore) {
+    restore.disabled = true;
+    fetch('/api/championships/' + encodeURIComponent(restore.dataset.champ) + '/liveries/restore',
+          { method: 'POST' })
+      .then(function (r) {
+        return r.json().then(function (body) { return { ok: r.ok, body: body }; });
+      })
+      .then(function (r) {
+        if (!r.ok) { alert(r.body.error || 'Could not restore the liveries.'); restore.disabled = false; return; }
+        liveLiveriesRestored = true;
+        loadLiveTeams();
+      })
+      .catch(function () { alert('Could not restore the liveries.'); restore.disabled = false; });
+    return;
+  }
+  if (e.target.closest && e.target.closest('.live-livery-dismiss')) {
+    liveLiveriesRestored = false;
+    renderLiveryStatus(null);
+  }
+});
 
 // Delegated: the banner is rebuilt on every lookup.
 document.addEventListener('click', function (e) {

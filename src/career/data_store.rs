@@ -180,6 +180,11 @@ pub struct Championship {
     /// kept; the proposal is worked out again each time, so an empty list means "as proposed".
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub team_lineage: Vec<crate::career::lineage::Link>,
+    /// The prepared F1 season it was created on (`F1_1985`, see [`crate::roster::prefab`]), so
+    /// the live tab can tell when the game's livery files are no longer the ones that season
+    /// ships. `None` for a season created on a Custom AI file of the user's own.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub prefab: Option<String>,
 }
 
 /// A season's car, fixed by its recorded sessions — see [`Championship::player_seat`].

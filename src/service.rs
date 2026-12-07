@@ -28,6 +28,7 @@ mod live;
 mod lineage;
 mod live_frame;
 mod performance;
+mod prefabs;
 mod settings;
 mod signing;
 mod startup;
@@ -49,6 +50,7 @@ pub use performance::{
     CarPerformance, CarPerformanceClass, CarRow, DriverAttrEdit, DriverPerformance,
     DriverPerformanceClass, PlayerRating, TeamScalarsEdit,
 };
+pub use prefabs::{LiveryMismatch, PrefabRosterView};
 pub use settings::{
     class_year_rows, ClassYearRow, ConfigPatch, ConfigPatched, ConfigView, SpotterPatch,
     SpotterStatus,

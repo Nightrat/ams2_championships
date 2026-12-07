@@ -78,6 +78,11 @@ fn generate_html() -> String {
            fix there is — copying the season's roster back — and, once that is done, the reminder
            that AMS2 only reads it when a session loads. -->
       <div id="live-roster-warning" class="live-grid-warning live-roster-warning" hidden></div>
+      <!-- The active season was created on a prepared F1 season, and the livery files the game
+           reads (the mod's manifest edit, the textures it names) are no longer the ones it ships.
+           Same shape as the roster banner: the server's sentence, the fix, then the reminder
+           that AMS2 reads liveries when it starts. -->
+      <div id="live-livery-warning" class="live-grid-warning live-roster-warning" hidden></div>
       <!-- Where the player stands in the title fight of the season being raced — the stakes of
            the session about to start. Filled by story.js when the tab opens. -->
       <div id="live-title-line" class="live-title-line" hidden></div>
@@ -161,6 +166,8 @@ fn generate_html() -> String {
           <button id="new-champ-save" class="manage-btn manage-btn-primary">Create</button>
           <button id="new-champ-cancel" class="manage-btn">Cancel</button>
         </div>
+        <!-- What picking a prepared F1 season does to the game's files, from the server. -->
+        <div id="new-champ-prefab-note" class="manage-form-note" hidden></div>
       </div>
       <div class="manage-columns">
         <div class="manage-left">

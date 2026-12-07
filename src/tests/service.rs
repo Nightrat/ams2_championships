@@ -761,6 +761,7 @@ fn story_app(tag: &str, mode: CareerMode, team: Option<&str>) -> (App, PathBuf) 
             }),
             planned_rounds: Some(10),
             team_lineage: Vec::new(),
+            prefab: None,
         });
     }
     (app, root)
@@ -1047,6 +1048,7 @@ fn lineage_app(tag: &str) -> (App, PathBuf) {
         player_seat: None,
         planned_rounds: Some(15),
         team_lineage: Vec::new(),
+        prefab: None,
     };
     {
         let mut data = app.store.write().unwrap();
@@ -1446,5 +1448,192 @@ fn test_a_race_brief_has_no_title_fight_once_the_player_is_out_of_it() {
     // One race planned and run: nothing left to race for.
     app.store.write().unwrap().championships[0].planned_rounds = Some(1);
     assert_eq!(app.race_brief().unwrap().title, None);
+    std::fs::remove_dir_all(&root).ok();
+}
+
+// ── Prepared F1 seasons ─────────────────────────────────────────────────────────────────────
+
+/// A singleplayer app whose config points at an empty Custom AI Drivers folder.
+fn prefab_app(tag: &str, mode: CareerMode) -> (App, PathBuf, PathBuf) {
+    let (app, root) = test_app(tag, mode);
+    let ai_dir = root.join("install").join("UserData").join("CustomAIDrivers");
+    std::fs::create_dir_all(&ai_dir).unwrap();
+    std::fs::write(
+        &app.config_path,
+        format!("{{\"custom_ai_dir\":{}}}", serde_json::to_string(&ai_dir.display().to_string()).unwrap()),
+    )
+    .unwrap();
+    (app, root, ai_dir)
+}
+
+#[test]
+fn test_a_prepared_season_is_installed_and_raced_on() {
+    let (app, root, ai_dir) = prefab_app("prefab_sp", CareerMode::Singleplayer);
+    let champ = app
+        .create_championship(NewChampionship {
+            prefab: Some("F1_1985".into()),
+            ..season("F1 1985")
+        })
+        .unwrap();
+    let p = crate::roster::prefab::find("F1_1985").unwrap();
+    assert_eq!(champ.custom_ai_file.as_deref(), Some("F-Classic_Gen1.xml"));
+    // The real calendar when none was given.
+    assert_eq!(champ.planned_rounds, Some(16));
+    assert_eq!(std::fs::read(ai_dir.join("F-Classic_Gen1.xml")).unwrap(), p.roster);
+    // The class is labelled with the season it now holds, not the built-in 1986.
+    assert_eq!(app.config().class_years().get("F-Classic_Gen1"), Some(&1985));
+    std::fs::remove_dir_all(&root).ok();
+}
+
+#[test]
+fn test_a_prepared_season_is_singleplayer_only_and_installs_nothing_when_refused() {
+    let (app, root, ai_dir) = prefab_app("prefab_mp", CareerMode::Multiplayer);
+    let req = NewChampionship {
+        prefab: Some("F1_1985".into()),
+        planned_rounds: Some(16),
+        ..season("F1 1985")
+    };
+    assert!(matches!(app.create_championship(req), Err(AppError::Conflict(_))));
+    assert!(!ai_dir.join("F-Classic_Gen1.xml").exists());
+    std::fs::remove_dir_all(&root).ok();
+
+    // A season still running refuses the next one before the game's file is touched.
+    let (app, root, ai_dir) = prefab_app("prefab_busy", CareerMode::Singleplayer);
+    std::fs::write(ai_dir.join("F-Retro_Gen3.xml"), "<custom_ai_drivers/>").unwrap();
+    app.create_championship(NewChampionship {
+        custom_ai_file: Some("F-Retro_Gen3.xml".into()),
+        planned_rounds: Some(15),
+        ..season("1983")
+    })
+    .unwrap();
+    assert!(matches!(
+        app.create_championship(NewChampionship {
+            prefab: Some("F1_1985".into()),
+            ..season("F1 1985")
+        }),
+        Err(AppError::Conflict(_))
+    ));
+    assert!(!ai_dir.join("F-Classic_Gen1.xml").exists());
+    std::fs::remove_dir_all(&root).ok();
+}
+
+#[test]
+fn test_a_prepared_season_must_be_one_that_ships_and_match_its_file() {
+    let (app, root, _) = prefab_app("prefab_bad", CareerMode::Singleplayer);
+    let unknown = NewChampionship { prefab: Some("F1_2099".into()), ..season("x") };
+    assert!(matches!(app.create_championship(unknown), Err(AppError::BadRequest(_))));
+    let other_file = NewChampionship {
+        prefab: Some("F1_1985".into()),
+        custom_ai_file: Some("F-Retro_Gen3.xml".into()),
+        ..season("x")
+    };
+    assert!(matches!(app.create_championship(other_file), Err(AppError::BadRequest(_))));
+    std::fs::remove_dir_all(&root).ok();
+
+    // No Custom AI Drivers folder configured: nowhere to install it.
+    let (app, root) = test_app("prefab_nodir", CareerMode::Singleplayer);
+    let req = NewChampionship { prefab: Some("F1_1985".into()), ..season("x") };
+    assert!(matches!(app.create_championship(req), Err(AppError::BadRequest(_))));
+    std::fs::remove_dir_all(&root).ok();
+}
+
+#[test]
+fn test_prepared_seasons_are_listed_oldest_first_with_what_they_replace() {
+    let (app, root, _) = prefab_app("prefab_list", CareerMode::Singleplayer);
+    let list = app.prefab_rosters();
+    assert_eq!(list.len(), crate::roster::prefab::PREFABS.len());
+    let p85 = list.iter().find(|p| p.id == "F1_1985").unwrap();
+    assert_eq!((p85.title.as_str(), p85.rounds, p85.cars), ("F1 1985", 16, 28));
+    assert!(p85.note.contains("F-Classic_Gen1.xml"), "{}", p85.note);
+    // No livery mod in this install: the note says the grid needs one.
+    assert!(p85.note.contains("livery mod"), "{}", p85.note);
+    std::fs::remove_dir_all(&root).ok();
+}
+
+
+#[test]
+fn test_the_live_tab_says_when_a_prepared_seasons_liveries_no_longer_match() {
+    let (app, root, ai_dir) = prefab_app("prefab_liveries", CareerMode::Singleplayer);
+    let p = crate::roster::prefab::find("F1_1985").unwrap();
+    let m = &p.manifests[0];
+    let dir = crate::roster::liveries::overrides_dir(&ai_dir).unwrap().join(m.model);
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::write(dir.join(format!("{}.xml", m.model)), m.original).unwrap();
+    let champ = app
+        .create_championship(NewChampionship { prefab: Some("F1_1985".into()), ..season("RAM") })
+        .unwrap();
+    // The season remembers what it was created on, and starts out matching it.
+    assert_eq!(champ.prefab.as_deref(), Some("F1_1985"));
+    assert_eq!(app.live_teams().liveries, None);
+
+    let (gone, _) = m.files[0];
+    std::fs::remove_file(dir.join(gone)).unwrap();
+    let banner = app.live_teams().liveries.expect("a missing texture is said");
+    assert_eq!(banner.champ_id, champ.id);
+    assert!(banner.restorable);
+    assert!(banner.text.contains("prepared F1 1985 season"), "{}", banner.text);
+    assert!(banner.text.contains(&format!("Overrides/{}/{gone} is missing", m.model)), "{}", banner.text);
+    app.restore_prefab_liveries(&champ.id).unwrap();
+    assert_eq!(app.live_teams().liveries, None);
+
+    // A manifest the app will not write over: said, with nothing to press.
+    std::fs::write(dir.join(format!("{}.xml", m.model)), "<USER_OVERRIDES/>").unwrap();
+    let banner = app.live_teams().liveries.unwrap();
+    assert!(!banner.restorable);
+    assert!(!banner.text.contains("Put the season's files back"), "{}", banner.text);
+    assert!(matches!(app.restore_prefab_liveries(&champ.id), Err(AppError::Conflict(_))));
+    assert!(matches!(app.restore_prefab_liveries("nope"), Err(AppError::NotFound(_))));
+    std::fs::remove_dir_all(&root).ok();
+}
+
+#[test]
+fn test_a_season_on_a_roster_of_ones_own_has_no_liveries_to_restore() {
+    let (app, root, ai_dir) = prefab_app("own_liveries", CareerMode::Singleplayer);
+    std::fs::write(ai_dir.join("Mine.xml"), "<custom_ai_drivers/>").unwrap();
+    let champ = app
+        .create_championship(NewChampionship {
+            custom_ai_file: Some("Mine.xml".into()),
+            planned_rounds: Some(3),
+            ..season("Mine")
+        })
+        .unwrap();
+    assert_eq!(champ.prefab, None);
+    assert_eq!(app.live_teams().liveries, None);
+    assert!(matches!(app.restore_prefab_liveries(&champ.id), Err(AppError::Conflict(_))));
+    std::fs::remove_dir_all(&root).ok();
+}
+
+#[test]
+fn test_a_season_from_before_prefabs_were_recorded_is_known_by_its_unedited_roster() {
+    let (app, root, ai_dir) = prefab_app("prefab_older", CareerMode::Singleplayer);
+    let p = crate::roster::prefab::find("F1_1985").unwrap();
+    let m = &p.manifests[0];
+    let dir = crate::roster::liveries::overrides_dir(&ai_dir).unwrap().join(m.model);
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::write(dir.join(format!("{}.xml", m.model)), m.original).unwrap();
+    p.install(&ai_dir).unwrap();
+    // Created on the file by hand, as every season before `prefab` was recorded.
+    let champ = app
+        .create_championship(NewChampionship {
+            custom_ai_file: Some("F-Classic_Gen1.xml".into()),
+            planned_rounds: Some(16),
+            ..season("1985")
+        })
+        .unwrap();
+    assert_eq!(champ.prefab, None);
+    assert_eq!(app.live_teams().liveries, None);
+
+    let (gone, _) = m.files[0];
+    std::fs::remove_file(dir.join(gone)).unwrap();
+    assert!(app.live_teams().liveries.is_some_and(|b| b.restorable));
+    app.restore_prefab_liveries(&champ.id).unwrap();
+    assert_eq!(app.live_teams().liveries, None);
+
+    // Tuned since: no longer the shipped roster, so nothing says it is that season.
+    std::fs::remove_file(dir.join(gone)).unwrap();
+    let mut tuned = p.roster.to_vec();
+    tuned.extend_from_slice(b"<!-- tuned -->");
+    std::fs::write(ai_dir.join("F-Classic_Gen1.xml"), tuned).unwrap();
+    assert_eq!(app.live_teams().liveries, None);
     std::fs::remove_dir_all(&root).ok();
 }

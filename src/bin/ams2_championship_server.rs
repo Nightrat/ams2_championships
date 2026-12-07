@@ -196,6 +196,7 @@ fn handle(mut stream: TcpStream, html: Arc<Vec<u8>>, app: &App, poll_ms: u64) {
             return reply_with(&mut stream, app.save_career(), b"{\"ok\":true}")
         }
         ("GET", "/api/custom-ai-files") => return reply(&mut stream, Ok(app.custom_ai_files())),
+        ("GET", "/api/prefab-rosters") => return reply(&mut stream, Ok(app.prefab_rosters())),
 
         ("GET", "/api/car-performance") => return reply(&mut stream, Ok(app.car_performance())),
         ("PATCH", "/api/car-performance") => {
@@ -342,6 +343,9 @@ fn handle(mut stream: TcpStream, html: Arc<Vec<u8>>, app: &App, poll_ms: u64) {
         }
         ("POST", ["api", "championships", id, "roster", "restore"]) => {
             reply_with(&mut stream, app.restore_roster(id), b"{\"restored\":true}")
+        }
+        ("POST", ["api", "championships", id, "liveries", "restore"]) => {
+            reply_with(&mut stream, app.restore_prefab_liveries(id), b"{\"restored\":true}")
         }
         ("GET", ["api", "championships", id, "grid-check"]) => {
             reply(&mut stream, app.grid_check(id))

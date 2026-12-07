@@ -51,6 +51,7 @@ fn champ(rounds: Vec<Vec<&str>>) -> Championship {
         }),
         planned_rounds: None,
         team_lineage: Vec::new(),
+        prefab: None,
     }
 }
 

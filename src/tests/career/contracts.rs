@@ -538,19 +538,24 @@ fn reference_career() -> crate::career::data_store::CareerData {
     serde_json::from_str(&std::fs::read_to_string(path).expect("fixture missing")).unwrap()
 }
 
-const AI_DIR: &str = concat!(
+/// The rosters the reference career was raced and pinned on, frozen as they were. The shipped
+/// season rosters are free to be retuned; these snapshots are not.
+const AI_DIR: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/src/tests/fixtures/rosters");
+
+/// The shipped season rosters, one folder per season (see `roster::prefab`).
+const SEASONS_DIR: &str = concat!(
     env!("CARGO_MANIFEST_DIR"),
     "/custom_ai_files_with_perf_scalars"
 );
 
-/// Every shipped grid: the rosters in [`AI_DIR`] and in each season folder beside them
-/// (`F1_1983/`, `F1_1984/`), as the roster's path and its class performance.
+/// Every shipped grid: the roster in each season folder of [`SEASONS_DIR`] (`F1_1967/` …), as
+/// the roster's path and its class performance.
 ///
 /// A season folder also keeps the livery manifests its roster depends on, which name no
 /// drivers, so a file with no cars is not a grid.
 fn shipped_grids() -> Vec<(std::path::PathBuf, crate::roster::custom_ai::ClassPerformance)> {
-    let root = std::path::Path::new(AI_DIR);
-    let mut dirs = vec![root.to_path_buf()];
+    let root = std::path::Path::new(SEASONS_DIR);
+    let mut dirs = Vec::new();
     let mut seasons: Vec<_> = std::fs::read_dir(root)
         .expect("roster folder")
         .flatten()
@@ -773,6 +778,7 @@ fn season(id: &str, status: ChampionshipStatus, session_ids: &[&str]) -> Champio
         player_seat: None,
         planned_rounds: None,
         team_lineage: Vec::new(),
+        prefab: None,
     }
 }
 
@@ -1660,10 +1666,10 @@ fn test_a_new_career_can_buy_a_seat_on_every_shipped_grid_and_choose_on_most() {
         }
         checked += 1;
     }
-    // Seven flat rosters plus the two season folders' F-Retro_Gen3 (1983, 1984).
-    assert_eq!(checked, 9, "every shipped grid");
+    assert_eq!(checked, crate::roster::prefab::PREFABS.len(), "every shipped grid");
     assert!(
-        grids_with_a_choice >= 6,
+        // Most, not a count: the shipped grids are retuned and added to.
+        grids_with_a_choice * 2 > checked,
         "only {grids_with_a_choice} of {checked} grids offer a choice of bought seat"
     );
 }

@@ -214,6 +214,7 @@ fn make_champ(id: &str) -> Championship {
         player_seat: None,
         planned_rounds: None,
         team_lineage: Vec::new(),
+        prefab: None,
     }
 }
 

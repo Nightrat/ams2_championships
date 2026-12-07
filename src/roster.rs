@@ -4,4 +4,5 @@
 pub mod custom_ai;
 pub mod liveries;
 pub mod livery_image;
+pub mod prefab;
 pub mod season_years;

@@ -301,6 +301,7 @@ fn test_assigned_sessions_keeps_only_what_a_championship_claims() {
         player_seat: None,
         planned_rounds: None,
         team_lineage: Vec::new(),
+        prefab: None,
     };
     let kept = assigned_sessions(&[champ], &sessions);
     assert_eq!(
@@ -334,6 +335,7 @@ fn test_rating_ignores_unassigned_sessions() {
         player_seat: None,
         planned_rounds: None,
         team_lineage: Vec::new(),
+        prefab: None,
     };
     let rated = assigned_sessions(&[champ], &winning);
     let r = compute_reputation_global(Some("Nightrat"), &rated, &ctxs, None);
@@ -442,9 +444,10 @@ fn reference_career() -> crate::career::data_store::CareerData {
 
 /// One context per shipped class, calibrated on the fixture's sessions as the server does.
 fn reference_contexts() -> Vec<RatingContext> {
+    // Frozen copies of the rosters the fixture was raced on — the shipped ones get retuned.
     let dir = std::path::Path::new(concat!(
         env!("CARGO_MANIFEST_DIR"),
-        "/custom_ai_files_with_perf_scalars"
+        "/src/tests/fixtures/rosters"
     ));
     let rated = reference_rated();
     crate::roster::custom_ai::class_performance(dir)

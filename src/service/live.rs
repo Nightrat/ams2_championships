@@ -44,6 +44,9 @@ pub struct LiveTeams {
     /// field. The tab offers to copy the season's roster back, which is the only fix — and it
     /// only takes effect once the session restarts.
     pub roster: Option<RosterMismatch>,
+    /// Set when the active season was created on a prepared F1 season and the livery files the
+    /// game reads are no longer the ones it ships (see [`super::LiveryMismatch`]).
+    pub liveries: Option<super::LiveryMismatch>,
 }
 
 /// The live tab's "the game is not loading this season's roster" banner.
@@ -272,6 +275,7 @@ pub fn resolve_live_teams(
         fit,
         seat,
         roster,
+        liveries: super::LiveryMismatch::of(champ, career, dir),
     }
 }
 

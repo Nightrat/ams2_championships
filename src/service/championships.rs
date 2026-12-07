@@ -29,6 +29,10 @@ pub struct NewChampionship {
     /// the grid it is raced on — and refused in multiplayer.
     #[serde(default)]
     pub custom_ai_file: Option<String>,
+    /// A shipped season to race (`F1_1985`, see [`crate::roster::prefab`]), singleplayer only.
+    /// Creating the season installs it into the game, and it then stands for `custom_ai_file`.
+    #[serde(default)]
+    pub prefab: Option<String>,
     /// How many races the season is meant to run. Required wherever contracts exist, because it
     /// is the denominator a salary is paid out against — see `contracts::salary_earned`.
     /// Optional elsewhere: a career with no contracts has no wage to split.
@@ -263,7 +267,31 @@ impl App {
     pub fn create_championship(&self, req: NewChampionship) -> AppResult<Championship> {
         // ── What this career's mode allows ───────────────────────────────────
         let mode = self.data().mode;
-        let roster = req.custom_ai_file.filter(|f| !f.trim().is_empty());
+        let prefab = match req.prefab.as_deref().map(str::trim).filter(|p| !p.is_empty()) {
+            None => None,
+            Some(id) => Some(
+                crate::roster::prefab::find(id)
+                    .ok_or_else(|| bad(format!("there is no shipped season called {id}")))?,
+            ),
+        };
+        if prefab.is_some() && mode != CareerMode::Singleplayer {
+            return Err(conflict(
+                "a prepared F1 season is for a singleplayer career — it installs the grid the \
+                 season is signed and judged on.",
+            ));
+        }
+        let mut roster = req.custom_ai_file.filter(|f| !f.trim().is_empty());
+        if let Some(p) = prefab {
+            if roster.as_ref().is_some_and(|f| *f != p.file_name()) {
+                return Err(bad(format!(
+                    "{} is raced on {}, not on {}",
+                    p.id,
+                    p.file_name(),
+                    roster.unwrap_or_default()
+                )));
+            }
+            roster = Some(p.file_name());
+        }
         if !mode.uses_roster() && roster.is_some() {
             return Err(conflict(
                 "a multiplayer career races people, not a Custom AI roster.",
@@ -278,7 +306,10 @@ impl App {
         // The calendar has to be declared up front because nothing else can supply it: rounds
         // are added as they are raced, so a season in progress cannot say how far through it
         // is. Without it a wage has no denominator and can only be paid in one lump at the end.
-        let planned = req.planned_rounds.filter(|n| *n > 0);
+        let planned = req
+            .planned_rounds
+            .filter(|n| *n > 0)
+            .or(prefab.map(|p| p.rounds));
         if mode.uses_contracts() && planned.is_none() {
             return Err(bad(
                 "set how many races the season runs — a salary is paid out across them.",
@@ -301,6 +332,12 @@ impl App {
                     unfinished.join(", ")
                 )));
             }
+        }
+
+        // Installed last, once nothing else can refuse: it writes into the game's folder, and a
+        // season turned down afterwards would leave the grid replaced for nothing.
+        if let Some(p) = prefab {
+            self.install_prefab(p)?;
         }
 
         let id = std::time::SystemTime::now()
@@ -326,6 +363,7 @@ impl App {
             player_team: None,
             planned_rounds: planned,
             team_lineage: Vec::new(),
+            prefab: prefab.map(|p| p.id.to_string()),
         };
 
         self.store.write().unwrap().championships.push(champ.clone());

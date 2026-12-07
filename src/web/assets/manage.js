@@ -1,15 +1,17 @@
 // ── Manage tab ────────────────────────────────────────────────────────────────
-var manageState = { champs: [], sessions: [], customAiFiles: [], selectedId: null, currentRidx: 0 };
+var manageState = { champs: [], sessions: [], customAiFiles: [], prefabs: [], selectedId: null, currentRidx: 0 };
 
 function loadManage() {
   Promise.all([
     fetch('/api/championships').then(function (r) { return r.json(); }),
     fetch('/api/sessions').then(function (r) { return r.json(); }),
-    fetch('/api/custom-ai-files').then(function (r) { return r.json(); }).catch(function () { return []; })
+    fetch('/api/custom-ai-files').then(function (r) { return r.json(); }).catch(function () { return []; }),
+    fetch('/api/prefab-rosters').then(function (r) { return r.json(); }).catch(function () { return []; })
   ]).then(function (results) {
     manageState.champs = results[0] || []; // already in display order
     manageState.sessions = results[1] || [];
     manageState.customAiFiles = results[2] || [];
+    manageState.prefabs = results[3] || [];
     var active = manageState.champs.find(function (c) { return c.status === 'Active'; });
     manageState.selectedId = active ? active.id : (manageState.champs[0] ? manageState.champs[0].id : null);
     renderChampList();
@@ -531,6 +533,20 @@ function patchChamp(id, patch, onError) {
   });
 }
 
+// The prepared season a grid-select value names, or null for a file already in the game.
+function selectedPrefab(value) {
+  if (!value || value.indexOf('prefab:') !== 0) return null;
+  var id = value.slice('prefab:'.length);
+  return manageState.prefabs.find(function (p) { return p.id === id; }) || null;
+}
+
+function showPrefabNote(prefab) {
+  var note = document.getElementById('new-champ-prefab-note');
+  if (!note) return;
+  note.textContent = prefab ? prefab.note : '';
+  note.hidden = !prefab;
+}
+
 // New championship form wiring
 var addChampBtn = document.getElementById('add-champ-btn');
 var newForm = document.getElementById('manage-new-form');
@@ -545,14 +561,32 @@ if (addChampBtn && newForm) {
     if (ai) {
       var sp = careerMode === 'singleplayer';
       ai.style.display = sp ? '' : 'none';
+      // A prepared F1 season (installed into the game on Create) or a file already there.
       ai.innerHTML = sp
-        ? '<option value="">Custom AI file&hellip;</option>' +
+        ? '<option value="">Grid&hellip;</option>' +
+          (manageState.prefabs.length
+            ? '<optgroup label="Prepared F1 seasons">' +
+              manageState.prefabs.map(function (p) {
+                return '<option value="prefab:' + esc(p.id) + '">' + esc(p.label) + '</option>';
+              }).join('') + '</optgroup>'
+            : '') +
+          '<optgroup label="Custom AI files in the game">' +
           manageState.customAiFiles.map(function (f) {
             return '<option value="' + esc(f) + '">' + esc(f) + '</option>';
-          }).join('')
+          }).join('') + '</optgroup>'
         : '';
     }
+    showPrefabNote(null);
     document.getElementById('new-champ-name').focus();
+  });
+  // Picking a prepared season says what it will do, and offers its name and calendar.
+  document.getElementById('new-champ-ai').addEventListener('change', function () {
+    var p = selectedPrefab(this.value);
+    showPrefabNote(p);
+    if (!p) return;
+    var nameEl = document.getElementById('new-champ-name');
+    if (!nameEl.value.trim()) nameEl.value = p.title;
+    document.getElementById('new-champ-races').value = p.rounds;
   });
   document.getElementById('new-champ-cancel').addEventListener('click', function () {
     newForm.style.display = 'none';
@@ -577,8 +611,9 @@ if (addChampBtn && newForm) {
     var aiEl = document.getElementById('new-champ-ai');
     var body = { name: name, points_system: pts, manufacturer_scoring: manufacturerScoring };
     if (careerMode === 'singleplayer') {
-      if (!aiEl || !aiEl.value) { alert('Choose a Custom AI Drivers file for the season.'); return; }
-      body.custom_ai_file = aiEl.value;
+      if (!aiEl || !aiEl.value) { alert('Choose the grid the season is raced on.'); return; }
+      var prefab = selectedPrefab(aiEl.value);
+      if (prefab) body.prefab = prefab.id; else body.custom_ai_file = aiEl.value;
     }
     // Declared up front because nothing later can supply it: rounds appear as they are raced,
     // so a season in progress cannot say how far through it is. It is what a salary is split
@@ -599,6 +634,7 @@ if (addChampBtn && newForm) {
       if (!r.ok) { return r.json().then(function (b) { alert(b.error || 'Could not create the season.'); }); }
       newForm.style.display = 'none';
       document.getElementById('new-champ-name').value = '';
+      showPrefabNote(null);
       loadManage();
     });
   });

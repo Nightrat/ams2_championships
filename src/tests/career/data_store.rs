@@ -26,6 +26,7 @@ fn sample_championship() -> Championship {
         player_seat: None,
         planned_rounds: None,
         team_lineage: Vec::new(),
+        prefab: None,
     }
 }
 
@@ -241,6 +242,7 @@ fn make_champ(pts: Vec<i32>, sessions: &[&str]) -> Championship {
         player_seat: None,
         planned_rounds: None,
         team_lineage: Vec::new(),
+        prefab: None,
     }
 }
 
@@ -1274,6 +1276,7 @@ fn champ_with(id: &str, status: ChampionshipStatus, file: Option<&str>) -> Champ
         player_seat: None,
         planned_rounds: None,
         team_lineage: Vec::new(),
+        prefab: None,
     }
 }
 

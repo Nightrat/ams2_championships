@@ -46,7 +46,7 @@ HTTP request
 | Folder | Subject | Modules |
 |---|---|---|
 | `game/` | The running AMS2 process — the only Windows-specific and `unsafe` code | `shared_memory`, `recorder`, `spotter`, `speech` |
-| `roster/` | The AI grid AMS2 can field, read from its install | `custom_ai`, `liveries`, `livery_image`, `season_years` |
+| `roster/` | The AI grid AMS2 can field, read from its install — plus the prepared season rosters compiled in (`prefab`) | `custom_ai`, `liveries`, `livery_image`, `season_years`, `prefab` |
 | `career/` | The save and everything judged on it | `data_store`, `lap_charts`, `saves`, `signed_rosters`, `driver_rating`, `contracts`, `lineage`, `story`, `seed` |
 | `config.rs` | `config.json` — top-level because every folder reads it | |
 | `format.rs` | How dates (local time), lap times, credits and track names are written — for anything rendered in Rust (the HTML export), matching `utils.js` | |
@@ -62,7 +62,7 @@ HTTP request
 
 - Methods answer `AppResult<T>`; `AppError` is `BadRequest | NotFound | Conflict | Unsupported | Internal`, and the binary's `status_of` is the **only** place those become 400/404/409/415/500. Write the sentence once, in the service; never format an HTTP status there.
 - **Request and view types live in the service and are the wire format** (`NewChampionship`, `OffersView`, `SeasonStory`, …): the JSON is defined once. Views are returned *owned*, so a caller is not tied to the store's lock.
-- By subject: `championships.rs` (seasons, rounds, session assignment, seat checks, grid check), `signing.rs` (offers, sign/unsign, roster restore, finances), `lineage.rs` (teams carried over between seasons), `career_saves.rs`, `performance.rs` (both performance tabs, livery preview), `live.rs` (live teams, banners), `live_frame.rs` (what `/ws` streams), `settings.rs` (config, rating adoption, spotter, track layouts), `story.rs` (the Paddock), `export.rs` (HTML export). Shared roster/rating helpers (`champ_roster_file`, `champ_eligibility`, …) sit in `service.rs`.
+- By subject: `championships.rs` (seasons, rounds, session assignment, seat checks, grid check), `signing.rs` (offers, sign/unsign, roster restore, finances), `lineage.rs` (teams carried over between seasons), `career_saves.rs`, `performance.rs` (both performance tabs, livery preview), `live.rs` (live teams, banners), `live_frame.rs` (what `/ws` streams), `settings.rs` (config, rating adoption, spotter, track layouts), `prefabs.rs` (the prepared F1 seasons a singleplayer season can be created on), `story.rs` (the Paddock), `export.rs` (HTML export). Shared roster/rating helpers (`champ_roster_file`, `champ_eligibility`, …) sit in `service.rs`.
 - A route that answers a fixed body (`{"ok":true}`, `{"removed":N}`) keeps that literal in the binary; the service returns `()` / the count.
 - `src/tests/service.rs` drives `App` directly with no TCP; routes are covered end to end in `src/tests/server.rs`.
 
