@@ -8,6 +8,7 @@ any folder you pick (see [Choosing the save files folder](#choosing-the-save-fil
 ```
 ams2_championship_server.exe
 config.json                      <- server configuration
+server_settings\                 <- the Dedicated Server's settings and setups (no career's)
 championships\
   ams2_career\                   <- a career: the folder name is the career name
     career.json                    its sessions, championships and contracts
@@ -136,7 +137,8 @@ no backup.
 
 Copy `config.json` and the entire save files folder to back up everything — sessions,
 championships, contracts, lap charts and track layouts. To restore, copy them back next to the
-executable before starting the server.
+executable before starting the server. If you use the [Dedicated Server](Dedicated-Server.md) tab,
+copy `server_settings\` too: it holds your server setups.
 
 ## Moving to a new PC
 

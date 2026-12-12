@@ -13,9 +13,11 @@ use ams2_championship::web::http::{
     from_another_site, json_err, json_ok, json_ok_any_origin, read_full_request, send_download,
     send_response, send_with_cache, url_decode,
 };
+use ams2_championship::game::server_setups::ServerSetup;
 use ams2_championship::service::{
     exe_dir, startup, App, AppError, AppResult, ChampionshipPatch, ConfigPatch, DriverAttrEdit,
-    LineagePatch, NewChampionship, SignRequest, SpotterPatch, TeamScalarsEdit,
+    LineagePatch, NewChampionship, NewServerSetup, ServerMachinePatch, SignRequest, SpotterPatch,
+    TeamScalarsEdit,
 };
 use ams2_championship::web::websocket::handle_websocket;
 
@@ -106,6 +108,19 @@ struct SaveReq {
 #[derive(serde::Deserialize)]
 struct RenameReq {
     new_name: String,
+}
+
+#[derive(serde::Deserialize)]
+struct NameReq {
+    name: String,
+}
+
+/// The value of `key` in a query string (`a=1&b=2`), undecoded — for the one route that takes a
+/// number there.
+fn query_param<'a>(query: &'a str, key: &str) -> Option<&'a str> {
+    query
+        .split('&')
+        .find_map(|pair| pair.split_once('=').filter(|(k, _)| *k == key).map(|(_, v)| v))
 }
 
 /// The spotter body is read loosely, as it always has been: a key holding anything other than a
@@ -280,6 +295,26 @@ fn handle(mut stream: TcpStream, html: Arc<Vec<u8>>, app: &App, poll_ms: u64) {
             let json = serde_json::to_vec(&voices).unwrap_or_else(|_| b"[]".to_vec());
             return json_ok(&mut stream, &json);
         }
+        ("GET", "/api/server") => return reply(&mut stream, Ok(app.server_view())),
+        ("PUT", "/api/server/settings") => {
+            let parsed = parse_verbose::<ServerMachinePatch>(body);
+            with_body!(stream, parsed, |b| reply(&mut stream, app.set_server_machine(b)));
+            return;
+        }
+        ("POST", "/api/server/start") => return reply(&mut stream, app.start_server()),
+        ("POST", "/api/server/stop") => return reply(&mut stream, Ok(app.stop_server())),
+        ("POST", "/api/server/restart") => return reply(&mut stream, app.restart_server()),
+        ("POST", "/api/server/setups") => {
+            let parsed = parse_verbose::<NewServerSetup>(body);
+            with_body!(stream, parsed, |b| reply(&mut stream, app.create_server_setup(b)));
+            return;
+        }
+        ("POST", "/api/server/setups/select") => {
+            let parsed = parse::<NameReq>(body);
+            with_body!(stream, parsed, |b| reply(&mut stream, app.select_server_setup(&b.name)));
+            return;
+        }
+
         ("GET", "/api/spotter") => return reply(&mut stream, Ok(app.spotter_status())),
         ("PATCH", "/api/spotter") => {
             match serde_json::from_slice::<serde_json::Value>(body) {
@@ -289,6 +324,19 @@ fn handle(mut stream: TcpStream, html: Arc<Vec<u8>>, app: &App, poll_ms: u64) {
             return;
         }
         _ => {}
+    }
+
+    // The dedicated server's status, polled by the Server tab with the log position it has read
+    // up to — the one route with a query string.
+    if method == "GET" {
+        if let Some(rest) = path.strip_prefix("/api/server/status") {
+            if rest.is_empty() || rest.starts_with('?') {
+                let since = query_param(rest.trim_start_matches('?'), "since")
+                    .and_then(|v| v.parse().ok())
+                    .unwrap_or(0);
+                return reply(&mut stream, Ok(app.server_status(since)));
+            }
+        }
     }
 
     // The livery mod's own picture of one car, as a PNG. The one route that may be cached: the
@@ -382,6 +430,24 @@ fn handle(mut stream: TcpStream, html: Arc<Vec<u8>>, app: &App, poll_ms: u64) {
         }
         ("DELETE", ["api", "saves", name]) => {
             reply(&mut stream, app.delete_save(&url_decode(name)))
+        }
+
+        ("PUT", ["api", "server", "setups", name]) => {
+            let parsed = parse_verbose::<ServerSetup>(body);
+            with_body!(stream, parsed, |b| reply(
+                &mut stream,
+                app.save_server_setup(&url_decode(name), b)
+            ));
+        }
+        ("PATCH", ["api", "server", "setups", name]) => {
+            let parsed = parse_verbose::<RenameReq>(body);
+            with_body!(stream, parsed, |b| reply(
+                &mut stream,
+                app.rename_server_setup(&url_decode(name), &b.new_name)
+            ));
+        }
+        ("DELETE", ["api", "server", "setups", name]) => {
+            reply(&mut stream, app.delete_server_setup(&url_decode(name)))
         }
 
         ("GET", ["api", "track-layout", track]) => match app.track_layout(track) {

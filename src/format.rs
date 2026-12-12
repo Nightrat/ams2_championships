@@ -45,6 +45,16 @@ pub fn today() -> String {
     format!("{:04}-{:02}-{:02}", t.year, t.month, t.day)
 }
 
+/// `YYYY-MM-DD_HH-MM-SS` in local time — a moment as part of a file name, so a folder of them
+/// sorts by when they were written. Used for the dedicated server's log files.
+pub fn file_stamp(unix_secs: u64) -> String {
+    let t = local(unix_secs as i64);
+    format!(
+        "{:04}-{:02}-{:02}_{:02}-{:02}-{:02}",
+        t.year, t.month, t.day, t.hour, t.minute, t.second
+    )
+}
+
 /// Whole credits with thousands separators — `fmtCredits`. Negative stays negative: a career can
 /// be in debt.
 pub fn credits(n: i64) -> String {

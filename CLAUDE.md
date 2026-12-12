@@ -45,7 +45,7 @@ HTTP request
 
 | Folder | Subject | Modules |
 |---|---|---|
-| `game/` | The running AMS2 process — the only Windows-specific and `unsafe` code | `shared_memory`, `recorder`, `spotter`, `speech` |
+| `game/` | The running AMS2 process — and the AMS2 Dedicated Server the Server tab runs; the only Windows-specific and `unsafe` code | `shared_memory`, `recorder`, `spotter`, `speech`, `dedicated_server`, `server_api`, `server_setups` |
 | `roster/` | The AI grid AMS2 can field, read from its install — plus the prepared season rosters compiled in (`prefab`) | `custom_ai`, `liveries`, `livery_image`, `season_years`, `prefab` |
 | `career/` | The save and everything judged on it | `data_store`, `lap_charts`, `saves`, `signed_rosters`, `driver_rating`, `contracts`, `lineage`, `story`, `seed` |
 | `config.rs` | `config.json` — top-level because every folder reads it | |
@@ -62,7 +62,7 @@ HTTP request
 
 - Methods answer `AppResult<T>`; `AppError` is `BadRequest | NotFound | Conflict | Unsupported | Internal`, and the binary's `status_of` is the **only** place those become 400/404/409/415/500. Write the sentence once, in the service; never format an HTTP status there.
 - **Request and view types live in the service and are the wire format** (`NewChampionship`, `OffersView`, `SeasonStory`, …): the JSON is defined once. Views are returned *owned*, so a caller is not tied to the store's lock.
-- By subject: `championships.rs` (seasons, rounds, session assignment, seat checks, grid check), `signing.rs` (offers, sign/unsign, roster restore, finances), `lineage.rs` (teams carried over between seasons), `career_saves.rs`, `performance.rs` (both performance tabs, livery preview), `live.rs` (live teams, banners), `live_frame.rs` (what `/ws` streams), `settings.rs` (config, rating adoption, spotter, track layouts), `prefabs.rs` (the prepared F1 seasons a singleplayer season can be created on), `story.rs` (the Paddock), `export.rs` (HTML export). Shared roster/rating helpers (`champ_roster_file`, `champ_eligibility`, …) sit in `service.rs`.
+- By subject: `championships.rs` (seasons, rounds, session assignment, seat checks, grid check), `signing.rs` (offers, sign/unsign, roster restore, finances), `lineage.rs` (teams carried over between seasons), `career_saves.rs`, `performance.rs` (both performance tabs, livery preview), `live.rs` (live teams, banners), `live_frame.rs` (what `/ws` streams), `settings.rs` (config, rating adoption, spotter, track layouts), `prefabs.rs` (the prepared F1 seasons a singleplayer season can be created on), `story.rs` (the Paddock), `export.rs` (HTML export), `dedicated_server.rs` (the Server tab: this computer's server settings, named setups, start/stop, status and log). Shared roster/rating helpers (`champ_roster_file`, `champ_eligibility`, …) sit in `service.rs`.
 - A route that answers a fixed body (`{"ok":true}`, `{"removed":N}`) keeps that literal in the binary; the service returns `()` / the count.
 - `src/tests/service.rs` drives `App` directly with no TCP; routes are covered end to end in `src/tests/server.rs`.
 
@@ -86,9 +86,10 @@ All JS files are concatenated into a single `<script>` block each — no bundler
 8. `story.js` — Career → Paddock: the season's story, the career, the Live tab's title/target lines
 9. `config.js` — server config tab
 10. `saves.js` — career save switcher (header dropdown + Config tab list), `applyCareerMode()`
-11. `car_performance.js` — Car Performance tab (per-class scalars, baseline/reset)
-12. `driver_performance.js` — Driver Performance tab (per-driver skills)
-13. `main.js` — tab switching, sub-tab init, `showTab(name)`
+11. `server.js` — Server tab (dedicated server: setups, start/stop, status and log polling)
+12. `car_performance.js` — Car Performance tab (per-class scalars, baseline/reset)
+13. `driver_performance.js` — Driver Performance tab (per-driver skills)
+14. `main.js` — tab switching, sub-tab init, `showTab(name)`
 
 **An author-level `display` cancels the `hidden` attribute.** Any rule of ours that gives an element a `display` outranks the UA stylesheet's `[hidden] { display: none }`, so the element never hides — it renders empty. A class hidden by attribute therefore needs `.<class>[hidden] { display: none; }` spelled out. `test_nothing_hidden_by_attribute_is_kept_visible_by_its_own_display_rule` scans the served page and fails naming any class that lacks it (it ignores the `…-hidden` *class* mechanism, which has no conflict).
 
@@ -102,7 +103,7 @@ Test files live in `src/tests/` and are wired into their parent module with `#[p
 
 - `src/tests/career/` — `data_store` (standings, countback, track stats), `saves`, `lap_charts`, `signed_rosters`, `driver_rating` (incl. `test_reference_career_rating_snapshot`), `contracts` (incl. the reference-career offer tests), `lineage`, `seed` (`hash64`, pinned: salaries and headline wording hang off it)
 - `src/tests/career/story/` — one file per story module; facts are built by hand through `story::test_support` (`support.rs`), no roster file
-- `src/tests/roster/`, `src/tests/game/recorder.rs`, `src/tests/game/spotter.rs`, `src/tests/game/speech.rs`, `src/tests/config.rs`, `src/tests/format.rs`, `src/tests/web/assets.rs` (every script loads)
+- `src/tests/roster/`, `src/tests/game/recorder.rs`, `src/tests/game/spotter.rs`, `src/tests/game/speech.rs`, `src/tests/game/{dedicated_server,server_api,server_setups}.rs` (stand-in processes; never the real server), `src/tests/config.rs`, `src/tests/format.rs`, `src/tests/web/assets.rs` (every script loads)
 - `src/tests/service.rs` — `App` called directly; `src/tests/server.rs` — HTTP routes over real TCP loopback (`TcpListener::bind("127.0.0.1:0")`)
 
 ## Career mode (`CareerMode` in `career/data_store.rs`)
@@ -115,8 +116,11 @@ Every save holds a `mode`, chosen when the career is created and **never changed
 | `uses_contracts()` | **yes** | no | no |
 | `one_season_at_a_time()` | **yes** | no | no |
 | `final_is_terminal()` | **yes** | no | no |
+| `races_online()` | no | **yes** | no |
 
 `Unset` (saves from before modes) may be set once; SP ↔ MP is refused. SP seasons are created with a roster and a race count, `Active` at once, and the seat comes only from signing; MP has no roster, no team and no contracts, and the UI hides what MP cannot use. Full rules: `dev-notes/saves-and-persistence.md`.
+
+`races_online()` only shows the **Server tab**. The dedicated server belongs to no career: its settings are in `server_settings/` beside `config.json`, nothing about it goes into a save, and start/stop never check the mode. A running server keeps the tab visible in any career, so it can always be stopped. → `dev-notes/dedicated-server.md`
 
 ## Rules most tasks need
 
@@ -140,6 +144,7 @@ Read the matching file before changing its subject — each holds the reasoning 
 | `dev-notes/rating.md` | the driver rating, its calibration and tuning, team requirements, standings order and the countback |
 | `dev-notes/contracts.md` | offers, signing, salaries, prizes, sealing, renewals, pay drivers, team lineage, the economy settings, the Finances UI |
 | `dev-notes/story.md` | anything under `career/story/` or `service/story.rs`: the Paddock, headlines, templates, title fight, rival, targets, mood, interest, season review, career biography |
+| `dev-notes/dedicated-server.md` | the Server tab: `server_settings/` files, `server.cfg` and `sessionAttributes`, the server's HTTP API and its cached lists, starting/stopping (Ctrl-Break, job object), the stand-in process tests |
 | `dev-notes/live-and-game.md` | shared memory offsets, the recorder and replays, the spotter, the telemetry panel and ride height, the live frame, the `Active` championship |
 | `dev-notes/architecture.md` | the full text of the application layer, HTTP server, hidden-attribute rule and per-file test list kept short above |
 | `dev-notes/history.md` | why the service layer exists (the dropped egui front end) and fixes made alongside it |

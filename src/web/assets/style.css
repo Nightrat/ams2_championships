@@ -1498,3 +1498,59 @@ header h1 { flex: 1 1 100%; }
 .driverperf-drop:hover { color: #e74c3c; border-color: #c0392b; }
 .driverperf-drop:disabled { opacity: 0.4; cursor: default; }
 .driverperf-drop-all { margin-left: 0.5rem; font-size: 0.72rem; }
+
+/* ── Server tab: the AMS2 Dedicated Server ──────────────────────────────────── */
+.srv-stopped  { color: #7f8c8d; border-color: #2a2a4a; background: #12122a; }
+.srv-starting,
+.srv-stopping { color: #e0b050; border-color: #6b5518; background: #2a2410; }
+.srv-running  { color: #2ecc71; border-color: #2ecc71; background: #112211; }
+.srv-starting .live-dot,
+.srv-running .live-dot { animation: live-pulse 1.5s ease-in-out infinite; }
+.srv-web-link { font-size: 0.82rem; color: #6aa9ff; }
+.srv-setup-bar { flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1rem; }
+.srv-setup-bar .config-input { width: 260px; }
+/* Track, cars and rules side by side once the server decides the session. */
+/* One sub-tab of the setup, between the setup picker and the Save button. */
+.srv-sub-panel { border-top: 1px solid #333; padding-top: 0.9rem; margin-bottom: 0.5rem; }
+.srv-subhead { font-size: 0.92rem; color: #e0e0e0; font-weight: 600; margin: 1.3rem 0 0.7rem; }
+.srv-subhead:first-child { margin-top: 0.2rem; }
+.srv-subnote { margin: -0.3rem 0 0.8rem; max-width: 760px; }
+.srv-session-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  column-gap: 1.5rem;
+}
+.srv-session-grid .config-input { width: 100%; max-width: 320px; }
+/* Practice, qualifying and race side by side, each with its own clock and weather. */
+.srv-stages {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  column-gap: 1.5rem;
+}
+.srv-stage-title {
+  font-size: 0.78rem; color: #999; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.05em; margin: 0 0 0.6rem;
+}
+.srv-stages .config-input { width: 100%; max-width: 280px; }
+/* Ballast, power and drag per driver. */
+.srv-handicap-table { border-collapse: collapse; margin-bottom: 0.4rem; }
+.srv-handicap-table th {
+  font-size: 0.78rem; color: #999; font-weight: 600; text-align: left; padding: 0 0.5rem 0.3rem 0;
+}
+.srv-handicap-table td { padding: 0.15rem 0.5rem 0.15rem 0; }
+.srv-handicap-table .config-input { width: 7rem; }
+.srv-handicap-table .srv-handicap-name { width: 12rem; }
+.srv-handicap-table .srv-handicap-id { width: 12rem; }
+.srv-handicap-default td { color: #aaa; font-size: 0.85rem; }
+.srv-span { grid-column: 1 / -1; }
+.srv-flags {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.35rem 1.5rem;
+}
+.srv-flag { font-weight: 400; }
+.srv-ports .config-input { width: 6rem; margin-left: 0.3rem; }
+.srv-log {
+  background: #0a0a14; border: 1px solid #2a2a3e; border-radius: 4px;
+  color: #bdc3c7; font-size: 0.76rem; line-height: 1.35;
+  padding: 0.5rem 0.75rem; margin: 0 0 1rem;
+  min-height: 6rem; max-height: 360px; overflow: auto;
+  white-space: pre-wrap; word-break: break-word;
+}

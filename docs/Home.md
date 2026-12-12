@@ -15,3 +15,4 @@ A career is either **singleplayer** — race the AI, sign for a team, earn your 
 - [Contracts & Money](Contracts-and-Money.md)
 - [Driver Rating & Performance](Rating-and-Performance.md)
 - [Data & Backup](Data-and-Backup.md)
+- [Dedicated Server](Dedicated-Server.md)

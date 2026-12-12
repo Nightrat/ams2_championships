@@ -17,6 +17,9 @@ fn generate_html() -> String {
     <button class="tab-btn tab-active" data-tab="live">&#9679; Live Session<span id="tab-live-warn" class="tab-warn tab-warn-bad" title="This career could not be saved — see the Live Session tab" hidden>!</span></button>
     <button class="tab-btn" data-tab="career">&#127942; Career</button>
     <button class="tab-btn" data-tab="manage">&#9881; Manage</button>
+    <!-- Shown by server.js when the server says so: a multiplayer career is loaded, or a
+         dedicated server is running (so it can always be stopped). -->
+    <button class="tab-btn" data-tab="server" style="display:none">&#128421; Server</button>
     <button class="tab-btn" data-tab="config">&#9965; Config<span id="tab-config-warn" class="tab-warn" title="No Custom AI Drivers folder is set" hidden>!</span></button>
     <button class="tab-btn" data-tab="carperf">&#128202; Car Performance</button>
     <button class="tab-btn" data-tab="driverperf">&#128100; Driver Performance</button>
@@ -387,6 +390,389 @@ fn generate_html() -> String {
       </form>
     </div>
   </div>
+  <div id="tab-server" class="tab-panel tab-panel-hidden">
+    <div class="sub-tab-bar">
+      <button class="sub-tab-btn sub-tab-active" type="button" data-srv-sub="setup">Setup</button>
+      <button class="sub-tab-btn" type="button" data-srv-sub="session">Session</button>
+      <button class="sub-tab-btn" type="button" data-srv-sub="weather">Time &amp; weather</button>
+      <button class="sub-tab-btn" type="button" data-srv-sub="rules">Rules</button>
+      <button class="sub-tab-btn" type="button" data-srv-sub="drivers">Drivers</button>
+      <button class="sub-tab-btn" type="button" data-srv-sub="computer">This computer</button>
+      <button class="sub-tab-btn" type="button" data-srv-sub="log">Log</button>
+    </div>
+    <div class="config-panel config-panel-wide">
+      <h2 class="config-heading">Dedicated Server</h2>
+      <p class="config-note">Runs the AMS2 Dedicated Server on this computer, for racing people online.
+         Its settings belong to no career &mdash; they are kept in <code id="srv-folder">&hellip;</code>, beside
+         <code>config.json</code> &mdash; and the server closes when this app does.</p>
+      <div id="srv-status" class="live-status srv-status srv-stopped">
+        <span class="live-dot"></span>
+        <span id="srv-status-text">Loading&hellip;</span>
+      </div>
+      <div id="srv-restart-note" class="config-diverged" hidden></div>
+      <div class="config-actions">
+        <button id="srv-start" class="manage-btn manage-btn-primary" type="button" disabled>&#9654; Start</button>
+        <button id="srv-restart" class="manage-btn" type="button" disabled>&#10227; Restart</button>
+        <button id="srv-stop" class="manage-btn" type="button" disabled>&#9632; Stop</button>
+        <a id="srv-web" class="srv-web-link" href="#" target="_blank" rel="noopener" title="Reachable from this computer only" hidden>Server&rsquo;s own web page</a>
+        <span id="srv-msg" class="config-save-msg"></span>
+      </div>
+    </div>
+    <div id="srv-setup-area" class="config-panel config-panel-wide">
+      <h2 class="config-heading">Server setup</h2>
+      <p class="config-note">A setup is what players see and race: the server&rsquo;s name and password and, if the
+         server decides the session, the track, the cars and the rules. Keep as many as you like &mdash; one per
+         event or car class &mdash; and load the one to run. <strong>Start</strong> runs the loaded setup, saving
+         the form first.</p>
+      <div class="config-actions srv-setup-bar">
+        <label class="config-label" for="srv-setup-select">Setup</label>
+        <select id="srv-setup-select" class="config-input"></select>
+        <button id="srv-setup-new" class="manage-btn" type="button">New</button>
+        <button id="srv-setup-saveas" class="manage-btn" type="button">Save as&hellip;</button>
+        <button id="srv-setup-rename" class="manage-btn" type="button">Rename</button>
+        <button id="srv-setup-delete" class="manage-btn" type="button">Delete</button>
+      </div>
+      <div id="srv-setup-error" class="config-warn" hidden></div>
+      <form id="srv-setup-form" autocomplete="off">
+        <div id="srv-sub-setup" class="srv-sub-panel">
+        <div class="config-group">
+          <label class="config-label" for="srv-name">Server name</label>
+          <input class="config-input config-input-wide" id="srv-name" type="text" maxlength="63" />
+          <span class="config-hint">Shown in the game&rsquo;s server browser.</span>
+        </div>
+        <div class="config-group">
+          <label class="config-label" for="srv-password">Password</label>
+          <input class="config-input" id="srv-password" type="text" maxlength="63" />
+          <span class="config-hint">Leave empty to let anyone join. Kept as plain text, as the server&rsquo;s own config keeps it.</span>
+        </div>
+        <div class="config-group">
+          <label class="config-label" for="srv-max-players">Max players</label>
+          <input class="config-input" id="srv-max-players" type="number" min="1" max="32" />
+          <span class="config-hint">1&ndash;32, the most AMS2 races online.</span>
+        </div>
+        <div class="config-group config-group-check">
+          <label class="config-label config-label-check">
+            <input id="srv-secure" type="checkbox" />
+            Check players with Steam
+          </label>
+          <span class="config-hint">Keeps VAC-banned accounts out. Leave it on for a server on the internet.</span>
+        </div>
+        <div class="config-group">
+          <label class="config-label" for="srv-control">Who sets up the session</label>
+          <select class="config-input config-input-wide" id="srv-control">
+            <option value="host">The first player to join sets up the lobby in the game</option>
+            <option value="server">This setup decides it: track, cars and rules</option>
+          </select>
+        </div>
+        </div>
+        <div id="srv-sub-session" class="srv-sub-panel" hidden>
+          <p class="config-note srv-host-note" hidden>The first player to join sets this up in the game. To have the setup decide it,
+             change <em>Who sets up the session</em> under <strong>Setup</strong>.</p>
+          <div class="config-warn srv-lists-missing" hidden></div>
+          <div class="srv-session-part">
+            <h3 class="srv-subhead">Track and cars</h3>
+            <div class="srv-session-grid">
+              <div class="config-group">
+                <label class="config-label" for="srv-track">Track</label>
+                <select class="config-input" id="srv-track"></select>
+              </div>
+              <div class="config-group">
+                <label class="config-label" for="srv-cars-kind">Cars</label>
+                <select class="config-input" id="srv-cars-kind">
+                  <option value="any">Any car the players pick</option>
+                  <option value="class">One class</option>
+                  <option value="classes">Several classes racing together</option>
+                  <option value="car">Everyone in the same car</option>
+                </select>
+                <select class="config-input" id="srv-class" aria-label="Class" hidden></select>
+                <select class="config-input" id="srv-class-2" aria-label="Second class" hidden></select>
+                <select class="config-input" id="srv-class-3" aria-label="Third class" hidden></select>
+                <select class="config-input" id="srv-class-4" aria-label="Fourth class" hidden></select>
+                <select class="config-input" id="srv-car" aria-label="Car" hidden></select>
+                <span id="srv-classes-hint" class="config-hint" hidden>The main class and up to three more; players pick a car of any of them.</span>
+              </div>
+              <div class="config-group">
+                <label class="config-label" for="srv-grid">Grid size</label>
+                <input class="config-input" id="srv-grid" type="number" min="1" max="32" data-s="grid_size" data-type="num" />
+                <span class="config-hint">Players and AI together. Slots no player takes are filled with AI when that rule is on.</span>
+              </div>
+              <div class="config-group">
+                <label class="config-label" for="srv-ai">AI difficulty</label>
+                <input class="config-input" id="srv-ai" type="number" min="0" max="100" data-s="ai_difficulty" data-type="num" />
+                <span class="config-hint">0&ndash;100. The dedicated server has no AI aggression setting, so a setup cannot choose it.</span>
+              </div>
+              <div class="config-group">
+                <label class="config-label" for="srv-grid-order">Starting grid</label>
+                <select class="config-input" id="srv-grid-order" data-s="grid_order" data-choices="grid_order"></select>
+              </div>
+            </div>
+            <h3 class="srv-subhead">Weekend</h3>
+            <div class="srv-session-grid">
+              <div class="config-group">
+                <label class="config-label" for="srv-practice">Practice (minutes)</label>
+                <input class="config-input" id="srv-practice" type="number" min="0" max="600" data-s="practice_minutes" data-type="num" />
+                <span class="config-hint">0 for none.</span>
+              </div>
+              <div class="config-group">
+                <label class="config-label" for="srv-qualify">Qualifying (minutes)</label>
+                <input class="config-input" id="srv-qualify" type="number" min="0" max="600" data-s="qualify_minutes" data-type="num" />
+                <span class="config-hint">0 for none.</span>
+              </div>
+              <div class="config-group">
+                <label class="config-label" for="srv-race">Race length</label>
+                <input class="config-input" id="srv-race" type="number" min="1" max="500" data-s="race_length" data-type="num" />
+                <select class="config-input" id="srv-race-unit" aria-label="Race length in">
+                  <option value="laps">laps</option>
+                  <option value="minutes">minutes</option>
+                </select>
+              </div>
+              <div class="config-group config-group-check">
+                <label class="config-label config-label-check">
+                  <input id="srv-extra-lap" type="checkbox" data-s="extra_lap" data-type="bool" data-needs="srv-race-unit" data-needs-value="minutes" />
+                  One more lap after the clock
+                </label>
+                <span class="config-hint">Timed races only: the race ends a full lap after time runs out.</span>
+              </div>
+              <div class="config-group">
+                <label class="config-label" for="srv-race-date">Race date</label>
+                <input class="config-input" id="srv-race-date" type="date" min="1900-01-01" max="2100-12-31" data-s="race_date" data-type="date" />
+                <span class="config-hint">Leave empty for the track&rsquo;s own date. Sets where the sun is.</span>
+              </div>
+              <div class="config-group config-group-check">
+                <label class="config-label config-label-check">
+                  <input id="srv-auto-advance" type="checkbox" data-s="auto_advance" data-type="bool" />
+                  Move on to the next session by itself
+                </label>
+                <span class="config-hint">When a session ends and the host does nothing on the results screen.</span>
+              </div>
+            </div>
+          </div>
+          <span id="srv-lists-note" class="config-hint"></span>
+        </div>
+        <div id="srv-sub-weather" class="srv-sub-panel" hidden>
+          <p class="config-note srv-host-note" hidden>The first player to join sets this up in the game. To have the setup decide it,
+             change <em>Who sets up the session</em> under <strong>Setup</strong>.</p>
+          <div class="config-warn srv-lists-missing" hidden></div>
+          <div class="srv-session-part">
+            <h3 class="srv-subhead">Time and weather</h3>
+            <p class="config-hint srv-subnote">Each session has its own. With the progression off the clock and the sky stand still;
+               otherwise they run that many times faster than real time. Several weather slots change from one to the next
+               over the session.</p>
+            <div class="srv-stages">{srv_stages}
+            </div>
+          </div>
+        </div>
+        <div id="srv-sub-rules" class="srv-sub-panel" hidden>
+          <p class="config-note srv-host-note" hidden>The first player to join sets this up in the game. To have the setup decide it,
+             change <em>Who sets up the session</em> under <strong>Setup</strong>.</p>
+          <div class="config-warn srv-lists-missing" hidden></div>
+          <div class="srv-session-part">
+            <h3 class="srv-subhead">Qualifying</h3>
+            <div class="srv-session-grid">
+              <div class="config-group">
+                <label class="config-label" for="srv-private-qualifying">On track</label>
+                <select class="config-input" id="srv-private-qualifying" data-s="private_qualifying" data-choices="private_session"></select>
+              </div>
+              <div class="config-group">
+                <label class="config-label" for="srv-stint-limit">Runs from the pits</label>
+                <input class="config-input" id="srv-stint-limit" type="number" min="0" max="15" data-s="qualify_stint_limit" data-type="num" />
+                <span class="config-hint">0 for no limit, else 1&ndash;15.</span>
+              </div>
+              <div class="config-group">
+                <label class="config-label" for="srv-lap-limit">Laps per run</label>
+                <input class="config-input" id="srv-lap-limit" type="number" min="0" max="15" data-s="qualify_lap_limit" data-type="num" />
+                <span class="config-hint">0 for no limit, else 3&ndash;15, in- and out-laps included.</span>
+              </div>
+            </div>
+            <h3 class="srv-subhead">Race start and pit stops</h3>
+            <div class="srv-session-grid">
+              <div class="config-group config-group-check">
+                <label class="config-label config-label-check">
+                  <input id="srv-rolling" type="checkbox" data-s="rolling_start" data-type="bool" />
+                  Rolling start
+                </label>
+              </div>
+              <div class="config-group config-group-check">
+                <label class="config-label config-label-check">
+                  <input id="srv-formation" type="checkbox" data-s="formation_lap" data-type="bool" data-needs="srv-rolling" />
+                  Formation lap
+                </label>
+                <span class="config-hint">With a rolling start only.</span>
+              </div>
+              <div class="config-group config-group-check">
+                <label class="config-label config-label-check">
+                  <input id="srv-mandatory-stop" type="checkbox" data-s="mandatory_pit_stop" data-type="bool" />
+                  Mandatory pit stop
+                </label>
+              </div>
+              <div class="config-group">
+                <label class="config-label" for="srv-stop-tyres">Tyres the stop must change</label>
+                <input class="config-input" id="srv-stop-tyres" type="number" min="0" max="4" data-s="mandatory_pit_stop_tyres" data-type="num" data-needs="srv-mandatory-stop" />
+              </div>
+              <div class="config-group">
+                <label class="config-label" for="srv-refuel">Refuelling</label>
+                <select class="config-input" id="srv-refuel" data-s="refuelling" data-type="bool">
+                  <option value="true">Allowed at pit stops</option>
+                  <option value="false">Not allowed &mdash; start with the fuel to finish</option>
+                </select>
+              </div>
+              <div class="config-group">
+                <label class="config-label" for="srv-scheduled-fcy">Full-course yellow</label>
+                <select class="config-input" id="srv-scheduled-fcy" data-s="scheduled_fcy" data-choices="scheduled_fcy"></select>
+                <span class="config-hint">One guaranteed in the race, at this point.</span>
+              </div>
+            </div>
+            <h3 class="srv-subhead">Damage, wear and fuel</h3>
+            <div class="srv-session-grid">
+              <div class="config-group">
+                <label class="config-label" for="srv-damage">Damage</label>
+                <select class="config-input" id="srv-damage" data-s="damage" data-choices="damage"></select>
+              </div>
+              <div class="config-group">
+                <label class="config-label" for="srv-damage-scale">Damage scale</label>
+                <select class="config-input" id="srv-damage-scale" data-s="damage_scale" data-choices="damage_scale"></select>
+                <span class="config-hint">How hard a hit must be to damage or break off parts.</span>
+              </div>
+              <div class="config-group">
+                <label class="config-label" for="srv-failures">Random failures</label>
+                <select class="config-input" id="srv-failures" data-s="random_failures" data-choices="random_failures"></select>
+              </div>
+              <div class="config-group">
+                <label class="config-label" for="srv-tire-wear">Tyre wear</label>
+                <select class="config-input" id="srv-tire-wear" data-s="tire_wear" data-choices="tire_wear"></select>
+              </div>
+              <div class="config-group">
+                <label class="config-label" for="srv-fuel">Fuel use</label>
+                <select class="config-input" id="srv-fuel" data-s="fuel_usage" data-choices="fuel_usage"></select>
+              </div>
+            </div>
+            <h3 class="srv-subhead">Penalties and pit lane</h3>
+            <div class="srv-session-grid">
+              <div class="config-group">
+                <label class="config-label" for="srv-penalties">Penalties</label>
+                <select class="config-input" id="srv-penalties" data-s="penalties" data-choices="penalties"></select>
+              </div>
+              <div class="config-group">
+                <label class="config-label" for="srv-cuts">Track-limit warnings</label>
+                <input class="config-input" id="srv-cuts" type="number" min="0" max="50" data-s="allowed_cuts" data-type="num" />
+                <span class="config-hint">Cuts warned before a penalty; 0 gives no cut penalties.</span>
+              </div>
+              <div class="config-group config-group-check">
+                <label class="config-label config-label-check">
+                  <input id="srv-drive-through" type="checkbox" data-s="drive_through_penalty" data-type="bool" />
+                  Drive-through penalties
+                </label>
+                <span class="config-hint">Off gives time penalties instead.</span>
+              </div>
+              <div class="config-group config-group-check">
+                <label class="config-label config-label-check">
+                  <input id="srv-pit-exit" type="checkbox" data-s="pit_exit_penalty" data-type="bool" />
+                  Penalty for crossing the pit-exit line
+                </label>
+              </div>
+              <div class="config-group config-group-check">
+                <label class="config-label config-label-check">
+                  <input id="srv-fcy" type="checkbox" data-s="full_course_yellows" data-type="bool" />
+                  Full-course yellows
+                </label>
+                <span class="config-hint">After an incident, as race control sees fit.</span>
+              </div>
+              <div class="config-group">
+                <label class="config-label" for="srv-pit-control">Pit lane</label>
+                <select class="config-input" id="srv-pit-control" data-s="pit_control" data-choices="pit_control"></select>
+              </div>
+              <div class="config-group">
+                <label class="config-label" for="srv-pit-speed">Pit speed limit (km/h)</label>
+                <input class="config-input" id="srv-pit-speed" type="number" min="0" max="200" step="5" data-s="pit_speed_limit" data-type="num" />
+                <span class="config-hint">0 keeps the track&rsquo;s own; else 40&ndash;200.</span>
+              </div>
+              <div class="config-group">
+                <label class="config-label" for="srv-views">Camera views</label>
+                <select class="config-input" id="srv-views" data-s="allowed_views" data-choices="allowed_views"></select>
+              </div>
+            </div>
+            <h3 class="srv-subhead">Who may join</h3>
+            <div class="srv-session-grid">
+              <div class="config-group">
+                <label class="config-label" for="srv-min-rank">Safety rank</label>
+                <select class="config-input" id="srv-min-rank" data-s="min_safety_rank" data-choices="online_rank"></select>
+              </div>
+              <div class="config-group">
+                <label class="config-label" for="srv-min-strength">Minimum strength</label>
+                <input class="config-input" id="srv-min-strength" type="number" min="100" max="5000" data-s="min_strength" data-type="num" />
+                <span class="config-hint">The online strength rating, 100 (anyone) to 5000.</span>
+              </div>
+            </div>
+            <h3 class="srv-subhead">Rules</h3>
+            <div id="srv-flags" class="srv-flags"></div>
+          </div>
+        </div>
+        <div id="srv-sub-drivers" class="srv-sub-panel" hidden>
+          <h3 class="srv-subhead">Ballast and performance per driver</h3>
+          <p class="config-hint srv-subnote">Success ballast in kg, and power and drag as multipliers from 0.9 to 1.1 (1 leaves the car
+             as it is; more drag slows it on the straights). The server matches each driver by Steam ID; everyone not
+             listed gets the first row. Applies whoever sets up the session, from the next start.</p>
+          <table class="srv-handicap-table">
+            <thead>
+              <tr><th>Driver</th><th>Steam ID</th><th>Ballast (kg)</th><th>Power</th><th>Drag</th><th></th></tr>
+            </thead>
+            <tbody id="srv-handicap-rows"></tbody>
+          </table>
+          <div class="config-actions">
+            <button id="srv-handicap-add" class="manage-btn" type="button">Add a driver</button>
+            <button id="srv-handicap-connected" class="manage-btn" type="button" disabled>Add the players connected now</button>
+          </div>
+        </div>
+        <div class="config-actions">
+          <button class="manage-btn manage-btn-primary" type="submit">Save setup</button>
+          <span id="srv-setup-msg" class="config-save-msg"></span>
+        </div>
+      </form>
+    </div>
+    <div id="srv-sub-computer" class="config-panel config-panel-wide" hidden>
+      <h2 class="config-heading">This computer</h2>
+      <p class="config-note">The same whichever setup runs. Players on the internet reach the server only if your router
+         forwards the Steam, host and query ports to this computer; Windows Firewall asks to let the server through the
+         first time it starts.</p>
+      <div id="srv-machine-error" class="config-warn" hidden></div>
+      <form id="srv-machine-form" autocomplete="off">
+        <div class="config-group">
+          <label class="config-label" for="srv-install">Server install folder</label>
+          <div id="srv-install-problem" class="config-warn" hidden></div>
+          <input class="config-input config-input-wide" id="srv-install" type="text" placeholder="e.g. D:\SteamLibrary\steamapps\common\Automobilista 2 - Dedicated Server" />
+          <span class="config-hint">The <em>Automobilista 2 - Dedicated Server</em> folder, holding <code>DedicatedServerCmd.exe</code>.
+            Install it from Steam under Library &rarr; Tools.</span>
+          <span id="srv-detected" class="config-hint" hidden>Steam has it in <code id="srv-detected-path"></code>
+            <button id="srv-use-detected" class="manage-btn" type="button">Use this folder</button></span>
+        </div>
+        <div class="config-group">
+          <label class="config-label" for="srv-bind-ip">Bind address</label>
+          <input class="config-input" id="srv-bind-ip" type="text" placeholder="(every network card)" />
+          <span class="config-hint">Leave empty unless this computer has several network cards and the server must use one.</span>
+        </div>
+        <div class="config-group srv-ports">
+          <label class="config-label">Ports</label>
+          <div class="config-check-group">
+            <label class="config-hint">Steam <input class="config-input" id="srv-steam-port" type="number" min="1" max="65535" /></label>
+            <label class="config-hint">Host <input class="config-input" id="srv-host-port" type="number" min="1" max="65535" /></label>
+            <label class="config-hint">Query <input class="config-input" id="srv-query-port" type="number" min="1" max="65535" /></label>
+            <label class="config-hint">HTTP API <input class="config-input" id="srv-http-port" type="number" min="1" max="65535" /></label>
+          </div>
+          <span class="config-hint">Steam 8766, host 27015 and query 27016 by default &mdash; forward those three. The HTTP API (9000) only
+            ever answers this computer: the app reads the server&rsquo;s status and its track and car lists from it.</span>
+        </div>
+        <div class="config-actions">
+          <button class="manage-btn manage-btn-primary" type="submit">Save</button>
+          <span id="srv-machine-msg" class="config-save-msg"></span>
+        </div>
+      </form>
+    </div>
+    <div id="srv-sub-log" class="config-panel config-panel-wide" hidden>
+      <h2 class="config-heading">Server log</h2>
+      <p class="config-note">What the server prints. Every run is also written to <code>logs</code> in the settings folder.</p>
+      <pre id="srv-log" class="srv-log"></pre>
+    </div>
+  </div>
   <div id="tab-carperf" class="tab-panel tab-panel-hidden">
     <div id="carperf-container"></div>
   </div>
@@ -404,6 +790,7 @@ fn generate_html() -> String {
 <script>{js_story}</script>
 <script>{js_config}</script>
 <script>{js_saves}</script>
+<script>{js_server}</script>
 <script>{js_carperf}</script>
 <script>{js_driverperf}</script>
 <script>{js_main}</script>
@@ -420,6 +807,8 @@ fn generate_html() -> String {
         js_story = JS_STORY,
         js_config = JS_CONFIG,
         js_saves = JS_SAVES,
+        js_server = JS_SERVER,
+        srv_stages = server_stage_columns(),
         js_carperf = JS_CARPERF,
         js_driverperf = JS_DRIVERPERF,
         js_main = JS_MAIN,
@@ -430,6 +819,59 @@ fn generate_html() -> String {
 
 pub fn build_base_html() -> String {
     generate_html()
+}
+
+/// The Server tab's time-and-weather column for each session of the weekend — alike but for the
+/// session, so written once here. `server.js` reads every field by its `data-s` path.
+fn server_stage_columns() -> String {
+    let mut out = String::new();
+    for (key, title) in [
+        ("practice", "Practice"),
+        ("qualifying", "Qualifying"),
+        ("race", "Race"),
+    ] {
+        let slots: String = (1..=4)
+            .map(|n| {
+                format!(
+                    "\r\n                <select class=\"config-input\" id=\"srv-{key}-weather-{n}\" \
+                     data-s=\"{key}.weather.{i}\" data-choices=\"weather\" data-slot=\"{n}\" \
+                     aria-label=\"{title} weather, slot {n}\"></select>",
+                    i = n - 1
+                )
+            })
+            .collect();
+        let select = |id: &str, label: &str, field: &str, choices: &str, num: bool| {
+            format!(
+                "\r\n              <div class=\"config-group\">\
+                 \r\n                <label class=\"config-label\" for=\"srv-{key}-{id}\">{label}</label>\
+                 \r\n                <select class=\"config-input\" id=\"srv-{key}-{id}\" \
+                 data-s=\"{key}.{field}\"{} data-choices=\"{choices}\"></select>",
+                if num { " data-type=\"num\"" } else { "" }
+            )
+        };
+        out.push_str(&format!(
+            "\r\n            <div class=\"srv-stage\" data-stage=\"{key}\">\
+             \r\n              <h4 class=\"srv-stage-title\">{title}</h4>\
+             {hour}\r\n              </div>\
+             {time}\r\n              </div>\
+             {weather}{slots}\r\n              </div>\
+             {weather_time}\r\n              </div>\
+             {rubber}\r\n              </div>\
+             \r\n            </div>",
+            hour = select("hour", "Start time", "start_hour", "hours", true),
+            time = select("time", "Time progression", "time_progression", "progressions", true),
+            weather = select("slots", "Weather", "weather_slots", "weather_slots", true),
+            weather_time = select(
+                "weather-time",
+                "Weather progression",
+                "weather_progression",
+                "progressions",
+                true
+            ),
+            rubber = select("rubber", "Track surface", "live_track", "live_track", false),
+        ));
+    }
+    out
 }
 
 // ── Styles ───────────────────────────────────────────────────────────────────
@@ -448,6 +890,7 @@ const JS_CONTRACTS: &str = include_str!("assets/contracts.js");
 const JS_STORY: &str = include_str!("assets/story.js");
 const JS_CONFIG: &str = include_str!("assets/config.js");
 const JS_SAVES: &str = include_str!("assets/saves.js");
+const JS_SERVER: &str = include_str!("assets/server.js");
 const JS_CARPERF: &str = include_str!("assets/car_performance.js");
 const JS_DRIVERPERF: &str = include_str!("assets/driver_performance.js");
 const JS_MAIN: &str = include_str!("assets/main.js");

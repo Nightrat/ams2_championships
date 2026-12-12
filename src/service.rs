@@ -23,6 +23,7 @@ use crate::game::spotter::Focus;
 
 mod career_saves;
 mod championships;
+mod dedicated_server;
 mod export;
 mod live;
 mod lineage;
@@ -35,6 +36,10 @@ mod startup;
 mod story;
 
 pub use career_saves::SavesView;
+pub use dedicated_server::{
+    label as server_label, setup_options, CarGroup, Choice, Item, NewServerSetup,
+    ServerMachinePatch, ServerStatus, ServerView, SetupListing, SetupOptions,
+};
 pub use championships::{
     check_session_seat, AvailableSessions, ChampionshipPatch, GridCheck, GridCheckSession,
     NewChampionship, SessionListing,
@@ -133,6 +138,9 @@ pub struct App {
     pub spotter_focus: Focus,
     /// The ride-height record of the run being driven — see [`App::live_frame`].
     ride: std::sync::Arc<std::sync::Mutex<live_frame::RideRecord>>,
+    /// The dedicated server this app runs, if any — see [`App::start_server`]. Shared by every
+    /// clone, like the store: there is one server per app, whatever career is loaded.
+    server: std::sync::Arc<dedicated_server::ServerHost>,
 }
 
 impl App {
@@ -152,6 +160,7 @@ impl App {
             config_path,
             spotter_focus,
             ride: Default::default(),
+            server: Default::default(),
         }
     }
     /// The currently active save file. Cloned out of the shared lock so the guard is never held

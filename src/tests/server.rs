@@ -5881,3 +5881,109 @@ fn test_route_lineage_put_with_a_bad_body_is_400() {
     assert!(status_line(&resp).contains("400"), "{resp}");
     let _ = std::fs::remove_file(&path);
 }
+
+// ── The Server tab's routes ──────────────────────────────────────────────────────────────────
+
+/// `method path` with a JSON body against an app whose `config.json` sits in `dir` — so the
+/// server settings land in `dir/server_settings`, never in the shared temp folder.
+fn server_call(dir: &std::path::Path, method: &str, path: &str, body: &str) -> String {
+    let (store, data_path) = make_test_store();
+    let mut req = format!(
+        "{method} {path} HTTP/1.1\r\nHost: localhost\r\nContent-Length: {}\r\n\r\n",
+        body.len()
+    )
+    .into_bytes();
+    req.extend_from_slice(body.as_bytes());
+    call_with_config(store, data_path, req, Some(dir.join("config.json")))
+}
+
+fn server_dir(tag: &str) -> std::path::PathBuf {
+    let ns = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .unwrap_or_default()
+        .as_nanos();
+    let dir = std::env::temp_dir().join(format!("ams2_server_routes_{tag}_{ns}"));
+    std::fs::create_dir_all(&dir).unwrap();
+    dir
+}
+
+#[test]
+fn test_route_server_view_and_status_answer_without_writing() {
+    let dir = server_dir("view");
+    let resp = server_call(&dir, "GET", "/api/server", "");
+    assert!(resp.starts_with("HTTP/1.1 200"), "{resp}");
+    assert!(resp.contains("\"setups\":[]"), "{resp}");
+    assert!(resp.contains("\"state\":\"stopped\""), "{resp}");
+    let resp = server_call(&dir, "GET", "/api/server/status?since=5", "");
+    assert!(resp.starts_with("HTTP/1.1 200"), "{resp}");
+    assert!(resp.contains("\"log\":[]"), "{resp}");
+    assert!(resp.contains("\"show_tab\":false"), "an Unset career does not race online: {resp}");
+    assert!(!dir.join("server_settings").exists());
+    std::fs::remove_dir_all(&dir).ok();
+}
+
+#[test]
+fn test_route_server_setups_round_trip() {
+    let dir = server_dir("setups");
+    let resp = server_call(&dir, "POST", "/api/server/setups", r#"{"name":"Race night"}"#);
+    assert!(resp.starts_with("HTTP/1.1 200"), "{resp}");
+    assert!(resp.contains("\"selected\":\"Race night\""), "{resp}");
+    assert!(dir.join("server_settings").join("setups").join("Race night.json").is_file());
+
+    let resp = server_call(&dir, "POST", "/api/server/setups", r#"{"name":"race NIGHT"}"#);
+    assert!(resp.starts_with("HTTP/1.1 409"), "{resp}");
+
+    let resp = server_call(
+        &dir,
+        "PUT",
+        "/api/server/setups/Race%20night",
+        r#"{"server_name":"Thursday league","max_players":12}"#,
+    );
+    assert!(resp.starts_with("HTTP/1.1 200"), "{resp}");
+    assert!(resp.contains("\"server_name\":\"Thursday league\""), "{resp}");
+
+    let resp = server_call(&dir, "PUT", "/api/server/setups/Race%20night", r#"{"max_players":40}"#);
+    assert!(resp.starts_with("HTTP/1.1 400"), "{resp}");
+
+    let resp = server_call(&dir, "POST", "/api/server/setups/select", r#"{"name":"Nope"}"#);
+    assert!(resp.starts_with("HTTP/1.1 404"), "{resp}");
+
+    let resp = server_call(&dir, "PATCH", "/api/server/setups/Race%20night", r#"{"new_name":"Thursday"}"#);
+    assert!(resp.starts_with("HTTP/1.1 200"), "{resp}");
+    assert!(resp.contains("\"selected\":\"Thursday\""), "{resp}");
+
+    let resp = server_call(&dir, "DELETE", "/api/server/setups/Thursday", "");
+    assert!(resp.starts_with("HTTP/1.1 200"), "{resp}");
+    assert!(resp.contains("\"setups\":[]"), "{resp}");
+    std::fs::remove_dir_all(&dir).ok();
+}
+
+#[test]
+fn test_route_server_settings_and_start_refuse_what_cannot_run() {
+    let dir = server_dir("machine");
+    let resp = server_call(
+        &dir,
+        "PUT",
+        "/api/server/settings",
+        r#"{"steam_port":8766,"host_port":8766,"query_port":27016,"http_api_port":9000}"#,
+    );
+    assert!(resp.starts_with("HTTP/1.1 400"), "{resp}");
+    assert!(resp.contains("twice"), "{resp}");
+    let resp = server_call(
+        &dir,
+        "PUT",
+        "/api/server/settings",
+        r#"{"bind_ip":"","steam_port":8766,"host_port":27015,"query_port":27016,"http_api_port":9100}"#,
+    );
+    assert!(resp.starts_with("HTTP/1.1 200"), "{resp}");
+    assert!(resp.contains("\"http_api_port\":9100"), "{resp}");
+
+    // No install set: refused before anything is written or run.
+    let resp = server_call(&dir, "POST", "/api/server/start", "");
+    assert!(resp.starts_with("HTTP/1.1 409"), "{resp}");
+    assert!(!dir.join("server_settings").join("server.cfg").exists());
+    let resp = server_call(&dir, "POST", "/api/server/stop", "");
+    assert!(resp.starts_with("HTTP/1.1 200"), "{resp}");
+    assert!(resp.contains("\"state\":\"stopped\""), "{resp}");
+    std::fs::remove_dir_all(&dir).ok();
+}

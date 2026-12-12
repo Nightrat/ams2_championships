@@ -1637,3 +1637,364 @@ fn test_a_season_from_before_prefabs_were_recorded_is_known_by_its_unedited_rost
     assert_eq!(app.live_teams().liveries, None);
     std::fs::remove_dir_all(&root).ok();
 }
+
+// ── The Server tab ───────────────────────────────────────────────────────────────────────────
+
+fn server_folder(root: &std::path::Path) -> PathBuf {
+    root.join(crate::game::server_setups::FOLDER)
+}
+
+/// A folder holding a file named like the server's exe — enough for every check that does not
+/// run it.
+fn fake_install(root: &std::path::Path) -> String {
+    let dir = root.join("Automobilista 2 - Dedicated Server");
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::write(dir.join(crate::game::server_setups::EXE), b"").unwrap();
+    dir.display().to_string()
+}
+
+fn machine_patch() -> ServerMachinePatch {
+    ServerMachinePatch {
+        install_dir: None,
+        bind_ip: String::new(),
+        steam_port: 8766,
+        host_port: 27015,
+        query_port: 27016,
+        http_api_port: 9000,
+    }
+}
+
+fn new_setup(name: &str) -> NewServerSetup {
+    NewServerSetup { name: name.into(), setup: None }
+}
+
+#[test]
+fn test_the_server_tab_shows_for_a_multiplayer_career_only_and_reading_it_writes_nothing() {
+    let (mp, mp_root) = test_app("srv_mp", CareerMode::Multiplayer);
+    let v = mp.server_view();
+    assert!(v.status.show_tab);
+    assert_eq!(v.status.state, "stopped");
+    assert_eq!(v.status.sentence, "Not running.");
+    assert!(v.setups.is_empty());
+    assert_eq!(v.selected, None);
+    assert_eq!(v.setup, crate::game::server_setups::ServerSetup::default());
+    assert!(v.install_problem.is_some());
+    assert_eq!(v.options, None);
+    assert_eq!(v.lists_note, crate::game::server_setups::NO_LISTS);
+    assert_eq!(v.folder, server_folder(&mp_root).display().to_string());
+    assert!(!server_folder(&mp_root).exists(), "reading the tab must not create its folder");
+    std::fs::remove_dir_all(&mp_root).ok();
+
+    for mode in [CareerMode::Singleplayer, CareerMode::Unset] {
+        let (app, root) = test_app("srv_sp", mode);
+        assert!(!app.server_status(0).show_tab, "{mode:?}");
+        std::fs::remove_dir_all(&root).ok();
+    }
+}
+
+#[test]
+fn test_setups_are_created_loaded_renamed_and_deleted_by_name() {
+    let (app, root) = test_app("srv_setups", CareerMode::Multiplayer);
+    let v = app.create_server_setup(new_setup("Sunday GT3")).unwrap();
+    assert_eq!(v.selected.as_deref(), Some("Sunday GT3"), "a new setup is loaded");
+
+    let night = crate::game::server_setups::ServerSetup {
+        server_name: "Night league".into(),
+        ..Default::default()
+    };
+    let v = app
+        .create_server_setup(NewServerSetup { name: "night".into(), setup: Some(night.clone()) })
+        .unwrap();
+    assert_eq!(v.selected.as_deref(), Some("night"));
+    assert_eq!(v.setup, night);
+    let names: Vec<&str> = v.setups.iter().map(|s| s.name.as_str()).collect();
+    assert_eq!(names, ["night", "Sunday GT3"]);
+    assert!(v.setups.iter().find(|s| s.name == "night").unwrap().selected);
+
+    // Names are the file's name: one in another case is the same setup.
+    assert!(matches!(app.create_server_setup(new_setup("SUNDAY gt3")), Err(AppError::Conflict(_))));
+    assert!(matches!(app.create_server_setup(new_setup("a/b")), Err(AppError::BadRequest(_))));
+    assert!(matches!(app.select_server_setup("Monday"), Err(AppError::NotFound(_))));
+
+    let v = app.select_server_setup("sunday gt3").unwrap();
+    assert_eq!(v.selected.as_deref(), Some("Sunday GT3"));
+    assert_eq!(v.setup.server_name, "AMS2 Career server");
+
+    // Renaming the loaded setup keeps it loaded; a clash is refused, a change of case is not.
+    assert!(matches!(
+        app.rename_server_setup("Sunday GT3", "Night"),
+        Err(AppError::Conflict(_))
+    ));
+    let v = app.rename_server_setup("Sunday GT3", "sunday gt3").unwrap();
+    assert_eq!(v.selected.as_deref(), Some("sunday gt3"));
+    let v = app.rename_server_setup("sunday gt3", "Sunday GT4").unwrap();
+    assert_eq!(v.selected.as_deref(), Some("Sunday GT4"));
+
+    // Deleting the loaded setup loads the one left; deleting that leaves none loaded.
+    let v = app.delete_server_setup("Sunday GT4").unwrap();
+    assert_eq!(v.selected.as_deref(), Some("night"));
+    let v = app.delete_server_setup("night").unwrap();
+    assert_eq!(v.selected, None);
+    assert!(v.setups.is_empty());
+    assert!(matches!(app.delete_server_setup("night"), Err(AppError::NotFound(_))));
+    std::fs::remove_dir_all(&root).ok();
+}
+
+#[test]
+fn test_a_setup_is_checked_before_it_is_saved() {
+    let (app, root) = test_app("srv_save", CareerMode::Multiplayer);
+    app.create_server_setup(new_setup("Race")).unwrap();
+    let mut s = crate::game::server_setups::ServerSetup {
+        max_players: 0,
+        ..Default::default()
+    };
+    assert!(matches!(app.save_server_setup("Race", s.clone()), Err(AppError::BadRequest(_))));
+    s.max_players = 12;
+    s.password = "say \"hi\"".into();
+    assert!(matches!(app.save_server_setup("Race", s.clone()), Err(AppError::BadRequest(_))));
+    s.password = "hunter2".into();
+    let v = app.save_server_setup("race", s.clone()).unwrap();
+    assert_eq!(v.setup, s);
+    assert!(matches!(app.save_server_setup("Other", s), Err(AppError::NotFound(_))));
+    std::fs::remove_dir_all(&root).ok();
+}
+
+#[test]
+fn test_this_computers_settings_are_checked_and_tidied() {
+    let (app, root) = test_app("srv_machine", CareerMode::Multiplayer);
+    let mut p = machine_patch();
+    p.host_port = 8766;
+    assert!(matches!(app.set_server_machine(p), Err(AppError::BadRequest(_))));
+    let mut p = machine_patch();
+    p.http_api_port = app.config().port;
+    assert!(matches!(app.set_server_machine(p), Err(AppError::BadRequest(_))));
+    let mut p = machine_patch();
+    p.install_dir = Some(root.join("nowhere").display().to_string());
+    assert!(matches!(app.set_server_machine(p), Err(AppError::BadRequest(_))));
+
+    let install = fake_install(&root);
+    let mut p = machine_patch();
+    p.install_dir = Some(format!("\"{install}\\{}\"", crate::game::server_setups::EXE));
+    p.bind_ip = " 127.0.0.1 ".into();
+    let v = app.set_server_machine(p).unwrap();
+    assert_eq!(v.machine.install_dir.as_deref(), Some(install.as_str()));
+    assert_eq!(v.machine.bind_ip, "127.0.0.1");
+    assert_eq!(v.install_problem, None);
+    assert_eq!(v.detected_install, None, "nothing to suggest once the setting works");
+
+    // Saving this computer's settings never unloads the setup.
+    app.create_server_setup(new_setup("Race")).unwrap();
+    let v = app.set_server_machine(machine_patch()).unwrap();
+    assert_eq!(v.selected.as_deref(), Some("Race"));
+    assert!(v.install_problem.is_some());
+    std::fs::remove_dir_all(&root).ok();
+}
+
+#[test]
+fn test_an_unreadable_server_json_is_shown_and_never_written_over() {
+    let (app, root) = test_app("srv_broken", CareerMode::Multiplayer);
+    let folder = server_folder(&root);
+    std::fs::create_dir_all(&folder).unwrap();
+    let path = folder.join("server.json");
+    std::fs::write(&path, "{ broken").unwrap();
+    let v = app.server_view();
+    assert!(v.machine_error.as_deref().is_some_and(|e| e.contains("server.json")));
+    assert!(matches!(app.set_server_machine(machine_patch()), Err(AppError::Conflict(_))));
+    assert!(matches!(app.create_server_setup(new_setup("Race")), Err(AppError::Conflict(_))));
+    assert!(matches!(app.start_server(), Err(AppError::Conflict(_))));
+    assert_eq!(std::fs::read_to_string(&path).unwrap(), "{ broken");
+    // The refused create left no setup behind either.
+    assert!(app.server_view().setups.is_empty());
+    std::fs::remove_dir_all(&root).ok();
+}
+
+#[test]
+fn test_start_says_what_is_missing_and_runs_nothing() {
+    let (app, root) = test_app("srv_start", CareerMode::Multiplayer);
+    let refusal = |app: &App| match app.start_server() {
+        Err(AppError::Conflict(e)) => e,
+        other => panic!("expected a refusal, got {other:?}"),
+    };
+    assert!(refusal(&app).contains("installed"));
+
+    let mut p = machine_patch();
+    p.install_dir = Some(fake_install(&root));
+    app.set_server_machine(p).unwrap();
+    assert!(refusal(&app).contains("Save a setup first"));
+
+    // A setup that decides the session cannot be written without the server's lists.
+    let s = crate::game::server_setups::ServerSetup {
+        server_controls_setup: true,
+        ..Default::default()
+    };
+    app.create_server_setup(NewServerSetup { name: "Race".into(), setup: Some(s) }).unwrap();
+    assert_eq!(refusal(&app), crate::game::server_setups::NO_LISTS);
+    assert!(!server_folder(&root).join("server.cfg").exists(), "nothing was prepared to run");
+
+    // Nothing runs, so Stop and Restart have nothing to do.
+    assert_eq!(app.stop_server().state, "stopped");
+    assert!(matches!(app.restart_server(), Err(AppError::Conflict(_))));
+    assert_eq!(app.server_status(0).state, "stopped");
+    std::fs::remove_dir_all(&root).ok();
+}
+
+#[test]
+fn test_server_names_read_as_words() {
+    use crate::service::server_label as label;
+    assert_eq!(label("VISUAL_ONLY"), "Visual only");
+    assert_eq!(label("LightCloud"), "Light cloud");
+    assert_eq!(label("HeavyFogWithRain"), "Heavy fog with rain");
+    assert_eq!(label("FULL"), "Full");
+    assert_eq!(label("Any"), "Any");
+    assert_eq!(label("ABS_ALLOWED"), "ABS allowed");
+    assert_eq!(label("PERFORMANCEIMPACTING"), "Affects performance");
+    assert_eq!(label("SOME_NEW_FLAG"), "Some new flag");
+    // Tyre wear and fuel use, as the real server lists them.
+    assert_eq!(label("X5"), "5\u{d7} the normal rate");
+    assert_eq!(label("STANDARD"), "Standard");
+    assert_eq!(label("Xenon"), "Xenon");
+}
+
+#[test]
+fn test_setup_options_hide_the_flags_the_app_sets_and_group_the_cars() {
+    use crate::game::server_api::{EnumValue, ServerLists, Track, Vehicle, VehicleClass};
+    let ev = |name: &str, value: i64| EnumValue { value, name: name.into() };
+    let mut lists = ServerLists {
+        tracks: vec![
+            Track { id: 2, name: "Spa".into(), grid_size: 30 },
+            Track { id: 1, name: "Brands_Hatch".into(), grid_size: 0 },
+        ],
+        classes: vec![VehicleClass { id: 7, name: "GT3".into(), label: "GT3 2020".into() }],
+        vehicles: vec![
+            Vehicle { id: 11, name: "Zebra GT".into(), class: "GT3".into() },
+            Vehicle { id: 10, name: "Alpha GT".into(), class: "GT3".into() },
+            Vehicle { id: 12, name: "Kart".into(), class: String::new() },
+        ],
+        flags: vec![ev("ABS_ALLOWED", 8), ev("TIMED_RACE", 1024), ev("PASSWORD_PROTECTED", 4096)],
+        ..Default::default()
+    };
+    lists.enums.insert("weather".into(), vec![ev("Clear", 1), ev("LightRain", 2)]);
+    let o = crate::service::setup_options(&lists);
+    let tracks: Vec<&str> = o.tracks.iter().map(|t| t.label.as_str()).collect();
+    assert_eq!(tracks, ["Brands Hatch", "Spa (30 grid slots)"]);
+    let flags: Vec<&str> = o.flags.iter().map(|f| f.name.as_str()).collect();
+    assert_eq!(flags, ["ABS_ALLOWED"]);
+    let groups: Vec<(&str, Vec<&str>)> = o
+        .car_groups
+        .iter()
+        .map(|g| (g.class.as_str(), g.cars.iter().map(|c| c.name.as_str()).collect()))
+        .collect();
+    assert_eq!(groups, [("GT3 2020", vec!["Alpha GT", "Zebra GT"]), ("Other", vec!["Kart"])]);
+    // The name the server matches stays as it is; only the label reads as words.
+    assert_eq!(o.tracks[0].name, "Brands_Hatch");
+    assert_eq!(o.weather[1].label, "Light rain");
+    assert!(o.damage.is_empty());
+    assert!(o.live_track.is_empty(), "a list the cache lacks is offered as none");
+
+    // The number steps the form offers, written as the values they store.
+    let steps = |c: &[crate::service::Choice]| -> Vec<(String, String)> {
+        c.iter().map(|c| (c.name.clone(), c.label.clone())).collect()
+    };
+    assert_eq!(o.hours.len(), 24);
+    assert_eq!(steps(&o.hours)[9], ("9".into(), "09:00".into()));
+    let progressions = steps(&o.progressions);
+    assert_eq!(progressions[0], ("0".into(), "Off".into()));
+    assert_eq!(progressions[1], ("1".into(), "Real time".into()));
+    assert_eq!(progressions.last().unwrap(), &("60".into(), "60\u{d7} real time".into()));
+    let slots = steps(&o.weather_slots);
+    assert_eq!(slots.len(), 5);
+    assert_eq!(slots[0].1, "Real weather at the track");
+}
+
+/// Every value the form shows in a select reads as a phrase, per list where a bare name would
+/// mislead (`Off` in one list is not `Off` in another).
+#[test]
+fn test_server_choices_read_as_phrases_per_list() {
+    use dedicated_server::choice_label as label;
+    assert_eq!(label("grid_positions", "PlayerFirst"), "Host on pole");
+    assert_eq!(label("grid_positions", "Default"), "By qualifying");
+    assert_eq!(label("scheduledfcy", "25%"), "At 25% of the race");
+    assert_eq!(label("scheduledfcy", "Off"), "None");
+    assert_eq!(label("privatesession", "Off"), "Everyone on track together");
+    assert_eq!(label("online_rep", "U"), "U \u{2014} anyone");
+    assert_eq!(label("online_rep", "B"), "B or better");
+    assert_eq!(label("pit_control", "Manual"), "Drivers drive the pit lane themselves");
+    assert_eq!(label("livetrack_preset", "Heavy Rubber"), "Heavy rubber");
+    assert_eq!(label("random_failures", "X10"), "10\u{d7} the normal rate");
+    assert_eq!(label("damage_scale", "MEDIUM"), "Medium");
+    assert_eq!(label("weather", "HeavyFogWithRain"), "Heavy fog with rain");
+}
+
+#[test]
+fn test_the_status_line_says_what_the_session_is_doing_and_where() {
+    use crate::game::dedicated_server::{Marks, Run, Snapshot};
+    use crate::game::server_api::SessionStatus;
+    use dedicated_server::session_phrase as phrase;
+    assert_eq!(phrase(Some("Lobby"), Some("Practice1")).as_deref(), Some("in the lobby"));
+    assert_eq!(phrase(Some("Race"), Some("Practice1")).as_deref(), Some("practice"));
+    assert_eq!(phrase(Some("Race"), Some("Qualifying")).as_deref(), Some("qualifying"));
+    assert_eq!(phrase(Some("Race"), Some("Warmup")).as_deref(), Some("warm-up"));
+    assert_eq!(phrase(Some("Race"), Some("Race1")).as_deref(), Some("race"));
+    assert_eq!(phrase(Some("Race"), Some("PostRace")).as_deref(), Some("post race"));
+    assert_eq!(phrase(None, Some("SomethingNew")).as_deref(), Some("something new"));
+    assert_eq!(phrase(None, None), None);
+
+    let snap = Snapshot {
+        run: Some(Run {
+            id: 1,
+            pid: 4242,
+            setup: "Race".into(),
+            cfg: String::new(),
+            started_at: 0,
+            http_api_port: 9000,
+        }),
+        stopping: false,
+        marks: Marks { started: true, ..Marks::default() },
+        last_exit: None,
+    };
+    let live = SessionStatus {
+        server_state: "Running".into(),
+        session_state: Some("Race".into()),
+        session_stage: Some("Practice1".into()),
+        players: vec!["Ana".into()],
+        track: Some("Adelaide_Historic".into()),
+        ..SessionStatus::default()
+    };
+    let (_, sentence) = dedicated_server::describe(&snap, Some(&live), None);
+    assert_eq!(
+        sentence,
+        "Running \u{201c}Race\u{201d} \u{2014} 1 player connected (practice at Adelaide Historic)."
+    );
+}
+
+/// A server that says it is up but will not answer the app must not look healthy: that is how
+/// the missing `httpApiAccessFilters` went unseen — "Running", with no players, no lists and a
+/// refused web page.
+#[test]
+fn test_a_running_server_that_refuses_the_app_says_so() {
+    use crate::game::dedicated_server::{Marks, Run, Snapshot};
+    let snap = Snapshot {
+        run: Some(Run {
+            id: 1,
+            pid: 4242,
+            setup: "Race".into(),
+            cfg: String::new(),
+            started_at: 0,
+            http_api_port: 9000,
+        }),
+        stopping: false,
+        marks: Marks { started: true, ..Marks::default() },
+        last_exit: None,
+    };
+    let refused = "the server's HTTP API answered \u{201c}HTTP/1.1 403 Forbidden\u{201d}";
+    let (state, sentence) = dedicated_server::describe(&snap, None, Some(refused));
+    assert_eq!(state, "running");
+    assert!(sentence.starts_with("Running \u{201c}Race\u{201d}."), "{sentence}");
+    assert!(sentence.contains("cannot read its status") && sentence.contains("403"), "{sentence}");
+
+    // Still starting: the API is not up yet, and that is no news.
+    let starting = Snapshot { marks: Marks::default(), ..snap };
+    let (state, sentence) = dedicated_server::describe(&starting, None, Some(refused));
+    assert_eq!(state, "starting");
+    assert!(!sentence.contains("cannot read"), "{sentence}");
+}

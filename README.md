@@ -18,6 +18,7 @@ A motorsport career tracker for Automobilista 2. It records race results directl
 - [Contracts & Money](docs/Contracts-and-Money.md)
 - [Driver Rating & Performance](docs/Rating-and-Performance.md)
 - [Data & Backup](docs/Data-and-Backup.md)
+- [Dedicated Server](docs/Dedicated-Server.md)
 
 ## Features
 
@@ -36,6 +37,7 @@ A motorsport career tracker for Automobilista 2. It records race results directl
 - **Track radar** — canvas overlay on the live timing view that builds a map of the track from car positions and renders all participants as dots; the map is saved to disk per track and loaded on the next visit
 - **Telemetry panel** — player damage (crash state, aero, engine, per-corner brake and suspension, last contact) and every tyre field the shared memory carries, per wheel; ride height is also kept as a min/max record of the run. Freezes on the last on-track reading while you are in the pits
 - **Voice spotter** — server-side Windows TTS calls position, gaps, flags, fuel and tyre wear
+- **Dedicated server** (multiplayer) — configure, start and stop the AMS2 Dedicated Server from the Server tab. Keep named setups (server name, password, and optionally everything the game's lobby offers: track, cars or classes, session lengths, each session's time and weather, pit stops, penalties and rules, picked from the server's own lists), watch its status and log, and have it close with the app. Its settings belong to no career
 - **HTML export** — download a standalone HTML copy of the career: every championship expanded, plus the driver and track statistics tables
 - **Configuration** — browser-based Config tab writes a `config.json` next to the executable; all settings have documented defaults and the file is created automatically on first run
 
@@ -119,6 +121,7 @@ When a new config key is added in a future version the existing file is updated 
 | **Live Session** | Real-time timing table and telemetry panel, updated via WebSocket from AMS2 shared memory |
 | **Career** | Championships, Driver Stats, Track Stats and Finances sub-tabs |
 | **Manage** | Create championships, assign recorded sessions to rounds, edit points systems and status, sign for a team |
+| **Server** | The AMS2 Dedicated Server: named setups, start / restart / stop, status and log. Shown for a multiplayer career, or while a server runs |
 | **Config** | Career saves (create / switch / duplicate / rename / delete) and server configuration |
 | **Car Performance** | Per-class performance scalars from the Custom AI Drivers rosters, editable, with baseline and reset |
 | **Driver Performance** | Per-driver skill values from the same rosters, editable |
@@ -250,6 +253,13 @@ Track layout data is stored as JSON files in `championships/track_layouts/`, one
 | `GET` `PATCH` | `/api/driver-performance` | Per-driver skill values; PATCH writes the roster XML |
 | `DELETE` | `/api/driver-performance` | Remove one per-track entry; regular entries are refused |
 | `DELETE` | `/api/driver-performance/track-entries` | Remove every per-track entry in a class |
+| `GET` | `/api/server` | The Server tab: this computer's server settings, the setups, the loaded setup, the track/car choices and the status |
+| `GET` | `/api/server/status?since=N` | The dedicated server's state, players and log lines from sequence number `N` |
+| `PUT` | `/api/server/settings` | Save this computer's server settings (install folder, bind IP, ports) |
+| `POST` | `/api/server/setups` | Create a setup, from the defaults or from a given one, and load it |
+| `POST` | `/api/server/setups/select` | Load a setup |
+| `PUT` `PATCH` `DELETE` | `/api/server/setups/:name` | Save over, rename or delete a setup |
+| `POST` | `/api/server/start` `/stop` `/restart` | Start the loaded setup, stop the server, or both |
 | `GET` | `/api/config` | Read current server configuration, plus whether the career's rating tuning still matches it |
 | `PATCH` | `/api/config` | Write server configuration |
 | `GET` `PATCH` | `/api/spotter` | Read or update the voice spotter settings |

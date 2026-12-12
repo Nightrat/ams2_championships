@@ -13,6 +13,7 @@ fn scripts() -> Vec<(&'static str, &'static str)> {
         ("story.js", JS_STORY),
         ("config.js", JS_CONFIG),
         ("saves.js", JS_SAVES),
+        ("server.js", JS_SERVER),
         ("car_performance.js", JS_CARPERF),
         ("driver_performance.js", JS_DRIVERPERF),
         ("main.js", JS_MAIN),
@@ -225,6 +226,90 @@ fn test_the_unsaved_career_warning_is_wired_to_real_elements() {
     let first_return = process.find("return;").expect("processLiveData returns early");
     assert!(shown < first_return, "a failed save must show while AMS2 is disconnected too");
     assert!(JS_LIVE.contains("'/api/career/save'"), "the banner's button saves nothing");
+}
+
+/// `server.js` reaches its elements through `srvEl('id')`, which returns null for a renamed id —
+/// and the first `.value` on it throws, taking the rest of the handler with it. Every id it names
+/// literally has to be in the page.
+#[test]
+fn test_every_server_tab_element_the_script_uses_is_in_the_page() {
+    let html = build_base_html();
+    let ids: Vec<&str> = JS_SERVER
+        .split("srvEl('")
+        .skip(1)
+        .filter_map(|rest| rest.split_once("')").map(|(id, _)| id))
+        .filter(|id| !id.contains('\''))
+        .collect();
+    assert!(ids.len() > 30, "the scan found only {} ids — it has stopped looking", ids.len());
+    let missing: Vec<&&str> = ids
+        .iter()
+        .filter(|id| !html.contains(&format!("id=\"{id}\"")))
+        .collect();
+    assert!(missing.is_empty(), "server.js uses ids the page lacks: {missing:?}");
+    // The tab button starts hidden: the server decides whether it shows.
+    assert!(html.contains(r#"data-tab="server" style="display:none""#));
+
+    // Each sub-tab button shows the panel `srv-sub-<name>`; only the first starts shown.
+    let subs = attribute_values(&html, "data-srv-sub");
+    assert_eq!(subs, ["setup", "session", "weather", "rules", "drivers", "computer", "log"]);
+    for (i, name) in subs.iter().enumerate() {
+        let open = html
+            .split(&format!("id=\"srv-sub-{name}\""))
+            .nth(1)
+            .and_then(|rest| rest.split_once('>'))
+            .unwrap_or_else(|| panic!("no panel for the sub-tab {name}"))
+            .0;
+        assert_eq!(open.contains("hidden"), i > 0, "srv-sub-{name}: {open}");
+    }
+    // The session's notes and fields come once per session sub-tab.
+    assert_eq!(html.matches("class=\"srv-session-part\"").count(), 3);
+}
+
+/// The values of every `name="…"` attribute in `html`.
+fn attribute_values(html: &str, name: &str) -> Vec<String> {
+    html.split(&format!("{name}=\""))
+        .skip(1)
+        .filter_map(|rest| rest.split_once('"').map(|(v, _)| v.to_string()))
+        .collect()
+}
+
+/// The session form is read and filled by path (`data-s="race.weather.0"`) and its selects by the
+/// list they name (`data-choices="live_track"`). A path the setup lacks would save a field nothing
+/// reads; a list the options lack would leave its select empty.
+#[test]
+fn test_every_session_field_the_form_names_is_in_the_setup_and_its_list_in_the_options() {
+    let html = build_base_html();
+    let session =
+        serde_json::to_value(crate::game::server_setups::SessionSetup::default()).unwrap();
+    let paths = attribute_values(&html, "data-s");
+    assert!(paths.len() > 40, "the scan found only {} fields", paths.len());
+    for path in &paths {
+        let mut v = &session;
+        for part in path.split('.') {
+            v = match part.parse::<usize>() {
+                Ok(i) => &v[i],
+                Err(_) => &v[part],
+            };
+        }
+        // `race_date` is the one field whose default is empty.
+        assert!(!v.is_null() || path == "race_date", "data-s=\"{path}\" is not a session field");
+    }
+    for stage in ["practice", "qualifying", "race"] {
+        for field in ["start_hour", "time_progression", "weather_slots", "weather_progression", "live_track"] {
+            assert!(paths.contains(&format!("{stage}.{field}")), "{stage}.{field}");
+        }
+        for slot in 0..4 {
+            assert!(paths.contains(&format!("{stage}.weather.{slot}")), "{stage} slot {slot}");
+        }
+    }
+
+    let options = serde_json::to_value(crate::service::setup_options(&Default::default())).unwrap();
+    for list in attribute_values(&html, "data-choices") {
+        assert!(options[&list].is_array(), "data-choices=\"{list}\" is not one of the options' lists");
+    }
+    for id in attribute_values(&html, "data-needs") {
+        assert!(html.contains(&format!("id=\"{id}\"")), "data-needs=\"{id}\" names no element");
+    }
 }
 
 /// The stylesheet with `/* … */` removed, so a rule's selector is not preceded by the comment

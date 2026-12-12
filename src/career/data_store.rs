@@ -233,6 +233,13 @@ impl CareerMode {
         self != CareerMode::Multiplayer
     }
 
+    /// Whether the career is raced against people, online — the one kind that shows the Server
+    /// tab. Only the tab: the dedicated server's settings belong to no career, and starting or
+    /// stopping it never asks this.
+    pub fn races_online(self) -> bool {
+        self == CareerMode::Multiplayer
+    }
+
     /// Whether a session must *prove* it was driven in the season's car, rather than merely not
     /// contradict it — see [`crate::roster::custom_ai::SeatProof`].
     ///
