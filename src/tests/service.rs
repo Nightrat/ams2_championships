@@ -424,7 +424,13 @@ fn test_the_export_carries_standings_rounds_and_the_lap_chart() {
     assert!(html.contains("Club &lt;Cup&gt; &amp; Co"), "{html}");
     assert!(!html.contains("<Cup>"));
     // The round names its track and winner, and the standings lead with her.
-    assert!(html.contains("R1 \u{2014} Spa &nbsp;&#127942; Alice"));
+    assert!(html.contains(
+        "<span class=\"round-no\">R1</span><span class=\"round-track\">Spa \
+         <span class=\"session-track-var\">(GP)</span></span><span class=\"round-meta\">&#127942; Alice</span>"
+    ), "{html}");
+    // The contents line links to the season it names.
+    assert!(html.contains("<a href=\"#season-0\">Club &lt;Cup&gt; &amp; Co</a>"), "{html}");
+    assert!(html.contains("id=\"season-0\""));
     assert!(html.contains("<td class=\"pos\">1</td><td>Alice"));
     // The lap chart is filled in, not an empty box: Alice leads lap 2.
     assert!(html.contains("Lap Chart"));
