@@ -153,23 +153,16 @@ impl App {
 
     /// Puts a shipped season into the game for a season being created on it.
     ///
-    /// The class is then labelled with the season's year (`config.class_years`): the built-in
-    /// table says F-Classic_Gen1 is 1986, and the Car and Driver Performance headings would
-    /// otherwise call a 1985 grid that. Only a label, so a config that will not take it does not
-    /// stop the season.
+    /// The config is not touched. Each shipped roster says which season it is in its own header
+    /// (`<!-- season: 1985 -->`, see [`crate::roster::season_years::roster_season`]), so the
+    /// performance headings read "1986 cars · 1985 season" from the file, and the class's year
+    /// (`config.class_years`) stays what it is about: the car model.
     pub(super) fn install_prefab(&self, p: &Prefab) -> AppResult<()> {
         let dir = cfg_custom_ai_dir(&self.config_path).ok_or_else(|| {
             bad("set the Custom AI Drivers folder on the Config tab first — the season is \
                  installed there.")
         })?;
-        p.install(&dir).map_err(internal)?;
-        let mut cfg = self.config();
-        cfg.class_years.insert(p.class.to_string(), p.year);
-        cfg.normalize_class_years();
-        if let Err(e) = crate::config::save(&self.config_path, &cfg) {
-            eprintln!("Warning: could not record {} as {}: {e}", p.class, p.year);
-        }
-        Ok(())
+        p.install(&dir).map_err(internal)
     }
 
     /// Writes a season's shipped livery files back into the game — the live tab offers it when

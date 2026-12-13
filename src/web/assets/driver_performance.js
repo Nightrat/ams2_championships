@@ -292,8 +292,8 @@ function renderDriverPerformance(data) {
   }
   var caption = '<p class="carperf-note">Every AI attribute AMS2 reads per driver, straight from ' +
     'that class’s Custom AI Drivers XML. Edit a cell and it is written back on the spot; the ' +
-    'original file is kept once as <code>.xml.bak</code>, and AMS2 re-reads it when a session ' +
-    'loads, so restart the session for an edit to take effect. Reiza documents every ' +
+    'original file is kept once as <code>.xml.bak</code>, and AMS2 reads it only when the game ' +
+    'starts, so restart AMS2 for an edit to take effect. Reiza documents every ' +
     'personality value as 0.00–1.00 inclusive, and <code>vehicle_reliability</code> as the one ' +
     'that may go outside it — hover a cell for the range it accepts. ' +
     'A blank cell means the entry does not declare that attribute, so AMS2 uses its own default — ' +

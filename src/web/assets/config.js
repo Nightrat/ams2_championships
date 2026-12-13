@@ -34,6 +34,7 @@ function renderClassYears(classes, yearMin, yearMax) {
       ' id="' + id + '" data-class="' + esc(c.class) + '"' +
       ' value="' + (c.overridden && c.year != null ? c.year : '') + '"' +
       ' placeholder="' + (c.builtin != null ? c.builtin : '—') + '" />' +
+      (c.roster_note ? '<span class="config-hint">' + esc(c.roster_note) + '</span>' : '') +
       '</div>';
   }).join('');
 }

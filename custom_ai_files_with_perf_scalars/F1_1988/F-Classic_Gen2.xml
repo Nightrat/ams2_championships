@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!-- season: 1988 -->
+<!-- Cut to 26 for ams2_career: one car per race number, held by its main driver (Martini for Campos in the #23 Minardi); the pre-qualifiers (EuroBrun #32/#33, Osella #21, Coloni #31) and the stand-in and what-if liveries are left out, so every grid holds the whole roster. A car kept for a driver the livery pack names only in its per-round manifests runs under the name the main manifest gives that car, since AMS2 reads only the main one. -->
 <custom_ai_drivers>
     <driver livery_name="1988 Lotus #1 - N. Piquet">
         <aggression>0.3</aggression>
@@ -8,7 +10,7 @@
         <consistency>0.94</consistency>
         <country>BRA</country>
         <defending>0.72</defending>
-        <drag_scalar>1.00</drag_scalar>
+        <drag_scalar>0.975</drag_scalar>
         <fuel_management>0.84</fuel_management>
         <name>Nelson Piquet</name>
         <power_scalar>0.97</power_scalar>
@@ -17,7 +19,7 @@
         <stamina>0.92</stamina>
         <start_reactions>0.9</start_reactions>
         <tyre_management>0.88</tyre_management>
-        <weight_scalar>1.04</weight_scalar>
+        <weight_scalar>1.015</weight_scalar>
         <vehicle_reliability>0.83</vehicle_reliability>
         <weather_tyre_changes>0.54</weather_tyre_changes>
         <wet_skill>0.38</wet_skill>
@@ -30,7 +32,7 @@
         <consistency>0.87</consistency>
         <country>JPN</country>
         <defending>0.58</defending>
-        <drag_scalar>1.00</drag_scalar>
+        <drag_scalar>0.975</drag_scalar>
         <fuel_management>0.75</fuel_management>
         <name>Satoru Nakajima</name>
         <power_scalar>0.97</power_scalar>
@@ -39,7 +41,7 @@
         <stamina>0.85</stamina>
         <start_reactions>0.48</start_reactions>
         <tyre_management>0.74</tyre_management>
-        <weight_scalar>1.04</weight_scalar>
+        <weight_scalar>1.015</weight_scalar>
         <vehicle_reliability>0.68</vehicle_reliability>
         <weather_tyre_changes>0.41</weather_tyre_changes>
         <wet_skill>0.36</wet_skill>
@@ -52,7 +54,7 @@
         <consistency>0.84</consistency>
         <country>GBR</country>
         <defending>0.33</defending>
-        <drag_scalar>1.01</drag_scalar>
+        <drag_scalar>1.031</drag_scalar>
         <fuel_management>0.76</fuel_management>
         <name>Jonathan Palmer</name>
         <power_scalar>0.90</power_scalar>
@@ -61,7 +63,7 @@
         <stamina>0.86</stamina>
         <start_reactions>0.49</start_reactions>
         <tyre_management>0.78</tyre_management>
-        <weight_scalar>0.96</weight_scalar>
+        <weight_scalar>0.981</weight_scalar>
         <vehicle_reliability>0.46</vehicle_reliability>
         <weather_tyre_changes>0.73</weather_tyre_changes>
         <wet_skill>0.53</wet_skill>
@@ -74,7 +76,7 @@
         <consistency>0.81</consistency>
         <country>GBR</country>
         <defending>0.34</defending>
-        <drag_scalar>1.01</drag_scalar>
+        <drag_scalar>1.031</drag_scalar>
         <fuel_management>0.62</fuel_management>
         <name>Julian Bailey</name>
         <power_scalar>0.90</power_scalar>
@@ -83,7 +85,7 @@
         <stamina>0.8</stamina>
         <start_reactions>0.21</start_reactions>
         <tyre_management>0.68</tyre_management>
-        <weight_scalar>0.96</weight_scalar>
+        <weight_scalar>0.981</weight_scalar>
         <vehicle_reliability>0.25</vehicle_reliability>
         <weather_tyre_changes>0.43</weather_tyre_changes>
         <wet_skill>0.15</wet_skill>
@@ -96,7 +98,7 @@
         <consistency>0.93</consistency>
         <country>GBR</country>
         <defending>0.77</defending>
-        <drag_scalar>0.98</drag_scalar>
+        <drag_scalar>1.001</drag_scalar>
         <fuel_management>0.9</fuel_management>
         <name>Nigel Mansell</name>
         <power_scalar>0.91</power_scalar>
@@ -105,7 +107,7 @@
         <stamina>0.9</stamina>
         <start_reactions>0.81</start_reactions>
         <tyre_management>0.89</tyre_management>
-        <weight_scalar>0.95</weight_scalar>
+        <weight_scalar>0.971</weight_scalar>
         <vehicle_reliability>0.21</vehicle_reliability>
         <weather_tyre_changes>0.71</weather_tyre_changes>
         <wet_skill>0.77</wet_skill>
@@ -118,7 +120,7 @@
         <consistency>0.85</consistency>
         <country>ITA</country>
         <defending>0.58</defending>
-        <drag_scalar>0.98</drag_scalar>
+        <drag_scalar>1.001</drag_scalar>
         <fuel_management>0.76</fuel_management>
         <name>Riccardo Patrese</name>
         <power_scalar>0.91</power_scalar>
@@ -127,7 +129,7 @@
         <stamina>0.85</stamina>
         <start_reactions>0.88</start_reactions>
         <tyre_management>0.75</tyre_management>
-        <weight_scalar>0.95</weight_scalar>
+        <weight_scalar>0.971</weight_scalar>
         <vehicle_reliability>0.64</vehicle_reliability>
         <weather_tyre_changes>0.3</weather_tyre_changes>
         <wet_skill>0.53</wet_skill>
@@ -140,7 +142,7 @@
         <consistency>0.73</consistency>
         <country>ITA</country>
         <defending>0.15</defending>
-        <drag_scalar>1.05</drag_scalar>
+        <drag_scalar>1.001</drag_scalar>
         <fuel_management>0.55</fuel_management>
         <name>Piercarlo Ghinzani</name>
         <power_scalar>0.92</power_scalar>
@@ -149,7 +151,7 @@
         <stamina>0.72</stamina>
         <start_reactions>0.24</start_reactions>
         <tyre_management>0.51</tyre_management>
-        <weight_scalar>1.06</weight_scalar>
+        <weight_scalar>1.011</weight_scalar>
         <vehicle_reliability>0.27</vehicle_reliability>
         <weather_tyre_changes>0.64</weather_tyre_changes>
         <wet_skill>0.15</wet_skill>
@@ -162,7 +164,7 @@
         <consistency>0.75</consistency>
         <country>DEU</country>
         <defending>0.11</defending>
-        <drag_scalar>1.05</drag_scalar>
+        <drag_scalar>1.001</drag_scalar>
         <fuel_management>0.54</fuel_management>
         <name>Bernd Schneider</name>
         <power_scalar>0.92</power_scalar>
@@ -171,7 +173,7 @@
         <stamina>0.75</stamina>
         <start_reactions>0.24</start_reactions>
         <tyre_management>0.55</tyre_management>
-        <weight_scalar>1.06</weight_scalar>
+        <weight_scalar>1.011</weight_scalar>
         <vehicle_reliability>0.2</vehicle_reliability>
         <weather_tyre_changes>0.83</weather_tyre_changes>
         <wet_skill>0.14</wet_skill>
@@ -184,7 +186,7 @@
         <consistency>0.98</consistency>
         <country>FRA</country>
         <defending>0.8</defending>
-        <drag_scalar>0.90</drag_scalar>
+        <drag_scalar>0.910</drag_scalar>
         <fuel_management>0.92</fuel_management>
         <name>Alain Prost</name>
         <power_scalar>1.00</power_scalar>
@@ -193,7 +195,7 @@
         <stamina>0.98</stamina>
         <start_reactions>0.9</start_reactions>
         <tyre_management>0.94</tyre_management>
-        <weight_scalar>1.03</weight_scalar>
+        <weight_scalar>1.040</weight_scalar>
         <vehicle_reliability>0.95</vehicle_reliability>
         <weather_tyre_changes>0.7</weather_tyre_changes>
         <wet_skill>0.31</wet_skill>
@@ -206,7 +208,7 @@
         <consistency>1.0</consistency>
         <country>BRA</country>
         <defending>0.96</defending>
-        <drag_scalar>0.90</drag_scalar>
+        <drag_scalar>0.910</drag_scalar>
         <fuel_management>0.98</fuel_management>
         <name>Ayrton Senna</name>
         <power_scalar>1.00</power_scalar>
@@ -215,7 +217,7 @@
         <stamina>0.97</stamina>
         <start_reactions>0.97</start_reactions>
         <tyre_management>1.0</tyre_management>
-        <weight_scalar>1.03</weight_scalar>
+        <weight_scalar>1.040</weight_scalar>
         <vehicle_reliability>0.82</vehicle_reliability>
         <weather_tyre_changes>0.54</weather_tyre_changes>
         <wet_skill>0.93</wet_skill>
@@ -228,7 +230,7 @@
         <consistency>0.81</consistency>
         <country>FRA</country>
         <defending>0.11</defending>
-        <drag_scalar>1.05</drag_scalar>
+        <drag_scalar>1.038</drag_scalar>
         <fuel_management>0.64</fuel_management>
         <name>Philippe Streiff</name>
         <power_scalar>0.90</power_scalar>
@@ -237,7 +239,7 @@
         <stamina>0.78</stamina>
         <start_reactions>0.4</start_reactions>
         <tyre_management>0.64</tyre_management>
-        <weight_scalar>0.97</weight_scalar>
+        <weight_scalar>0.958</weight_scalar>
         <vehicle_reliability>0.41</vehicle_reliability>
         <weather_tyre_changes>0.28</weather_tyre_changes>
         <wet_skill>0.34</wet_skill>
@@ -250,7 +252,7 @@
         <consistency>0.86</consistency>
         <country>BRA</country>
         <defending>0.5</defending>
-        <drag_scalar>0.92</drag_scalar>
+        <drag_scalar>0.951</drag_scalar>
         <fuel_management>0.77</fuel_management>
         <name>Mauricio Gugelmin</name>
         <power_scalar>0.91</power_scalar>
@@ -259,7 +261,7 @@
         <stamina>0.85</stamina>
         <start_reactions>0.7</start_reactions>
         <tyre_management>0.72</tyre_management>
-        <weight_scalar>0.97</weight_scalar>
+        <weight_scalar>1.001</weight_scalar>
         <vehicle_reliability>0.62</vehicle_reliability>
         <weather_tyre_changes>0.61</weather_tyre_changes>
         <wet_skill>0.58</wet_skill>
@@ -272,7 +274,7 @@
         <consistency>0.87</consistency>
         <country>ITA</country>
         <defending>0.58</defending>
-        <drag_scalar>0.92</drag_scalar>
+        <drag_scalar>0.951</drag_scalar>
         <fuel_management>0.76</fuel_management>
         <name>Ivan Capelli</name>
         <power_scalar>0.91</power_scalar>
@@ -281,7 +283,7 @@
         <stamina>0.86</stamina>
         <start_reactions>0.65</start_reactions>
         <tyre_management>0.79</tyre_management>
-        <weight_scalar>0.97</weight_scalar>
+        <weight_scalar>1.001</weight_scalar>
         <vehicle_reliability>0.64</vehicle_reliability>
         <weather_tyre_changes>0.58</weather_tyre_changes>
         <wet_skill>0.54</wet_skill>
@@ -294,7 +296,7 @@
         <consistency>0.79</consistency>
         <country>GBR</country>
         <defending>0.55</defending>
-        <drag_scalar>1.00</drag_scalar>
+        <drag_scalar>0.967</drag_scalar>
         <fuel_management>0.67</fuel_management>
         <name>Derek Warwick</name>
         <power_scalar>0.94</power_scalar>
@@ -303,7 +305,7 @@
         <stamina>0.82</stamina>
         <start_reactions>0.63</start_reactions>
         <tyre_management>0.68</tyre_management>
-        <weight_scalar>1.05</weight_scalar>
+        <weight_scalar>1.017</weight_scalar>
         <vehicle_reliability>0.68</vehicle_reliability>
         <weather_tyre_changes>0.78</weather_tyre_changes>
         <wet_skill>0.52</wet_skill>
@@ -316,7 +318,7 @@
         <consistency>0.79</consistency>
         <country>USA</country>
         <defending>0.52</defending>
-        <drag_scalar>1.00</drag_scalar>
+        <drag_scalar>0.967</drag_scalar>
         <fuel_management>0.61</fuel_management>
         <name>Eddie Cheever</name>
         <power_scalar>0.94</power_scalar>
@@ -325,7 +327,7 @@
         <stamina>0.8</stamina>
         <start_reactions>0.69</start_reactions>
         <tyre_management>0.68</tyre_management>
-        <weight_scalar>1.05</weight_scalar>
+        <weight_scalar>1.017</weight_scalar>
         <vehicle_reliability>0.61</vehicle_reliability>
         <weather_tyre_changes>0.84</weather_tyre_changes>
         <wet_skill>0.56</wet_skill>
@@ -338,7 +340,7 @@
         <consistency>0.84</consistency>
         <country>ITA</country>
         <defending>0.76</defending>
-        <drag_scalar>0.97</drag_scalar>
+        <drag_scalar>0.999</drag_scalar>
         <fuel_management>0.8</fuel_management>
         <name>Alessandro Nannini</name>
         <power_scalar>0.94</power_scalar>
@@ -347,7 +349,7 @@
         <stamina>0.86</stamina>
         <start_reactions>0.9</start_reactions>
         <tyre_management>0.8</tyre_management>
-        <weight_scalar>0.95</weight_scalar>
+        <weight_scalar>0.979</weight_scalar>
         <vehicle_reliability>0.81</vehicle_reliability>
         <weather_tyre_changes>0.49</weather_tyre_changes>
         <wet_skill>0.73</wet_skill>
@@ -360,7 +362,7 @@
         <consistency>0.86</consistency>
         <country>BEL</country>
         <defending>0.71</defending>
-        <drag_scalar>0.97</drag_scalar>
+        <drag_scalar>0.999</drag_scalar>
         <fuel_management>0.76</fuel_management>
         <name>Thierry Boutsen</name>
         <power_scalar>0.94</power_scalar>
@@ -369,32 +371,10 @@
         <stamina>0.86</stamina>
         <start_reactions>0.86</start_reactions>
         <tyre_management>0.76</tyre_management>
-        <weight_scalar>0.95</weight_scalar>
+        <weight_scalar>0.979</weight_scalar>
         <vehicle_reliability>0.89</vehicle_reliability>
         <weather_tyre_changes>0.34</weather_tyre_changes>
         <wet_skill>0.8</wet_skill>
-    </driver>
-    <driver livery_name="1988 Osella #21 - N. Larini">
-        <aggression>0.37</aggression>
-        <avoidance_of_forced_mistakes>0.38</avoidance_of_forced_mistakes>
-        <avoidance_of_mistakes>0.38</avoidance_of_mistakes>
-        <blue_flag_conceding>0.74</blue_flag_conceding>
-        <consistency>0.75</consistency>
-        <country>ITA</country>
-        <defending>0.36</defending>
-        <drag_scalar>1.06</drag_scalar>
-        <fuel_management>0.55</fuel_management>
-        <name>Nicola Larini</name>
-        <power_scalar>0.92</power_scalar>
-        <qualifying_skill>0.65</qualifying_skill>
-        <race_skill>0.82</race_skill>
-        <stamina>0.74</stamina>
-        <start_reactions>0.28</start_reactions>
-        <tyre_management>0.56</tyre_management>
-        <weight_scalar>1.06</weight_scalar>
-        <vehicle_reliability>0.48</vehicle_reliability>
-        <weather_tyre_changes>0.63</weather_tyre_changes>
-        <wet_skill>0.38</wet_skill>
     </driver>
     <driver livery_name="1988 Rial #22 - A. De Cesaris">
         <aggression>0.77</aggression>
@@ -404,7 +384,7 @@
         <consistency>0.82</consistency>
         <country>ITA</country>
         <defending>0.8</defending>
-        <drag_scalar>1.02</drag_scalar>
+        <drag_scalar>1.018</drag_scalar>
         <fuel_management>0.66</fuel_management>
         <name>Andrea de Cesaris</name>
         <power_scalar>0.90</power_scalar>
@@ -413,32 +393,10 @@
         <stamina>0.79</stamina>
         <start_reactions>0.47</start_reactions>
         <tyre_management>0.69</tyre_management>
-        <weight_scalar>0.97</weight_scalar>
+        <weight_scalar>0.968</weight_scalar>
         <vehicle_reliability>0.27</vehicle_reliability>
         <weather_tyre_changes>0.51</weather_tyre_changes>
         <wet_skill>0.34</wet_skill>
-    </driver>
-    <driver livery_name="1988 Minardi #23 - A. Campos">
-        <aggression>0.11</aggression>
-        <avoidance_of_forced_mistakes>0.35</avoidance_of_forced_mistakes>
-        <avoidance_of_mistakes>0.35</avoidance_of_mistakes>
-        <blue_flag_conceding>0.99</blue_flag_conceding>
-        <consistency>0.8</consistency>
-        <country>ESP</country>
-        <defending>0.11</defending>
-        <drag_scalar>1.04</drag_scalar>
-        <fuel_management>0.64</fuel_management>
-        <name>Adrian Campos</name>
-        <power_scalar>0.90</power_scalar>
-        <qualifying_skill>0.63</qualifying_skill>
-        <race_skill>0.74</race_skill>
-        <stamina>0.82</stamina>
-        <start_reactions>0.25</start_reactions>
-        <tyre_management>0.7</tyre_management>
-        <weight_scalar>0.97</weight_scalar>
-        <vehicle_reliability>0.46</vehicle_reliability>
-        <weather_tyre_changes>0.34</weather_tyre_changes>
-        <wet_skill>0.36</wet_skill>
     </driver>
     <driver livery_name="1988 Minardi #24 - L. Pérez-Sala">
         <aggression>0.17</aggression>
@@ -448,7 +406,7 @@
         <consistency>0.78</consistency>
         <country>ESP</country>
         <defending>0.19</defending>
-        <drag_scalar>1.04</drag_scalar>
+        <drag_scalar>1.037</drag_scalar>
         <fuel_management>0.67</fuel_management>
         <name>Luis Pérez-Sala</name>
         <power_scalar>0.90</power_scalar>
@@ -457,7 +415,7 @@
         <stamina>0.78</stamina>
         <start_reactions>0.28</start_reactions>
         <tyre_management>0.65</tyre_management>
-        <weight_scalar>0.97</weight_scalar>
+        <weight_scalar>0.967</weight_scalar>
         <vehicle_reliability>0.46</vehicle_reliability>
         <weather_tyre_changes>0.4</weather_tyre_changes>
         <wet_skill>0.36</wet_skill>
@@ -470,7 +428,7 @@
         <consistency>0.76</consistency>
         <country>FRA</country>
         <defending>0.11</defending>
-        <drag_scalar>1.02</drag_scalar>
+        <drag_scalar>1.045</drag_scalar>
         <fuel_management>0.56</fuel_management>
         <name>René Arnoux</name>
         <power_scalar>0.91</power_scalar>
@@ -479,7 +437,7 @@
         <stamina>0.73</stamina>
         <start_reactions>0.22</start_reactions>
         <tyre_management>0.51</tyre_management>
-        <weight_scalar>0.96</weight_scalar>
+        <weight_scalar>0.985</weight_scalar>
         <vehicle_reliability>0.47</vehicle_reliability>
         <weather_tyre_changes>0.27</weather_tyre_changes>
         <wet_skill>0.35</wet_skill>
@@ -492,7 +450,7 @@
         <consistency>0.74</consistency>
         <country>SWE</country>
         <defending>0.15</defending>
-        <drag_scalar>1.02</drag_scalar>
+        <drag_scalar>1.045</drag_scalar>
         <fuel_management>0.57</fuel_management>
         <name>Stefan Johansson</name>
         <power_scalar>0.91</power_scalar>
@@ -501,7 +459,7 @@
         <stamina>0.76</stamina>
         <start_reactions>0.22</start_reactions>
         <tyre_management>0.55</tyre_management>
-        <weight_scalar>0.96</weight_scalar>
+        <weight_scalar>0.985</weight_scalar>
         <vehicle_reliability>0.44</vehicle_reliability>
         <weather_tyre_changes>0.39</weather_tyre_changes>
         <wet_skill>0.35</wet_skill>
@@ -514,7 +472,7 @@
         <consistency>0.85</consistency>
         <country>ITA</country>
         <defending>0.32</defending>
-        <drag_scalar>0.95</drag_scalar>
+        <drag_scalar>0.936</drag_scalar>
         <fuel_management>0.79</fuel_management>
         <name>Michele Alboreto</name>
         <power_scalar>0.98</power_scalar>
@@ -523,7 +481,7 @@
         <stamina>0.85</stamina>
         <start_reactions>0.82</start_reactions>
         <tyre_management>0.78</tyre_management>
-        <weight_scalar>1.04</weight_scalar>
+        <weight_scalar>1.026</weight_scalar>
         <vehicle_reliability>0.88</vehicle_reliability>
         <weather_tyre_changes>0.87</weather_tyre_changes>
         <wet_skill>0.55</wet_skill>
@@ -536,7 +494,7 @@
         <consistency>0.93</consistency>
         <country>AUT</country>
         <defending>0.76</defending>
-        <drag_scalar>0.95</drag_scalar>
+        <drag_scalar>0.936</drag_scalar>
         <fuel_management>0.82</fuel_management>
         <name>Gerhard Berger</name>
         <power_scalar>0.98</power_scalar>
@@ -545,7 +503,7 @@
         <stamina>0.91</stamina>
         <start_reactions>0.8</start_reactions>
         <tyre_management>0.84</tyre_management>
-        <weight_scalar>1.04</weight_scalar>
+        <weight_scalar>1.026</weight_scalar>
         <vehicle_reliability>0.85</vehicle_reliability>
         <weather_tyre_changes>0.85</weather_tyre_changes>
         <wet_skill>0.74</wet_skill>
@@ -558,7 +516,7 @@
         <consistency>0.8</consistency>
         <country>FRA</country>
         <defending>0.38</defending>
-        <drag_scalar>1.03</drag_scalar>
+        <drag_scalar>1.031</drag_scalar>
         <fuel_management>0.62</fuel_management>
         <name>Yannick Dalmas</name>
         <power_scalar>0.90</power_scalar>
@@ -567,7 +525,7 @@
         <stamina>0.82</stamina>
         <start_reactions>0.44</start_reactions>
         <tyre_management>0.6</tyre_management>
-        <weight_scalar>0.97</weight_scalar>
+        <weight_scalar>0.971</weight_scalar>
         <vehicle_reliability>0.48</vehicle_reliability>
         <weather_tyre_changes>0.79</weather_tyre_changes>
         <wet_skill>0.31</wet_skill>
@@ -580,7 +538,7 @@
         <consistency>0.81</consistency>
         <country>FRA</country>
         <defending>0.35</defending>
-        <drag_scalar>1.03</drag_scalar>
+        <drag_scalar>1.031</drag_scalar>
         <fuel_management>0.65</fuel_management>
         <name>Philippe Alliot</name>
         <power_scalar>0.90</power_scalar>
@@ -589,122 +547,12 @@
         <stamina>0.82</stamina>
         <start_reactions>0.4</start_reactions>
         <tyre_management>0.68</tyre_management>
-        <weight_scalar>0.97</weight_scalar>
+        <weight_scalar>0.971</weight_scalar>
         <vehicle_reliability>0.46</vehicle_reliability>
         <weather_tyre_changes>0.75</weather_tyre_changes>
         <wet_skill>0.34</wet_skill>
     </driver>
-    <driver livery_name="1988 Coloni #31 - G. Tarquini">
-        <aggression>0.35</aggression>
-        <avoidance_of_forced_mistakes>0.48</avoidance_of_forced_mistakes>
-        <avoidance_of_mistakes>0.48</avoidance_of_mistakes>
-        <blue_flag_conceding>0.8</blue_flag_conceding>
-        <consistency>0.75</consistency>
-        <country>ITA</country>
-        <defending>0.3</defending>
-        <drag_scalar>1.08</drag_scalar>
-        <fuel_management>0.51</fuel_management>
-        <name>Gabriele Tarquini</name>
-        <power_scalar>0.90</power_scalar>
-        <qualifying_skill>0.62</qualifying_skill>
-        <race_skill>0.81</race_skill>
-        <stamina>0.75</stamina>
-        <start_reactions>0.42</start_reactions>
-        <tyre_management>0.57</tyre_management>
-        <weight_scalar>0.98</weight_scalar>
-        <vehicle_reliability>0.41</vehicle_reliability>
-        <weather_tyre_changes>0.52</weather_tyre_changes>
-        <wet_skill>0.34</wet_skill>
-    </driver>
-    <driver livery_name="1988 Eurobrun #32 - O. Larrauri">
-        <aggression>0.3</aggression>
-        <avoidance_of_forced_mistakes>0.33</avoidance_of_forced_mistakes>
-        <avoidance_of_mistakes>0.33</avoidance_of_mistakes>
-        <blue_flag_conceding>0.79</blue_flag_conceding>
-        <consistency>0.74</consistency>
-        <country>ARG</country>
-        <defending>0.31</defending>
-        <drag_scalar>1.10</drag_scalar>
-        <fuel_management>0.58</fuel_management>
-        <name>Oscar Larrauri</name>
-        <power_scalar>0.90</power_scalar>
-        <qualifying_skill>0.61</qualifying_skill>
-        <race_skill>0.74</race_skill>
-        <stamina>0.73</stamina>
-        <start_reactions>0.26</start_reactions>
-        <tyre_management>0.52</tyre_management>
-        <weight_scalar>0.98</weight_scalar>
-        <vehicle_reliability>0.28</vehicle_reliability>
-        <weather_tyre_changes>0.45</weather_tyre_changes>
-        <wet_skill>0.33</wet_skill>
-    </driver>
-    <driver livery_name="1988 Eurobrun #33 - S. Modena">
-        <aggression>0.56</aggression>
-        <avoidance_of_forced_mistakes>0.44</avoidance_of_forced_mistakes>
-        <avoidance_of_mistakes>0.44</avoidance_of_mistakes>
-        <blue_flag_conceding>0.58</blue_flag_conceding>
-        <consistency>0.78</consistency>
-        <country>ITA</country>
-        <defending>0.52</defending>
-        <drag_scalar>1.10</drag_scalar>
-        <fuel_management>0.69</fuel_management>
-        <name>Stefano Modena</name>
-        <power_scalar>0.90</power_scalar>
-        <qualifying_skill>0.63</qualifying_skill>
-        <race_skill>0.79</race_skill>
-        <stamina>0.79</stamina>
-        <start_reactions>0.5</start_reactions>
-        <tyre_management>0.63</tyre_management>
-        <weight_scalar>0.98</weight_scalar>
-        <vehicle_reliability>0.28</vehicle_reliability>
-        <weather_tyre_changes>0.37</weather_tyre_changes>
-        <wet_skill>0.55</wet_skill>
-    </driver>
-    <driver livery_name="1988 Williams #5 - M. Brundle">
-        <aggression>0.58</aggression>
-        <avoidance_of_forced_mistakes>0.46</avoidance_of_forced_mistakes>
-        <avoidance_of_mistakes>0.46</avoidance_of_mistakes>
-        <blue_flag_conceding>0.51</blue_flag_conceding>
-        <consistency>0.86</consistency>
-        <country>GBR</country>
-        <defending>0.59</defending>
-        <drag_scalar>0.98</drag_scalar>
-        <fuel_management>0.79</fuel_management>
-        <name>Martin Brundle</name>
-        <power_scalar>0.91</power_scalar>
-        <qualifying_skill>0.84</qualifying_skill>
-        <race_skill>0.88</race_skill>
-        <stamina>0.85</stamina>
-        <start_reactions>0.8</start_reactions>
-        <tyre_management>0.77</tyre_management>
-        <weight_scalar>0.95</weight_scalar>
-        <vehicle_reliability>0.89</vehicle_reliability>
-        <weather_tyre_changes>0.56</weather_tyre_changes>
-        <wet_skill>0.57</wet_skill>
-    </driver>
-    <driver livery_name="1988 Williams #5 - J-L. Schlesser">
-        <aggression>0.14</aggression>
-        <avoidance_of_forced_mistakes>0.22</avoidance_of_forced_mistakes>
-        <avoidance_of_mistakes>0.22</avoidance_of_mistakes>
-        <blue_flag_conceding>0.95</blue_flag_conceding>
-        <consistency>0.78</consistency>
-        <country>FRA</country>
-        <defending>0.15</defending>
-        <drag_scalar>0.98</drag_scalar>
-        <fuel_management>0.65</fuel_management>
-        <name>Jean-Louis Schlesser</name>
-        <power_scalar>0.91</power_scalar>
-        <qualifying_skill>0.68</qualifying_skill>
-        <race_skill>0.82</race_skill>
-        <stamina>0.8</stamina>
-        <start_reactions>0.24</start_reactions>
-        <tyre_management>0.68</tyre_management>
-        <weight_scalar>0.95</weight_scalar>
-        <vehicle_reliability>0.61</vehicle_reliability>
-        <weather_tyre_changes>0.76</weather_tyre_changes>
-        <wet_skill>0.16</wet_skill>
-    </driver>
-    <driver livery_name="1988 Minardi #23 - P. Martini">
+    <driver livery_name="1988 Minardi #23 - A. Campos">
         <aggression>0.36</aggression>
         <avoidance_of_forced_mistakes>0.48</avoidance_of_forced_mistakes>
         <avoidance_of_mistakes>0.48</avoidance_of_mistakes>
@@ -712,7 +560,7 @@
         <consistency>0.81</consistency>
         <country>SWE</country>
         <defending>0.54</defending>
-        <drag_scalar>1.04</drag_scalar>
+        <drag_scalar>1.037</drag_scalar>
         <fuel_management>0.69</fuel_management>
         <name>Pierluigi Martini</name>
         <power_scalar>0.90</power_scalar>
@@ -721,141 +569,9 @@
         <stamina>0.81</stamina>
         <start_reactions>0.43</start_reactions>
         <tyre_management>0.67</tyre_management>
-        <weight_scalar>0.97</weight_scalar>
+        <weight_scalar>0.967</weight_scalar>
         <vehicle_reliability>0.69</vehicle_reliability>
         <weather_tyre_changes>0.5</weather_tyre_changes>
         <wet_skill>0.37</wet_skill>
-    </driver>
-    <driver livery_name="1988 Lola #29 - A. Suzuki">
-        <aggression>0.7</aggression>
-        <avoidance_of_forced_mistakes>0.37</avoidance_of_forced_mistakes>
-        <avoidance_of_mistakes>0.37</avoidance_of_mistakes>
-        <blue_flag_conceding>0.72</blue_flag_conceding>
-        <consistency>0.81</consistency>
-        <country>JPN</country>
-        <defending>0.38</defending>
-        <drag_scalar>1.03</drag_scalar>
-        <fuel_management>0.62</fuel_management>
-        <name>Aguri Suzuki</name>
-        <power_scalar>0.90</power_scalar>
-        <qualifying_skill>0.71</qualifying_skill>
-        <race_skill>0.76</race_skill>
-        <stamina>0.8</stamina>
-        <start_reactions>0.48</start_reactions>
-        <tyre_management>0.68</tyre_management>
-        <weight_scalar>0.97</weight_scalar>
-        <vehicle_reliability>0.41</vehicle_reliability>
-        <weather_tyre_changes>0.34</weather_tyre_changes>
-        <wet_skill>0.39</wet_skill>
-    </driver>
-    <driver livery_name="1988 McLaren #1 - N. Piquet">
-        <aggression>0.4</aggression>
-        <avoidance_of_forced_mistakes>0.55</avoidance_of_forced_mistakes>
-        <avoidance_of_mistakes>0.55</avoidance_of_mistakes>
-        <blue_flag_conceding>0.36</blue_flag_conceding>
-        <consistency>0.98</consistency>
-        <country>BRA</country>
-        <defending>0.74</defending>
-        <drag_scalar>0.90</drag_scalar>
-        <fuel_management>0.97</fuel_management>
-        <name>Nelson Piquet</name>
-        <power_scalar>1.00</power_scalar>
-        <qualifying_skill>0.98</qualifying_skill>
-        <race_skill>0.99</race_skill>
-        <stamina>0.99</stamina>
-        <start_reactions>0.9</start_reactions>
-        <tyre_management>0.94</tyre_management>
-        <weight_scalar>1.03</weight_scalar>
-        <vehicle_reliability>0.98</vehicle_reliability>
-        <weather_tyre_changes>0.34</weather_tyre_changes>
-        <wet_skill>0.39</wet_skill>
-    </driver>
-    <driver livery_name="1988 McLaren #2 - A. Prost">
-        <aggression>0.71</aggression>
-        <avoidance_of_forced_mistakes>0.84</avoidance_of_forced_mistakes>
-        <avoidance_of_mistakes>0.84</avoidance_of_mistakes>
-        <blue_flag_conceding>0.31</blue_flag_conceding>
-        <consistency>0.98</consistency>
-        <country>FRA</country>
-        <defending>0.79</defending>
-        <drag_scalar>0.90</drag_scalar>
-        <fuel_management>0.93</fuel_management>
-        <name>Alain Prost</name>
-        <power_scalar>1.00</power_scalar>
-        <qualifying_skill>0.99</qualifying_skill>
-        <race_skill>0.99</race_skill>
-        <stamina>0.96</stamina>
-        <start_reactions>0.86</start_reactions>
-        <tyre_management>0.99</tyre_management>
-        <weight_scalar>1.03</weight_scalar>
-        <vehicle_reliability>0.96</vehicle_reliability>
-        <weather_tyre_changes>0.49</weather_tyre_changes>
-        <wet_skill>0.58</wet_skill>
-    </driver>
-    <driver livery_name="1988 Ferrari #27 - A. Senna">
-        <aggression>0.91</aggression>
-        <avoidance_of_forced_mistakes>0.75</avoidance_of_forced_mistakes>
-        <avoidance_of_mistakes>0.75</avoidance_of_mistakes>
-        <blue_flag_conceding>0.2</blue_flag_conceding>
-        <consistency>0.98</consistency>
-        <country>BRA</country>
-        <defending>0.9</defending>
-        <drag_scalar>0.95</drag_scalar>
-        <fuel_management>0.94</fuel_management>
-        <name>Ayrton Senna</name>
-        <power_scalar>0.98</power_scalar>
-        <qualifying_skill>0.98</qualifying_skill>
-        <race_skill>0.98</race_skill>
-        <stamina>0.98</stamina>
-        <start_reactions>0.93</start_reactions>
-        <tyre_management>0.9</tyre_management>
-        <weight_scalar>1.04</weight_scalar>
-        <vehicle_reliability>0.88</vehicle_reliability>
-        <weather_tyre_changes>0.5</weather_tyre_changes>
-        <wet_skill>0.98</wet_skill>
-    </driver>
-    <driver livery_name="1988 Lotus #11 - M. Alboreto">
-        <aggression>0.58</aggression>
-        <avoidance_of_forced_mistakes>0.35</avoidance_of_forced_mistakes>
-        <avoidance_of_mistakes>0.35</avoidance_of_mistakes>
-        <blue_flag_conceding>0.53</blue_flag_conceding>
-        <consistency>0.87</consistency>
-        <country>ITA</country>
-        <defending>0.57</defending>
-        <drag_scalar>1.00</drag_scalar>
-        <fuel_management>0.78</fuel_management>
-        <name>Michele Alboreto</name>
-        <power_scalar>0.97</power_scalar>
-        <qualifying_skill>0.91</qualifying_skill>
-        <race_skill>0.93</race_skill>
-        <stamina>0.86</stamina>
-        <start_reactions>0.62</start_reactions>
-        <tyre_management>0.77</tyre_management>
-        <weight_scalar>1.04</weight_scalar>
-        <vehicle_reliability>0.49</vehicle_reliability>
-        <weather_tyre_changes>0.87</weather_tyre_changes>
-        <wet_skill>0.56</wet_skill>
-    </driver>
-    <driver livery_name="1988 Lotus #12 - S. Nakajima">
-        <aggression>0.9</aggression>
-        <avoidance_of_forced_mistakes>0.39</avoidance_of_forced_mistakes>
-        <avoidance_of_mistakes>0.39</avoidance_of_mistakes>
-        <blue_flag_conceding>0.51</blue_flag_conceding>
-        <consistency>0.85</consistency>
-        <country>JPN</country>
-        <defending>0.59</defending>
-        <drag_scalar>1.00</drag_scalar>
-        <fuel_management>0.72</fuel_management>
-        <name>Satoru Nakajima</name>
-        <power_scalar>0.97</power_scalar>
-        <qualifying_skill>0.83</qualifying_skill>
-        <race_skill>0.86</race_skill>
-        <stamina>0.87</stamina>
-        <start_reactions>0.47</start_reactions>
-        <tyre_management>0.78</tyre_management>
-        <weight_scalar>1.04</weight_scalar>
-        <vehicle_reliability>0.66</vehicle_reliability>
-        <weather_tyre_changes>0.69</weather_tyre_changes>
-        <wet_skill>0.39</wet_skill>
     </driver>
 </custom_ai_drivers>

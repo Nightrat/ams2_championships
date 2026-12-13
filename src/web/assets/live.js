@@ -84,13 +84,14 @@ function loadLiveTeams() {
       renderGridStatus(t.grid);
       renderSeatStatus(t.seat);
       renderRosterStatus(t.roster);
+      renderHeaderRoster(t.roster);
       renderLiveryStatus(t.liveries);
     })
     .catch(function () {});
 }
 
 // Set once the season's roster has been copied back, until dismissed. The copy only reaches the
-// track when AMS2 loads a session, and nothing the server can see says when that has happened —
+// track once AMS2 has been restarted, and nothing the server can see says when that has happened —
 // so the reminder stays up rather than vanishing the moment the files agree.
 var liveRosterRestored = false;
 
@@ -114,8 +115,8 @@ function renderRosterStatus(roster) {
     box.className = 'live-grid-warning live-grid-ok live-roster-warning';
     box.innerHTML = '<span class="live-grid-warning-icon">&#10003;</span>' +
       '<span class="live-grid-warning-text">The season’s roster is now the file AMS2 loads. ' +
-        '<strong>Restart the session in AMS2</strong> — quit to the menu and start it again ' +
-        '— because the game only reads the roster when a session loads.</span>' +
+        '<strong>Restart AMS2</strong> — quit the game and start it again — because it only ' +
+        'reads its Custom AI files when it starts.</span>' +
       '<button class="manage-btn live-roster-dismiss">OK</button>';
     return;
   }

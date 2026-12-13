@@ -5,8 +5,9 @@ function carPerfPaceLabel(pct) {
   return '+' + pct.toFixed(1) + '%';
 }
 
+// The server writes the years: the car model's, and the roster's season when it is another one.
 function carPerfClassLabel(cls) {
-  return esc(cls.class) + (cls.year ? ' <span class="carperf-year">(' + cls.year + ')</span>' : '');
+  return esc(cls.class) + (cls.years_label ? ' <span class="carperf-year">(' + esc(cls.years_label) + ')</span>' : '');
 }
 
 // Ratings span every class, so the highest one decides which seats anywhere are within reach.
@@ -343,8 +344,8 @@ function renderCarPerformance(data) {
     'the file as it was then as <code>.xml.bak</code> — its baseline — and Reset to baseline ' +
     'restores it. Tuned a roster by hand after that? Set current as baseline adopts it, so a ' +
     'later reset comes back to your version instead of the one the app happened to catch. ' +
-    'AMS2 reads the file when a session loads, so restart the ' +
-    'session for an edit to take effect. Reiza documents the scalars as 0.900–1.100, where ' +
+    'AMS2 reads the file only when it starts, so restart ' +
+    'AMS2 for an edit to take effect. Reiza documents the scalars as 0.900–1.100, where ' +
     '1.000 means no change, and edits outside that are refused.</p>';
   var best = carPerfBestRating(players);
   var preselect = carPerfPreselected(classes, data && data.active_classes);

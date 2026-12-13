@@ -20,6 +20,10 @@ pub struct ClassYearRow {
     pub builtin: Option<u16>,
     /// Whether `year` came from config rather than from the table.
     pub overridden: bool,
+    /// What the class's roster says beside the box, when its `<!-- season: … -->` names a season
+    /// other than the car's (`roster: 1985 season`) — so the box is not taken for the roster's
+    /// year, which it is not. `None` when there is no roster, it says nothing, or it agrees.
+    pub roster_note: Option<String>,
 }
 
 /// The config, plus what the Config tab needs to explain it.
@@ -408,34 +412,32 @@ pub fn class_year_rows(cfg: &Config) -> Vec<ClassYearRow> {
     use crate::roster::{custom_ai, season_years};
     let years = cfg.class_years();
     let mut names: std::collections::BTreeSet<String> = years.keys().cloned().collect();
-    if let Some(dir) = cfg
+    let dir = cfg
         .custom_ai_dir
         .as_deref()
         .map(str::trim)
         .filter(|d| !d.is_empty())
-    {
-        for file in custom_ai::list_files_for_known_classes(std::path::Path::new(dir)) {
+        .map(std::path::Path::new);
+    if let Some(dir) = dir {
+        for file in custom_ai::list_files_for_known_classes(dir) {
             names.insert(custom_ai::class_of_file(&file).to_string());
         }
     }
-    let mut rows: Vec<ClassYearRow> = names
+    let mut rows: Vec<(ClassYearRow, Option<u16>)> = names
         .into_iter()
         .map(|class| {
             let builtin = season_years::season_year(&class);
             let overridden = years.contains_key(&class);
-            ClassYearRow {
-                year: years.get(&class).copied().or(builtin),
-                builtin,
-                overridden,
-                class,
-            }
+            let year = years.get(&class).copied().or(builtin);
+            let season = dir.and_then(|d| custom_ai::roster_season(&d.join(format!("{class}.xml"))));
+            let roster_note = season
+                .filter(|s| Some(*s) != year)
+                .map(|s| format!("roster: {s} season"));
+            (ClassYearRow { year, builtin, overridden, roster_note, class }, season)
         })
         .collect();
-    rows.sort_by(|a, b| {
-        a.year
-            .unwrap_or(u16::MAX)
-            .cmp(&b.year.unwrap_or(u16::MAX))
-            .then_with(|| a.class.cmp(&b.class))
-    });
-    rows
+    // The Car Performance order: car year, else the roster's season, then name.
+    let key = |(r, season): &(ClassYearRow, Option<u16>)| r.year.or(*season).unwrap_or(u16::MAX);
+    rows.sort_by(|a, b| key(a).cmp(&key(b)).then_with(|| a.0.class.cmp(&b.0.class)));
+    rows.into_iter().map(|(r, _)| r).collect()
 }

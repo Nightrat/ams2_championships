@@ -2316,8 +2316,11 @@ fn test_route_custom_ai_files_lists_only_names_ams2_reads() {
     );
     assert!(resp.starts_with("HTTP/1.1 200 OK"), "{resp}");
     let body = resp.split("\r\n\r\n").nth(1).unwrap_or("");
-    let files: Vec<String> = serde_json::from_str(body).unwrap();
-    assert_eq!(files, vec!["F-Vintage_Gen2.xml"], "{body}");
+    let files: Vec<serde_json::Value> = serde_json::from_str(body).unwrap();
+    let names: Vec<&str> = files.iter().filter_map(|f| f["file"].as_str()).collect();
+    assert_eq!(names, vec!["F-Vintage_Gen2.xml"], "{body}");
+    // A roster that does not say its season is listed by its file name alone.
+    assert_eq!(files[0]["label"], "F-Vintage_Gen2.xml", "{body}");
 
     std::fs::remove_dir_all(&root).ok();
 }
@@ -3053,13 +3056,39 @@ fn test_route_live_teams_flags_a_game_roster_that_is_not_the_seasons_and_restore
     std::fs::write(&game, edited_roster()).unwrap();
     let v = body_json(&routed(&store, &career, &config, "GET", "/api/live-teams", ""));
     assert_eq!(v["roster"]["champ_id"], "c1", "{v}");
-    assert!(v["roster"]["text"].as_str().unwrap().contains("restart the session"), "{v}");
+    assert!(v["roster"]["text"].as_str().unwrap().contains("restart AMS2"), "{v}");
 
     let resp = routed(&store, &career, &config, "POST", "/api/championships/c1/roster/restore", "");
     assert!(status_line(&resp).contains("200"), "{resp}");
     assert_eq!(std::fs::read_to_string(&game).unwrap(), OFFER_ROSTER);
     let v = body_json(&routed(&store, &career, &config, "GET", "/api/live-teams", ""));
     assert!(v["roster"].is_null(), "{v}");
+    std::fs::remove_dir_all(&root).ok();
+}
+
+#[test]
+fn test_route_active_roster_offers_the_restore_for_the_active_season_only() {
+    let (root, config) = make_offer_fixture(true);
+    let (store, career) = signed_in_folder(&root, &config);
+
+    // Unchanged: no button.
+    let resp = routed(&store, &career, &config, "GET", "/api/active-roster", "");
+    assert!(body_json(&resp).is_null(), "{resp}");
+
+    // The game's file moved: the header offers the restore, saying the same as the Live tab.
+    let game = root.join("CustomAIDrivers").join("F-Classic_Gen1.xml");
+    std::fs::write(&game, edited_roster()).unwrap();
+    let v = body_json(&routed(&store, &career, &config, "GET", "/api/active-roster", ""));
+    assert_eq!(v["champ_id"], "c1", "{v}");
+    let live = body_json(&routed(&store, &career, &config, "GET", "/api/live-teams", ""));
+    assert_eq!(v["text"], live["roster"]["text"], "{v}");
+
+    // Only the active season is the one AMS2 is about to race.
+    for c in store.write().unwrap().championships.iter_mut() {
+        c.status = ChampionshipStatus::Progress;
+    }
+    let resp = routed(&store, &career, &config, "GET", "/api/active-roster", "");
+    assert!(body_json(&resp).is_null(), "{resp}");
     std::fs::remove_dir_all(&root).ok();
 }
 

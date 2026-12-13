@@ -42,7 +42,8 @@ pub struct LiveTeams {
     /// file AMS2 will load is not that roster. Everything about the season is judged on its
     /// copy, so a session raced on anything else is measured against a grid the game did not
     /// field. The tab offers to copy the season's roster back, which is the only fix — and it
-    /// only takes effect once the session restarts.
+    /// only takes effect once AMS2 is restarted. The header offers the same from every tab
+    /// ([`App::active_roster_mismatch`]).
     pub roster: Option<RosterMismatch>,
     /// Set when the active season was created on a prepared F1 season and the livery files the
     /// game reads are no longer the ones it ships (see [`super::LiveryMismatch`]).
@@ -55,6 +56,29 @@ pub struct RosterMismatch {
     /// The season to restore — see [`App::restore_roster`].
     pub champ_id: String,
     pub text: String,
+}
+
+impl RosterMismatch {
+    /// Set when `champ` keeps its own roster and the file AMS2 will load is not that roster —
+    /// `None` when they agree, and for a season with no copy (unsigned, multiplayer, a legacy
+    /// save), whose roster *is* the game's file. Needs nothing from the game, so it is known
+    /// before AMS2 is started, which is the best time to put it right.
+    pub fn of(champ: &Championship, career: &Path, dir: &Path) -> Option<Self> {
+        let file = champ.custom_ai_file.as_deref()?;
+        (crate::career::signed_rosters::matches_game(career, dir, champ) == Some(false)).then(|| {
+            Self {
+                champ_id: champ.id.clone(),
+                text: format!(
+                    "The {file} AMS2 loads is not the roster “{}” was signed on. This season is \
+                     judged on its own copy, so a session raced on the game's file is measured \
+                     against a grid the game did not field. Copy the season's roster to the \
+                     game's Custom AI Drivers folder — this replaces the file there — then \
+                     restart AMS2: it reads its Custom AI files only when it starts.",
+                    champ.name
+                ),
+            }
+        })
+    }
 }
 
 /// A sentence about the live grid, and whether it is good news.
@@ -76,6 +100,19 @@ impl GridStatus {
 }
 
 impl App {
+    /// Whether the **active** season's roster is the file AMS2 will load — the header's restore
+    /// button. The Live tab's banner says the same ([`LiveTeams::roster`]); this is the same
+    /// answer without reading the game, so every tab can ask it cheaply, before AMS2 is started.
+    pub fn active_roster_mismatch(&self) -> Option<RosterMismatch> {
+        let dir = cfg_custom_ai_dir(&self.config_path)?;
+        let data = self.data();
+        let champ = data
+            .championships
+            .iter()
+            .find(|c| c.status == ChampionshipStatus::Active)?;
+        RosterMismatch::of(champ, &self.active_path(), &dir)
+    }
+
     /// Team names and banners for the session AMS2 has loaded right now, read from the active
     /// championship. See [`resolve_live_teams`]. Without a Custom AI folder there is no roster at
     /// all, and the grid falls back to the car names AMS2 reports.
@@ -216,19 +253,7 @@ pub fn resolve_live_teams(
         .unwrap_or_else(|| dir.join(file));
     let installed = crate::roster::liveries::installed_livery_names(dir);
     let seats = seats_at(&roster_path, installed.as_ref());
-    let roster = (crate::career::signed_rosters::matches_game(career, dir, champ) == Some(false)).then(|| {
-        RosterMismatch {
-            champ_id: champ.id.clone(),
-            text: format!(
-                "The {file} AMS2 loads is not the roster “{}” was signed on. This season is \
-                 judged on its own copy, so a session raced on the game's file is measured \
-                 against a grid the game did not field. Copy the season's roster to the game's \
-                 Custom AI Drivers folder — this replaces the file there — then restart the \
-                 session in AMS2: it reads the roster when a session loads.",
-                champ.name
-            ),
-        }
-    });
+    let roster = RosterMismatch::of(champ, career, dir);
     // An empty grid is the menu, not a problem with the grid.
     let fit = (!grid.is_empty() && !seats.is_empty()).then(|| GridFit::measure(&seats, grid));
     // A roster entry that cannot spawn is said ahead of the plain grid note: it is the cause the

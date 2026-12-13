@@ -1,4 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
+<!-- season: 1983 -->
 <custom_ai_drivers>
     <driver livery_name="Williams-Ford #1 Rosberg">
         <name>Keke Rosberg</name>

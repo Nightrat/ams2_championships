@@ -60,6 +60,39 @@ pub fn season_year_with(class: &str, overrides: &BTreeMap<String, u16>) -> Optio
     overrides.get(class).copied().or_else(|| season_year(class))
 }
 
+/// The season a roster says it represents, from a `<!-- season: 1989 -->` comment in its header.
+///
+/// That is a different fact from the class's year: [`season_year_with`] says which season the
+/// **car model** is, and a roster can field another season's grid on it — the prepared 1985
+/// season runs on F-Classic_Gen1, the 1986 cars, and 1989 on the 1990 ones. AMS2 ignores
+/// comments, so the line costs the game nothing.
+///
+/// Only the header counts — the text before `<custom_ai_drivers` — so a comment inside a driver
+/// block can never pass for it. A year outside [`YEAR_MIN`]..=[`YEAR_MAX`] is not an answer.
+pub fn roster_season(xml: &str) -> Option<u16> {
+    let header = xml.find("<custom_ai_drivers").map_or(xml, |end| &xml[..end]);
+    header.match_indices("<!--").find_map(|(start, _)| {
+        let body = &header[start + 4..];
+        let body = body.trim_start().strip_prefix("season:")?;
+        let year = body.split("-->").next()?.trim().parse::<u16>().ok()?;
+        (YEAR_MIN..=YEAR_MAX).contains(&year).then_some(year)
+    })
+}
+
+/// How a class heading states its years: the car model's alone when the roster is the same
+/// season or says nothing (`1990`), both when they differ (`1990 cars · 1989 season`), and the
+/// roster's alone for a class with no known year of its own (`1995 season` on Formula Edge).
+pub fn years_label(car_year: Option<u16>, season: Option<u16>) -> Option<String> {
+    match (car_year, season) {
+        (Some(car), Some(season)) if car != season => {
+            Some(format!("{car} cars \u{b7} {season} season"))
+        }
+        (Some(car), _) => Some(car.to_string()),
+        (None, Some(season)) => Some(format!("{season} season")),
+        (None, None) => None,
+    }
+}
+
 #[cfg(test)]
 #[path = "../tests/roster/season_years.rs"]
 mod tests;

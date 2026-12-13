@@ -64,6 +64,36 @@ fn test_every_shipped_season_is_a_full_grid_named_for_its_year() {
 }
 
 #[test]
+fn test_every_shipped_roster_says_the_season_it_is() {
+    // The performance headings read the season from the file, and a roster on another season's
+    // cars (1985 on the 1986 ones) would otherwise be labelled by its car model alone.
+    for p in PREFABS {
+        assert_eq!(
+            crate::roster::season_years::roster_season(p.roster_text()),
+            Some(p.year),
+            "{} must start with <!-- season: {} -->",
+            p.id,
+            p.year
+        );
+    }
+}
+
+#[test]
+fn test_a_roster_signed_before_the_season_line_is_still_its_prepared_season() {
+    let p = find("F1_1985").unwrap();
+    let without: String = p
+        .roster_text()
+        .split_inclusive('\n')
+        .filter(|l| !l.contains("<!-- season:"))
+        .collect();
+    assert_ne!(without.as_bytes(), p.roster);
+    assert_eq!(matching(&p.file_name(), without.as_bytes()).map(|m| m.id), Some("F1_1985"));
+    // Any other change is still a different roster.
+    let edited = without.replacen("<race_skill>", "<race_skill>0", 1);
+    assert!(matching(&p.file_name(), edited.as_bytes()).is_none());
+}
+
+#[test]
 fn test_install_keeps_a_hand_made_roster_and_takes_the_baseline() {
     let (root, ai_dir) = install("install");
     let p = find("F1_1985").unwrap();
@@ -187,10 +217,21 @@ fn test_every_texture_an_edit_adds_ships_with_it() {
     for p in PREFABS {
         for m in p.manifests {
             let theirs = texture_paths(m.original);
-            for path in texture_paths(m.edited).into_iter().filter(|t| !theirs.contains(t)) {
+            let added: Vec<String> =
+                texture_paths(m.edited).into_iter().filter(|t| !theirs.contains(t)).collect();
+            for path in &added {
                 assert!(
-                    m.files.iter().any(|(rel, _)| *rel == path),
-                    "{}: {} names {path}, which is not shipped",
+                    m.files.iter().any(|(rel, _)| rel == path) || m.mod_files.contains(&path.as_str()),
+                    "{}: {} names {path}, which is neither shipped nor listed as the mod's",
+                    p.id,
+                    m.model
+                );
+            }
+            // A mod file the edit no longer names is a stale entry, not a promise kept.
+            for path in m.mod_files {
+                assert!(
+                    added.iter().any(|a| a == path),
+                    "{}: {} lists {path} as the mod's, but the edit does not add it",
                     p.id,
                     m.model
                 );

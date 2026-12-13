@@ -211,6 +211,9 @@ fn handle(mut stream: TcpStream, html: Arc<Vec<u8>>, app: &App, poll_ms: u64) {
             return reply_with(&mut stream, app.save_career(), b"{\"ok\":true}")
         }
         ("GET", "/api/custom-ai-files") => return reply(&mut stream, Ok(app.custom_ai_files())),
+        ("GET", "/api/active-roster") => {
+            return reply(&mut stream, Ok(app.active_roster_mismatch()))
+        }
         ("GET", "/api/prefab-rosters") => return reply(&mut stream, Ok(app.prefab_rosters())),
 
         ("GET", "/api/car-performance") => return reply(&mut stream, Ok(app.car_performance())),

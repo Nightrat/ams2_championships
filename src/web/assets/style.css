@@ -1163,7 +1163,13 @@ body.hide-phantom-entries .driverperf-phantom-count::after { content: ' (hidden)
 
 /* Career save switcher (header) */
 header { display: flex; flex-wrap: wrap; align-items: flex-end; column-gap: 1rem; }
-header h1 { flex: 1 1 100%; }
+/* The title's line: the h1 and, beside it, the active season's restore-roster button. */
+.header-title { flex: 1 1 100%; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+/* The game is not loading the season's roster: amber, like the Live tab's banner. */
+.header-roster-btn { background: #2a2210; border-color: #8a6d1f; color: #f0c674; }
+.header-roster-btn:hover { background: #3a2e14; }
+.header-roster-note { font-size: 0.82rem; color: #8fc79a; }
+.header-roster-btn[hidden], .header-roster-note[hidden] { display: none; }
 /* h1's bottom margin no longer collapses with the tab bar's top margin in a flex header. */
 .tab-bar { margin-top: 0.25rem; }
 .save-switcher {

@@ -1480,8 +1480,16 @@ fn test_a_prepared_season_is_installed_and_raced_on() {
     // The real calendar when none was given.
     assert_eq!(champ.planned_rounds, Some(16));
     assert_eq!(std::fs::read(ai_dir.join("F-Classic_Gen1.xml")).unwrap(), p.roster);
-    // The class is labelled with the season it now holds, not the built-in 1986.
-    assert_eq!(app.config().class_years().get("F-Classic_Gen1"), Some(&1985));
+    // The roster says which season it holds; the class keeps its car year, and the config is
+    // left alone.
+    assert!(app.config().class_years().is_empty());
+    let perf = app.driver_performance();
+    let class = perf.classes.iter().find(|c| c.class == "F-Classic_Gen1").unwrap();
+    assert_eq!((class.year, class.season), (Some(1986), Some(1985)));
+    assert_eq!(class.years_label.as_deref(), Some("1986 cars \u{b7} 1985 season"));
+    let files = app.custom_ai_files();
+    let file = files.iter().find(|f| f.file == "F-Classic_Gen1.xml").unwrap();
+    assert_eq!(file.label, "F-Classic_Gen1.xml \u{2014} 1985 season");
     std::fs::remove_dir_all(&root).ok();
 }
 

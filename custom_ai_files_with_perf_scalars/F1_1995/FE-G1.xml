@@ -1,0 +1,577 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!-- season: 1995 -->
+<!-- Cut to 26 for ams2_career: one car per race number, held by its main driver (Morbidelli in #9, Gachot in #16, Martini in #23, Brundle in #25, Boullion in #29), plus Simtek's two cars, which raced the first five rounds; the stand-in and what-if entries are left out, so every grid holds the whole roster. A car kept for a driver the livery pack names only in its per-round manifests runs under the name the main manifest gives that car, since AMS2 reads only the main one. -->
+<custom_ai_drivers>
+  <driver livery_name="1995 Benetton #1 - M. Schumacher">
+    <name>Michael Schumacher</name>
+    <country>DEU</country>
+    <weight_scalar>1.000</weight_scalar>
+    <power_scalar>1.000</power_scalar>
+    <drag_scalar>1.000</drag_scalar>
+    <aggression>0.98</aggression>
+    <avoidance_of_forced_mistakes>0.89</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.85</avoidance_of_mistakes>
+    <blue_flag_conceding>0.98</blue_flag_conceding>
+    <consistency>0.99</consistency>
+    <defending>0.96</defending>
+    <fuel_management>0.98</fuel_management>
+    <qualifying_skill>0.97</qualifying_skill>
+    <race_skill>0.99</race_skill>
+    <stamina>0.99</stamina>
+    <start_reactions>0.93</start_reactions>
+    <tyre_management>0.98</tyre_management>
+    <vehicle_reliability>0.99</vehicle_reliability>
+    <weather_tyre_changes>0.75</weather_tyre_changes>
+    <wet_skill>0.96</wet_skill>
+  </driver>
+  <driver livery_name="1995 Benetton #2 - J. Herbert">
+    <name>Johnny Herbert</name>
+    <country>GBR</country>
+    <weight_scalar>1.000</weight_scalar>
+    <power_scalar>1.000</power_scalar>
+    <drag_scalar>1.000</drag_scalar>
+    <aggression>0.51</aggression>
+    <avoidance_of_forced_mistakes>0.58</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.79</avoidance_of_mistakes>
+    <blue_flag_conceding>0.70</blue_flag_conceding>
+    <consistency>0.91</consistency>
+    <defending>0.57</defending>
+    <fuel_management>0.78</fuel_management>
+    <qualifying_skill>0.88</qualifying_skill>
+    <race_skill>0.90</race_skill>
+    <stamina>0.91</stamina>
+    <start_reactions>0.85</start_reactions>
+    <tyre_management>0.80</tyre_management>
+    <vehicle_reliability>0.85</vehicle_reliability>
+    <weather_tyre_changes>0.50</weather_tyre_changes>
+    <wet_skill>0.51</wet_skill>
+  </driver>
+  <driver livery_name="1995 Tyrrell #3 - U. Katayama">
+    <name>Ukyo Katayama</name>
+    <country>JPN</country>
+    <weight_scalar>1.020</weight_scalar>
+    <power_scalar>0.980</power_scalar>
+    <drag_scalar>1.026</drag_scalar>
+    <aggression>0.53</aggression>
+    <avoidance_of_forced_mistakes>0.49</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.61</avoidance_of_mistakes>
+    <blue_flag_conceding>0.52</blue_flag_conceding>
+    <consistency>0.91</consistency>
+    <defending>0.58</defending>
+    <fuel_management>0.71</fuel_management>
+    <qualifying_skill>0.80</qualifying_skill>
+    <race_skill>0.82</race_skill>
+    <stamina>0.91</stamina>
+    <start_reactions>0.62</start_reactions>
+    <tyre_management>0.70</tyre_management>
+    <vehicle_reliability>0.69</vehicle_reliability>
+    <weather_tyre_changes>0.35</weather_tyre_changes>
+    <wet_skill>0.36</wet_skill>
+  </driver>
+  <driver livery_name="1995 Tyrrell #4 - M. Salo">
+    <name>Mika Salo</name>
+    <country>FIN</country>
+    <weight_scalar>1.020</weight_scalar>
+    <power_scalar>0.980</power_scalar>
+    <drag_scalar>1.026</drag_scalar>
+    <aggression>0.58</aggression>
+    <avoidance_of_forced_mistakes>0.51</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.80</avoidance_of_mistakes>
+    <blue_flag_conceding>0.79</blue_flag_conceding>
+    <consistency>0.91</consistency>
+    <defending>0.57</defending>
+    <fuel_management>0.70</fuel_management>
+    <qualifying_skill>0.84</qualifying_skill>
+    <race_skill>0.86</race_skill>
+    <stamina>0.90</stamina>
+    <start_reactions>0.81</start_reactions>
+    <tyre_management>0.71</tyre_management>
+    <vehicle_reliability>0.66</vehicle_reliability>
+    <weather_tyre_changes>0.49</weather_tyre_changes>
+    <wet_skill>0.56</wet_skill>
+  </driver>
+  <driver livery_name="1995 Williams #5 - D. Hill">
+    <name>Damon Hill</name>
+    <country>GBR</country>
+    <weight_scalar>0.998</weight_scalar>
+    <power_scalar>1.000</power_scalar>
+    <drag_scalar>0.996</drag_scalar>
+    <aggression>0.51</aggression>
+    <avoidance_of_forced_mistakes>0.49</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.62</avoidance_of_mistakes>
+    <blue_flag_conceding>0.53</blue_flag_conceding>
+    <consistency>0.94</consistency>
+    <defending>0.78</defending>
+    <fuel_management>0.84</fuel_management>
+    <qualifying_skill>0.95</qualifying_skill>
+    <race_skill>0.96</race_skill>
+    <stamina>0.93</stamina>
+    <start_reactions>0.81</start_reactions>
+    <tyre_management>0.88</tyre_management>
+    <vehicle_reliability>0.81</vehicle_reliability>
+    <weather_tyre_changes>0.61</weather_tyre_changes>
+    <wet_skill>0.74</wet_skill>
+  </driver>
+  <driver livery_name="1995 Williams #6 - D. Coulthard">
+    <name>David Coulthard</name>
+    <country>GBR</country>
+    <weight_scalar>0.998</weight_scalar>
+    <power_scalar>1.000</power_scalar>
+    <drag_scalar>0.996</drag_scalar>
+    <aggression>0.79</aggression>
+    <avoidance_of_forced_mistakes>0.49</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.70</avoidance_of_mistakes>
+    <blue_flag_conceding>0.54</blue_flag_conceding>
+    <consistency>0.94</consistency>
+    <defending>0.51</defending>
+    <fuel_management>0.86</fuel_management>
+    <qualifying_skill>0.92</qualifying_skill>
+    <race_skill>0.93</race_skill>
+    <stamina>0.94</stamina>
+    <start_reactions>0.87</start_reactions>
+    <tyre_management>0.84</tyre_management>
+    <vehicle_reliability>0.84</vehicle_reliability>
+    <weather_tyre_changes>0.43</weather_tyre_changes>
+    <wet_skill>0.77</wet_skill>
+  </driver>
+  <driver livery_name="1995 McLaren #7 - M. Blundell">
+    <name>Mark Blundell</name>
+    <country>GBR</country>
+    <weight_scalar>1.016</weight_scalar>
+    <power_scalar>0.990</power_scalar>
+    <drag_scalar>1.008</drag_scalar>
+    <aggression>0.33</aggression>
+    <avoidance_of_forced_mistakes>0.51</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.75</avoidance_of_mistakes>
+    <blue_flag_conceding>0.77</blue_flag_conceding>
+    <consistency>0.91</consistency>
+    <defending>0.39</defending>
+    <fuel_management>0.75</fuel_management>
+    <qualifying_skill>0.86</qualifying_skill>
+    <race_skill>0.88</race_skill>
+    <stamina>0.89</stamina>
+    <start_reactions>0.66</start_reactions>
+    <tyre_management>0.73</tyre_management>
+    <vehicle_reliability>0.84</vehicle_reliability>
+    <weather_tyre_changes>0.28</weather_tyre_changes>
+    <wet_skill>0.53</wet_skill>
+  </driver>
+  <driver livery_name="1995 McLaren #8 - M. Häkkinen">
+    <name>Mika Häkkinen</name>
+    <country>FIN</country>
+    <weight_scalar>1.016</weight_scalar>
+    <power_scalar>0.990</power_scalar>
+    <drag_scalar>1.008</drag_scalar>
+    <aggression>0.79</aggression>
+    <avoidance_of_forced_mistakes>0.67</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.70</avoidance_of_mistakes>
+    <blue_flag_conceding>0.73</blue_flag_conceding>
+    <consistency>0.93</consistency>
+    <defending>0.73</defending>
+    <fuel_management>0.81</fuel_management>
+    <qualifying_skill>0.92</qualifying_skill>
+    <race_skill>0.94</race_skill>
+    <stamina>0.96</stamina>
+    <start_reactions>0.85</start_reactions>
+    <tyre_management>0.89</tyre_management>
+    <vehicle_reliability>0.80</vehicle_reliability>
+    <weather_tyre_changes>0.71</weather_tyre_changes>
+    <wet_skill>0.51</wet_skill>
+  </driver>
+  <driver livery_name="1995 Footwork #10 - T. Inoue">
+    <name>Taki Inoue</name>
+    <country>JPN</country>
+    <weight_scalar>1.024</weight_scalar>
+    <power_scalar>0.980</power_scalar>
+    <drag_scalar>1.027</drag_scalar>
+    <aggression>0.14</aggression>
+    <avoidance_of_forced_mistakes>0.23</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.44</avoidance_of_mistakes>
+    <blue_flag_conceding>0.16</blue_flag_conceding>
+    <consistency>0.82</consistency>
+    <defending>0.17</defending>
+    <fuel_management>0.53</fuel_management>
+    <qualifying_skill>0.75</qualifying_skill>
+    <race_skill>0.77</race_skill>
+    <stamina>0.83</stamina>
+    <start_reactions>0.45</start_reactions>
+    <tyre_management>0.52</tyre_management>
+    <vehicle_reliability>0.21</vehicle_reliability>
+    <weather_tyre_changes>0.27</weather_tyre_changes>
+    <wet_skill>0.17</wet_skill>
+  </driver>
+  <driver livery_name="1995 Simtek #11 - D. Schiattarella">
+    <name>Domenico Schiattarella</name>
+    <country>ITA</country>
+    <weight_scalar>1.017</weight_scalar>
+    <power_scalar>0.900</power_scalar>
+    <drag_scalar>1.004</drag_scalar>
+    <aggression>0.18</aggression>
+    <avoidance_of_forced_mistakes>0.19</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.46</avoidance_of_mistakes>
+    <blue_flag_conceding>0.18</blue_flag_conceding>
+    <consistency>0.82</consistency>
+    <defending>0.18</defending>
+    <fuel_management>0.54</fuel_management>
+    <qualifying_skill>0.75</qualifying_skill>
+    <race_skill>0.77</race_skill>
+    <stamina>0.83</stamina>
+    <start_reactions>0.41</start_reactions>
+    <tyre_management>0.58</tyre_management>
+    <vehicle_reliability>0.27</vehicle_reliability>
+    <weather_tyre_changes>0.60</weather_tyre_changes>
+    <wet_skill>0.14</wet_skill>
+  </driver>
+  <driver livery_name="1995 Simtek #12 - J. Verstappen">
+    <name>Jos Verstappen</name>
+    <country>NLD</country>
+    <weight_scalar>1.017</weight_scalar>
+    <power_scalar>0.900</power_scalar>
+    <drag_scalar>1.004</drag_scalar>
+    <aggression>0.79</aggression>
+    <avoidance_of_forced_mistakes>0.45</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.61</avoidance_of_mistakes>
+    <blue_flag_conceding>0.55</blue_flag_conceding>
+    <consistency>0.89</consistency>
+    <defending>0.37</defending>
+    <fuel_management>0.73</fuel_management>
+    <qualifying_skill>0.82</qualifying_skill>
+    <race_skill>0.84</race_skill>
+    <stamina>0.90</stamina>
+    <start_reactions>0.64</start_reactions>
+    <tyre_management>0.73</tyre_management>
+    <vehicle_reliability>0.46</vehicle_reliability>
+    <weather_tyre_changes>0.39</weather_tyre_changes>
+    <wet_skill>0.51</wet_skill>
+  </driver>
+  <driver livery_name="1995 Jordan #14 - R. Barrichello">
+    <name>Rubens Barrichello</name>
+    <country>GBR</country>
+    <weight_scalar>1.010</weight_scalar>
+    <power_scalar>0.980</power_scalar>
+    <drag_scalar>1.016</drag_scalar>
+    <aggression>0.77</aggression>
+    <avoidance_of_forced_mistakes>0.57</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.73</avoidance_of_mistakes>
+    <blue_flag_conceding>0.78</blue_flag_conceding>
+    <consistency>0.91</consistency>
+    <defending>0.72</defending>
+    <fuel_management>0.78</fuel_management>
+    <qualifying_skill>0.87</qualifying_skill>
+    <race_skill>0.89</race_skill>
+    <stamina>0.90</stamina>
+    <start_reactions>0.87</start_reactions>
+    <tyre_management>0.78</tyre_management>
+    <vehicle_reliability>0.61</vehicle_reliability>
+    <weather_tyre_changes>0.58</weather_tyre_changes>
+    <wet_skill>0.54</wet_skill>
+  </driver>
+  <driver livery_name="1995 Jordan #15 - E. Irvine">
+    <name>Eddie Irvine</name>
+    <country>GBR</country>
+    <weight_scalar>1.010</weight_scalar>
+    <power_scalar>0.980</power_scalar>
+    <drag_scalar>1.016</drag_scalar>
+    <aggression>0.51</aggression>
+    <avoidance_of_forced_mistakes>0.32</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.65</avoidance_of_mistakes>
+    <blue_flag_conceding>0.51</blue_flag_conceding>
+    <consistency>0.93</consistency>
+    <defending>0.56</defending>
+    <fuel_management>0.89</fuel_management>
+    <qualifying_skill>0.87</qualifying_skill>
+    <race_skill>0.89</race_skill>
+    <stamina>0.95</stamina>
+    <start_reactions>0.87</start_reactions>
+    <tyre_management>0.86</tyre_management>
+    <vehicle_reliability>0.65</vehicle_reliability>
+    <weather_tyre_changes>0.44</weather_tyre_changes>
+    <wet_skill>0.74</wet_skill>
+  </driver>
+  <driver livery_name="1995 Pacific #16 - B. Gachot">
+    <name>Bertrand Gachot</name>
+    <country>FRA</country>
+    <weight_scalar>1.019</weight_scalar>
+    <power_scalar>0.900</power_scalar>
+    <drag_scalar>1.026</drag_scalar>
+    <aggression>0.31</aggression>
+    <avoidance_of_forced_mistakes>0.34</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.55</avoidance_of_mistakes>
+    <blue_flag_conceding>0.38</blue_flag_conceding>
+    <consistency>0.87</consistency>
+    <defending>0.38</defending>
+    <fuel_management>0.68</fuel_management>
+    <qualifying_skill>0.78</qualifying_skill>
+    <race_skill>0.80</race_skill>
+    <stamina>0.88</stamina>
+    <start_reactions>0.70</start_reactions>
+    <tyre_management>0.61</tyre_management>
+    <vehicle_reliability>0.30</vehicle_reliability>
+    <weather_tyre_changes>0.50</weather_tyre_changes>
+    <wet_skill>0.14</wet_skill>
+  </driver>
+  <driver livery_name="1995 Pacific #17 - A. Montermini">
+    <name>Andrea Montermini</name>
+    <country>ITA</country>
+    <weight_scalar>1.019</weight_scalar>
+    <power_scalar>0.900</power_scalar>
+    <drag_scalar>1.026</drag_scalar>
+    <aggression>0.31</aggression>
+    <avoidance_of_forced_mistakes>0.35</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.53</avoidance_of_mistakes>
+    <blue_flag_conceding>0.31</blue_flag_conceding>
+    <consistency>0.84</consistency>
+    <defending>0.37</defending>
+    <fuel_management>0.53</fuel_management>
+    <qualifying_skill>0.77</qualifying_skill>
+    <race_skill>0.79</race_skill>
+    <stamina>0.83</stamina>
+    <start_reactions>0.43</start_reactions>
+    <tyre_management>0.52</tyre_management>
+    <vehicle_reliability>0.24</vehicle_reliability>
+    <weather_tyre_changes>0.75</weather_tyre_changes>
+    <wet_skill>0.14</wet_skill>
+  </driver>
+  <driver livery_name="1995 Forti #21 - P. Diniz">
+    <name>Pedro Diniz</name>
+    <country>BRA</country>
+    <weight_scalar>1.036</weight_scalar>
+    <power_scalar>0.900</power_scalar>
+    <drag_scalar>1.044</drag_scalar>
+    <aggression>0.17</aggression>
+    <avoidance_of_forced_mistakes>0.38</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.51</avoidance_of_mistakes>
+    <blue_flag_conceding>0.40</blue_flag_conceding>
+    <consistency>0.88</consistency>
+    <defending>0.19</defending>
+    <fuel_management>0.63</fuel_management>
+    <qualifying_skill>0.75</qualifying_skill>
+    <race_skill>0.77</race_skill>
+    <stamina>0.87</stamina>
+    <start_reactions>0.64</start_reactions>
+    <tyre_management>0.66</tyre_management>
+    <vehicle_reliability>0.29</vehicle_reliability>
+    <weather_tyre_changes>0.64</weather_tyre_changes>
+    <wet_skill>0.20</wet_skill>
+  </driver>
+  <driver livery_name="1995 Forti #22 - R. Moreno">
+    <name>Roberto Moreno</name>
+    <country>BRA</country>
+    <weight_scalar>1.036</weight_scalar>
+    <power_scalar>0.900</power_scalar>
+    <drag_scalar>1.044</drag_scalar>
+    <aggression>0.36</aggression>
+    <avoidance_of_forced_mistakes>0.31</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.64</avoidance_of_mistakes>
+    <blue_flag_conceding>0.52</blue_flag_conceding>
+    <consistency>0.86</consistency>
+    <defending>0.31</defending>
+    <fuel_management>0.60</fuel_management>
+    <qualifying_skill>0.78</qualifying_skill>
+    <race_skill>0.80</race_skill>
+    <stamina>0.87</stamina>
+    <start_reactions>0.62</start_reactions>
+    <tyre_management>0.67</tyre_management>
+    <vehicle_reliability>0.21</vehicle_reliability>
+    <weather_tyre_changes>0.82</weather_tyre_changes>
+    <wet_skill>0.30</wet_skill>
+  </driver>
+  <driver livery_name="1995 Minardi #23 - P. Martini">
+    <name>Pierluigi Martini</name>
+    <country>ITA</country>
+    <weight_scalar>1.005</weight_scalar>
+    <power_scalar>0.900</power_scalar>
+    <drag_scalar>1.007</drag_scalar>
+    <aggression>0.60</aggression>
+    <avoidance_of_forced_mistakes>0.33</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.66</avoidance_of_mistakes>
+    <blue_flag_conceding>0.51</blue_flag_conceding>
+    <consistency>0.85</consistency>
+    <defending>0.38</defending>
+    <fuel_management>0.69</fuel_management>
+    <qualifying_skill>0.82</qualifying_skill>
+    <race_skill>0.84</race_skill>
+    <stamina>0.87</stamina>
+    <start_reactions>0.62</start_reactions>
+    <tyre_management>0.61</tyre_management>
+    <vehicle_reliability>0.46</vehicle_reliability>
+    <weather_tyre_changes>0.57</weather_tyre_changes>
+    <wet_skill>0.35</wet_skill>
+  </driver>
+  <driver livery_name="1995 Minardi #24 - L. Badoer">
+    <name>Luca Badoer</name>
+    <country>ITA</country>
+    <weight_scalar>1.005</weight_scalar>
+    <power_scalar>0.900</power_scalar>
+    <drag_scalar>1.007</drag_scalar>
+    <aggression>0.54</aggression>
+    <avoidance_of_forced_mistakes>0.21</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.56</avoidance_of_mistakes>
+    <blue_flag_conceding>0.38</blue_flag_conceding>
+    <consistency>0.87</consistency>
+    <defending>0.39</defending>
+    <fuel_management>0.64</fuel_management>
+    <qualifying_skill>0.80</qualifying_skill>
+    <race_skill>0.82</race_skill>
+    <stamina>0.86</stamina>
+    <start_reactions>0.69</start_reactions>
+    <tyre_management>0.60</tyre_management>
+    <vehicle_reliability>0.44</vehicle_reliability>
+    <weather_tyre_changes>0.28</weather_tyre_changes>
+    <wet_skill>0.32</wet_skill>
+  </driver>
+  <driver livery_name="1995 Ligier #26 - O. Panis">
+    <name>Olivier Panis</name>
+    <country>FRA</country>
+    <weight_scalar>1.015</weight_scalar>
+    <power_scalar>0.980</power_scalar>
+    <drag_scalar>1.019</drag_scalar>
+    <aggression>0.60</aggression>
+    <avoidance_of_forced_mistakes>0.63</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.77</avoidance_of_mistakes>
+    <blue_flag_conceding>0.73</blue_flag_conceding>
+    <consistency>0.92</consistency>
+    <defending>0.56</defending>
+    <fuel_management>0.72</fuel_management>
+    <qualifying_skill>0.86</qualifying_skill>
+    <race_skill>0.88</race_skill>
+    <stamina>0.91</stamina>
+    <start_reactions>0.85</start_reactions>
+    <tyre_management>0.78</tyre_management>
+    <vehicle_reliability>0.63</vehicle_reliability>
+    <weather_tyre_changes>0.29</weather_tyre_changes>
+    <wet_skill>0.56</wet_skill>
+  </driver>
+  <driver livery_name="1995 Ferrari #27 - J. Alesi">
+    <name>Jean Alesi</name>
+    <country>FRA</country>
+    <weight_scalar>1.005</weight_scalar>
+    <power_scalar>1.000</power_scalar>
+    <drag_scalar>1.002</drag_scalar>
+    <aggression>0.95</aggression>
+    <avoidance_of_forced_mistakes>0.36</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.68</avoidance_of_mistakes>
+    <blue_flag_conceding>0.51</blue_flag_conceding>
+    <consistency>0.93</consistency>
+    <defending>0.71</defending>
+    <fuel_management>0.87</fuel_management>
+    <qualifying_skill>0.92</qualifying_skill>
+    <race_skill>0.94</race_skill>
+    <stamina>0.96</stamina>
+    <start_reactions>0.94</start_reactions>
+    <tyre_management>0.88</tyre_management>
+    <vehicle_reliability>0.67</vehicle_reliability>
+    <weather_tyre_changes>0.57</weather_tyre_changes>
+    <wet_skill>0.79</wet_skill>
+  </driver>
+  <driver livery_name="1995 Ferrari #28 - G. Berger">
+    <name>Gerhard Berger</name>
+    <country>AUT</country>
+    <weight_scalar>1.005</weight_scalar>
+    <power_scalar>1.000</power_scalar>
+    <drag_scalar>1.002</drag_scalar>
+    <aggression>0.54</aggression>
+    <avoidance_of_forced_mistakes>0.51</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.71</avoidance_of_mistakes>
+    <blue_flag_conceding>0.77</blue_flag_conceding>
+    <consistency>0.96</consistency>
+    <defending>0.51</defending>
+    <fuel_management>0.88</fuel_management>
+    <qualifying_skill>0.91</qualifying_skill>
+    <race_skill>0.93</race_skill>
+    <stamina>0.96</stamina>
+    <start_reactions>0.68</start_reactions>
+    <tyre_management>0.90</tyre_management>
+    <vehicle_reliability>0.69</vehicle_reliability>
+    <weather_tyre_changes>0.28</weather_tyre_changes>
+    <wet_skill>0.54</wet_skill>
+  </driver>
+  <driver livery_name="1995 Sauber #30 - H-H. Frentzen">
+    <name>Heinz-Harald Frentzen</name>
+    <country>DEU</country>
+    <weight_scalar>1.017</weight_scalar>
+    <power_scalar>0.970</power_scalar>
+    <drag_scalar>1.015</drag_scalar>
+    <aggression>0.72</aggression>
+    <avoidance_of_forced_mistakes>0.51</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.70</avoidance_of_mistakes>
+    <blue_flag_conceding>0.74</blue_flag_conceding>
+    <consistency>0.96</consistency>
+    <defending>0.78</defending>
+    <fuel_management>0.88</fuel_management>
+    <qualifying_skill>0.89</qualifying_skill>
+    <race_skill>0.91</race_skill>
+    <stamina>0.95</stamina>
+    <start_reactions>0.87</start_reactions>
+    <tyre_management>0.87</tyre_management>
+    <vehicle_reliability>0.85</vehicle_reliability>
+    <weather_tyre_changes>0.72</weather_tyre_changes>
+    <wet_skill>0.76</wet_skill>
+  </driver>
+  <driver livery_name="1995 Footwork #9 - G. Morbidelli">
+    <name>Gianni Morbidelli</name>
+    <country>ITA</country>
+    <weight_scalar>1.024</weight_scalar>
+    <power_scalar>0.980</power_scalar>
+    <drag_scalar>1.027</drag_scalar>
+    <aggression>0.33</aggression>
+    <avoidance_of_forced_mistakes>0.33</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.60</avoidance_of_mistakes>
+    <blue_flag_conceding>0.31</blue_flag_conceding>
+    <consistency>0.87</consistency>
+    <defending>0.40</defending>
+    <fuel_management>0.67</fuel_management>
+    <qualifying_skill>0.83</qualifying_skill>
+    <race_skill>0.85</race_skill>
+    <stamina>0.88</stamina>
+    <start_reactions>0.47</start_reactions>
+    <tyre_management>0.68</tyre_management>
+    <vehicle_reliability>0.47</vehicle_reliability>
+    <weather_tyre_changes>0.30</weather_tyre_changes>
+    <wet_skill>0.35</wet_skill>
+  </driver>
+  <driver livery_name="1995 Ligier #25 - M. Brundle">
+    <name>Martin Brundle</name>
+    <country>GBR</country>
+    <weight_scalar>1.015</weight_scalar>
+    <power_scalar>0.980</power_scalar>
+    <drag_scalar>1.019</drag_scalar>
+    <aggression>0.56</aggression>
+    <avoidance_of_forced_mistakes>0.58</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.77</avoidance_of_mistakes>
+    <blue_flag_conceding>0.70</blue_flag_conceding>
+    <consistency>0.90</consistency>
+    <defending>0.60</defending>
+    <fuel_management>0.70</fuel_management>
+    <qualifying_skill>0.87</qualifying_skill>
+    <race_skill>0.89</race_skill>
+    <stamina>0.89</stamina>
+    <start_reactions>0.83</start_reactions>
+    <tyre_management>0.76</tyre_management>
+    <vehicle_reliability>0.88</vehicle_reliability>
+    <weather_tyre_changes>0.71</weather_tyre_changes>
+    <wet_skill>0.77</wet_skill>
+  </driver>
+  <driver livery_name="1995 Sauber #29 - J-C. Boullion">
+    <name>Jean-Christophe Boullion</name>
+    <country>FRA</country>
+    <weight_scalar>1.017</weight_scalar>
+    <power_scalar>0.970</power_scalar>
+    <drag_scalar>1.015</drag_scalar>
+    <aggression>0.31</aggression>
+    <avoidance_of_forced_mistakes>0.24</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.58</avoidance_of_mistakes>
+    <blue_flag_conceding>0.39</blue_flag_conceding>
+    <consistency>0.86</consistency>
+    <defending>0.34</defending>
+    <fuel_management>0.68</fuel_management>
+    <qualifying_skill>0.78</qualifying_skill>
+    <race_skill>0.80</race_skill>
+    <stamina>0.88</stamina>
+    <start_reactions>0.63</start_reactions>
+    <tyre_management>0.62</tyre_management>
+    <vehicle_reliability>0.45</vehicle_reliability>
+    <weather_tyre_changes>0.46</weather_tyre_changes>
+    <wet_skill>0.39</wet_skill>
+  </driver>
+</custom_ai_drivers>

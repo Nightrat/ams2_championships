@@ -39,7 +39,12 @@ pub struct PlayerRating {
 #[derive(Serialize, Debug, Clone)]
 pub struct CarPerformanceClass {
     pub class: String,
+    /// The car model's season ([custom_ai::ClassPerformance::year]).
     pub year: Option<u16>,
+    /// The season the roster represents ([custom_ai::ClassPerformance::season]).
+    pub season: Option<u16>,
+    /// Both years as the heading writes them ([custom_ai::ClassPerformance::years_label]).
+    pub years_label: Option<String>,
     /// Whether this class has a baseline recorded, so the table knows if there is anything to
     /// reset to. One is taken on the first edit, so a never-edited class has none.
     pub has_baseline: bool,
@@ -83,7 +88,12 @@ pub struct DriverPerformance {
 #[derive(Serialize, Debug, Clone)]
 pub struct DriverPerformanceClass {
     pub class: String,
+    /// The car model's season ([custom_ai::ClassPerformance::year]).
     pub year: Option<u16>,
+    /// The season the roster represents ([custom_ai::ClassPerformance::season]).
+    pub season: Option<u16>,
+    /// Both years as the heading writes them ([custom_ai::ClassPerformance::years_label]).
+    pub years_label: Option<String>,
     /// Cars this class can field — the grid size to race it at. Not the number of rows below: a
     /// season roster names every driver who ever sat in a car, so per-track stand-ins and second
     /// liveries add entries without adding a car. Sent from here because only the server knows
@@ -95,6 +105,14 @@ pub struct DriverPerformanceClass {
     /// the same thing `phantom` reports for a different reason.
     pub previews: HashMap<String, String>,
     pub drivers: Vec<custom_ai::DriverAttributes>,
+}
+
+/// A Custom AI file the game reads, as the Manage tab's roster pickers list it.
+#[derive(Serialize, Debug, Clone, PartialEq)]
+pub struct CustomAiFileView {
+    pub file: String,
+    /// The file, and the season its roster says it is (`F-Classic_Gen3.xml — 1989 season`).
+    pub label: String,
 }
 
 /// One team's scalars, as the Car Performance tab edits them.
@@ -123,11 +141,21 @@ impl App {
     /// The `*.xml` files in the configured Custom AI Drivers folder whose name AMS2 recognises as
     /// a car class. A file the game never reads cannot shape a session, so it is not offered as
     /// a championship roster.
-    pub fn custom_ai_files(&self) -> Vec<String> {
-        match self.config().custom_ai_dir {
-            Some(dir) => custom_ai::list_files_for_known_classes(std::path::Path::new(&dir)),
-            None => vec![],
-        }
+    pub fn custom_ai_files(&self) -> Vec<CustomAiFileView> {
+        let Some(dir) = self.config().custom_ai_dir else {
+            return vec![];
+        };
+        let dir = std::path::Path::new(&dir);
+        custom_ai::list_files_for_known_classes(dir)
+            .into_iter()
+            .map(|file| {
+                let label = match custom_ai::roster_season(&dir.join(&file)) {
+                    Some(season) => format!("{file} \u{2014} {season} season"),
+                    None => file.clone(),
+                };
+                CustomAiFileView { file, label }
+            })
+            .collect()
     }
 
     /// Built fresh from the XML files on each call, so a scalar edit is reflected immediately —
@@ -166,6 +194,8 @@ impl App {
                 CarPerformanceClass {
                     class: cd.perf.class.clone(),
                     year: cd.perf.year,
+                    season: cd.perf.season,
+                    years_label: cd.perf.years_label.clone(),
                     has_baseline: cd.has_baseline,
                     cars: cd
                         .perf
@@ -309,6 +339,8 @@ impl App {
                             cars,
                             class: c.class,
                             year: c.year,
+                            season: c.season,
+                            years_label: c.years_label,
                         }
                     })
                     .collect()

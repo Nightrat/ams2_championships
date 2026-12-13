@@ -47,3 +47,33 @@ fn test_no_overrides_is_the_shipped_table() {
     }
     assert_eq!(season_year_with("Formula Renault", &none), None);
 }
+
+#[test]
+fn test_a_roster_says_its_season_in_a_header_comment() {
+    let xml = "<?xml version=\"1.0\"?>\n<!-- season: 1989 -->\n<!-- by someone -->\n<custom_ai_drivers>\n</custom_ai_drivers>";
+    assert_eq!(roster_season(xml), Some(1989));
+    // Spacing is free, and it need not be the first comment.
+    assert_eq!(roster_season("<!-- credits --><!--season:1985--><custom_ai_drivers>"), Some(1985));
+    assert_eq!(roster_season("<!--   season:  1974   -->"), Some(1974));
+}
+
+#[test]
+fn test_a_season_anywhere_but_the_header_or_out_of_range_is_not_one() {
+    // A comment inside a driver block is about that block, never the roster.
+    let inside = "<custom_ai_drivers>\n<driver livery_name=\"x\">\n<!-- season: 1989 -->\n</driver>\n</custom_ai_drivers>";
+    assert_eq!(roster_season(inside), None);
+    assert_eq!(roster_season("<!-- season: 89 --><custom_ai_drivers>"), None);
+    assert_eq!(roster_season("<!-- season: next year --><custom_ai_drivers>"), None);
+    assert_eq!(roster_season("<!-- the 1989 season --><custom_ai_drivers>"), None);
+    assert_eq!(roster_season(""), None);
+}
+
+#[test]
+fn test_the_heading_names_both_years_only_when_they_differ() {
+    assert_eq!(years_label(Some(1990), Some(1989)).as_deref(), Some("1990 cars \u{b7} 1989 season"));
+    assert_eq!(years_label(Some(1990), Some(1990)).as_deref(), Some("1990"));
+    assert_eq!(years_label(Some(1990), None).as_deref(), Some("1990"));
+    // Formula Edge has no car year of its own; its roster says what it is.
+    assert_eq!(years_label(None, Some(1995)).as_deref(), Some("1995 season"));
+    assert_eq!(years_label(None, None), None);
+}

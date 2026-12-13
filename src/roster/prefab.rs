@@ -17,7 +17,10 @@
 //! mod's file exactly as shipped — any other version is left alone, and its cars are then counted
 //! as missing like any other livery. An edit can bring its own textures ([`Manifest::files`]):
 //! the 1985 RAM cars are painted onto the Lotus 98T's stock liveries. (The 1985 grid has since
-//! dropped RAM to fit Monaco's 26 slots; the edit and paint still install, unused.)
+//! dropped RAM to fit Monaco's 26 slots; the edit and paint still install, unused.) Or it can
+//! name textures the mod ships but its main manifest does not use ([`Manifest::mod_files`]):
+//! the 1990 Leyton House #16, which the pack only fields from its per-round manifests. The 1989
+//! season shares that edit: no 1989 pack exists, so it races the 1990 cars.
 
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -35,6 +38,12 @@ pub struct Manifest {
     /// Files the edited manifest refers to, by their path under the model folder (`/`-separated),
     /// written whenever the edit is or will be in place.
     pub files: &'static [(&'static str, &'static [u8])],
+    /// Files the edited manifest refers to that the **mod itself** ships, by the same kind of
+    /// path — the 1990 pack's Leyton House #16 paint, which its main manifest does not name but
+    /// its per-round ones do. Nothing is written for them: the edit is only ever applied over
+    /// the mod's own manifest, so the mod, and with it these files, is installed. Listed so that
+    /// every texture an edit adds is accounted for, shipped or the mod's.
+    pub mod_files: &'static [&'static str],
 }
 
 /// One shipped season.
@@ -77,6 +86,21 @@ macro_rules! prefab {
     (@manifests $m:expr) => { $m };
 }
 
+/// The 1990 pack's g3m4 car has eleven entries for the ten slots the pack uses, so its main
+/// manifest leaves Capelli's Leyton House #16 out; the edit puts it in slot 61. The 1990 season
+/// needs it, and so does 1989, whose March runs as Leyton House. Kept in `F1_1990/`.
+const LEYTON_HOUSE_16: Manifest = Manifest {
+    model: "formula_classic_g3m4",
+    edited: season_file!("F1_1990", "formula_classic_g3m4.xml"),
+    original: season_file!("F1_1990", "formula_classic_g3m4.original.xml"),
+    files: &[],
+    mod_files: &[
+        "F1_Season_1990/body16.dds",
+        "F1_Season_1990/preview16.dds",
+        "F1_Season_1990/Helmets/90_Capelli_helmet.dds",
+    ],
+};
+
 /// Every shipped season, oldest first.
 pub const PREFABS: &[Prefab] = &[
     prefab!("F1_1967", 1967, "F-Vintage_Gen1", 11),
@@ -94,6 +118,7 @@ pub const PREFABS: &[Prefab] = &[
             edited: season_file!("F1_1984", "brabham_bt52.xml"),
             original: season_file!("F1_1984", "brabham_bt52.original.xml"),
             files: &[],
+            mod_files: &[],
         }]
     ),
     prefab!(
@@ -116,9 +141,18 @@ pub const PREFABS: &[Prefab] = &[
                     season_file!("F1_1985", "liveries/1985_RAM_preview.dds"),
                 ),
             ],
+            mod_files: &[],
         }]
     ),
     prefab!("F1_1986", 1986, "F-Classic_Gen1", 16),
+    prefab!("F1_1988", 1988, "F-Classic_Gen2", 16),
+    // No 1989 livery pack exists: the season races the 1990 pack's cars, as 1985 races 1986's.
+    prefab!("F1_1989", 1989, "F-Classic_Gen3", 16, &[LEYTON_HOUSE_16]),
+    prefab!("F1_1990", 1990, "F-Classic_Gen3", 16, &[LEYTON_HOUSE_16]),
+    prefab!("F1_1991", 1991, "F-Classic_Gen4", 16),
+    prefab!("F1_1992", 1992, "F-Hitech_Gen1", 16),
+    prefab!("F1_1993", 1993, "F-Hitech_Gen2", 16),
+    prefab!("F1_1995", 1995, "FE-G1", 17),
 ];
 
 /// The shipped season a request names, if there is one.
@@ -149,10 +183,25 @@ pub enum ManifestState {
 
 /// Bytes compared as text, ignoring a BOM and line endings: a mod's files reach an install by
 /// unzipping and a repository's by git, and neither is a difference the game would notice.
+///
+/// A `<!-- season: … -->` line is ignored too. The shipped rosters gained it after seasons had
+/// been signed on them, and a signed copy taken before is still that prepared season.
 fn same_text(a: &[u8], b: &[u8]) -> bool {
     fn norm(bytes: &[u8]) -> Vec<u8> {
         let bytes = bytes.strip_prefix(b"\xEF\xBB\xBF").unwrap_or(bytes);
-        bytes.iter().copied().filter(|&c| c != b'\r').collect()
+        let text: Vec<u8> = bytes.iter().copied().filter(|&c| c != b'\r').collect();
+        text.split_inclusive(|&c| c == b'\n')
+            .filter(|line| !is_season_line(line))
+            .flatten()
+            .copied()
+            .collect()
+    }
+    fn is_season_line(line: &[u8]) -> bool {
+        let line = String::from_utf8_lossy(line);
+        let line = line.trim();
+        line.starts_with("<!--")
+            && line.ends_with("-->")
+            && line[4..].trim_start().starts_with("season:")
     }
     norm(a) == norm(b)
 }

@@ -1,5 +1,10 @@
 // ── Manage tab ────────────────────────────────────────────────────────────────
-var manageState = { champs: [], sessions: [], customAiFiles: [], prefabs: [], selectedId: null, currentRidx: 0 };
+var manageState = { champs: [], sessions: [], customAiFiles: [], customAiLabels: {}, prefabs: [], selectedId: null, currentRidx: 0 };
+
+// The label the server gave a Custom AI file, or the bare name for one it did not list.
+function aiFileLabel(f) {
+  return manageState.customAiLabels[f] || f;
+}
 
 function loadManage() {
   Promise.all([
@@ -10,7 +15,7 @@ function loadManage() {
   ]).then(function (results) {
     manageState.champs = results[0] || []; // already in display order
     manageState.sessions = results[1] || [];
-    manageState.customAiFiles = results[2] || [];
+    // Each file comes with the server's label for it (the file and the season its roster says it is).
     manageState.prefabs = results[3] || [];
     var active = manageState.champs.find(function (c) { return c.status === 'Active'; });
     manageState.selectedId = active ? active.id : (manageState.champs[0] ? manageState.champs[0].id : null);
@@ -150,7 +155,7 @@ function renderChampDetail(id) {
   if (aiUnread) aiFiles.push(champ.custom_ai_file);
   var aiOptions = '<option value="">None</option>' +
     aiFiles.map(function (f) {
-      var label = f === champ.custom_ai_file && aiUnread ? f + ' (not read by AMS2)' : f;
+      var label = f === champ.custom_ai_file && aiUnread ? f + ' (not read by AMS2)' : aiFileLabel(f);
       return '<option value="' + esc(f) + '"' + (f === champ.custom_ai_file ? ' selected' : '') + '>' + esc(label) + '</option>';
     }).join('');
   // The roster is chosen when a singleplayer season is created and kept: every result is scored
@@ -391,7 +396,7 @@ function renderFinishedChampDetail(right, champ, roundsHtml, mpCareer) {
       field('Points', champ.points_system.join(',')) +
       (champ.planned_rounds ? field('Races', champ.planned_rounds) : '') +
       (champ.manufacturer_scoring ? field('Constructor Scoring', 'on') : '') +
-      (mpCareer ? '' : field('Custom AI Drivers', champ.custom_ai_file || 'None')) +
+      (mpCareer ? '' : field('Custom AI Drivers', champ.custom_ai_file ? aiFileLabel(champ.custom_ai_file) : 'None')) +
       (mpCareer || !champ.player_team ? '' : field('My Team', champ.player_team)) +
       (champ.player_seat
         ? field('My Car', champ.player_seat.seat +
@@ -572,7 +577,7 @@ if (addChampBtn && newForm) {
             : '') +
           '<optgroup label="Custom AI files in the game">' +
           manageState.customAiFiles.map(function (f) {
-            return '<option value="' + esc(f) + '">' + esc(f) + '</option>';
+            return '<option value="' + esc(f) + '">' + esc(aiFileLabel(f)) + '</option>';
           }).join('') + '</optgroup>'
         : '';
     }

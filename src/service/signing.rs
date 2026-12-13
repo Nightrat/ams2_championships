@@ -553,8 +553,8 @@ impl App {
 
     /// Copies the season's own roster over the file AMS2 loads, so the game races the grid the
     /// season is judged on. The live tab offers it when the two differ ([`super::LiveTeams`]).
-    /// AMS2 reads a roster when a session loads, so nothing changes on track until the session
-    /// is restarted.
+    /// AMS2 reads its Custom AI files only when it starts, so nothing changes on track until the
+    /// game is restarted.
     pub fn restore_roster(&self, id: &str) -> AppResult<()> {
         let champ = self
             .data()

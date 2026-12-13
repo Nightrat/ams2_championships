@@ -1,11 +1,13 @@
 ﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!-- season: 1986 -->
+<!-- Cut to 26 for ams2_career: one livery per race number, raced by its main driver all season (Warwick in #8, Laffite in #26, Danner in #17, Berg in #22, Tambay in #16); De Angelis, Alliot, Surer, Danner's Osella, Cheever's Lola and the AGS are left out with their per-track blocks, so every grid holds the whole roster. A car kept for a driver the livery pack names only in its per-round manifests runs under the name the main manifest gives that car, since AMS2 reads only the main one. -->
 <custom_ai_drivers>
   <driver livery_name="1986 McLaren #1 - A. Prost">
     <name>Alain Prost</name>
     <country>FRA</country>
-    <weight_scalar>0.969</weight_scalar>
+    <weight_scalar>0.976</weight_scalar>
     <power_scalar>0.996</power_scalar>
-    <drag_scalar>0.986</drag_scalar>
+    <drag_scalar>0.993</drag_scalar>
     <aggression>0.70</aggression>
     <avoidance_of_forced_mistakes>0.77</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.88</avoidance_of_mistakes>
@@ -25,9 +27,9 @@
   <driver livery_name="1986 McLaren #2 - K. Rosberg">
     <name>Keke Rosberg</name>
     <country>FIN</country>
-    <weight_scalar>0.969</weight_scalar>
+    <weight_scalar>0.976</weight_scalar>
     <power_scalar>0.996</power_scalar>
-    <drag_scalar>0.986</drag_scalar>
+    <drag_scalar>0.993</drag_scalar>
     <aggression>0.99</aggression>
     <avoidance_of_forced_mistakes>0.45</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.67</avoidance_of_mistakes>
@@ -47,9 +49,9 @@
   <driver livery_name="1986 Tyrrell #3 - M. Brundle">
     <name>Martin Brundle</name>
     <country>GBR</country>
-    <weight_scalar>1.006</weight_scalar>
+    <weight_scalar>0.988</weight_scalar>
     <power_scalar>0.951</power_scalar>
-    <drag_scalar>1.025</drag_scalar>
+    <drag_scalar>1.007</drag_scalar>
     <aggression>0.78</aggression>
     <avoidance_of_forced_mistakes>0.63</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.80</avoidance_of_mistakes>
@@ -69,9 +71,9 @@
   <driver livery_name="1986 Tyrrell #4 - P. Streiff">
     <name>Philippe Streiff</name>
     <country>FRA</country>
-    <weight_scalar>1.006</weight_scalar>
+    <weight_scalar>0.988</weight_scalar>
     <power_scalar>0.951</power_scalar>
-    <drag_scalar>1.025</drag_scalar>
+    <drag_scalar>1.007</drag_scalar>
     <aggression>0.52</aggression>
     <avoidance_of_forced_mistakes>0.58</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.75</avoidance_of_mistakes>
@@ -91,9 +93,9 @@
   <driver livery_name="1986 Williams #5 - N. Mansell">
     <name>Nigel Mansell</name>
     <country>GBR</country>
-    <weight_scalar>1.000</weight_scalar>
+    <weight_scalar>0.977</weight_scalar>
     <power_scalar>1.000</power_scalar>
-    <drag_scalar>1.000</drag_scalar>
+    <drag_scalar>0.977</drag_scalar>
     <aggression>0.92</aggression>
     <avoidance_of_forced_mistakes>0.49</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.66</avoidance_of_mistakes>
@@ -113,9 +115,9 @@
   <driver livery_name="1986 Williams #6 - N. Piquet">
     <name>Nelson Piquet</name>
     <country>BRA</country>
-    <weight_scalar>1.000</weight_scalar>
+    <weight_scalar>0.977</weight_scalar>
     <power_scalar>1.000</power_scalar>
-    <drag_scalar>1.000</drag_scalar>
+    <drag_scalar>0.977</drag_scalar>
     <aggression>0.93</aggression>
     <avoidance_of_forced_mistakes>0.89</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.87</avoidance_of_mistakes>
@@ -135,9 +137,9 @@
   <driver livery_name="1986 Brabham #7 - R. Patrese">
     <name>Riccardo Patrese</name>
     <country>ITA</country>
-    <weight_scalar>1.013</weight_scalar>
+    <weight_scalar>0.990</weight_scalar>
     <power_scalar>0.971</power_scalar>
-    <drag_scalar>1.025</drag_scalar>
+    <drag_scalar>1.002</drag_scalar>
     <aggression>0.53</aggression>
     <avoidance_of_forced_mistakes>0.43</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.67</avoidance_of_mistakes>
@@ -154,34 +156,12 @@
     <weather_tyre_changes>0.66</weather_tyre_changes>
     <wet_skill>0.51</wet_skill>
   </driver>
-  <driver livery_name="1986 Brabham #8 - E. De Angelis">
-    <name>Elio de Angelis</name>
-    <country>ITA</country>
-    <weight_scalar>1.013</weight_scalar>
-    <power_scalar>0.971</power_scalar>
-    <drag_scalar>1.025</drag_scalar>
-    <aggression>0.32</aggression>
-    <avoidance_of_forced_mistakes>0.23</avoidance_of_forced_mistakes>
-    <avoidance_of_mistakes>0.51</avoidance_of_mistakes>
-    <blue_flag_conceding>0.34</blue_flag_conceding>
-    <consistency>0.86</consistency>
-    <defending>0.40</defending>
-    <fuel_management>0.68</fuel_management>
-    <qualifying_skill>0.758</qualifying_skill>
-    <race_skill>0.860</race_skill>
-    <stamina>0.88</stamina>
-    <start_reactions>0.81</start_reactions>
-    <tyre_management>0.68</tyre_management>
-    <vehicle_reliability>0.88</vehicle_reliability>
-    <weather_tyre_changes>0.44</weather_tyre_changes>
-    <wet_skill>0.40</wet_skill>
-  </driver>
   <driver livery_name="1986 Ferrari #27 - M. Alboreto">
     <name>Michele Alboreto</name>
     <country>ITA</country>
-    <weight_scalar>0.996</weight_scalar>
+    <weight_scalar>0.984</weight_scalar>
     <power_scalar>0.969</power_scalar>
-    <drag_scalar>1.000</drag_scalar>
+    <drag_scalar>0.988</drag_scalar>
     <aggression>0.59</aggression>
     <avoidance_of_forced_mistakes>0.32</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.65</avoidance_of_mistakes>
@@ -201,9 +181,9 @@
   <driver livery_name="1986 Ferrari #28 - S. Johansson">
     <name>Stefan Johansson</name>
     <country>SWE</country>
-    <weight_scalar>0.996</weight_scalar>
+    <weight_scalar>0.984</weight_scalar>
     <power_scalar>0.969</power_scalar>
-    <drag_scalar>1.000</drag_scalar>
+    <drag_scalar>0.988</drag_scalar>
     <aggression>0.52</aggression>
     <avoidance_of_forced_mistakes>0.40</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.69</avoidance_of_mistakes>
@@ -223,9 +203,9 @@
   <driver livery_name="1986 Lotus #11 - J. Dumfries">
     <name>Johnny Dumfries</name>
     <country>GBR</country>
-    <weight_scalar>1.000</weight_scalar>
+    <weight_scalar>0.966</weight_scalar>
     <power_scalar>0.977</power_scalar>
-    <drag_scalar>1.015</drag_scalar>
+    <drag_scalar>0.981</drag_scalar>
     <aggression>0.13</aggression>
     <avoidance_of_forced_mistakes>0.18</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.49</avoidance_of_mistakes>
@@ -245,9 +225,9 @@
   <driver livery_name="1986 Lotus #12 - A. Senna">
     <name>Ayrton Senna</name>
     <country>BRA</country>
-    <weight_scalar>1.000</weight_scalar>
+    <weight_scalar>0.966</weight_scalar>
     <power_scalar>0.977</power_scalar>
-    <drag_scalar>1.015</drag_scalar>
+    <drag_scalar>0.981</drag_scalar>
     <aggression>0.97</aggression>
     <avoidance_of_forced_mistakes>0.87</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.89</avoidance_of_mistakes>
@@ -267,9 +247,9 @@
   <driver livery_name="1986 Zakspeed #14 - J. Palmer">
     <name>Jonathan Palmer</name>
     <country>GBR</country>
-    <weight_scalar>1.012</weight_scalar>
+    <weight_scalar>0.989</weight_scalar>
     <power_scalar>0.915</power_scalar>
-    <drag_scalar>1.038</drag_scalar>
+    <drag_scalar>1.015</drag_scalar>
     <aggression>0.36</aggression>
     <avoidance_of_forced_mistakes>0.43</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.67</avoidance_of_mistakes>
@@ -289,9 +269,9 @@
   <driver livery_name="1986 Zakspeed #29 - H. Rothengatter">
     <name>Huub Rothengatter</name>
     <country>NLD</country>
-    <weight_scalar>1.012</weight_scalar>
+    <weight_scalar>0.989</weight_scalar>
     <power_scalar>0.915</power_scalar>
-    <drag_scalar>1.038</drag_scalar>
+    <drag_scalar>1.015</drag_scalar>
     <aggression>0.16</aggression>
     <avoidance_of_forced_mistakes>0.21</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.59</avoidance_of_mistakes>
@@ -311,9 +291,9 @@
   <driver livery_name="1986 Lola #15 - A. Jones">
     <name>Alan Jones</name>
     <country>AUS</country>
-    <weight_scalar>1.003</weight_scalar>
+    <weight_scalar>0.980</weight_scalar>
     <power_scalar>0.952</power_scalar>
-    <drag_scalar>1.021</drag_scalar>
+    <drag_scalar>0.998</drag_scalar>
     <aggression>0.36</aggression>
     <avoidance_of_forced_mistakes>0.35</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.59</avoidance_of_mistakes>
@@ -333,9 +313,9 @@
   <driver livery_name="1986 Lola #16 - P. Tambay">
     <name>Patrick Tambay</name>
     <country>FRA</country>
-    <weight_scalar>1.003</weight_scalar>
+    <weight_scalar>0.980</weight_scalar>
     <power_scalar>0.952</power_scalar>
-    <drag_scalar>1.021</drag_scalar>
+    <drag_scalar>0.998</drag_scalar>
     <aggression>0.52</aggression>
     <avoidance_of_forced_mistakes>0.33</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.67</avoidance_of_mistakes>
@@ -352,34 +332,12 @@
     <weather_tyre_changes>0.80</weather_tyre_changes>
     <wet_skill>0.59</wet_skill>
   </driver>
-  <driver livery_name="1986 Arrows #17 - M. Surer">
-    <name>Marc Surer</name>
-    <country>CHE</country>
-    <weight_scalar>1.008</weight_scalar>
-    <power_scalar>0.927</power_scalar>
-    <drag_scalar>1.031</drag_scalar>
-    <aggression>0.12</aggression>
-    <avoidance_of_forced_mistakes>0.12</avoidance_of_forced_mistakes>
-    <avoidance_of_mistakes>0.41</avoidance_of_mistakes>
-    <blue_flag_conceding>0.16</blue_flag_conceding>
-    <consistency>0.84</consistency>
-    <defending>0.14</defending>
-    <fuel_management>0.55</fuel_management>
-    <qualifying_skill>0.725</qualifying_skill>
-    <race_skill>0.840</race_skill>
-    <stamina>0.83</stamina>
-    <start_reactions>0.65</start_reactions>
-    <tyre_management>0.54</tyre_management>
-    <vehicle_reliability>0.45</vehicle_reliability>
-    <weather_tyre_changes>0.81</weather_tyre_changes>
-    <wet_skill>0.18</wet_skill>
-  </driver>
   <driver livery_name="1986 Arrows #18 - T. Boutsen">
     <name>Thierry Boutsen</name>
     <country>BEL</country>
-    <weight_scalar>1.008</weight_scalar>
+    <weight_scalar>0.984</weight_scalar>
     <power_scalar>0.927</power_scalar>
-    <drag_scalar>1.031</drag_scalar>
+    <drag_scalar>1.007</drag_scalar>
     <aggression>0.53</aggression>
     <avoidance_of_forced_mistakes>0.37</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.68</avoidance_of_mistakes>
@@ -399,9 +357,9 @@
   <driver livery_name="1986 Benetton #19 - T. Fabi">
     <name>Teo Fabi</name>
     <country>ITA</country>
-    <weight_scalar>0.985</weight_scalar>
+    <weight_scalar>0.978</weight_scalar>
     <power_scalar>0.985</power_scalar>
-    <drag_scalar>0.993</drag_scalar>
+    <drag_scalar>0.986</drag_scalar>
     <aggression>0.58</aggression>
     <avoidance_of_forced_mistakes>0.33</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.63</avoidance_of_mistakes>
@@ -421,9 +379,9 @@
   <driver livery_name="1986 Benetton #20 - G. Berger">
     <name>Gerhard Berger</name>
     <country>AUT</country>
-    <weight_scalar>0.985</weight_scalar>
+    <weight_scalar>0.978</weight_scalar>
     <power_scalar>0.985</power_scalar>
-    <drag_scalar>0.993</drag_scalar>
+    <drag_scalar>0.986</drag_scalar>
     <aggression>0.73</aggression>
     <avoidance_of_forced_mistakes>0.66</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.77</avoidance_of_mistakes>
@@ -443,9 +401,9 @@
   <driver livery_name="1986 Osella #21 - P. Ghinzani">
     <name>Piercarlo Ghinzani</name>
     <country>ITA</country>
-    <weight_scalar>1.026</weight_scalar>
+    <weight_scalar>1.025</weight_scalar>
     <power_scalar>0.941</power_scalar>
-    <drag_scalar>1.039</drag_scalar>
+    <drag_scalar>1.038</drag_scalar>
     <aggression>0.34</aggression>
     <avoidance_of_forced_mistakes>0.26</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.59</avoidance_of_mistakes>
@@ -462,34 +420,12 @@
     <weather_tyre_changes>0.49</weather_tyre_changes>
     <wet_skill>0.37</wet_skill>
   </driver>
-  <driver livery_name="1986 Osella #22 - C. Danner">
-    <name>Christian Danner</name>
-    <country>DEU</country>
-    <weight_scalar>1.026</weight_scalar>
-    <power_scalar>0.941</power_scalar>
-    <drag_scalar>1.039</drag_scalar>
-    <aggression>0.13</aggression>
-    <avoidance_of_forced_mistakes>0.17</avoidance_of_forced_mistakes>
-    <avoidance_of_mistakes>0.50</avoidance_of_mistakes>
-    <blue_flag_conceding>0.16</blue_flag_conceding>
-    <consistency>0.84</consistency>
-    <defending>0.13</defending>
-    <fuel_management>0.52</fuel_management>
-    <qualifying_skill>0.647</qualifying_skill>
-    <race_skill>0.800</race_skill>
-    <stamina>0.83</stamina>
-    <start_reactions>0.68</start_reactions>
-    <tyre_management>0.51</tyre_management>
-    <vehicle_reliability>0.48</vehicle_reliability>
-    <weather_tyre_changes>0.60</weather_tyre_changes>
-    <wet_skill>0.14</wet_skill>
-  </driver>
   <driver livery_name="1986 Minardi #23 - A. De Cesaris">
     <name>Andrea de Cesaris</name>
     <country>ITA</country>
-    <weight_scalar>1.022</weight_scalar>
+    <weight_scalar>1.009</weight_scalar>
     <power_scalar>0.954</power_scalar>
-    <drag_scalar>1.033</drag_scalar>
+    <drag_scalar>1.020</drag_scalar>
     <aggression>0.40</aggression>
     <avoidance_of_forced_mistakes>0.32</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.53</avoidance_of_mistakes>
@@ -509,9 +445,9 @@
   <driver livery_name="1986 Minardi #24 - A. Nannini">
     <name>Alessandro Nannini</name>
     <country>ITA</country>
-    <weight_scalar>1.022</weight_scalar>
+    <weight_scalar>1.009</weight_scalar>
     <power_scalar>0.954</power_scalar>
-    <drag_scalar>1.033</drag_scalar>
+    <drag_scalar>1.020</drag_scalar>
     <aggression>0.53</aggression>
     <avoidance_of_forced_mistakes>0.35</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.65</avoidance_of_mistakes>
@@ -531,9 +467,9 @@
   <driver livery_name="1986 Ligier #25 - R. Arnoux">
     <name>René Arnoux</name>
     <country>FRA</country>
-    <weight_scalar>1.009</weight_scalar>
+    <weight_scalar>0.987</weight_scalar>
     <power_scalar>0.983</power_scalar>
-    <drag_scalar>1.019</drag_scalar>
+    <drag_scalar>0.997</drag_scalar>
     <aggression>0.57</aggression>
     <avoidance_of_forced_mistakes>0.41</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.63</avoidance_of_mistakes>
@@ -553,9 +489,9 @@
   <driver livery_name="1986 Ligier #26 - J. Laffite">
     <name>Jacques Laffite</name>
     <country>FRA</country>
-    <weight_scalar>1.009</weight_scalar>
+    <weight_scalar>0.987</weight_scalar>
     <power_scalar>0.983</power_scalar>
-    <drag_scalar>1.019</drag_scalar>
+    <drag_scalar>0.997</drag_scalar>
     <aggression>0.34</aggression>
     <avoidance_of_forced_mistakes>0.31</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.56</avoidance_of_mistakes>
@@ -572,34 +508,12 @@
     <weather_tyre_changes>0.42</weather_tyre_changes>
     <wet_skill>0.38</wet_skill>
   </driver>
-  <driver livery_name="1986 AGS #31 - I. Capelli">
-    <name>Ivan Capelli</name>
-    <country>ITA</country>
-    <weight_scalar>1.028</weight_scalar>
-    <power_scalar>0.924</power_scalar>
-    <drag_scalar>1.045</drag_scalar>
-    <aggression>0.35</aggression>
-    <avoidance_of_forced_mistakes>0.34</avoidance_of_forced_mistakes>
-    <avoidance_of_mistakes>0.58</avoidance_of_mistakes>
-    <blue_flag_conceding>0.32</blue_flag_conceding>
-    <consistency>0.86</consistency>
-    <defending>0.32</defending>
-    <fuel_management>0.67</fuel_management>
-    <qualifying_skill>0.638</qualifying_skill>
-    <race_skill>0.891</race_skill>
-    <stamina>0.87</stamina>
-    <start_reactions>0.65</start_reactions>
-    <tyre_management>0.63</tyre_management>
-    <vehicle_reliability>0.24</vehicle_reliability>
-    <weather_tyre_changes>0.61</weather_tyre_changes>
-    <wet_skill>0.31</wet_skill>
-  </driver>
-  <driver livery_name="1986 Brabham #8 - D. Warwick">
+  <driver livery_name="1986 Brabham #8 - E. De Angelis">
     <name>Derek Warwick</name>
     <country>GBR</country>
-    <weight_scalar>1.013</weight_scalar>
+    <weight_scalar>0.990</weight_scalar>
     <power_scalar>0.971</power_scalar>
-    <drag_scalar>1.025</drag_scalar>
+    <drag_scalar>1.002</drag_scalar>
     <aggression>0.40</aggression>
     <avoidance_of_forced_mistakes>0.22</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.58</avoidance_of_mistakes>
@@ -616,34 +530,12 @@
     <weather_tyre_changes>0.64</weather_tyre_changes>
     <wet_skill>0.32</wet_skill>
   </driver>
-  <driver livery_name="1986 Ligier #26 - P. Alliot">
-    <name>Philippe Alliot</name>
-    <country>FRA</country>
-    <weight_scalar>1.009</weight_scalar>
-    <power_scalar>0.983</power_scalar>
-    <drag_scalar>1.019</drag_scalar>
-    <aggression>0.40</aggression>
-    <avoidance_of_forced_mistakes>0.27</avoidance_of_forced_mistakes>
-    <avoidance_of_mistakes>0.55</avoidance_of_mistakes>
-    <blue_flag_conceding>0.39</blue_flag_conceding>
-    <consistency>0.86</consistency>
-    <defending>0.35</defending>
-    <fuel_management>0.69</fuel_management>
-    <qualifying_skill>0.840</qualifying_skill>
-    <race_skill>0.867</race_skill>
-    <stamina>0.87</stamina>
-    <start_reactions>0.83</start_reactions>
-    <tyre_management>0.70</tyre_management>
-    <vehicle_reliability>0.86</vehicle_reliability>
-    <weather_tyre_changes>0.35</weather_tyre_changes>
-    <wet_skill>0.36</wet_skill>
-  </driver>
-  <driver livery_name="1986 Arrows #17 - C. Danner">
+  <driver livery_name="1986 Arrows #17 - M. Surer">
     <name>Christian Danner</name>
     <country>DEU</country>
-    <weight_scalar>1.008</weight_scalar>
+    <weight_scalar>0.984</weight_scalar>
     <power_scalar>0.927</power_scalar>
-    <drag_scalar>1.031</drag_scalar>
+    <drag_scalar>1.007</drag_scalar>
     <aggression>0.17</aggression>
     <avoidance_of_forced_mistakes>0.25</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.48</avoidance_of_mistakes>
@@ -660,12 +552,12 @@
     <weather_tyre_changes>0.85</weather_tyre_changes>
     <wet_skill>0.16</wet_skill>
   </driver>
-  <driver livery_name="1986 Osella #22 - A. Berg">
+  <driver livery_name="1986 Osella #22 - C. Danner">
     <name>Allen Berg</name>
     <country>CAN</country>
-    <weight_scalar>1.026</weight_scalar>
+    <weight_scalar>1.025</weight_scalar>
     <power_scalar>0.941</power_scalar>
-    <drag_scalar>1.039</drag_scalar>
+    <drag_scalar>1.038</drag_scalar>
     <aggression>0.14</aggression>
     <avoidance_of_forced_mistakes>0.26</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.46</avoidance_of_mistakes>
@@ -681,28 +573,6 @@
     <vehicle_reliability>0.21</vehicle_reliability>
     <weather_tyre_changes>0.52</weather_tyre_changes>
     <wet_skill>0.11</wet_skill>
-  </driver>
-  <driver livery_name="1986 Lola #16 - E. Cheever">
-    <name>Eddie Cheever</name>
-    <country>USA</country>
-    <weight_scalar>1.003</weight_scalar>
-    <power_scalar>0.952</power_scalar>
-    <drag_scalar>1.021</drag_scalar>
-    <aggression>0.51</aggression>
-    <avoidance_of_forced_mistakes>0.36</avoidance_of_forced_mistakes>
-    <avoidance_of_mistakes>0.60</avoidance_of_mistakes>
-    <blue_flag_conceding>0.53</blue_flag_conceding>
-    <consistency>0.92</consistency>
-    <defending>0.59</defending>
-    <fuel_management>0.76</fuel_management>
-    <qualifying_skill>0.880</qualifying_skill>
-    <race_skill>0.855</race_skill>
-    <stamina>0.90</stamina>
-    <start_reactions>0.66</start_reactions>
-    <tyre_management>0.79</tyre_management>
-    <vehicle_reliability>0.27</vehicle_reliability>
-    <weather_tyre_changes>0.38</weather_tyre_changes>
-    <wet_skill>0.55</wet_skill>
   </driver>
   <driver livery_name="1986 Williams #6 - N. Piquet" tracks="Jacarepagua_Historic">
     <qualifying_skill>0.987</qualifying_skill>
@@ -795,19 +665,6 @@
     <avoidance_of_mistakes>0.58</avoidance_of_mistakes>
     <wet_skill>0.42</wet_skill>
   </driver>
-  <driver livery_name="1986 Brabham #8 - E. De Angelis" tracks="Jacarepagua_Historic">
-    <qualifying_skill>0.808</qualifying_skill>
-    <setup_downforce>0.506</setup_downforce>
-    <setup_downforce_randomness>0.000</setup_downforce_randomness>
-    <race_skill>0.844</race_skill>
-    <start_reactions>0.79</start_reactions>
-    <consistency>0.82</consistency>
-    <stamina>0.82</stamina>
-    <defending>0.21</defending>
-    <avoidance_of_forced_mistakes>0.29</avoidance_of_forced_mistakes>
-    <avoidance_of_mistakes>0.57</avoidance_of_mistakes>
-    <wet_skill>0.39</wet_skill>
-  </driver>
   <driver livery_name="1986 Lotus #11 - J. Dumfries" tracks="Jacarepagua_Historic">
     <qualifying_skill>0.850</qualifying_skill>
     <setup_downforce>0.514</setup_downforce>
@@ -865,12 +722,6 @@
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
     <vehicle_reliability>0.24</vehicle_reliability>
   </driver>
-  <driver livery_name="1986 Arrows #17 - M. Surer" tracks="Jacarepagua_Historic">
-    <qualifying_skill>0.708</qualifying_skill>
-    <setup_downforce>0.548</setup_downforce>
-    <setup_downforce_randomness>0.000</setup_downforce_randomness>
-    <vehicle_reliability>0.13</vehicle_reliability>
-  </driver>
   <driver livery_name="1986 Arrows #18 - T. Boutsen" tracks="Jacarepagua_Historic">
     <qualifying_skill>0.794</qualifying_skill>
     <setup_downforce>0.490</setup_downforce>
@@ -894,12 +745,6 @@
     <setup_downforce>0.509</setup_downforce>
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
     <vehicle_reliability>-0.25</vehicle_reliability>
-  </driver>
-  <driver livery_name="1986 Osella #22 - C. Danner" tracks="Jacarepagua_Historic">
-    <qualifying_skill>0.652</qualifying_skill>
-    <setup_downforce>0.500</setup_downforce>
-    <setup_downforce_randomness>0.000</setup_downforce_randomness>
-    <vehicle_reliability>0.19</vehicle_reliability>
   </driver>
   <driver livery_name="1986 Minardi #23 - A. De Cesaris" tracks="Jacarepagua_Historic">
     <qualifying_skill>0.680</qualifying_skill>
@@ -1075,12 +920,6 @@
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
     <vehicle_reliability>0.01</vehicle_reliability>
   </driver>
-  <driver livery_name="1986 Arrows #17 - M. Surer" tracks="Jerez_GP1988,Jerez_GP2019,Jerez_Standard">
-    <qualifying_skill>0.680</qualifying_skill>
-    <setup_downforce>0.490</setup_downforce>
-    <setup_downforce_randomness>0.000</setup_downforce_randomness>
-    <vehicle_reliability>-0.23</vehicle_reliability>
-  </driver>
   <driver livery_name="1986 Williams #6 - N. Piquet" tracks="Jerez_GP1988,Jerez_GP2019,Jerez_Standard">
     <qualifying_skill>0.987</qualifying_skill>
     <setup_downforce>0.546</setup_downforce>
@@ -1093,23 +932,11 @@
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
     <vehicle_reliability>-0.18</vehicle_reliability>
   </driver>
-  <driver livery_name="1986 Brabham #8 - E. De Angelis" tracks="Jerez_GP1988,Jerez_GP2019,Jerez_Standard">
-    <qualifying_skill>0.794</qualifying_skill>
-    <setup_downforce>0.527</setup_downforce>
-    <setup_downforce_randomness>0.000</setup_downforce_randomness>
-    <vehicle_reliability>0.14</vehicle_reliability>
-  </driver>
   <driver livery_name="1986 Osella #21 - P. Ghinzani" tracks="Jerez_GP1988,Jerez_GP2019,Jerez_Standard">
     <qualifying_skill>0.694</qualifying_skill>
     <setup_downforce>0.481</setup_downforce>
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
     <vehicle_reliability>0.22</vehicle_reliability>
-  </driver>
-  <driver livery_name="1986 Osella #22 - C. Danner" tracks="Jerez_GP1988,Jerez_GP2019,Jerez_Standard">
-    <qualifying_skill>0.666</qualifying_skill>
-    <setup_downforce>0.492</setup_downforce>
-    <setup_downforce_randomness>0.000</setup_downforce_randomness>
-    <vehicle_reliability>-0.01</vehicle_reliability>
   </driver>
   <driver livery_name="1986 Minardi #23 - A. De Cesaris" tracks="Jerez_GP1988,Jerez_GP2019,Jerez_Standard">
     <qualifying_skill>0.652</qualifying_skill>
@@ -1239,19 +1066,6 @@
     <avoidance_of_mistakes>0.57</avoidance_of_mistakes>
     <wet_skill>0.38</wet_skill>
   </driver>
-  <driver livery_name="1986 Arrows #17 - M. Surer" tracks="Imola_GP_2018,Imola_GP_1988,Imola_GP_2001,Imola_GP_2005">
-    <qualifying_skill>0.794</qualifying_skill>
-    <setup_downforce>0.324</setup_downforce>
-    <setup_downforce_randomness>0.000</setup_downforce_randomness>
-    <race_skill>0.828</race_skill>
-    <start_reactions>0.76</start_reactions>
-    <consistency>0.79</consistency>
-    <stamina>0.76</stamina>
-    <defending>0.12</defending>
-    <avoidance_of_forced_mistakes>0.22</avoidance_of_forced_mistakes>
-    <avoidance_of_mistakes>0.54</avoidance_of_mistakes>
-    <wet_skill>0.31</wet_skill>
-  </driver>
   <driver livery_name="1986 Ferrari #27 - M. Alboreto" tracks="Imola_GP_2018,Imola_GP_1988,Imola_GP_2001,Imola_GP_2005">
     <qualifying_skill>0.947</qualifying_skill>
     <setup_downforce>0.310</setup_downforce>
@@ -1301,12 +1115,6 @@
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
     <vehicle_reliability>0.02</vehicle_reliability>
   </driver>
-  <driver livery_name="1986 Brabham #8 - E. De Angelis" tracks="Imola_GP_2018,Imola_GP_1988,Imola_GP_2001,Imola_GP_2005">
-    <qualifying_skill>0.722</qualifying_skill>
-    <setup_downforce>0.254</setup_downforce>
-    <setup_downforce_randomness>0.000</setup_downforce_randomness>
-    <vehicle_reliability>0.07</vehicle_reliability>
-  </driver>
   <driver livery_name="1986 Tyrrell #4 - P. Streiff" tracks="Imola_GP_2018,Imola_GP_1988,Imola_GP_2001,Imola_GP_2005">
     <qualifying_skill>0.680</qualifying_skill>
     <setup_downforce>0.290</setup_downforce>
@@ -1330,12 +1138,6 @@
     <setup_downforce>0.897</setup_downforce>
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
     <vehicle_reliability>0.02</vehicle_reliability>
-  </driver>
-  <driver livery_name="1986 Osella #22 - C. Danner" tracks="Imola_GP_2018,Imola_GP_1988,Imola_GP_2001,Imola_GP_2005">
-    <qualifying_skill>0.638</qualifying_skill>
-    <setup_downforce>0.855</setup_downforce>
-    <setup_downforce_randomness>0.000</setup_downforce_randomness>
-    <vehicle_reliability>0.26</vehicle_reliability>
   </driver>
   <driver livery_name="1986 Minardi #23 - A. De Cesaris" tracks="Imola_GP_2018,Imola_GP_1988,Imola_GP_2001,Imola_GP_2005">
     <qualifying_skill>0.666</qualifying_skill>
@@ -1466,19 +1268,6 @@
     <avoidance_of_mistakes>0.58</avoidance_of_mistakes>
     <wet_skill>0.42</wet_skill>
   </driver>
-  <driver livery_name="1986 Arrows #17 - M. Surer" tracks="Azure_Circuit_2021">
-    <qualifying_skill>0.750</qualifying_skill>
-    <setup_downforce>0.648</setup_downforce>
-    <setup_downforce_randomness>0.000</setup_downforce_randomness>
-    <race_skill>0.833</race_skill>
-    <start_reactions>0.77</start_reactions>
-    <consistency>0.81</consistency>
-    <stamina>0.81</stamina>
-    <defending>0.15</defending>
-    <avoidance_of_forced_mistakes>0.30</avoidance_of_forced_mistakes>
-    <avoidance_of_mistakes>0.57</avoidance_of_mistakes>
-    <wet_skill>0.39</wet_skill>
-  </driver>
   <driver livery_name="1986 Ferrari #28 - S. Johansson" tracks="Azure_Circuit_2021">
     <qualifying_skill>0.794</qualifying_skill>
     <setup_downforce>0.651</setup_downforce>
@@ -1517,12 +1306,6 @@
     <avoidance_of_forced_mistakes>0.14</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.40</avoidance_of_mistakes>
     <wet_skill>0.21</wet_skill>
-  </driver>
-  <driver livery_name="1986 Brabham #8 - E. De Angelis" tracks="Azure_Circuit_2021">
-    <qualifying_skill>0.708</qualifying_skill>
-    <setup_downforce>0.693</setup_downforce>
-    <setup_downforce_randomness>0.000</setup_downforce_randomness>
-    <vehicle_reliability>-0.01</vehicle_reliability>
   </driver>
   <driver livery_name="1986 Zakspeed #29 - H. Rothengatter" tracks="Azure_Circuit_2021">
     <qualifying_skill>0.666</qualifying_skill>
@@ -1571,11 +1354,6 @@
   <driver livery_name="1986 Osella #21 - P. Ghinzani" tracks="Azure_Circuit_2021">
     <qualifying_skill>0.694</qualifying_skill>
     <setup_downforce>0.675</setup_downforce>
-    <setup_downforce_randomness>0.000</setup_downforce_randomness>
-  </driver>
-  <driver livery_name="1986 Osella #22 - C. Danner" tracks="Azure_Circuit_2021">
-    <qualifying_skill>0.652</qualifying_skill>
-    <setup_downforce>0.644</setup_downforce>
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
   </driver>
   <driver livery_name="1986 Minardi #23 - A. De Cesaris" tracks="Azure_Circuit_2021">
@@ -1703,19 +1481,6 @@
     <avoidance_of_mistakes>0.60</avoidance_of_mistakes>
     <wet_skill>0.46</wet_skill>
   </driver>
-  <driver livery_name="1986 Arrows #17 - M. Surer" tracks="Spa_Francorchamps_1993,Spa_Francorchamps_2005,Spa_Francorchamps_2020,Spa_Francorchamps_2022">
-    <qualifying_skill>0.694</qualifying_skill>
-    <setup_downforce>0.193</setup_downforce>
-    <setup_downforce_randomness>0.000</setup_downforce_randomness>
-    <race_skill>0.817</race_skill>
-    <start_reactions>0.78</start_reactions>
-    <consistency>0.82</consistency>
-    <stamina>0.82</stamina>
-    <defending>0.22</defending>
-    <avoidance_of_forced_mistakes>0.29</avoidance_of_forced_mistakes>
-    <avoidance_of_mistakes>0.58</avoidance_of_mistakes>
-    <wet_skill>0.43</wet_skill>
-  </driver>
   <driver livery_name="1986 Benetton #20 - G. Berger" tracks="Spa_Francorchamps_1993,Spa_Francorchamps_2005,Spa_Francorchamps_2020,Spa_Francorchamps_2022">
     <qualifying_skill>0.987</qualifying_skill>
     <setup_downforce>0.759</setup_downforce>
@@ -1810,12 +1575,6 @@
     <setup_downforce>0.162</setup_downforce>
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
     <vehicle_reliability>0.27</vehicle_reliability>
-  </driver>
-  <driver livery_name="1986 Osella #22 - C. Danner" tracks="Spa_Francorchamps_1993,Spa_Francorchamps_2005,Spa_Francorchamps_2020,Spa_Francorchamps_2022">
-    <qualifying_skill>0.638</qualifying_skill>
-    <setup_downforce>0.147</setup_downforce>
-    <setup_downforce_randomness>0.000</setup_downforce_randomness>
-    <vehicle_reliability>-0.03</vehicle_reliability>
   </driver>
   <driver livery_name="1986 Minardi #23 - A. De Cesaris" tracks="Spa_Francorchamps_1993,Spa_Francorchamps_2005,Spa_Francorchamps_2020,Spa_Francorchamps_2022">
     <qualifying_skill>0.722</qualifying_skill>
@@ -2042,12 +1801,6 @@
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
     <vehicle_reliability>-0.15</vehicle_reliability>
   </driver>
-  <driver livery_name="1986 Osella #22 - C. Danner" tracks="Montreal_Historic,Montreal_Historic_1991,Montreal_Modern">
-    <qualifying_skill>0.638</qualifying_skill>
-    <setup_downforce>0.587</setup_downforce>
-    <setup_downforce_randomness>0.000</setup_downforce_randomness>
-    <vehicle_reliability>-0.09</vehicle_reliability>
-  </driver>
   <driver livery_name="1986 Minardi #23 - A. De Cesaris" tracks="Montreal_Historic,Montreal_Historic_1991,Montreal_Modern">
     <qualifying_skill>0.694</qualifying_skill>
     <setup_downforce>0.615</setup_downforce>
@@ -2072,7 +1825,7 @@
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
     <vehicle_reliability>0.09</vehicle_reliability>
   </driver>
-  <driver livery_name="1986 Brabham #8 - D. Warwick" tracks="Montreal_Historic,Montreal_Historic_1991,Montreal_Modern">
+  <driver livery_name="1986 Brabham #8 - E. De Angelis" tracks="Montreal_Historic,Montreal_Historic_1991,Montreal_Modern">
     <qualifying_skill>0.880</qualifying_skill>
     <setup_downforce>0.588</setup_downforce>
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
@@ -2182,7 +1935,7 @@
     <avoidance_of_mistakes>0.51</avoidance_of_mistakes>
     <wet_skill>0.33</wet_skill>
   </driver>
-  <driver livery_name="1986 Brabham #8 - D. Warwick" tracks="Detroit_1988">
+  <driver livery_name="1986 Brabham #8 - E. De Angelis" tracks="Detroit_1988">
     <qualifying_skill>0.794</qualifying_skill>
     <setup_downforce>0.616</setup_downforce>
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
@@ -2282,23 +2035,17 @@
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
     <vehicle_reliability>-0.16</vehicle_reliability>
   </driver>
-  <driver livery_name="1986 Arrows #17 - C. Danner" tracks="Detroit_1988">
+  <driver livery_name="1986 Arrows #17 - M. Surer" tracks="Detroit_1988">
     <qualifying_skill>0.722</qualifying_skill>
     <setup_downforce>0.641</setup_downforce>
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
     <vehicle_reliability>0.15</vehicle_reliability>
   </driver>
-  <driver livery_name="1986 Osella #22 - A. Berg" tracks="Detroit_1988">
+  <driver livery_name="1986 Osella #22 - C. Danner" tracks="Detroit_1988">
     <qualifying_skill>0.638</qualifying_skill>
     <setup_downforce>0.548</setup_downforce>
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
     <vehicle_reliability>-0.21</vehicle_reliability>
-  </driver>
-  <driver livery_name="1986 Lola #16 - E. Cheever" tracks="Detroit_1988">
-    <qualifying_skill>0.880</qualifying_skill>
-    <setup_downforce>0.635</setup_downforce>
-    <setup_downforce_randomness>0.000</setup_downforce_randomness>
-    <vehicle_reliability>-0.16</vehicle_reliability>
   </driver>
   <driver livery_name="1986 Williams #5 - N. Mansell" tracks="BrandsHatch_GP">
     <qualifying_skill>0.987</qualifying_skill>
@@ -2391,7 +2138,7 @@
     <avoidance_of_mistakes>0.59</avoidance_of_mistakes>
     <wet_skill>0.40</wet_skill>
   </driver>
-  <driver livery_name="1986 Brabham #8 - D. Warwick" tracks="BrandsHatch_GP">
+  <driver livery_name="1986 Brabham #8 - E. De Angelis" tracks="BrandsHatch_GP">
     <qualifying_skill>0.893</qualifying_skill>
     <setup_downforce>0.543</setup_downforce>
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
@@ -2516,14 +2263,14 @@
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
     <vehicle_reliability>0.03</vehicle_reliability>
   </driver>
-  <driver livery_name="1986 Arrows #17 - C. Danner" tracks="BrandsHatch_GP">
+  <driver livery_name="1986 Arrows #17 - M. Surer" tracks="BrandsHatch_GP">
     <qualifying_skill>0.666</qualifying_skill>
     <setup_downforce>0.525</setup_downforce>
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
     <avoidance_of_forced_mistakes>0.20</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.16</avoidance_of_mistakes>
   </driver>
-  <driver livery_name="1986 Osella #22 - A. Berg" tracks="BrandsHatch_GP">
+  <driver livery_name="1986 Osella #22 - C. Danner" tracks="BrandsHatch_GP">
     <qualifying_skill>0.624</qualifying_skill>
     <setup_downforce>0.515</setup_downforce>
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
@@ -2608,7 +2355,7 @@
     <avoidance_of_mistakes>0.65</avoidance_of_mistakes>
     <wet_skill>0.54</wet_skill>
   </driver>
-  <driver livery_name="1986 Brabham #8 - D. Warwick" tracks="Hockenheim_2001,Hockenheim_1988,Hockenheim_1977">
+  <driver livery_name="1986 Brabham #8 - E. De Angelis" tracks="Hockenheim_2001,Hockenheim_1988,Hockenheim_1977">
     <qualifying_skill>0.708</qualifying_skill>
     <setup_downforce>0.405</setup_downforce>
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
@@ -2673,7 +2420,7 @@
     <avoidance_of_mistakes>0.48</avoidance_of_mistakes>
     <wet_skill>0.25</wet_skill>
   </driver>
-  <driver livery_name="1986 Osella #22 - A. Berg" tracks="Hockenheim_2001,Hockenheim_1988,Hockenheim_1977">
+  <driver livery_name="1986 Osella #22 - C. Danner" tracks="Hockenheim_2001,Hockenheim_1988,Hockenheim_1977">
     <qualifying_skill>0.624</qualifying_skill>
     <setup_downforce>0.451</setup_downforce>
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
@@ -2753,13 +2500,7 @@
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
     <vehicle_reliability>0.16</vehicle_reliability>
   </driver>
-  <driver livery_name="1986 Ligier #26 - P. Alliot" tracks="Hockenheim_2001,Hockenheim_1988,Hockenheim_1977">
-    <qualifying_skill>0.808</qualifying_skill>
-    <setup_downforce>0.429</setup_downforce>
-    <setup_downforce_randomness>0.000</setup_downforce_randomness>
-    <vehicle_reliability>0.03</vehicle_reliability>
-  </driver>
-  <driver livery_name="1986 Arrows #17 - C. Danner" tracks="Hockenheim_2001,Hockenheim_1988,Hockenheim_1977">
+  <driver livery_name="1986 Arrows #17 - M. Surer" tracks="Hockenheim_2001,Hockenheim_1988,Hockenheim_1977">
     <qualifying_skill>0.750</qualifying_skill>
     <setup_downforce>0.416</setup_downforce>
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
@@ -2875,19 +2616,6 @@
     <avoidance_of_mistakes>0.56</avoidance_of_mistakes>
     <wet_skill>0.36</wet_skill>
   </driver>
-  <driver livery_name="1986 Ligier #26 - P. Alliot" tracks="Hungaroring_GP_2025">
-    <qualifying_skill>0.836</qualifying_skill>
-    <setup_downforce>0.579</setup_downforce>
-    <setup_downforce_randomness>0.000</setup_downforce_randomness>
-    <race_skill>0.817</race_skill>
-    <start_reactions>0.80</start_reactions>
-    <consistency>0.78</consistency>
-    <stamina>0.79</stamina>
-    <defending>0.11</defending>
-    <avoidance_of_forced_mistakes>0.19</avoidance_of_forced_mistakes>
-    <avoidance_of_mistakes>0.52</avoidance_of_mistakes>
-    <wet_skill>0.34</wet_skill>
-  </driver>
   <driver livery_name="1986 Zakspeed #14 - J. Palmer" tracks="Hungaroring_GP_2025">
     <qualifying_skill>0.652</qualifying_skill>
     <setup_downforce>0.598</setup_downforce>
@@ -2977,7 +2705,7 @@
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
     <vehicle_reliability>-0.11</vehicle_reliability>
   </driver>
-  <driver livery_name="1986 Brabham #8 - D. Warwick" tracks="Hungaroring_GP_2025">
+  <driver livery_name="1986 Brabham #8 - E. De Angelis" tracks="Hungaroring_GP_2025">
     <qualifying_skill>0.722</qualifying_skill>
     <setup_downforce>0.568</setup_downforce>
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
@@ -2990,13 +2718,13 @@
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
     <vehicle_reliability>-0.04</vehicle_reliability>
   </driver>
-  <driver livery_name="1986 Arrows #17 - C. Danner" tracks="Hungaroring_GP_2025">
+  <driver livery_name="1986 Arrows #17 - M. Surer" tracks="Hungaroring_GP_2025">
     <qualifying_skill>0.694</qualifying_skill>
     <setup_downforce>0.561</setup_downforce>
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
     <vehicle_reliability>-0.13</vehicle_reliability>
   </driver>
-  <driver livery_name="1986 Osella #22 - A. Berg" tracks="Hungaroring_GP_2025">
+  <driver livery_name="1986 Osella #22 - C. Danner" tracks="Hungaroring_GP_2025">
     <qualifying_skill>0.624</qualifying_skill>
     <setup_downforce>0.479</setup_downforce>
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
@@ -3067,7 +2795,7 @@
     <avoidance_of_mistakes>0.65</avoidance_of_mistakes>
     <wet_skill>0.53</wet_skill>
   </driver>
-  <driver livery_name="1986 Arrows #17 - C. Danner" tracks="Spielberg_Historic,Spielberg_Vintage,Spielberg_Modern,Spielberg_2001">
+  <driver livery_name="1986 Arrows #17 - M. Surer" tracks="Spielberg_Historic,Spielberg_Vintage,Spielberg_Modern,Spielberg_2001">
     <qualifying_skill>0.680</qualifying_skill>
     <setup_downforce>0.598</setup_downforce>
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
@@ -3205,17 +2933,11 @@
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
     <vehicle_reliability>-0.08</vehicle_reliability>
   </driver>
-  <driver livery_name="1986 Brabham #8 - D. Warwick" tracks="Spielberg_Historic,Spielberg_Vintage,Spielberg_Modern,Spielberg_2001">
+  <driver livery_name="1986 Brabham #8 - E. De Angelis" tracks="Spielberg_Historic,Spielberg_Vintage,Spielberg_Modern,Spielberg_2001">
     <qualifying_skill>0.880</qualifying_skill>
     <setup_downforce>0.852</setup_downforce>
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
     <vehicle_reliability>0.05</vehicle_reliability>
-  </driver>
-  <driver livery_name="1986 Ligier #26 - P. Alliot" tracks="Spielberg_Historic,Spielberg_Vintage,Spielberg_Modern,Spielberg_2001">
-    <qualifying_skill>0.850</qualifying_skill>
-    <setup_downforce>0.338</setup_downforce>
-    <setup_downforce_randomness>0.000</setup_downforce_randomness>
-    <vehicle_reliability>-0.15</vehicle_reliability>
   </driver>
   <driver livery_name="1986 Lotus #11 - J. Dumfries" tracks="Spielberg_Historic,Spielberg_Vintage,Spielberg_Modern,Spielberg_2001">
     <qualifying_skill>0.794</qualifying_skill>
@@ -3223,7 +2945,7 @@
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
     <vehicle_reliability>-0.15</vehicle_reliability>
   </driver>
-  <driver livery_name="1986 Osella #22 - A. Berg" tracks="Spielberg_Historic,Spielberg_Vintage,Spielberg_Modern,Spielberg_2001">
+  <driver livery_name="1986 Osella #22 - C. Danner" tracks="Spielberg_Historic,Spielberg_Vintage,Spielberg_Modern,Spielberg_2001">
     <qualifying_skill>0.624</qualifying_skill>
     <setup_downforce>0.228</setup_downforce>
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
@@ -3320,7 +3042,7 @@
     <avoidance_of_mistakes>0.58</avoidance_of_mistakes>
     <wet_skill>0.42</wet_skill>
   </driver>
-  <driver livery_name="1986 Arrows #17 - C. Danner" tracks="Monza_1991,Monza_2020,Monza_2005">
+  <driver livery_name="1986 Arrows #17 - M. Surer" tracks="Monza_1991,Monza_2020,Monza_2005">
     <qualifying_skill>0.780</qualifying_skill>
     <setup_downforce>0.408</setup_downforce>
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
@@ -3434,24 +3156,12 @@
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
     <vehicle_reliability>0.14</vehicle_reliability>
   </driver>
-  <driver livery_name="1986 AGS #31 - I. Capelli" tracks="Monza_1991,Monza_2020,Monza_2005">
-    <qualifying_skill>0.638</qualifying_skill>
-    <setup_downforce>0.421</setup_downforce>
-    <setup_downforce_randomness>0.000</setup_downforce_randomness>
-    <vehicle_reliability>0.04</vehicle_reliability>
-  </driver>
-  <driver livery_name="1986 Brabham #8 - D. Warwick" tracks="Monza_1991,Monza_2020,Monza_2005">
+  <driver livery_name="1986 Brabham #8 - E. De Angelis" tracks="Monza_1991,Monza_2020,Monza_2005">
     <qualifying_skill>0.920</qualifying_skill>
     <setup_downforce>0.424</setup_downforce>
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
     <avoidance_of_forced_mistakes>0.12</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.18</avoidance_of_mistakes>
-  </driver>
-  <driver livery_name="1986 Ligier #26 - P. Alliot" tracks="Monza_1991,Monza_2020,Monza_2005">
-    <qualifying_skill>0.808</qualifying_skill>
-    <setup_downforce>0.431</setup_downforce>
-    <setup_downforce_randomness>0.000</setup_downforce_randomness>
-    <vehicle_reliability>-0.23</vehicle_reliability>
   </driver>
   <driver livery_name="1986 Lotus #11 - J. Dumfries" tracks="Monza_1991,Monza_2020,Monza_2005">
     <qualifying_skill>0.750</qualifying_skill>
@@ -3589,7 +3299,7 @@
     <avoidance_of_mistakes>0.58</avoidance_of_mistakes>
     <wet_skill>0.42</wet_skill>
   </driver>
-  <driver livery_name="1986 Arrows #17 - C. Danner" tracks="Cascais_1988">
+  <driver livery_name="1986 Arrows #17 - M. Surer" tracks="Cascais_1988">
     <qualifying_skill>0.680</qualifying_skill>
     <setup_downforce>0.505</setup_downforce>
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
@@ -3615,7 +3325,7 @@
     <avoidance_of_mistakes>0.53</avoidance_of_mistakes>
     <wet_skill>0.30</wet_skill>
   </driver>
-  <driver livery_name="1986 Osella #22 - A. Berg" tracks="Cascais_1988">
+  <driver livery_name="1986 Osella #22 - C. Danner" tracks="Cascais_1988">
     <qualifying_skill>0.610</qualifying_skill>
     <setup_downforce>0.472</setup_downforce>
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
@@ -3691,23 +3401,11 @@
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
     <vehicle_reliability>0.09</vehicle_reliability>
   </driver>
-  <driver livery_name="1986 AGS #31 - I. Capelli" tracks="Cascais_1988">
-    <qualifying_skill>0.638</qualifying_skill>
-    <setup_downforce>0.504</setup_downforce>
-    <setup_downforce_randomness>0.000</setup_downforce_randomness>
-    <vehicle_reliability>0.21</vehicle_reliability>
-  </driver>
-  <driver livery_name="1986 Brabham #8 - D. Warwick" tracks="Cascais_1988">
+  <driver livery_name="1986 Brabham #8 - E. De Angelis" tracks="Cascais_1988">
     <qualifying_skill>0.836</qualifying_skill>
     <setup_downforce>0.536</setup_downforce>
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
     <vehicle_reliability>0.21</vehicle_reliability>
-  </driver>
-  <driver livery_name="1986 Ligier #26 - P. Alliot" tracks="Cascais_1988">
-    <qualifying_skill>0.850</qualifying_skill>
-    <setup_downforce>0.500</setup_downforce>
-    <setup_downforce_randomness>0.000</setup_downforce_randomness>
-    <vehicle_reliability>0.10</vehicle_reliability>
   </driver>
   <driver livery_name="1986 Zakspeed #29 - H. Rothengatter" tracks="Cascais_1988">
     <qualifying_skill>0.624</qualifying_skill>
@@ -3787,19 +3485,6 @@
     <avoidance_of_mistakes>0.77</avoidance_of_mistakes>
     <wet_skill>0.73</wet_skill>
   </driver>
-  <driver livery_name="1986 Ligier #26 - P. Alliot" tracks="Mexico_GP_2025">
-    <qualifying_skill>0.880</qualifying_skill>
-    <setup_downforce>0.800</setup_downforce>
-    <setup_downforce_randomness>0.000</setup_downforce_randomness>
-    <race_skill>0.886</race_skill>
-    <start_reactions>0.80</start_reactions>
-    <consistency>0.89</consistency>
-    <stamina>0.90</stamina>
-    <defending>0.56</defending>
-    <avoidance_of_forced_mistakes>0.53</avoidance_of_forced_mistakes>
-    <avoidance_of_mistakes>0.74</avoidance_of_mistakes>
-    <wet_skill>0.67</wet_skill>
-  </driver>
   <driver livery_name="1986 Arrows #18 - T. Boutsen" tracks="Mexico_GP_2025">
     <qualifying_skill>0.694</qualifying_skill>
     <setup_downforce>0.510</setup_downforce>
@@ -3826,7 +3511,7 @@
     <avoidance_of_mistakes>0.61</avoidance_of_mistakes>
     <wet_skill>0.48</wet_skill>
   </driver>
-  <driver livery_name="1986 Arrows #17 - C. Danner" tracks="Mexico_GP_2025">
+  <driver livery_name="1986 Arrows #17 - M. Surer" tracks="Mexico_GP_2025">
     <qualifying_skill>0.708</qualifying_skill>
     <setup_downforce>0.501</setup_downforce>
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
@@ -3891,7 +3576,7 @@
     <avoidance_of_mistakes>0.45</avoidance_of_mistakes>
     <wet_skill>0.27</wet_skill>
   </driver>
-  <driver livery_name="1986 Osella #22 - A. Berg" tracks="Mexico_GP_2025">
+  <driver livery_name="1986 Osella #22 - C. Danner" tracks="Mexico_GP_2025">
     <qualifying_skill>0.624</qualifying_skill>
     <setup_downforce>0.506</setup_downforce>
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
@@ -3953,7 +3638,7 @@
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
     <vehicle_reliability>-0.21</vehicle_reliability>
   </driver>
-  <driver livery_name="1986 Brabham #8 - D. Warwick" tracks="Mexico_GP_2025">
+  <driver livery_name="1986 Brabham #8 - E. De Angelis" tracks="Mexico_GP_2025">
     <qualifying_skill>0.920</qualifying_skill>
     <setup_downforce>0.546</setup_downforce>
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
@@ -4069,19 +3754,6 @@
     <avoidance_of_mistakes>0.60</avoidance_of_mistakes>
     <wet_skill>0.46</wet_skill>
   </driver>
-  <driver livery_name="1986 Ligier #26 - P. Alliot" tracks="Adelaide_Historic">
-    <qualifying_skill>0.907</qualifying_skill>
-    <setup_downforce>0.696</setup_downforce>
-    <setup_downforce_randomness>0.000</setup_downforce_randomness>
-    <race_skill>0.848</race_skill>
-    <start_reactions>0.80</start_reactions>
-    <consistency>0.82</consistency>
-    <stamina>0.82</stamina>
-    <defending>0.26</defending>
-    <avoidance_of_forced_mistakes>0.32</avoidance_of_forced_mistakes>
-    <avoidance_of_mistakes>0.58</avoidance_of_mistakes>
-    <wet_skill>0.45</wet_skill>
-  </driver>
   <driver livery_name="1986 Zakspeed #14 - J. Palmer" tracks="Adelaide_Historic">
     <qualifying_skill>0.694</qualifying_skill>
     <setup_downforce>0.692</setup_downforce>
@@ -4121,7 +3793,7 @@
     <avoidance_of_mistakes>0.45</avoidance_of_mistakes>
     <wet_skill>0.29</wet_skill>
   </driver>
-  <driver livery_name="1986 Osella #22 - A. Berg" tracks="Adelaide_Historic">
+  <driver livery_name="1986 Osella #22 - C. Danner" tracks="Adelaide_Historic">
     <qualifying_skill>0.624</qualifying_skill>
     <setup_downforce>0.685</setup_downforce>
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
@@ -4196,7 +3868,7 @@
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
     <vehicle_reliability>-0.18</vehicle_reliability>
   </driver>
-  <driver livery_name="1986 Brabham #8 - D. Warwick" tracks="Adelaide_Historic">
+  <driver livery_name="1986 Brabham #8 - E. De Angelis" tracks="Adelaide_Historic">
     <qualifying_skill>0.708</qualifying_skill>
     <setup_downforce>0.694</setup_downforce>
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
@@ -4208,7 +3880,7 @@
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
     <vehicle_reliability>-0.12</vehicle_reliability>
   </driver>
-  <driver livery_name="1986 Arrows #17 - C. Danner" tracks="Adelaide_Historic">
+  <driver livery_name="1986 Arrows #17 - M. Surer" tracks="Adelaide_Historic">
     <qualifying_skill>0.652</qualifying_skill>
     <setup_downforce>0.594</setup_downforce>
     <setup_downforce_randomness>0.000</setup_downforce_randomness>

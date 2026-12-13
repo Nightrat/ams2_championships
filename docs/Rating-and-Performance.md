@@ -111,7 +111,7 @@ The app then checks it like any other mod livery. Keep a copy of the edited mani
 
 The scalars affect **your** car too, not only the AI: you occupy a seat in a livery like everyone else.
 
-Reiza documents the scalars as 0.900–1.100, where 1.000 means no change, and edits outside that range are refused. AMS2 reads the file when a session loads, so restart the session for an edit to take effect.
+Reiza documents the scalars as 0.900–1.100, where 1.000 means no change, and edits outside that range are refused. AMS2 reads the file only when the game starts, so restart AMS2 for an edit to take effect.
 
 ### Baselines and reset
 

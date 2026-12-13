@@ -12,7 +12,13 @@ fn generate_html() -> String {
 </head>
 <body>
 <header>
-  <h1>AMS2 Career Championships</h1>
+  <div class="header-title">
+    <h1>AMS2 Career Championships</h1>
+    <!-- Shown by main.js while the game's roster file is not the one the active season was
+         signed on, so it can be put right from any tab, before AMS2 is started. -->
+    <button id="header-roster-btn" class="manage-btn header-roster-btn" hidden>&#9888; Restore season roster</button>
+    <span id="header-roster-note" class="header-roster-note" title="Click to dismiss" hidden></span>
+  </div>
   <div class="tab-bar">
     <button class="tab-btn tab-active" data-tab="live">&#9679; Live Session<span id="tab-live-warn" class="tab-warn tab-warn-bad" title="This career could not be saved — see the Live Session tab" hidden>!</span></button>
     <button class="tab-btn" data-tab="career">&#127942; Career</button>
@@ -82,7 +88,7 @@ fn generate_html() -> String {
       <div id="live-seat-warning" class="live-grid-warning" hidden></div>
       <!-- The game is not loading the roster the active season was signed on. Carries the one
            fix there is — copying the season's roster back — and, once that is done, the reminder
-           that AMS2 only reads it when a session loads. -->
+           that AMS2 only reads it when the game starts. -->
       <div id="live-roster-warning" class="live-grid-warning live-roster-warning" hidden></div>
       <!-- The active season was created on a prepared F1 season, and the livery files the game
            reads (the mod's manifest edit, the textures it names) are no longer the ones it ships.

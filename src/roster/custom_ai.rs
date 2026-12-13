@@ -1014,9 +1014,21 @@ pub struct CarPerformanceRow {
 #[derive(Serialize, Clone, Debug)]
 pub struct ClassPerformance {
     pub class: String,
-    /// The real-world F1 season this class is modelled on, if known (see `season_years`).
+    /// The real-world F1 season this class's car model is, if known (see `season_years`).
     pub year: Option<u16>,
+    /// The season the roster itself represents, from its `<!-- season: … -->` header comment —
+    /// see [`crate::roster::season_years::roster_season`]. A different fact from `year`.
+    pub season: Option<u16>,
+    /// Both years as the class heading writes them — see
+    /// [`crate::roster::season_years::years_label`].
+    pub years_label: Option<String>,
     pub cars: Vec<CarPerformanceRow>,
+}
+
+/// The season a roster file says it represents — see
+/// [`crate::roster::season_years::roster_season`]. `None` when it says nothing or cannot be read.
+pub fn roster_season(path: &Path) -> Option<u16> {
+    crate::roster::season_years::roster_season(&fs::read_to_string(path).ok()?)
 }
 
 /// AMS2 only actually reads a `CustomAIDrivers` XML file if its filename (minus `.xml`) matches
@@ -1127,8 +1139,9 @@ pub fn list_files_for_known_classes(dir: &Path) -> Vec<String> {
 /// Builds a ranked performance table per car class (`*.xml` file) found in `dir`, limited to
 /// files whose name matches a class AMS2 actually reads (see [`known_class_names`]) — when that
 /// can't be determined, every file is included rather than none. Classes are always returned in
-/// chronological order (by the real F1 season they model, via `season_years`); classes with no
-/// known season year sort last, alphabetically among themselves.
+/// chronological order (by the real F1 season their car models, via `season_years`, else by the
+/// season their roster says it is); classes with neither sort last, alphabetically among
+/// themselves.
 ///
 /// Equivalent to [`class_performance_with`] on no year overrides — the shipped table alone.
 pub fn class_performance(dir: &Path) -> Vec<ClassPerformance> {
@@ -1162,12 +1175,9 @@ pub fn class_performance_with(
             class_performance_of(&class, &dir.join(&file), years)
         })
         .collect();
-    classes.sort_by(|a, b| {
-        a.year
-            .unwrap_or(u16::MAX)
-            .cmp(&b.year.unwrap_or(u16::MAX))
-            .then_with(|| a.class.cmp(&b.class))
-    });
+    // A class with no car year of its own (Formula Edge) is placed by its roster's season.
+    let key = |c: &ClassPerformance| c.year.or(c.season).unwrap_or(u16::MAX);
+    classes.sort_by(|a, b| key(a).cmp(&key(b)).then_with(|| a.class.cmp(&b.class)));
     classes
 }
 
@@ -1200,9 +1210,13 @@ pub fn class_performance_of(
             .partial_cmp(&b.pace_delta_pct)
             .unwrap_or(std::cmp::Ordering::Equal)
     });
+    let year = crate::roster::season_years::season_year_with(class, years);
+    let season = roster_season(path);
     ClassPerformance {
         class: class.to_string(),
-        year: crate::roster::season_years::season_year_with(class, years),
+        year,
+        season,
+        years_label: crate::roster::season_years::years_label(year, season),
         cars: rows,
     }
 }

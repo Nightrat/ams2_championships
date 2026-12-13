@@ -92,7 +92,7 @@ pub fn matches_game(career_file: &Path, ai_dir: &Path, champ: &Championship) -> 
 }
 
 /// Copies the season's roster over the game's file, so AMS2 races the grid the season is judged
-/// on. The game reads a roster when a session loads, so the session has to be restarted after.
+/// on. The game reads its Custom AI files only when it starts, so AMS2 has to be restarted after.
 ///
 /// The game's file gets its baseline first, like every other write the app makes to a roster
 /// (see [`crate::roster::custom_ai::ensure_baseline`]) — Reset to baseline must still reach the roster as

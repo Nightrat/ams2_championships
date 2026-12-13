@@ -447,7 +447,7 @@ fn test_normalize_economy_pulls_nonsense_into_range() {
 #[test]
 fn test_a_career_starts_with_enough_to_choose_a_way_in() {
     // What the figure is *for* lives in `contracts`, where it can be measured against the real
-    // rosters: see `test_a_new_career_can_buy_a_seat_on_every_shipped_grid_and_choose_on_most`.
+    // rosters: see `test_a_new_career_can_buy_a_seat_on_every_shipped_grid_and_choose_on_many`.
     // All this asserts is the shape — a career starts with real money, on the order of a season's
     // pay rather than a rounding error.
     //
