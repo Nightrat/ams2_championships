@@ -3,6 +3,10 @@
 
 // The season the Paddock is showing, so a story arriving after the career was switched is dropped.
 var paddockChampId = null;
+// The story on show, and the view of the left column the player last picked (kept while the
+// page is open; the server's `opens` decides until then).
+var paddockStory = null;
+var paddockView = null;
 
 // "3–1", with the leader's figure picked out. `lowerWins` is for averages, where less is better.
 function storyScore(pair, fmt, lowerWins) {
@@ -75,15 +79,7 @@ function loadPaddock() {
         box.innerHTML = '<h2 class="paddock-season">' + esc(name.name) + ' — finished</h2>' +
           '<div class="contract-note story-line">No season is being raced. Start the next one on the Manage tab.</div>' +
           '<div id="paddock-story"></div>';
-        fetch('/api/championships/' + encodeURIComponent(last) + '/story')
-          .then(function (r) { return r.ok ? r.json() : null; })
-          .then(function (story) {
-            var target = document.getElementById('paddock-story');
-            if (!story || !target || paddockChampId !== last) return;
-            target.innerHTML =
-              '<div class="paddock-side">' + reviewCardHtml(story.review) + careerCardHtml(career) + '</div>' +
-              '<div class="paddock-news">' + newsCardHtml(story.news) + '</div>';
-          });
+        loadPaddockStory(last);
       });
     })
     .catch(function () {});
@@ -164,23 +160,59 @@ function loadPaddockStory(champId) {
       if (!story || champId !== paddockChampId) return;
       var target = document.getElementById('paddock-story');
       if (!target) return;
-      // Two columns: where the season stands on the left, the news — the long part — on the
-      // right with its own scroll. A multiplayer career has no teams, so no teammate card.
+      paddockStory = story;
+      // Two columns: the cards on the left, switched between the server's views, and the news —
+      // the long part — on the right with its own scroll, the same whichever view is picked.
       target.innerHTML =
-        '<div class="paddock-side">' +
-          titleCardHtml(story.title) +
-          (careerMode === 'multiplayer' ? '' : moodCardHtml(story.mood)) +
-          (careerMode === 'multiplayer' ? '' : targetsCardHtml(story.targets)) +
-          (careerMode === 'multiplayer' ? '' : interestCardHtml(story.interest)) +
-          rivalCardHtml(story.rival) +
-          (careerMode === 'multiplayer' ? '' : teammateCardHtml(story.teammates)) +
-          '<div id="paddock-career"></div>' +
-        '</div>' +
+        '<div id="paddock-side" class="paddock-side"></div>' +
         '<div class="paddock-news">' + newsCardHtml(story.news) + '</div>';
-      loadPaddockCareer();
+      renderPaddockSide();
     })
     .catch(function () {});
 }
+
+// One card of the story, by the key the server's views name it with.
+function paddockCardHtml(key, story) {
+  switch (key) {
+    case 'title': return titleCardHtml(story.title);
+    case 'targets': return targetsCardHtml(story.targets);
+    case 'rival': return rivalCardHtml(story.rival);
+    case 'teammates': return teammateCardHtml(story.teammates);
+    case 'mood': return moodCardHtml(story.mood);
+    case 'interest': return interestCardHtml(story.interest);
+    case 'review': return reviewCardHtml(story.review);
+    case 'career': return '<div id="paddock-career"></div>';
+  }
+  return '';
+}
+
+// The switch and the picked view's cards. Only the left column is redrawn, so the news keeps
+// its scroll position.
+function renderPaddockSide() {
+  var side = document.getElementById('paddock-side');
+  var story = paddockStory;
+  if (!side || !story || !story.views.length) return;
+  var byKey = function (k) { return story.views.find(function (v) { return v.key === k; }); };
+  var view = byKey(paddockView) || byKey(story.opens) || story.views[0];
+  var switcher = story.views.length > 1
+    ? '<div class="paddock-switch" role="tablist">' +
+        story.views.map(function (v) {
+          var on = v.key === view.key;
+          return '<button type="button" role="tab" aria-selected="' + on + '" class="paddock-switch-btn' +
+            (on ? ' paddock-switch-active' : '') + '" data-paddock-view="' + esc(v.key) + '">' + esc(v.label) + '</button>';
+        }).join('') +
+      '</div>'
+    : '';
+  side.innerHTML = switcher + view.cards.map(function (k) { return paddockCardHtml(k, story); }).join('');
+  if (view.cards.indexOf('career') >= 0) loadPaddockCareer();
+}
+
+document.addEventListener('click', function (e) {
+  var btn = e.target.closest && e.target.closest('[data-paddock-view]');
+  if (!btn) return;
+  paddockView = btn.getAttribute('data-paddock-view');
+  renderPaddockSide();
+});
 
 // The rival: who, since when, and how the two of you stand.
 function rivalCardHtml(view) {

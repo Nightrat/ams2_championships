@@ -40,6 +40,43 @@ pub struct SeasonStory {
     pub rival: RivalView,
     pub teammates: TeammatesView,
     pub news: NewsView,
+    /// The views the Paddock's left column switches between, and the cards each shows, in order.
+    /// Which card sits where — and which a career's mode leaves out — is decided here.
+    pub views: Vec<PaddockView>,
+    /// The key of the view the Paddock opens on, until the player picks another.
+    pub opens: &'static str,
+}
+
+/// One view of the Paddock's left column: a label for the switch, and the cards it shows by key
+/// (`title`, `targets`, `rival`, `teammates`, `mood`, `interest`, `review`, `career`).
+#[derive(Serialize, Debug, PartialEq)]
+pub struct PaddockView {
+    pub key: &'static str,
+    pub label: &'static str,
+    pub cards: Vec<&'static str>,
+}
+
+/// The Paddock's views, by the question each answers: where the season stands, how the team
+/// sees the player, and the career so far. A career without a roster (multiplayer) has no team,
+/// so no Team view and no teammate or targets. A finished season opens on its review, and
+/// interest from other teams is a mid-season card.
+pub fn paddock_views(uses_roster: bool, finished: bool) -> (Vec<PaddockView>, &'static str) {
+    let mut season = vec!["title"];
+    if uses_roster {
+        season.push("targets");
+    }
+    season.push("rival");
+    if uses_roster {
+        season.push("teammates");
+    }
+    let mut views = vec![PaddockView { key: "season", label: "Season", cards: season }];
+    if uses_roster {
+        let team = if finished { vec!["mood"] } else { vec!["mood", "interest"] };
+        views.push(PaddockView { key: "team", label: "Team", cards: team });
+    }
+    let career = if finished { vec!["review", "career"] } else { vec!["career"] };
+    views.push(PaddockView { key: "career", label: "Career", cards: career });
+    (views, if finished { "career" } else { "season" })
 }
 
 /// How the player's team sees them.
@@ -236,6 +273,7 @@ impl App {
         };
         let facts = self.season_facts_rated(&data, champ, rated.as_ref().map(|(_, e)| e.as_slice()));
         let finished = champ.status == crate::career::data_store::ChampionshipStatus::Final;
+        let (views, opens) = paddock_views(data.mode.uses_roster(), finished);
         Ok(SeasonStory {
             review: review_view(&facts, finished),
             title: title_view(&facts, finished),
@@ -245,6 +283,8 @@ impl App {
             rival: rival_view(&facts),
             teammates: teammates_view(&facts, data.mode.uses_roster()),
             news: news_view(&facts),
+            views,
+            opens,
         })
     }
 

@@ -1452,6 +1452,19 @@ header { display: flex; flex-wrap: wrap; align-items: flex-end; column-gap: 1rem
   align-items: start;
   max-width: 1800px;
 }
+/* The left column's views: a segmented switch, lighter than a third row of tabs. */
+.paddock-switch {
+  display: inline-flex; margin: 0.5rem 0 0.1rem;
+  border: 1px solid #2a2a4a; border-radius: 4px; overflow: hidden;
+}
+.paddock-switch-btn {
+  background: #111122; color: #7f8c8d; border: none; border-left: 1px solid #2a2a4a;
+  padding: 0.3rem 1rem; cursor: pointer; font: inherit; font-size: 0.8rem; font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.paddock-switch-btn:first-child { border-left: none; }
+.paddock-switch-btn:hover { background: #1a1a30; color: #bdc3c7; }
+.paddock-switch-active, .paddock-switch-active:hover { background: #2a2a4a; color: #e8e8f0; }
 .paddock-news .story-box { max-height: calc(100vh - 13rem); overflow-y: auto; padding-top: 0; }
 /* The heading stays put while the rounds scroll under it. */
 .paddock-news .story-box > .contract-title {

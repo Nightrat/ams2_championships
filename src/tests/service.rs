@@ -1227,6 +1227,43 @@ fn test_a_finished_season_gets_a_review_and_an_open_one_says_when() {
     std::fs::remove_dir_all(&root).ok();
 }
 
+fn paddock_cards(story: &crate::service::SeasonStory) -> Vec<(&'static str, Vec<&'static str>)> {
+    story.views.iter().map(|v| (v.key, v.cards.clone())).collect()
+}
+
+#[test]
+fn test_the_paddock_groups_its_cards_into_season_team_and_career() {
+    let (app, root) = story_app("story_views", CareerMode::Singleplayer, Some("Osella"));
+    let story = app.season_story("c1").unwrap();
+    assert_eq!(story.opens, "season");
+    assert_eq!(
+        paddock_cards(&story),
+        vec![
+            ("season", vec!["title", "targets", "rival", "teammates"]),
+            ("team", vec!["mood", "interest"]),
+            ("career", vec!["career"]),
+        ]
+    );
+    // Between seasons the Paddock opens on the finished season's review.
+    app.store.write().unwrap().championships[0].status = ChampionshipStatus::Final;
+    let story = app.season_story("c1").unwrap();
+    assert_eq!(story.opens, "career");
+    assert_eq!(story.views.iter().find(|v| v.key == "career").unwrap().cards, vec!["review", "career"]);
+    assert_eq!(story.views.iter().find(|v| v.key == "team").unwrap().cards, vec!["mood"]);
+    std::fs::remove_dir_all(&root).ok();
+}
+
+#[test]
+fn test_a_multiplayer_paddock_has_no_team_view_and_no_team_cards() {
+    let (app, root) = story_app("story_views_mp", CareerMode::Multiplayer, None);
+    let story = app.season_story("c1").unwrap();
+    assert_eq!(
+        paddock_cards(&story),
+        vec![("season", vec!["title", "rival"]), ("career", vec!["career"])]
+    );
+    std::fs::remove_dir_all(&root).ok();
+}
+
 #[test]
 fn test_the_career_is_told_season_by_season_with_its_firsts() {
     let (app, root) = story_app("story_career", CareerMode::Singleplayer, Some("Osella"));

@@ -66,7 +66,7 @@ pub use signing::{FinancesView, OfferNote, OffersView, SignRequest, Signed};
 pub use startup::{exe_dir, startup, Startup};
 pub use story::{
     InterestView, InterestedTeam, JudgedView, MoodPoint, MoodView, NewsRound, NewsView, RivalView,
-    CareerSeasonView, CareerStoryView, ReviewView, SeasonStory, TargetsView,
+    CareerSeasonView, CareerStoryView, PaddockView, ReviewView, SeasonStory, TargetsView,
     TeammatesView, TitleView,
 };
 
