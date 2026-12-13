@@ -26,13 +26,17 @@ use crate::career::data_store::{
 use crate::roster::custom_ai::name_key;
 
 /// One driver the season's roster fields.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, Default)]
 pub struct RosterDriver {
     /// The `<name>` the roster gives them.
     pub name: String,
     pub team: String,
     /// A per-track substitute rather than the driver who holds the seat.
     pub stand_in: bool,
+    /// For a stand-in, the car's regular driver(s) — who they stand in for. Empty otherwise.
+    pub replaces: String,
+    /// For a stand-in, the tracks it is set for (its `tracks=` ids). Empty otherwise.
+    pub tracks: Vec<String>,
 }
 
 /// The two session types a story is told from.
@@ -280,24 +284,33 @@ impl SeasonFacts {
     }
 }
 
-/// The roster keyed for matching telemetry names. A driver who holds a seat wins over a
-/// stand-in of the same name: the regular entry is who they are for the season.
-fn roster_by_key(roster: &[RosterDriver]) -> HashMap<String, &RosterDriver> {
-    let mut by_key = HashMap::new();
-    for d in roster.iter().filter(|d| !d.stand_in) {
-        by_key.entry(name_key(&d.name)).or_insert(d);
-    }
-    for d in roster.iter().filter(|d| d.stand_in) {
-        by_key.entry(name_key(&d.name)).or_insert(d);
+/// The roster keyed for matching telemetry names, every entry of a name kept: regular entries
+/// first, then stand-ins, each in roster order. See [entry_at] for which one a result is.
+fn roster_by_key(roster: &[RosterDriver]) -> HashMap<String, Vec<&RosterDriver>> {
+    let mut by_key: HashMap<String, Vec<&RosterDriver>> = HashMap::new();
+    for d in roster.iter().filter(|d| !d.stand_in).chain(roster.iter().filter(|d| d.stand_in)) {
+        by_key.entry(name_key(&d.name)).or_default().push(d);
     }
     by_key
+}
+
+/// Which of a name's roster entries a result at layout `layout` is: a stand-in set for that
+/// track — Streiff in the Ligier at Monza, in the Tyrrell at Kyalami — else the first, so a
+/// driver who holds a seat is that seat. Roster track ids are mostly the layout AMS2 reports;
+/// where they are not, the stand-in is still found when it is the name's only entry.
+fn entry_at<'a>(entries: &[&'a RosterDriver], layout: &str) -> Option<&'a RosterDriver> {
+    entries
+        .iter()
+        .find(|d| d.stand_in && d.tracks.iter().any(|t| t.eq_ignore_ascii_case(layout.trim())))
+        .or(entries.first())
+        .copied()
 }
 
 fn session_facts(
     kind: SessionKind,
     s: &RecordedSession,
     points_system: &[i32],
-    by_key: &HashMap<String, &RosterDriver>,
+    by_key: &HashMap<String, Vec<&RosterDriver>>,
 ) -> SessionFacts {
     SessionFacts {
         id: s.id.clone(),
@@ -319,7 +332,10 @@ fn session_facts(
                 roster: if r.is_player {
                     None
                 } else {
-                    by_key.get(&name_key(&r.name)).map(|d| (*d).clone())
+                    by_key
+                        .get(&name_key(&r.name))
+                        .and_then(|e| entry_at(e, &s.track_variation))
+                        .cloned()
                 },
             })
             .collect(),

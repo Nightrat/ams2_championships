@@ -219,7 +219,8 @@ function renderChampDetail(id) {
 
         return '<div class="round-block">' +
           '<div class="round-block-header">' +
-            '<span class="round-block-title">Round ' + (rIdx + 1) + '</span>' +
+            // The calendar's event and circuit are added by loadCalendar, for a season with one.
+            '<span class="round-block-title" data-ridx="' + rIdx + '">Round ' + (rIdx + 1) + '</span>' +
             (finished ? '' :
             '<button class="manage-btn manage-btn-primary show-sessions-btn" data-ridx="' + rIdx + '">+ Add Session</button>' +
             '<button class="manage-btn manage-btn-danger round-remove-btn" data-cid="' + esc(champ.id) + '" data-ridx="' + rIdx + '">Remove Round</button>') +
@@ -231,6 +232,7 @@ function renderChampDetail(id) {
   if (finished) {
     renderFinishedChampDetail(right, champ, roundsHtml, mpCareer);
     loadGridCheck(champ.id);
+    loadCalendar(champ.id);
     if (spCareer) loadOffers(champ.id);
     return;
   }
@@ -293,6 +295,7 @@ function renderChampDetail(id) {
     '<div id="champ-grid-panel"></div>' +
     '<div class="champ-rounds-header">' +
       '<span>Rounds&nbsp;(' + rounds.length + ')</span>' +
+      '<span class="config-hint champ-calendar-next" hidden></span>' +
       '<button class="manage-btn manage-btn-primary add-round-btn" data-cid="' + esc(champ.id) + '">+ Add Round</button>' +
     '</div>' +
     '<div class="champ-rounds-list">' + roundsHtml + '</div>' +
@@ -340,6 +343,7 @@ function renderChampDetail(id) {
   if (spCareer) loadLineage(champ.id);
   loadOffers(champ.id);
   loadGridCheck(champ.id);
+  loadCalendar(champ.id);
   right.querySelector('.champ-delete-btn').addEventListener('click', function () {
     if (!confirm('Delete "' + champ.name + '"?')) return;
     fetch('/api/championships/' + champ.id, { method: 'DELETE' }).then(function () {
@@ -468,10 +472,36 @@ function loadPlayerTeamOptions(champId) {
     }).catch(function () {});
 }
 
+// A season raced to a calendar (a prepared F1 season): each round heading names its event and
+// circuit, the header says which round is next, and "+ Add Round" goes once every round of the
+// calendar is there. Every sentence is the server's (`App::calendar`).
+function loadCalendar(champId) {
+  fetch('/api/championships/' + champId + '/calendar')
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (cal) {
+      if (!cal || manageState.selectedId !== champId) return;
+      var rounds = cal.rounds || [];
+      document.querySelectorAll('.round-block-title[data-ridx]').forEach(function (el) {
+        var r = rounds[+el.dataset.ridx];
+        if (r) el.textContent = 'Round ' + r.number + ' · ' + r.label;
+      });
+      var next = document.querySelector('.champ-calendar-next');
+      if (next) {
+        next.hidden = !cal.next_label;
+        next.textContent = cal.next_label || '';
+      }
+      var add = document.querySelector('.add-round-btn');
+      if (add) add.hidden = !cal.can_add_round;
+    })
+    .catch(function () {});
+}
+
 function renderAvailableSessions(champId) {
-  // The server decides which sessions are offered — unassigned, and not ones adding would refuse
-  // — and counts the ones it left out (`App::available_sessions`).
-  fetch('/api/championships/' + champId + '/available-sessions')
+  // The server decides which sessions are offered for this round — unassigned, and not ones
+  // adding would refuse, a session at another circuit than the round's included — and says why
+  // it left any out (`App::available_sessions_for_round`).
+  fetch('/api/championships/' + champId + '/rounds/' + (manageState.currentRidx || 0) +
+        '/available-sessions')
     .then(function (r) { return r.json(); })
     .catch(function () { return null; })
     .then(function (data) { renderAvailableSessionsWith(champId, data || {}); });
@@ -480,11 +510,7 @@ function renderAvailableSessions(champId) {
 function renderAvailableSessionsWith(champId, data) {
   var ridx = manageState.currentRidx || 0;
   var available = data.sessions || [];
-  var hidden = data.hidden || 0;
-  var hiddenNote = hidden
-    ? '<div class="manage-empty">' + hidden + ' session' + (hidden === 1 ? '' : 's') +
-      ' hidden — they contradict your team for this championship.</div>'
-    : '';
+  var hiddenNote = data.note ? '<div class="manage-empty">' + esc(data.note) + '</div>' : '';
   var el = document.getElementById('available-sessions');
   if (!el) return;
   if (!available.length) {

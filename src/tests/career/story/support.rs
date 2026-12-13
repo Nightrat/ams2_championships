@@ -17,6 +17,7 @@ pub fn driver(name: &str, team: &str, stand_in: bool) -> RosterDriver {
         name: name.into(),
         team: team.into(),
         stand_in,
+        ..Default::default()
     }
 }
 

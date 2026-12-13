@@ -48,6 +48,11 @@ pub struct LiveTeams {
     /// Set when the active season was created on a prepared F1 season and the livery files the
     /// game reads are no longer the ones it ships (see [`super::LiveryMismatch`]).
     pub liveries: Option<super::LiveryMismatch>,
+    /// Whether AMS2 has the circuit of the active season's next round loaded — for a season
+    /// raced to a calendar (see [`crate::career::calendar`]), and **including when it is right**,
+    /// like `grid`. A session at any other circuit is refused for that round, so it is said here,
+    /// while the driver can still quit to the menu and pick the right track.
+    pub circuit: Option<GridStatus>,
 }
 
 /// The live tab's "the game is not loading this season's roster" banner.
@@ -144,7 +149,29 @@ impl App {
                 } else {
                     SeatProof::Possible
                 };
-                resolve_live_teams(&dir, &self.active_path(), &data.championships, &grid, sp, proof)
+                let mut teams = resolve_live_teams(
+                    &dir,
+                    &self.active_path(),
+                    &data.championships,
+                    &grid,
+                    sp,
+                    proof,
+                );
+                teams.circuit = data
+                    .championships
+                    .iter()
+                    .find(|c| c.status == ChampionshipStatus::Active)
+                    .and_then(|c| {
+                        crate::career::calendar::live_status(
+                            c,
+                            &crate::career::calendar::of_season(c, &self.calendars_folder()),
+                            &data.sessions,
+                            &live.track_location,
+                            &live.track_variation,
+                        )
+                    })
+                    .map(|(ok, text)| GridStatus { ok, text });
+                teams
             }
             // Nothing can be resolved without the folder, and in a singleplayer career that is
             // the first thing to fix rather than something to discover from an empty column.
@@ -301,6 +328,8 @@ pub fn resolve_live_teams(
         seat,
         roster,
         liveries: super::LiveryMismatch::of(champ, career, dir),
+        // Judged by `App::live_teams`, which has the circuit; this sees only the grid.
+        circuit: None,
     }
 }
 

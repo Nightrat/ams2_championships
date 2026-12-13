@@ -1207,6 +1207,19 @@ header { display: flex; flex-wrap: wrap; align-items: flex-end; column-gap: 1rem
 .saves-counts { font-size: 0.78rem; color: #777; }
 .saves-actions { margin-left: auto; display: flex; gap: 0.35rem; flex-wrap: wrap; }
 .config-panel-wide { max-width: 900px; padding-bottom: 0.25rem; }
+/* Config → Calendars: one row per round, every cell an input. Wider than the other panels. */
+#config-sub-calendars { max-width: 1200px; }
+.cal-table { width: 100%; border-collapse: collapse; margin: 0.5rem 0 1rem; font-size: 0.85rem; }
+.cal-table th { text-align: left; color: #888; font-weight: 600; padding: 0.25rem 0.35rem; border-bottom: 1px solid #2a2a4a; }
+.cal-table td { padding: 0.2rem 0.35rem; border-bottom: 1px solid #1e1e34; }
+.cal-table td:first-child { color: #777; width: 2rem; }
+.cal-input { width: 100%; box-sizing: border-box; }
+.cal-actions { white-space: nowrap; }
+.cal-actions .manage-btn { padding: 0.2rem 0.45rem; font-size: 0.75rem; }
+.cal-warnings { border: 1px solid #8a6d1f; background: #2a2414; color: #e0c070; border-radius: 4px; padding: 0.4rem 0.75rem; margin: 0.25rem 0 0.75rem; font-size: 0.82rem; }
+.cal-warnings p { margin: 0.2rem 0; }
+.cal-warnings ul { margin: 0.25rem 0 0.2rem 1.2rem; padding: 0; }
+.cal-warn-icon { color: #f0b030; }
 .saves-actions .manage-btn { padding: 0.25rem 0.55rem; font-size: 0.78rem; }
 .carperf-req-none { color: #777; }
 .driverperf-rating { font-weight: 600; color: #6aa9ff; cursor: help; }

@@ -668,4 +668,124 @@ the season, unused, so RAM can be put back by restoring its two driver blocks.
     <weather_tyre_changes>0.87</weather_tyre_changes>
     <wet_skill>0.12</wet_skill>
   </driver>
+  <!-- stand-in, R14 Brands Hatch: Watson for Lauda (wrist) -->
+  <driver livery_name="1986 McLaren #2 - K. Rosberg" tracks="BrandsHatch_GP">
+    <!-- team: McLaren-TAG -->
+    <name>John Watson</name>
+    <country>GBR</country>
+    <weight_scalar>0.972</weight_scalar>
+    <power_scalar>0.996</power_scalar>
+    <drag_scalar>0.988</drag_scalar>
+    <aggression>0.85</aggression>
+    <avoidance_of_forced_mistakes>0.75</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.70</avoidance_of_mistakes>
+    <blue_flag_conceding>1.00</blue_flag_conceding>
+    <consistency>0.80</consistency>
+    <defending>0.85</defending>
+    <fuel_management>0.75</fuel_management>
+    <qualifying_skill>0.870</qualifying_skill>
+    <race_skill>0.830</race_skill>
+    <stamina>0.90</stamina>
+    <start_reactions>0.20</start_reactions>
+    <tyre_management>0.75</tyre_management>
+    <vehicle_reliability>0.50</vehicle_reliability>
+    <weather_tyre_changes>1.00</weather_tyre_changes>
+    <wet_skill>0.68</wet_skill>
+  </driver>
+  <!-- stand-in, R12-14, R16: Streiff for de Cesaris -->
+  <driver livery_name="1986 Ligier #25 - R. Arnoux" tracks="Monza_1971,Monza_1991,Monza_2005,Monza_2020,Spa_Francorchamps_1993,Spa_Francorchamps_2005,Spa_Francorchamps_2020,Spa_Francorchamps_2022,BrandsHatch_GP,Adelaide_Historic">
+    <!-- team: Ligier-Renault -->
+    <name>Philippe Streiff</name>
+    <country>FRA</country>
+    <weight_scalar>1.011</weight_scalar>
+    <power_scalar>0.978</power_scalar>
+    <drag_scalar>1.022</drag_scalar>
+    <aggression>0.52</aggression>
+    <avoidance_of_forced_mistakes>0.58</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.75</avoidance_of_mistakes>
+    <blue_flag_conceding>0.77</blue_flag_conceding>
+    <consistency>0.87</consistency>
+    <defending>0.55</defending>
+    <fuel_management>0.62</fuel_management>
+    <qualifying_skill>0.737</qualifying_skill>
+    <race_skill>0.853</race_skill>
+    <stamina>0.86</stamina>
+    <start_reactions>0.81</start_reactions>
+    <tyre_management>0.62</tyre_management>
+    <vehicle_reliability>0.87</vehicle_reliability>
+    <weather_tyre_changes>0.75</weather_tyre_changes>
+    <wet_skill>0.56</wet_skill>
+  </driver>
+  <!-- stand-in, R13-14: Danner for Palmer -->
+  <driver livery_name="1986 Zakspeed #14 - J. Palmer" tracks="Spa_Francorchamps_1993,Spa_Francorchamps_2005,Spa_Francorchamps_2020,Spa_Francorchamps_2022,BrandsHatch_GP">
+    <!-- team: Zakspeed -->
+    <name>Christian Danner</name>
+    <country>DEU</country>
+    <weight_scalar>1.016</weight_scalar>
+    <power_scalar>0.918</power_scalar>
+    <drag_scalar>1.040</drag_scalar>
+    <aggression>0.17</aggression>
+    <avoidance_of_forced_mistakes>0.25</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.48</avoidance_of_mistakes>
+    <blue_flag_conceding>0.20</blue_flag_conceding>
+    <consistency>0.82</consistency>
+    <defending>0.17</defending>
+    <fuel_management>0.59</fuel_management>
+    <qualifying_skill>0.704</qualifying_skill>
+    <race_skill>0.854</race_skill>
+    <stamina>0.81</stamina>
+    <start_reactions>0.67</start_reactions>
+    <tyre_management>0.57</tyre_management>
+    <vehicle_reliability>0.27</vehicle_reliability>
+    <weather_tyre_changes>0.85</weather_tyre_changes>
+    <wet_skill>0.16</wet_skill>
+  </driver>
+  <!-- stand-in, R14, R16: Capelli for Bellof (killed at Spa sportscar race) -->
+  <driver livery_name="1986 Tyrrell #4 - P. Streiff" tracks="BrandsHatch_GP,Adelaide_Historic">
+    <!-- team: Tyrrell-Ford -->
+    <name>Ivan Capelli</name>
+    <country>ITA</country>
+    <weight_scalar>1.009</weight_scalar>
+    <power_scalar>0.935</power_scalar>
+    <drag_scalar>1.031</drag_scalar>
+    <aggression>0.51</aggression>
+    <avoidance_of_forced_mistakes>0.64</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.64</avoidance_of_mistakes>
+    <blue_flag_conceding>0.52</blue_flag_conceding>
+    <consistency>0.87</consistency>
+    <defending>0.58</defending>
+    <fuel_management>0.76</fuel_management>
+    <qualifying_skill>0.840</qualifying_skill>
+    <race_skill>0.880</race_skill>
+    <stamina>0.86</stamina>
+    <start_reactions>0.65</start_reactions>
+    <tyre_management>0.79</tyre_management>
+    <vehicle_reliability>0.64</vehicle_reliability>
+    <weather_tyre_changes>0.58</weather_tyre_changes>
+    <wet_skill>0.54</wet_skill>
+  </driver>
+  <!-- stand-in, R15 Kyalami: Streiff for Bellof -->
+  <driver livery_name="1986 Tyrrell #4 - P. Streiff" tracks="Kyalami_Historic">
+    <!-- team: Tyrrell-Ford -->
+    <name>Philippe Streiff</name>
+    <country>FRA</country>
+    <weight_scalar>1.009</weight_scalar>
+    <power_scalar>0.935</power_scalar>
+    <drag_scalar>1.031</drag_scalar>
+    <aggression>0.52</aggression>
+    <avoidance_of_forced_mistakes>0.58</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.75</avoidance_of_mistakes>
+    <blue_flag_conceding>0.77</blue_flag_conceding>
+    <consistency>0.87</consistency>
+    <defending>0.55</defending>
+    <fuel_management>0.62</fuel_management>
+    <qualifying_skill>0.737</qualifying_skill>
+    <race_skill>0.853</race_skill>
+    <stamina>0.86</stamina>
+    <start_reactions>0.81</start_reactions>
+    <tyre_management>0.62</tyre_management>
+    <vehicle_reliability>0.87</vehicle_reliability>
+    <weather_tyre_changes>0.75</weather_tyre_changes>
+    <wet_skill>0.56</wet_skill>
+  </driver>
 </custom_ai_drivers>

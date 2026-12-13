@@ -54,6 +54,7 @@ pub const RULES: &[&dyn HeadlineRule] = &[
     &field::FirstWinOfSeason,
     &field::WinnerNotLeader,
     &field::Upset,
+    &field::StandIns,
 ];
 
 /// One kind of news.

@@ -136,7 +136,28 @@ const TEMPLATES: &[(&str, &[&str])] = &[
             "Giant-killing at {track}: {driver} {pos} in the {team}, a car expected around {expected}",
         ],
     ),
-    // ── The title fight ─────────────────────────────────────────────────────────────────────
+    // ── Driver changes (per-track stand-ins) ────────────────────────────────────────────────
+    (
+        "standin.one",
+        &[
+            "{driver} stands in for {replaces} at {team} for {track}",
+            "Driver change at {team}: {driver} takes {replaces}'s car at {track}",
+        ],
+    ),
+    (
+        "standin.teammate",
+        &[
+            "A new teammate at {track}: {driver} stands in for {replaces} in the other {team}",
+            "{replaces} is out at {track}, and {driver} takes the other {team} for the weekend",
+        ],
+    ),
+    (
+        "standin.many",
+        &[
+            "Driver changes at {track}: {list}",
+            "{count} cars change hands at {track} — {list}",
+        ],
+    ),    // ── The title fight ─────────────────────────────────────────────────────────────────────
     (
         "title.clinched",
         &[

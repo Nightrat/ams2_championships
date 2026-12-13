@@ -1,0 +1,28 @@
+# The 1985 Formula One calendar, one round per line, in order:
+#
+#   round | circuit as shown | AMS2 track location | accepted layouts (blank: any)
+#
+# Location and layouts are what AMS2 reports while the session runs (mTrackLocation and
+# mTrackVariation in shared memory), which is not always the id a Custom AI file's tracks= uses:
+# Zandvoort reports the layout "GP". A session counts for a round when its location contains the
+# location given here (case and punctuation ignored) and, if layouts are listed, its layout is one
+# of them. The layouts are the ones closest to the 1985 circuit.
+#
+# AMS2 has no Paul Ricard of its own: the French GP needs a track mod that reports location
+# "Le_Castellet", layout "Formula One". Monaco is the Azure Circuit, Estoril is Cascais.
+Brazilian GP | Jacarepaguá | Jacarepagua | Jacarepagua_Historic
+Portuguese GP | Estoril (Cascais) | Cascais | Cascais_1988
+San Marino GP | Imola | Imola | Imola_GP_1988
+Monaco GP | Monaco (Azure Circuit) | Azure_Circuit | Azure_Circuit_2021
+Canadian GP | Montréal | Montreal | Montreal_Historic
+Detroit GP | Detroit | Detroit | detroit1991
+French GP | Paul Ricard | Le_Castellet | Formula One
+British GP | Silverstone | Silverstone | Silverstone_1975
+German GP | Nürburgring | Nurburgring | Nurb_GP_2020
+Austrian GP | Österreichring | Spielberg | Spielberg_Historic
+Dutch GP | Zandvoort | Zandvoort | GP
+Italian GP | Monza | Monza | Monza_1991
+Belgian GP | Spa-Francorchamps | SpaFrancorchamps | Spa_Francorchamps_1993
+European GP | Brands Hatch | BrandsHatch | BrandsHatch_GP
+South African GP | Kyalami | Kyalami | Kyalami_Historic
+Australian GP | Adelaide | Adelaide | Adelaide_Historic

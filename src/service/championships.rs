@@ -11,6 +11,7 @@ use super::{
     bad, cfg_custom_ai_dir, champ_roster_file, champ_roster_seats, conflict, double_option,
     internal, not_found, now_secs, App, AppResult,
 };
+use crate::career::calendar;
 use crate::roster::custom_ai::{self, GridEntry, GridFit, SeatEntry};
 use crate::career::data_store::{
     CareerMode, CareerResponse, Championship, ChampionshipStatus, LapChartEntry, RecordedSession,
@@ -112,6 +113,31 @@ pub struct AvailableSessions {
     pub sessions: Vec<SessionListing>,
     /// Unassigned sessions left out because adding them would be refused.
     pub hidden: usize,
+    /// Why they were left out, for the picker to print; `None` when none were.
+    pub note: Option<String>,
+}
+
+/// A season's calendar as the Manage tab shows it — see [`App::calendar`].
+#[derive(Serialize, Debug)]
+pub struct CalendarView {
+    /// Every round, in order; empty for a season with no calendar.
+    pub rounds: Vec<CalendarRoundView>,
+    /// The round still to be raced, counted from 1; `None` once all have their race.
+    pub next: Option<u32>,
+    /// `Next: round 12, the Italian GP at Monza`.
+    pub next_label: Option<String>,
+    /// False once the season holds every round of its calendar.
+    pub can_add_round: bool,
+}
+
+#[derive(Serialize, Debug)]
+pub struct CalendarRoundView {
+    pub number: u32,
+    pub name: String,
+    pub circuit: String,
+    /// `Italian GP at Monza`.
+    pub label: String,
+    pub layouts: Vec<String>,
 }
 
 /// A recorded session as the session lists show it.
@@ -156,18 +182,103 @@ impl App {
     /// the picker never offers a session the add would turn down. `hidden` says how many were
     /// left out, so the picker can say so rather than look short.
     pub fn available_sessions(&self, id: &str) -> AppResult<AvailableSessions> {
+        self.available(id, None)
+    }
+
+    /// The sessions the picker offers for round `ridx` (0-based): as [`Self::available_sessions`],
+    /// and, for a season raced to a calendar, only those recorded at that round's circuit — the
+    /// same verdict [`Self::add_session_to_round`] gives.
+    pub fn available_sessions_for_round(
+        &self,
+        id: &str,
+        ridx: usize,
+    ) -> AppResult<AvailableSessions> {
+        self.available(id, Some(ridx))
+    }
+
+    fn available(&self, id: &str, ridx: Option<usize>) -> AppResult<AvailableSessions> {
         let eligibility = self.session_eligibility(id)?;
-        let mut hidden = 0;
+        let champ = self
+            .data()
+            .championships
+            .iter()
+            .find(|c| c.id == id)
+            .cloned()
+            .ok_or_else(|| not_found("not found"))?;
+        let calendar = calendar::of_season(&champ, &self.calendars_folder());
+        if let Some(r) = ridx {
+            if r >= champ.rounds.len() {
+                return Err(not_found("round not found"));
+            }
+        }
+        let (mut hidden, mut elsewhere) = (0, 0);
         let sessions = self
             .unassigned_sessions()
             .into_iter()
             .filter(|s| {
-                let blocked = eligibility.enforced && eligibility.blocked.contains_key(&s.session.id);
-                hidden += usize::from(blocked);
-                !blocked
+                if eligibility.enforced && eligibility.blocked.contains_key(&s.session.id) {
+                    hidden += 1;
+                    return false;
+                }
+                let off = ridx.is_some_and(|r| {
+                    calendar::refusal(&champ, &calendar, r, &s.session).is_some()
+                });
+                elsewhere += usize::from(off);
+                !off
             })
             .collect();
-        Ok(AvailableSessions { sessions, hidden })
+        let plural = |n: usize| if n == 1 { "session" } else { "sessions" };
+        let mut notes = Vec::new();
+        if hidden > 0 {
+            notes.push(format!(
+                "{hidden} {} hidden — they contradict your team for this championship.",
+                plural(hidden)
+            ));
+        }
+        if let (true, Some(round)) = (elsewhere > 0, ridx.and_then(|r| calendar.get(r))) {
+            notes.push(format!(
+                "{elsewhere} {} hidden — recorded at another circuit than round {}, the {}.",
+                plural(elsewhere),
+                ridx.unwrap_or(0) + 1,
+                round.label()
+            ));
+        }
+        Ok(AvailableSessions {
+            sessions,
+            hidden: hidden + elsewhere,
+            note: (!notes.is_empty()).then(|| notes.join(" ")),
+        })
+    }
+
+    /// The season's calendar, round by round, with the round still to be raced — for the Manage
+    /// tab's round headings. Empty for a season with none (see [`crate::career::calendar`]).
+    pub fn calendar(&self, id: &str) -> AppResult<CalendarView> {
+        let data = self.data();
+        let champ = data
+            .championships
+            .iter()
+            .find(|c| c.id == id)
+            .ok_or_else(|| not_found("not found"))?;
+        let rounds = calendar::of_season(champ, &self.calendars_folder());
+        let next = calendar::next_round(champ, &rounds, &data.sessions);
+        Ok(CalendarView {
+            can_add_round: rounds.is_empty() || champ.rounds.len() < rounds.len(),
+            next: next.map(|i| i as u32 + 1),
+            next_label: next.map(|i| {
+                format!("Next: round {}, the {}", i + 1, rounds[i].label())
+            }),
+            rounds: rounds
+                .iter()
+                .enumerate()
+                .map(|(i, r)| CalendarRoundView {
+                    number: i as u32 + 1,
+                    label: r.label(),
+                    name: r.name.clone(),
+                    circuit: r.circuit.clone(),
+                    layouts: r.layouts.clone(),
+                })
+                .collect(),
+        })
     }
 
     /// Every championship, in the order they are listed — see [`crate::career::data_store::display_order`].
@@ -634,6 +745,10 @@ impl App {
             return Err(not_found("not found"));
         };
         refuse_if_finished(champ, mode)?;
+        let calendar = calendar::of_season(champ, &self.calendars_folder());
+        if !calendar.is_empty() && champ.rounds.len() >= calendar.len() {
+            return Err(conflict(calendar::beyond(champ, &calendar)));
+        }
         champ.rounds.push(Round::default());
         let result = champ.clone();
         drop(data);
@@ -654,6 +769,19 @@ impl App {
         refuse_if_finished(champ, d.mode)?;
         if ridx >= champ.rounds.len() {
             return Err(not_found("round not found"));
+        }
+        // A round of a calendar is its circuit: removing one from the middle would move every
+        // later round, and the sessions in it, onto the circuit of the round before.
+        if !calendar::of_season(champ, &self.calendars_folder()).is_empty()
+            && champ.rounds[ridx + 1..].iter().any(|r| !r.session_ids.is_empty())
+        {
+            return Err(conflict(format!(
+                "the rounds of “{}” follow its calendar, so removing round {} would move the \
+                 later rounds onto other circuits. Remove the later rounds first, or only this \
+                 round's sessions.",
+                champ.name,
+                ridx + 1
+            )));
         }
         champ.rounds.remove(ridx);
         reseat(champ, &d.sessions, &d.contracts, &self.config_path, &career);
@@ -682,6 +810,14 @@ impl App {
         refuse_if_finished(champ, data.mode)?;
         if ridx >= champ.rounds.len() {
             return Err(not_found("round not found"));
+        }
+        // The circuit first: it is the round's own rule, and a session raced elsewhere has
+        // nothing to tell about the seat of this round.
+        if let Some(session) = data.sessions.iter().find(|s| s.id == sid) {
+            let calendar = calendar::of_season(champ, &self.calendars_folder());
+            if let Some(reason) = calendar::refusal(champ, &calendar, ridx, session) {
+                return Err(conflict(reason));
+            }
         }
 
         let seats = champ_roster_seats(&self.config_path, &career, champ);

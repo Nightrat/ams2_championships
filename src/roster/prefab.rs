@@ -155,6 +155,18 @@ pub const PREFABS: &[Prefab] = &[
     prefab!("F1_1995", 1995, "FE-G1", 17),
 ];
 
+/// The calendars shipped beside a season's roster (`<folder>/calendar.txt`), by season id: which
+/// circuit each round is raced at — see [`crate::career::calendar`]. A season without one takes
+/// any circuit in any round. `test_every_calendar_file_is_shipped` keeps this list and the
+/// folders in step.
+const CALENDARS: &[(&str, &str)] = &[(
+    "F1_1985",
+    include_str!(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/custom_ai_files_with_perf_scalars/F1_1985/calendar.txt"
+    )),
+)];
+
 /// The shipped season a request names, if there is one.
 pub fn find(id: &str) -> Option<&'static Prefab> {
     PREFABS.iter().find(|p| p.id == id)
@@ -249,6 +261,11 @@ impl Prefab {
     /// The file AMS2 reads it from, in the Custom AI Drivers folder.
     pub fn file_name(&self) -> String {
         format!("{}.xml", self.class)
+    }
+
+    /// The season's calendar file, when it ships one — see [`CALENDARS`].
+    pub fn calendar_text(&self) -> Option<&'static str> {
+        CALENDARS.iter().find(|(id, _)| *id == self.id).map(|(_, text)| *text)
     }
 
     /// The roster as text, for the parsers.

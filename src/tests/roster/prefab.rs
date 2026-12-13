@@ -52,6 +52,16 @@ fn test_every_season_folder_is_shipped() {
 }
 
 #[test]
+fn test_every_calendar_file_is_shipped() {
+    // A calendar.txt not in CALENDARS would sit in its folder and never be enforced.
+    for p in PREFABS {
+        let on_disk = Path::new(SEASONS_DIR).join(p.id).join("calendar.txt").is_file();
+        assert_eq!(on_disk, p.calendar_text().is_some(), "{}: calendar.txt and CALENDARS disagree", p.id);
+    }
+    assert!(CALENDARS.iter().all(|(id, _)| find(id).is_some()));
+}
+
+#[test]
 fn test_every_shipped_season_is_a_full_grid_named_for_its_year() {
     for p in PREFABS {
         assert_eq!(p.id, format!("F1_{}", p.year), "{}", p.id);

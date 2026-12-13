@@ -790,6 +790,69 @@ fn test_route_patch_player_team_is_not_gated_without_a_roster() {
     let _ = std::fs::remove_file(&path);
 }
 
+// ── GET /api/championships/:id/calendar, …/rounds/:r/available-sessions ─────────
+
+#[test]
+fn test_route_calendar_and_round_picker_follow_the_prepared_seasons_circuits() {
+    let (store, path) = make_test_store();
+    {
+        let mut data = store.write().unwrap();
+        let mut champ = make_champ("c1");
+        champ.prefab = Some("F1_1985".into());
+        champ.rounds = vec![Default::default()];
+        data.championships.push(champ);
+    }
+    let resp = get(store.clone(), path.clone(), "/api/championships/c1/calendar");
+    assert!(status_line(&resp).contains("200"), "{resp}");
+    assert!(resp.contains("\"label\":\"Brazilian GP at Jacarepaguá\""), "{resp}");
+    assert!(resp.contains("\"next\":1"), "{resp}");
+    let resp = get(store.clone(), path.clone(), "/api/championships/c1/rounds/0/available-sessions");
+    assert!(status_line(&resp).contains("200"), "{resp}");
+    let resp = get(store.clone(), path.clone(), "/api/championships/c1/rounds/5/available-sessions");
+    assert!(status_line(&resp).contains("404"), "{resp}");
+    let resp = get(store, path.clone(), "/api/championships/nope/calendar");
+    assert!(status_line(&resp).contains("404"), "{resp}");
+    let _ = std::fs::remove_file(&path);
+}
+
+// ── GET /api/calendars, PUT/DELETE /api/calendars/:id ─────────────────────────
+
+#[test]
+fn test_route_calendars_list_save_and_reset() {
+    let (store, path) = make_test_store();
+    // A folder of its own: the calendars are kept beside config.json.
+    let dir = std::env::temp_dir().join(format!(
+        "ams2_srv_calendars_{}",
+        std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos()
+    ));
+    std::fs::create_dir_all(&dir).unwrap();
+    let config = dir.join("config.json");
+    let send = |method: &str, route: &str, body: &[u8]| {
+        let mut req = format!(
+            "{method} {route} HTTP/1.1\r\nHost: localhost\r\nContent-Length: {}\r\n\r\n",
+            body.len()
+        )
+        .into_bytes();
+        req.extend_from_slice(body);
+        call_with_config(store.clone(), path.clone(), req, Some(config.clone()))
+    };
+    let resp = send("GET", "/api/calendars", b"");
+    assert!(status_line(&resp).contains("200"), "{resp}");
+    assert!(resp.contains("\"id\":\"F1_1985\""), "{resp}");
+    let body = br#"{"rounds":[{"name":"Italian GP","circuit":"Monza","location":"Monza","layouts":["Monza_1991"]}]}"#;
+    let resp = send("PUT", "/api/calendars/F1_1986", body);
+    assert!(status_line(&resp).contains("200"), "{resp}");
+    assert!(resp.contains("\"edited\":true"), "{resp}");
+    assert!(dir.join("calendars").join("F1_1986.json").is_file());
+    let resp = send("PUT", "/api/calendars/F1_1986", br#"{"rounds":[]}"#);
+    assert!(status_line(&resp).contains("400"), "{resp}");
+    let resp = send("DELETE", "/api/calendars/F1_1986", b"");
+    assert!(status_line(&resp).contains("200"), "{resp}");
+    assert!(resp.contains("\"edited\":false"), "{resp}");
+    let resp = send("DELETE", "/api/calendars/F1_2099", b"");
+    assert!(status_line(&resp).contains("404"), "{resp}");
+    std::fs::remove_dir_all(&dir).ok();
+}
 // ── GET /api/championships/:id/session-eligibility ───────────────────────────
 
 #[test]

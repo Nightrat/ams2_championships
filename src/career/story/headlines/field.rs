@@ -151,3 +151,66 @@ impl HeadlineRule for Upset {
 #[cfg(test)]
 #[path = "../../../tests/career/story/headlines/field.rs"]
 mod tests;
+
+/// The round's driver changes: every per-track stand-in who drove in it, in one headline — a
+/// weekend with four of them (1985's Brands Hatch) would otherwise fill the round on its own. The
+/// player's team gets its own wording, since the stand-in is then their teammate for the weekend.
+pub struct StandIns;
+
+impl HeadlineRule for StandIns {
+    fn kind(&self) -> &'static str {
+        "stand_in"
+    }
+    fn priority(&self) -> u8 {
+        40
+    }
+    fn check(&self, cx: &RoundContext) -> Option<HeadlineDraft> {
+        // The race tells it when there is one; a round with only qualifying still had them.
+        let s = cx.round.race().or_else(|| cx.round.sessions.first())?;
+        let mut changes: Vec<&crate::career::story::facts::RosterDriver> = Vec::new();
+        for r in cx.round.sessions.iter().flat_map(|s| &s.results) {
+            let Some(d) = r.roster.as_ref().filter(|d| d.stand_in && !r.is_player) else {
+                continue;
+            };
+            if !changes.iter().any(|c| c.name == d.name && c.team == d.team) {
+                changes.push(d);
+            }
+        }
+        let headline = |key: &'static str, values: Vec<(&'static str, String)>| HeadlineDraft {
+            session_id: s.id.clone(),
+            subject: "driver changes".to_string(),
+            player: false,
+            key,
+            values: [values, vec![("track", s.track.clone())]].concat(),
+        };
+        let player_team = cx.facts.player_team.as_deref();
+        match changes.as_slice() {
+            [] => None,
+            [d] => Some(headline(
+                if player_team == Some(d.team.as_str()) { "standin.teammate" } else { "standin.one" },
+                vec![
+                    ("driver", d.name.clone()),
+                    ("replaces", d.replaces.clone()),
+                    ("team", d.team.clone()),
+                ],
+            )),
+            many => {
+                let parts: Vec<String> = many
+                    .iter()
+                    .map(|d| {
+                        let yours = if player_team == Some(d.team.as_str()) { ", your teammate" } else { "" };
+                        format!("{} for {} ({}{yours})", d.name, d.replaces, d.team)
+                    })
+                    .collect();
+                let (last, rest) = parts.split_last()?;
+                Some(headline(
+                    "standin.many",
+                    vec![
+                        ("list", format!("{} and {last}", rest.join(", "))),
+                        ("count", many.len().to_string()),
+                    ],
+                ))
+            }
+        }
+    }
+}

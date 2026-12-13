@@ -60,6 +60,7 @@ fn roster() -> Vec<RosterDriver> {
         name: name.into(),
         team: team.into(),
         stand_in,
+        ..Default::default()
     };
     vec![
         d("Nigel Mansell", "Williams", false),
@@ -193,4 +194,30 @@ fn test_the_history_counts_only_seasons_begun_earlier() {
     // A season with nothing recorded has no start to count from.
     let empty = season_for(Some("Osella"), vec![], vec![]);
     assert_eq!(PlayerHistory::before(&empty, &[earlier]), PlayerHistory::default());
+}
+
+#[test]
+fn test_a_driver_standing_in_for_two_teams_is_matched_to_the_car_set_for_that_track() {
+    // 1985: Streiff in de Cesaris's Ligier at Monza, in Bellof's Tyrrell at Kyalami.
+    let stand_in = |team: &str, replaces: &str, tracks: &[&str]| RosterDriver {
+        name: "Philippe Streiff".into(),
+        team: team.into(),
+        stand_in: true,
+        replaces: replaces.into(),
+        tracks: tracks.iter().map(|t| t.to_string()).collect(),
+    };
+    let roster = vec![
+        stand_in("Ligier-Renault", "Andrea de Cesaris", &["Monza_1971", "Monza_1991"]),
+        stand_in("Tyrrell-Ford", "Stefan Bellof", &["Kyalami_Historic"]),
+    ];
+    let at = |id: &str, layout: &str| RecordedSession {
+        track_variation: layout.into(),
+        ..session(id, SESSION_RACE, 1, vec![result("Philippe Streiff", 5, false, false)])
+    };
+    let sessions = vec![at("monza", "Monza_1991"), at("kyalami", "Kyalami_Historic")];
+    let facts = SeasonFacts::new(&champ(vec![vec!["monza"], vec!["kyalami"]]), &sessions, roster);
+    let team = |round: usize| facts.rounds[round].sessions[0].results[0].roster.as_ref().unwrap().team.clone();
+    assert_eq!(team(0), "Ligier-Renault");
+    assert_eq!(team(1), "Tyrrell-Ford");
+    assert_eq!(facts.rounds[1].sessions[0].results[0].roster.as_ref().unwrap().replaces, "Stefan Bellof");
 }

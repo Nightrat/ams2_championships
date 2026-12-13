@@ -269,12 +269,29 @@ impl App {
         let career = self.active_path();
         let uses_roster = data.mode.uses_roster();
         let roster = if uses_roster {
-            champ_roster_seats(&self.config_path, &career, champ)
-                .into_iter()
+            let seats = champ_roster_seats(&self.config_path, &career, champ);
+            // Where each stand-in is set, for matching a result to the right car and for the
+            // feed's driver changes. The seats carry no tracks, so they are read once more.
+            let stand_ins = super::champ_roster_file(&self.config_path, &career, champ)
+                .and_then(|f| std::fs::read_to_string(f).ok())
+                .map(|xml| crate::roster::custom_ai::stand_ins_str(&xml))
+                .unwrap_or_default();
+            seats
+                .iter()
                 .map(|s| RosterDriver {
-                    name: s.driver,
-                    team: s.team,
+                    name: s.driver.clone(),
+                    team: s.team.clone(),
                     stand_in: s.stand_in,
+                    replaces: if s.stand_in {
+                        crate::roster::custom_ai::replaced_driver(&seats, &s.seat)
+                    } else {
+                        String::new()
+                    },
+                    tracks: stand_ins
+                        .iter()
+                        .find(|i| s.stand_in && i.seat == s.seat && i.driver == s.driver)
+                        .map(|i| i.tracks.clone())
+                        .unwrap_or_default(),
                 })
                 .collect()
         } else {

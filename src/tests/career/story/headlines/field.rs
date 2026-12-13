@@ -82,3 +82,65 @@ fn test_an_upset_is_the_biggest_finish_far_above_the_car() {
     facts.expected.clear();
     assert!(fired(&facts, &Upset).is_empty(), "no expected positions, no upsets");
 }
+
+/// A stand-in's row: `driver` in `team`'s car in place of `replaces`.
+fn stand_in(driver: &str, team: &str, replaces: &str, pos: u32) -> crate::career::story::facts::DriverResult {
+    let mut r = ai(driver, team, pos, false);
+    if let Some(d) = r.roster.as_mut() {
+        d.stand_in = true;
+        d.replaces = replaces.into();
+    }
+    r
+}
+
+fn texts(facts: &SeasonFacts) -> Vec<(usize, &'static str, String)> {
+    for_season_with(facts, &[&StandIns]).into_iter().map(|h| (h.round, h.key, h.text)).collect()
+}
+
+#[test]
+fn test_a_stand_in_is_news_in_the_round_they_drive() {
+    let facts = season(vec![
+        race("r1", vec![prost(1), me(4, false)]),
+        race("r2", vec![prost(1), stand_in("John Watson", "McLaren-TAG", "Niki Lauda", 7), me(4, false)]),
+    ]);
+    let feed = texts(&facts);
+    assert_eq!(feed.len(), 1, "{feed:?}");
+    let (round, key, text) = &feed[0];
+    assert_eq!((*round, *key), (2, "standin.one"));
+    assert!(text.contains("John Watson") && text.contains("Niki Lauda") && text.contains("McLaren-TAG"), "{text}");
+}
+
+#[test]
+fn test_a_stand_in_in_the_players_team_is_their_new_teammate() {
+    let facts = season(vec![race("r1", vec![stand_in("Huub Rothengatter", "Osella", "Piercarlo Ghinzani", 9), me(4, false)])]);
+    let feed = texts(&facts);
+    assert_eq!(feed[0].1, "standin.teammate");
+    assert!(feed[0].2.contains("Huub Rothengatter") && feed[0].2.contains("Piercarlo Ghinzani"), "{:?}", feed[0]);
+}
+
+#[test]
+fn test_several_stand_ins_share_one_headline() {
+    let facts = season(vec![race(
+        "r1",
+        vec![
+            stand_in("John Watson", "McLaren-TAG", "Niki Lauda", 7),
+            stand_in("Philippe Streiff", "Ligier-Renault", "Andrea de Cesaris", 8),
+            stand_in("Christian Danner", "Zakspeed", "Jonathan Palmer", 12),
+            me(4, false),
+        ],
+    )]);
+    let feed = texts(&facts);
+    assert_eq!(feed.len(), 1);
+    assert_eq!(feed[0].1, "standin.many");
+    assert!(
+        feed[0].2.contains("John Watson for Niki Lauda (McLaren-TAG), Philippe Streiff for Andrea de Cesaris (Ligier-Renault) and Christian Danner for Jonathan Palmer (Zakspeed)"),
+        "{}",
+        feed[0].2
+    );
+}
+
+#[test]
+fn test_a_round_without_stand_ins_has_no_driver_changes() {
+    let facts = season(vec![race("r1", vec![prost(1), senna(2), me(4, false)])]);
+    assert!(texts(&facts).is_empty());
+}

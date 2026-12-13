@@ -86,6 +86,10 @@ fn generate_html() -> String {
       <!-- Whether the player is in the season's car. Separate from the grid banner: a wrong car
            gets the session refused, and it can only be fixed from the menu. -->
       <div id="live-seat-warning" class="live-grid-warning" hidden></div>
+      <!-- Whether AMS2 has the circuit of the next round loaded, for a season raced to a
+           calendar. A session at another circuit is refused for the round, so, like the car, it
+           is said while the driver can still go back to the menu. -->
+      <div id="live-circuit-warning" class="live-grid-warning" hidden></div>
       <!-- The game is not loading the roster the active season was signed on. Carries the one
            fix there is — copying the season's roster back — and, once that is done, the reminder
            that AMS2 only reads it when the game starts. -->
@@ -212,6 +216,7 @@ fn generate_html() -> String {
       <button class="sub-tab-btn" type="button" data-cfg-sub="contracts">Teams &amp; contracts</button>
       <button class="sub-tab-btn" type="button" data-cfg-sub="rating">Driver rating</button>
       <button class="sub-tab-btn" type="button" data-cfg-sub="classes">Class years</button>
+      <button class="sub-tab-btn" type="button" data-cfg-sub="calendars">Calendars</button>
     </div>
     <!-- Careers sits outside the settings form: its inputs act at once and must not submit it. -->
     <div id="config-sub-saves" class="config-panel config-panel-wide cfg-sub-panel">
@@ -232,6 +237,36 @@ fn generate_html() -> String {
         </select>
         <button id="save-new-btn" class="manage-btn manage-btn-primary" type="button">&#10010; New career</button>
         <span id="saves-msg" class="config-save-msg"></span>
+      </div>
+    </div>
+    <!-- Calendars, like Careers, sits outside the settings form: it saves on its own, into
+         calendars/ beside config.json, not into config.json. Filled by config.js. -->
+    <div id="config-sub-calendars" class="config-panel config-panel-wide cfg-sub-panel sub-tab-panel-hidden">
+      <h2 class="config-heading">Season Calendars</h2>
+      <p class="config-note">A season created on a prepared F1 season is raced to its calendar: a session joins a
+         round only when it was recorded at that round's circuit, where the round's stand-in drivers are set.
+         Correct a round here, or give a season that ships none a calendar. <strong>Location</strong> and
+         <strong>layouts</strong> must be what AMS2 reports: load the track in AMS2, then press
+         <em>Use loaded track</em> on the round. No layouts accepts any layout of the circuit.
+         Your calendars are kept in <code>calendars/</code> beside <code>config.json</code> and apply to every career.</p>
+      <div class="config-actions">
+        <select class="config-input" id="cal-season"></select>
+        <span id="cal-loaded" class="config-hint"></span>
+      </div>
+      <p id="cal-note" class="config-note"></p>
+      <!-- Stand-ins this calendar might keep off the track; the sentences are the server's. -->
+      <div id="cal-warnings" class="cal-warnings" hidden></div>
+      <table class="cal-table">
+        <thead><tr><th>#</th><th>Round</th><th>Circuit</th><th>Location</th><th>Layouts (comma-separated)</th><th></th></tr></thead>
+        <tbody id="cal-rows"></tbody>
+      </table>
+      <datalist id="cal-locations"></datalist>
+      <datalist id="cal-layouts"></datalist>
+      <div class="config-actions">
+        <button id="cal-add" class="manage-btn" type="button">&#10010; Add round</button>
+        <button id="cal-save" class="manage-btn manage-btn-primary" type="button">Save calendar</button>
+        <button id="cal-reset" class="manage-btn manage-btn-danger" type="button" hidden>Reset to shipped</button>
+        <span id="cal-msg" class="config-save-msg"></span>
       </div>
     </div>
     <!-- Every settings sub-tab is a part of one form, so one Save keeps them all. -->

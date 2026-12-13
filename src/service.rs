@@ -21,6 +21,7 @@ use std::sync::RwLockReadGuard;
 use crate::career::data_store::{CareerData, Championship, SavePath, Saving, SharedStore};
 use crate::game::spotter::Focus;
 
+mod calendars;
 mod career_saves;
 mod championships;
 mod dedicated_server;
@@ -35,13 +36,14 @@ mod signing;
 mod startup;
 mod story;
 
+pub use calendars::{CalendarEdit, CalendarsView, SeasonCalendarView, TrackSeen};
 pub use career_saves::SavesView;
 pub use dedicated_server::{
     label as server_label, setup_options, CarGroup, Choice, Item, NewServerSetup,
     ServerMachinePatch, ServerStatus, ServerView, SetupListing, SetupOptions,
 };
 pub use championships::{
-    check_session_seat, AvailableSessions, ChampionshipPatch, GridCheck, GridCheckSession,
+    check_session_seat, AvailableSessions, CalendarRoundView, CalendarView, ChampionshipPatch, GridCheck, GridCheckSession,
     NewChampionship, SessionListing,
     SessionEligibility, TeamEligibilityView,
 };

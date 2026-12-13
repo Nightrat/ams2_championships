@@ -1396,6 +1396,41 @@ pub fn parse_seats_str(xml: &str) -> Vec<SeatEntry> {
         .collect()
 }
 
+/// A per-track stand-in: who drives which car, and at which tracks (`tracks="…"`, the Custom AI
+/// track ids, split on commas).
+#[derive(Clone, Debug, PartialEq)]
+pub struct StandIn {
+    pub driver: String,
+    /// Team plus car number, as in [`SeatEntry::seat`].
+    pub seat: String,
+    pub tracks: Vec<String>,
+}
+
+/// Every per-track block of a Custom AI file that names its driver.
+pub fn stand_ins_str(xml: &str) -> Vec<StandIn> {
+    all_driver_blocks(xml)
+        .into_iter()
+        .filter_map(|DriverBlock { livery, team, block, tracks }| {
+            let tracks = tracks?;
+            let driver = element_text(&block, "name")?.trim().to_string();
+            let seat = match extract_car_number(&livery) {
+                Some(num) => format!("{team} #{num}"),
+                None => team,
+            };
+            Some(StandIn {
+                driver,
+                seat,
+                tracks: tracks
+                    .split(',')
+                    .map(str::trim)
+                    .filter(|t| !t.is_empty())
+                    .map(str::to_string)
+                    .collect(),
+            })
+        })
+        .collect()
+}
+
 /// File-reading wrapper around [`parse_seats_str`]. Empty list if the file can't be read.
 pub fn parse_seats(path: &Path) -> Vec<SeatEntry> {
     match fs::read_to_string(path) {

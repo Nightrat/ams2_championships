@@ -2006,3 +2006,153 @@ fn test_a_running_server_that_refuses_the_app_says_so() {
     assert_eq!(state, "starting");
     assert!(!sentence.contains("cannot read"), "{sentence}");
 }
+
+
+fn at(id: &str, session_type: u32, track: &str, layout: &str) -> crate::career::data_store::RecordedSession {
+    crate::career::data_store::RecordedSession {
+        id: id.into(),
+        recorded_at: 1_700_000_000,
+        track: track.into(),
+        track_variation: layout.into(),
+        car_name: String::new(),
+        car_class: String::new(),
+        session_type,
+        results: vec![],
+        lap_chart: vec![],
+    }
+}
+
+#[test]
+fn test_a_prepared_seasons_rounds_are_raced_at_its_calendars_circuits() {
+    let (app, root, _) = prefab_app("calendar", CareerMode::Singleplayer);
+    let champ = app
+        .create_championship(NewChampionship { prefab: Some("F1_1985".into()), ..season("1985") })
+        .unwrap();
+    let id = champ.id.as_str();
+    app.store.write().unwrap().sessions.extend([
+        at("rio", 5, "Jacarepagua", "Jacarepagua_Historic"),
+        at("estoril", 5, "Cascais", "Cascais_1988"),
+        at("short", 3, "Jacarepagua", "Jacarepagua_SHORT"),
+    ]);
+    let view = app.calendar(id).unwrap();
+    assert_eq!(view.rounds.len(), 16);
+    assert_eq!(view.next, Some(1));
+    assert_eq!(view.next_label.as_deref(), Some("Next: round 1, the Brazilian GP at Jacarepaguá"));
+
+    app.add_round(id).unwrap();
+    // The picker offers round 1 only what was raced at its circuit, and says what it left out.
+    let offered = app.available_sessions_for_round(id, 0).unwrap();
+    let ids: Vec<&str> = offered.sessions.iter().map(|s| s.session.id.as_str()).collect();
+    assert_eq!(ids, ["rio"]);
+    assert_eq!(offered.hidden, 2);
+    assert!(offered.note.as_deref().unwrap().contains("2 sessions hidden — recorded at another circuit than round 1, the Brazilian GP at Jacarepaguá"));
+    // The unfiltered list still has them all.
+    assert_eq!(app.available_sessions(id).unwrap().sessions.len(), 3);
+
+    let wrong = app.add_session_to_round(id, 0, "estoril");
+    assert!(matches!(&wrong, Err(AppError::Conflict(m)) if m.contains("recorded at Cascais (Cascais_1988)")), "{wrong:?}");
+    assert!(matches!(app.add_session_to_round(id, 0, "short"), Err(AppError::Conflict(_))), "another layout");
+    app.add_session_to_round(id, 0, "rio").unwrap();
+    app.add_round(id).unwrap();
+    app.add_session_to_round(id, 1, "estoril").unwrap();
+    assert_eq!(app.calendar(id).unwrap().next, Some(3));
+
+    // Rounds stay in calendar order: none removed from the middle while later ones hold sessions.
+    assert!(matches!(app.remove_round(id, 0), Err(AppError::Conflict(m)) if m.contains("follow its calendar")));
+    app.add_round(id).unwrap();
+    app.remove_round(id, 2).unwrap();
+
+    // None past the calendar's end.
+    for _ in 2..16 {
+        app.add_round(id).unwrap();
+    }
+    assert!(!app.calendar(id).unwrap().can_add_round);
+    assert!(matches!(app.add_round(id), Err(AppError::Conflict(m)) if m.contains("has 16 rounds")));
+    std::fs::remove_dir_all(&root).ok();
+}
+
+#[test]
+fn test_a_season_without_a_calendar_takes_any_circuit_in_any_round() {
+    let (app, root, ai_dir) = prefab_app("no_calendar", CareerMode::Singleplayer);
+    std::fs::write(ai_dir.join("Mine.xml"), "<custom_ai_drivers/>").unwrap();
+    let champ = app
+        .create_championship(NewChampionship {
+            custom_ai_file: Some("Mine.xml".into()),
+            planned_rounds: Some(2),
+            ..season("Mine")
+        })
+        .unwrap();
+    app.store.write().unwrap().sessions.push(at("s", 5, "Cascais", "Cascais_1988"));
+    app.add_round(&champ.id).unwrap();
+    assert_eq!(app.available_sessions_for_round(&champ.id, 0).unwrap().note, None);
+    app.add_session_to_round(&champ.id, 0, "s").unwrap();
+    let view = app.calendar(&champ.id).unwrap();
+    assert!(view.rounds.is_empty() && view.can_add_round && view.next.is_none());
+    for _ in 0..3 {
+        app.add_round(&champ.id).unwrap();
+    }
+    app.remove_round(&champ.id, 0).unwrap();
+    assert!(matches!(app.available_sessions_for_round(&champ.id, 9), Err(AppError::NotFound(_))));
+    std::fs::remove_dir_all(&root).ok();
+}
+#[test]
+fn test_a_corrected_calendar_rules_the_seasons_raced_to_it_and_cannot_rewrite_the_past() {
+    use crate::career::calendar::CalendarRound;
+    let (app, root, _) = prefab_app("calendar_edit", CareerMode::Singleplayer);
+    let champ = app
+        .create_championship(NewChampionship { prefab: Some("F1_1985".into()), ..season("1985") })
+        .unwrap();
+    let id = champ.id.as_str();
+    app.store.write().unwrap().sessions.extend([
+        at("rio", 5, "Jacarepagua", "Jacarepagua_Historic"),
+        at("taruma", 5, "Taruma", "Taruma_Internacional"),
+    ]);
+    app.add_round(id).unwrap();
+    app.add_session_to_round(id, 0, "rio").unwrap();
+
+    let view = app.calendars();
+    assert_eq!(view.seasons.len(), crate::roster::prefab::PREFABS.len());
+    let s85 = view.seasons.iter().find(|s| s.id == "F1_1985").unwrap();
+    assert!(s85.ships_one && !s85.edited && s85.rounds.len() == 16);
+    assert!(view.known.iter().any(|t| t.label == "Jacarepagua (Jacarepagua_Historic)"));
+
+    // Round 2 moved to Tarumã: from then on it takes Tarumã, and not Estoril.
+    let mut rounds = s85.rounds.clone();
+    rounds[1] = CalendarRound {
+        name: "Portuguese GP".into(),
+        circuit: "Tarumã".into(),
+        location: "Taruma".into(),
+        layouts: vec!["Taruma_Internacional".into()],
+    };
+    let saved = app.set_calendar("F1_1985", CalendarEdit { rounds: rounds.clone() }).unwrap();
+    assert!(saved.edited && saved.note.contains("Your corrected calendar"), "{}", saved.note);
+    // Estoril → Tarumã keeps no stand-in off the track; the season's own roster is what is checked.
+    assert!(saved.stand_in_warnings.is_empty(), "{:?}", saved.stand_in_warnings);
+    let mut brands = rounds.clone();
+    brands[13].location = "Silverstone".into();
+    brands[13].layouts = vec!["Silverstone_1975".into()];
+    let warned = app.set_calendar("F1_1985", CalendarEdit { rounds: brands }).unwrap();
+    assert_eq!(warned.stand_in_warnings.len(), 4, "{:?}", warned.stand_in_warnings);
+    assert!(warned.stand_ins_note.as_deref().unwrap().starts_with("Checked against the roster of “1985”"));
+    assert!(app.calendars_folder().join("F1_1985.json").is_file());
+    app.add_round(id).unwrap();
+    assert_eq!(app.calendar(id).unwrap().rounds[1].label, "Portuguese GP at Tarumã");
+    app.add_session_to_round(id, 1, "taruma").unwrap();
+
+    // Round 1 already raced at Jacarepaguá cannot be moved, nor round 2 now at Tarumã.
+    let mut past = rounds.clone();
+    past[0].location = "Monza".into();
+    let refused = app.set_calendar("F1_1985", CalendarEdit { rounds: past });
+    assert!(matches!(&refused, Err(AppError::Conflict(m)) if m.contains("round 1 of “1985”")), "{refused:?}");
+    assert!(matches!(app.reset_calendar("F1_1985"), Err(AppError::Conflict(m)) if m.contains("round 2")));
+    assert!(matches!(app.set_calendar("F1_1985", CalendarEdit { rounds: vec![] }), Err(AppError::BadRequest(_))));
+    assert!(matches!(app.set_calendar("F1_2099", CalendarEdit { rounds }), Err(AppError::NotFound(_))));
+
+    // Once round 2 is emptied, the shipped calendar can come back.
+    app.remove_session_from_round(id, 1, "taruma").unwrap();
+    let back = app.reset_calendar("F1_1985").unwrap();
+    assert!(!back.edited);
+    assert_eq!(back.rounds[1].circuit, "Estoril (Cascais)");
+    assert!(!app.calendars_folder().join("F1_1985.json").exists());
+    std::fs::remove_dir_all(&root).ok();
+}

@@ -69,7 +69,7 @@ function applyLiveSort() {
 }());
 
 var liveTeams   = { teams: {}, player_team: null }; // driver → historic team name, from the Custom AI file
-var liveTeamsKey = null; // track at the last lookup, used to refresh the team names
+var liveTeamsKey = null; // track and layout at the last lookup, used to refresh the team names
 // Cars on track at the last lookup. The warning is about how many of them there are, so it has
 // to be re-asked when that changes — a lobby fills up, and an AI grid is only complete once the
 // session loads.
@@ -83,6 +83,8 @@ function loadLiveTeams() {
       liveTeams = { teams: t.teams || {}, player_team: t.player_team };
       renderGridStatus(t.grid);
       renderSeatStatus(t.seat);
+      // The next round's circuit: red when wrong, as a wrong car — the session will be refused.
+      renderStatusBox('live-circuit-warning', t.circuit, 'live-seat-wrong');
       renderRosterStatus(t.roster);
       renderHeaderRoster(t.roster);
       renderLiveryStatus(t.liveries);
@@ -338,9 +340,11 @@ function processLiveData(d) {
       // server falls back to it for a career that has not yet recorded the player's name.
       var viewed = d.participants.filter(function (p) { return p.is_player; })
         .map(function (p) { return p.name; })[0] || '';
-      if (liveTeamsKey !== d.track_location || liveGridSize !== d.participants.length ||
+      // The layout too: the circuit banner judges it, and Monza 1971 and 1991 share a location.
+      var trackKey = d.track_location + '|' + d.track_variation;
+      if (liveTeamsKey !== trackKey || liveGridSize !== d.participants.length ||
           liveViewed !== viewed) {
-        liveTeamsKey = d.track_location;
+        liveTeamsKey = trackKey;
         liveGridSize = d.participants.length;
         liveViewed = viewed;
         loadLiveTeams();

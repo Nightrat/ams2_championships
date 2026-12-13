@@ -66,8 +66,8 @@ function flagMissingAiDir(dir) {
 }
 
 // ── Sub-tabs ─────────────────────────────────────────────────────────────────
-// Careers stands outside the settings form; every other sub-tab is one part of that form, so the
-// form's note and its single Save show with any of them and hide with Careers.
+// Careers and Calendars stand outside the settings form; every other sub-tab is one part of that
+// form, so the form's note and its single Save show with any of them and hide with those two.
 function cfgShowSub(name) {
   document.querySelectorAll('#tab-config .sub-tab-btn').forEach(function (b) {
     b.classList.toggle('sub-tab-active', b.getAttribute('data-cfg-sub') === name);
@@ -75,7 +75,9 @@ function cfgShowSub(name) {
   document.querySelectorAll('#tab-config .cfg-sub-panel').forEach(function (p) {
     p.classList.toggle('sub-tab-panel-hidden', p.id !== 'config-sub-' + name);
   });
-  document.getElementById('config-settings').classList.toggle('sub-tab-panel-hidden', name === 'saves');
+  document.getElementById('config-settings').classList.toggle('sub-tab-panel-hidden',
+    name === 'saves' || name === 'calendars');
+  if (name === 'calendars') loadCalendars();
 }
 
 document.querySelectorAll('#tab-config .sub-tab-btn').forEach(function (btn) {
@@ -254,3 +256,162 @@ document.querySelectorAll('.tab-btn').forEach(function (btn) {
 // Read once at startup, only so the "!" on the Config tab is there for someone who has never
 // opened it. Clicking the tab reloads anyway, so this costs one request and nothing else.
 loadConfig();
+
+// ── Calendars ────────────────────────────────────────────────────────────────
+// The circuit of every round of each prepared season, as shipped or as corrected. The page only
+// collects what is typed: the server tidies it, refuses what cannot be a calendar or contradicts
+// a round already raced, and says which calendar applies (`App::calendars`).
+var calState = { data: null, id: null, rows: [] };
+
+function loadCalendars(keepId, then) {
+  fetch('/api/calendars').then(function (r) { return r.json(); })
+    .then(function (data) {
+      calState.data = data;
+      var select = document.getElementById('cal-season');
+      var id = keepId || calState.id || (data.seasons.filter(function (s) { return s.rounds.length; })[0] || data.seasons[0] || {}).id;
+      select.innerHTML = data.seasons.map(function (s) {
+        return '<option value="' + esc(s.id) + '">' + esc(s.title) +
+          (s.edited ? ' — your calendar' : s.rounds.length ? '' : ' — no calendar') + '</option>';
+      }).join('');
+      document.getElementById('cal-locations').innerHTML = uniqueValues(data.known, 'location');
+      document.getElementById('cal-layouts').innerHTML = uniqueValues(data.known, 'layout');
+      renderCalLoaded();
+      showCalendar(id);
+      if (then) then();
+    })
+    .catch(function () {});
+}
+
+function uniqueValues(list, key) {
+  var seen = {};
+  return (list || []).filter(function (t) {
+    if (!t[key] || seen[t[key]]) return false;
+    seen[t[key]] = true;
+    return true;
+  }).map(function (t) { return '<option value="' + esc(t[key]) + '">'; }).join('');
+}
+
+function renderCalLoaded() {
+  var loaded = calState.data && calState.data.loaded;
+  document.getElementById('cal-loaded').textContent = loaded
+    ? 'AMS2 has loaded: ' + loaded.label
+    : 'No track loaded in AMS2.';
+}
+
+function calSeason(id) {
+  return ((calState.data && calState.data.seasons) || []).find(function (s) { return s.id === id; });
+}
+
+function showCalendar(id) {
+  var season = calSeason(id);
+  if (!season) return;
+  calState.id = id;
+  document.getElementById('cal-season').value = id;
+  calState.rows = season.rounds.map(function (r) {
+    return { name: r.name, circuit: r.circuit, location: r.location, layouts: (r.layouts || []).join(', ') };
+  });
+  document.getElementById('cal-note').textContent = season.note;
+  var warn = document.getElementById('cal-warnings');
+  var lines = season.stand_in_warnings || [];
+  warn.hidden = !lines.length;
+  warn.innerHTML = lines.length
+    ? '<p><span class="cal-warn-icon">&#9888;</span> ' + esc(season.stand_ins_note || '') + '</p>' +
+      '<ul>' + lines.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>'
+    : '';
+  var reset = document.getElementById('cal-reset');
+  reset.hidden = !season.edited;
+  reset.textContent = season.ships_one ? 'Reset to shipped' : 'Remove calendar';
+  document.getElementById('cal-msg').textContent = '';
+  renderCalRows();
+}
+
+function renderCalRows() {
+  var loaded = calState.data && calState.data.loaded;
+  function input(i, key, list) {
+    return '<input class="config-input cal-input" data-i="' + i + '" data-key="' + key + '"' +
+      (list ? ' list="' + list + '"' : '') + ' value="' + esc(calState.rows[i][key]) + '">';
+  }
+  document.getElementById('cal-rows').innerHTML = calState.rows.map(function (r, i) {
+    return '<tr>' +
+      '<td>' + (i + 1) + '</td>' +
+      '<td>' + input(i, 'name') + '</td>' +
+      '<td>' + input(i, 'circuit') + '</td>' +
+      '<td>' + input(i, 'location', 'cal-locations') + '</td>' +
+      '<td>' + input(i, 'layouts', 'cal-layouts') + '</td>' +
+      '<td class="cal-actions">' +
+        '<button class="manage-btn cal-use" type="button" data-i="' + i + '"' +
+          ' title="Fill location and layout from the track AMS2 has loaded">Use loaded track</button>' +
+        '<button class="manage-btn cal-up" type="button" data-i="' + i + '"' + (i ? '' : ' disabled') +
+          ' title="Move up">&#8593;</button>' +
+        '<button class="manage-btn manage-btn-danger cal-del" type="button" data-i="' + i + '"' +
+          ' title="Remove round">&#10005;</button>' +
+      '</td></tr>';
+  }).join('') || '<tr><td colspan="6" class="manage-empty">No rounds.</td></tr>';
+}
+
+document.getElementById('cal-season').addEventListener('change', function () { showCalendar(this.value); });
+
+document.getElementById('cal-rows').addEventListener('input', function (e) {
+  var el = e.target;
+  if (el.classList.contains('cal-input')) calState.rows[+el.dataset.i][el.dataset.key] = el.value;
+});
+
+document.getElementById('cal-rows').addEventListener('click', function (e) {
+  var btn = e.target.closest && e.target.closest('button');
+  if (!btn) return;
+  var i = +btn.dataset.i;
+  if (btn.classList.contains('cal-del')) {
+    calState.rows.splice(i, 1);
+    renderCalRows();
+  } else if (btn.classList.contains('cal-up') && i > 0) {
+    var row = calState.rows.splice(i, 1)[0];
+    calState.rows.splice(i - 1, 0, row);
+    renderCalRows();
+  } else if (btn.classList.contains('cal-use')) {
+    // Asked again rather than taken from the page: the track may have changed since it loaded.
+    fetch('/api/calendars').then(function (r) { return r.json(); }).then(function (data) {
+      calState.data.loaded = data.loaded;
+      renderCalLoaded();
+      if (!data.loaded) { alert('AMS2 has no track loaded. Load the round\'s track in AMS2 first.'); return; }
+      calState.rows[i].location = data.loaded.location;
+      calState.rows[i].layouts = data.loaded.layout;
+      renderCalRows();
+    });
+  }
+});
+
+document.getElementById('cal-add').addEventListener('click', function () {
+  calState.rows.push({ name: '', circuit: '', location: '', layouts: '' });
+  renderCalRows();
+});
+
+function calendarRequest(method, body) {
+  var msg = document.getElementById('cal-msg');
+  msg.textContent = '';
+  fetch('/api/calendars/' + encodeURIComponent(calState.id), {
+    method: method,
+    headers: { 'Content-Type': 'application/json' },
+    body: body ? JSON.stringify(body) : undefined
+  }).then(function (r) {
+    return r.json().then(function (b) { return { ok: r.ok, body: b }; });
+  }).then(function (r) {
+    if (!r.ok) { msg.textContent = r.body.error || 'Not saved.'; return; }
+    loadCalendars(calState.id, function () { document.getElementById('cal-msg').textContent = 'Saved.'; });
+  }).catch(function () { msg.textContent = 'Not saved.'; });
+}
+
+document.getElementById('cal-save').addEventListener('click', function () {
+  calendarRequest('PUT', {
+    rounds: calState.rows.map(function (r) {
+      return { name: r.name, circuit: r.circuit, location: r.location, layouts: r.layouts.split(',') };
+    })
+  });
+});
+
+document.getElementById('cal-reset').addEventListener('click', function () {
+  var season = calSeason(calState.id);
+  if (!season || !confirm((season.ships_one
+      ? 'Go back to the calendar ' + season.title + ' ships?'
+      : 'Remove the calendar of ' + season.title + '? Its rounds then take any circuit.'))) return;
+  calendarRequest('DELETE');
+});

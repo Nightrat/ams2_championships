@@ -15,7 +15,8 @@ use ams2_championship::web::http::{
 };
 use ams2_championship::game::server_setups::ServerSetup;
 use ams2_championship::service::{
-    exe_dir, startup, App, AppError, AppResult, ChampionshipPatch, ConfigPatch, DriverAttrEdit,
+    exe_dir, startup, App, AppError, AppResult, CalendarEdit, ChampionshipPatch, ConfigPatch,
+    DriverAttrEdit,
     LineagePatch, NewChampionship, NewServerSetup, ServerMachinePatch, SignRequest, SpotterPatch,
     TeamScalarsEdit,
 };
@@ -215,6 +216,7 @@ fn handle(mut stream: TcpStream, html: Arc<Vec<u8>>, app: &App, poll_ms: u64) {
             return reply(&mut stream, Ok(app.active_roster_mismatch()))
         }
         ("GET", "/api/prefab-rosters") => return reply(&mut stream, Ok(app.prefab_rosters())),
+        ("GET", "/api/calendars") => return reply(&mut stream, Ok(app.calendars())),
 
         ("GET", "/api/car-performance") => return reply(&mut stream, Ok(app.car_performance())),
         ("PATCH", "/api/car-performance") => {
@@ -410,6 +412,15 @@ fn handle(mut stream: TcpStream, html: Arc<Vec<u8>>, app: &App, poll_ms: u64) {
         ("GET", ["api", "championships", id, "available-sessions"]) => {
             reply(&mut stream, app.available_sessions(id))
         }
+        ("GET", ["api", "championships", id, "rounds", ridx, "available-sessions"]) => {
+            reply(&mut stream, app.available_sessions_for_round(id, index(ridx)))
+        }
+        ("GET", ["api", "championships", id, "calendar"]) => reply(&mut stream, app.calendar(id)),
+        ("PUT", ["api", "calendars", id]) => {
+            let parsed = parse::<CalendarEdit>(body);
+            with_body!(stream, parsed, |b| reply(&mut stream, app.set_calendar(id, b)));
+        }
+        ("DELETE", ["api", "calendars", id]) => reply(&mut stream, app.reset_calendar(id)),
         ("GET", ["api", "championships", id, "session-eligibility"]) => {
             reply(&mut stream, app.session_eligibility(id))
         }
