@@ -6,6 +6,7 @@ const KNOWN: &[&str] = &[
     "driver", "track", "pos", "team", "result", "count", "nth", "previous", "gap", "leader",
     "expected", "teammate", "parts", "player", "other", "planned", "rival", "conditions",
     "target", "holder", "won", "lost", "since", "standing", "won_times", "lost_times", "round", "met", "judged", "change", "reasons", "field", "result", "high", "low", "end", "band", "season", "points",
+    "replaces", "list",
 ];
 
 #[test]
