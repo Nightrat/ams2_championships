@@ -16,7 +16,8 @@
 //! `dev-notes/rosters.md`). Such an edit is a [`Manifest`], and it is applied only over the
 //! mod's file exactly as shipped — any other version is left alone, and its cars are then counted
 //! as missing like any other livery. An edit can bring its own textures ([`Manifest::files`]):
-//! the 1985 RAM cars are painted onto the Lotus 98T's stock liveries.
+//! the 1985 RAM cars are painted onto the Lotus 98T's stock liveries. (The 1985 grid has since
+//! dropped RAM to fit Monaco's 26 slots; the edit and paint still install, unused.)
 
 use std::fs;
 use std::path::{Path, PathBuf};

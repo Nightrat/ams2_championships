@@ -307,7 +307,7 @@ function processLiveData(d) {
         statusTxt.textContent = 'Not connected \u2014 start AMS2 to see live data';
         infoEl.style.visibility = 'hidden';
         if (recordBtn) recordBtn.disabled = true;
-        liveBody.innerHTML = '<tr><td colspan="12" class="live-empty">Waiting for session data\u2026</td></tr>';
+        liveBody.innerHTML = '<tr><td colspan="11" class="live-empty">Waiting for session data\u2026</td></tr>';
         return;
       }
 
@@ -324,7 +324,7 @@ function processLiveData(d) {
       infoEl.style.visibility = '';
 
       if (!d.participants || d.participants.length === 0) {
-        liveBody.innerHTML = '<tr><td colspan="12" class="live-empty">No active participants</td></tr>';
+        liveBody.innerHTML = '<tr><td colspan="11" class="live-empty">No active participants</td></tr>';
         return;
       }
       updateSpotterFocus(d.participants);
@@ -398,7 +398,6 @@ function processLiveData(d) {
           '<td class="live-time">' + fmtLapTime(p.fastest_lap_time) + '</td>' +
           '<td class="live-time">' + fmtLapTime(p.last_lap_time) + '</td>' +
           '<td class="live-team">' + fmtTeam(p) + '</td>' +
-          '<td class="live-tyre">' + (p.is_player && d.player_telemetry ? esc(d.player_telemetry.tyre_compound[0]) || '\u2014' : '\u2014') + '</td>' +
           '</tr>';
       }).join('');
       applyLiveSort();

@@ -58,9 +58,37 @@ function flagMissingAiDir(dir) {
   var missing = !(dir && String(dir).trim());
   var notice = document.getElementById('cfg-custom-ai-dir-missing');
   var badge = document.getElementById('tab-config-warn');
+  var subBadge = document.getElementById('cfg-sub-general-warn');
   if (notice) notice.hidden = !missing;
   if (badge) badge.hidden = !missing;
+  if (subBadge) subBadge.hidden = !missing;
 }
+
+// ── Sub-tabs ─────────────────────────────────────────────────────────────────
+// Careers stands outside the settings form; every other sub-tab is one part of that form, so the
+// form's note and its single Save show with any of them and hide with Careers.
+function cfgShowSub(name) {
+  document.querySelectorAll('#tab-config .sub-tab-btn').forEach(function (b) {
+    b.classList.toggle('sub-tab-active', b.getAttribute('data-cfg-sub') === name);
+  });
+  document.querySelectorAll('#tab-config .cfg-sub-panel').forEach(function (p) {
+    p.classList.toggle('sub-tab-panel-hidden', p.id !== 'config-sub-' + name);
+  });
+  document.getElementById('config-settings').classList.toggle('sub-tab-panel-hidden', name === 'saves');
+}
+
+document.querySelectorAll('#tab-config .sub-tab-btn').forEach(function (btn) {
+  btn.addEventListener('click', function () { cfgShowSub(btn.getAttribute('data-cfg-sub')); });
+});
+
+// A field the browser rejects on Save may sit on a sub-tab that is not showing, and a hidden
+// field cannot be pointed at — the Save would just do nothing. Show its sub-tab first.
+document.getElementById('config-form').addEventListener('invalid', function (e) {
+  var panel = e.target.closest('.cfg-sub-panel');
+  if (panel && panel.classList.contains('sub-tab-panel-hidden')) {
+    cfgShowSub(panel.id.replace('config-sub-', ''));
+  }
+}, true);
 
 function loadConfig() {
   fetch('/api/config').then(function (r) { return r.json(); })

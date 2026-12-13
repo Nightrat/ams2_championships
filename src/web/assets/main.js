@@ -22,3 +22,16 @@ document.querySelectorAll('.tab-btn').forEach(function (btn) {
 
 // ── Sub-tab init ──────────────────────────────────────────────────────────────
 initSubTabs('tab-career', 'careerSub', 'career-sub-');
+
+// The sub-tab bars stick just under the sticky header, so they need its height — which changes
+// when the header wraps on a narrow window.
+(function () {
+  var header = document.querySelector('header');
+  if (!header) return;
+  function syncHeaderHeight() {
+    document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+  }
+  syncHeaderHeight();
+  if (window.ResizeObserver) new ResizeObserver(syncHeaderHeight).observe(header);
+  else window.addEventListener('resize', syncHeaderHeight);
+})();

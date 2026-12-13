@@ -587,7 +587,6 @@ table { border-collapse: collapse; width: 100%; }
 .live-name { min-width: 150px; font-weight: 500; color: #e0e0f0; }
 .live-num  { text-align: center; width: 3.5rem; color: #bdc3c7; }
 .live-team { min-width: 110px; color: #bdc3c7; font-size: 0.85rem; }
-.live-tyre { text-align: center; width: 5rem; color: #a0c8a0; font-size: 0.8rem; }
 .live-gap  { text-align: right; width: 6rem; font-family: 'Courier New', monospace; font-size: 0.82rem; color: #bdc3c7; }
 .live-time { text-align: right; width: 7rem; font-family: 'Courier New', monospace; font-size: 0.82rem; color: #2ecc71; }
 .live-time.no-time { color: #444; }
@@ -601,6 +600,9 @@ table { border-collapse: collapse; width: 100%; }
 
 /* Live sub-tabs */
 .live-subnav { display: flex; gap: 0; margin-bottom: 0.75rem; border-bottom: 1px solid #2a2a3e; align-items: center; }
+/* Pinned under the sticky header like the .sub-tab-bar rows; the page's own background hides
+   the table scrolling beneath it. */
+.live-subnav { position: sticky; top: var(--header-h, 0px); z-index: 90; background: #0d0d1a; padding-top: 0.25rem; }
 .live-subtab { background: none; border: none; border-bottom: 2px solid transparent; padding: 0.35rem 1rem; font-size: 0.82rem; color: #7f8c8d; cursor: pointer; margin-bottom: -1px; transition: color 0.15s; }
 .live-subtab:hover { color: #bdc3c7; }
 .live-subtab-active { color: #9b59b6; border-bottom-color: #9b59b6; font-weight: 600; }
@@ -924,6 +926,11 @@ span.champ-list-status { cursor: default; padding: 0.1rem 0.4rem; }
   padding: 0.6rem 1.5rem 0;
   background: #0f0f20;
   border-bottom: 1px solid #2a2a4a;
+  /* Stays in view under the sticky header while the page scrolls; main.js keeps --header-h
+     equal to the header's height, which changes when the header wraps. */
+  position: sticky;
+  top: var(--header-h, 0px);
+  z-index: 90;
 }
 
 .sub-tab-btn {
@@ -1098,15 +1105,8 @@ body.hide-phantom-entries .driverperf-phantom-count::after { content: ' (hidden)
 .config-note { font-size: 0.82rem; color: #999; margin: 0 0 1.5rem; }
 .config-group { display: flex; flex-direction: column; gap: 0.25rem; margin-bottom: 1.1rem; }
 .config-group-check { flex-direction: row; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; }
-.config-details { margin: 0 0 1.1rem; border-top: 1px solid #333; padding-top: 0.9rem; }
-.config-details-summary {
-  font-size: 0.85rem; color: #ccc; font-weight: 600; cursor: pointer;
-  margin-bottom: 0.9rem; list-style: revert;
-}
-/* The groups inside carry display:flex, which beats the UA stylesheet's display:none on a
-   closed <details> — without this the panel never collapses. */
-.config-details:not([open]) > :not(summary) { display: none; }
-.config-details:not([open]) > .config-details-summary { margin-bottom: 0; }
+/* Room between a settings sub-tab's last field and the shared Save. */
+#config-settings .cfg-sub-panel { margin-bottom: 0.5rem; }
 .config-label { font-size: 0.85rem; color: #ccc; font-weight: 600; display: flex; align-items: center; gap: 0.4rem; }
 .config-label-check { display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-size: 0.85rem; color: #ccc; font-weight: 600; }
 .config-label-check input[type="checkbox"] { accent-color: #e74c3c; width: 1rem; height: 1rem; cursor: pointer; }

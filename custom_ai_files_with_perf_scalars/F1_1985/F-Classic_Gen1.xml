@@ -9,7 +9,7 @@ active ones, so only the 26 default livery names are bound here. livery_name mus
 spells it; every block names its 1985 team in a "team:" comment (AMS2 ignores comments;
 ams2_career reads the team from them).
 
-The class fields 28: the other two are the Lotus 98T's stock liveries, which the pack leaves
+The class could field 28: the other two are the Lotus 98T's stock liveries, which the pack leaves
 alone. AMS2 applies no roster entry to a stock livery under its shown name, so the pack's
 manifest is extended to name them "1985 RAM #9 - M. Winkelhock" / "1985 RAM #10 - P. Alliot"
 (livery IDs 53/54). That edit is NOT part of the pack:
@@ -30,7 +30,7 @@ Seat mapping (1985 number in brackets):
   Osella #21/#22   Alfa Romeo: Patrese [22], Cheever [23]
   Tyrrell #3/#4    Brundle [3], Bellof [4]         Zakspeed #29     Renault: Warwick [16]
   Lola #15         Haas-Lola: Jones [33]           Zakspeed #14     Zakspeed: Palmer [30]
-  Lotus 98T 53/54  RAM: Winkelhock [9], Alliot [10]
+  Lotus 98T 53/54  RAM: Winkelhock [9], Alliot [10] (removed, see below)
   Minardi #23      Martini [29]                    Minardi #24      Osella: Rothengatter [24]
 Each driver is in the seat he held for most of the season. Zakspeed (European rounds) and
 Haas-Lola (from Monza) ran only part of the year but are on the grid all season. Left out (no
@@ -48,6 +48,10 @@ needs lower weight and drag than g1m1 for the same lap; RAM on the Lotus model t
 1986 offset from Williams, applied to the Lotus). McLaren's Sunday edge, Alfa/Toleman/RAM/Haas
 fragility and Lauda's run of failures come from race_skill and vehicle_reliability.
 power_scalar is kept within 0.90-1.00. The 1986 file's per-race overrides are not carried over.
+The grid is cut to 26: RAM (Winkelhock, Alliot) is left out, because Azure Circuit (Monaco)
+holds only 26 cars, and with 28 two cars were always empty there, so the car check could not
+prove which car the player drove. The manifest edit and the RAM paint are still installed with
+the season, unused, so RAM can be put back by restoring its two driver blocks.
 -->
 <custom_ai_drivers>
   <!-- McLaren-TAG MP4/2B: best race car of the year, Prost champion with 5 wins; Lauda won Zandvoort in his last season but finished only 3 of his 14 starts -->
@@ -614,53 +618,6 @@ power_scalar is kept within 0.90-1.00. The 1986 file's per-race overrides are no
     <vehicle_reliability>0.75</vehicle_reliability>
     <weather_tyre_changes>0.85</weather_tyre_changes>
     <wet_skill>0.98</wet_skill>
-  </driver>
-  <!-- RAM-Hart 03 (Skoal Bandit): on the two stock Lotus 98T liveries, which the manifest edit beside this file names; Winkelhock (Acheson after his death in August) -->
-  <driver livery_name="1985 RAM #9 - M. Winkelhock">
-    <!-- team: RAM-Hart -->
-    <name>Manfred Winkelhock</name>
-    <country>DEU</country>
-    <weight_scalar>1.020</weight_scalar>
-    <power_scalar>0.932</power_scalar>
-    <drag_scalar>1.046</drag_scalar>
-    <aggression>0.85</aggression>
-    <avoidance_of_forced_mistakes>0.55</avoidance_of_forced_mistakes>
-    <avoidance_of_mistakes>0.70</avoidance_of_mistakes>
-    <blue_flag_conceding>0.75</blue_flag_conceding>
-    <consistency>0.82</consistency>
-    <defending>0.70</defending>
-    <fuel_management>0.75</fuel_management>
-    <qualifying_skill>0.800</qualifying_skill>
-    <race_skill>0.840</race_skill>
-    <stamina>0.90</stamina>
-    <start_reactions>0.85</start_reactions>
-    <tyre_management>0.75</tyre_management>
-    <vehicle_reliability>0.25</vehicle_reliability>
-    <weather_tyre_changes>0.75</weather_tyre_changes>
-    <wet_skill>0.80</wet_skill>
-  </driver>
-  <driver livery_name="1985 RAM #10 - P. Alliot">
-    <!-- team: RAM-Hart -->
-    <name>Philippe Alliot</name>
-    <country>FRA</country>
-    <weight_scalar>1.020</weight_scalar>
-    <power_scalar>0.932</power_scalar>
-    <drag_scalar>1.046</drag_scalar>
-    <aggression>0.40</aggression>
-    <avoidance_of_forced_mistakes>0.27</avoidance_of_forced_mistakes>
-    <avoidance_of_mistakes>0.55</avoidance_of_mistakes>
-    <blue_flag_conceding>0.39</blue_flag_conceding>
-    <consistency>0.86</consistency>
-    <defending>0.35</defending>
-    <fuel_management>0.69</fuel_management>
-    <qualifying_skill>0.760</qualifying_skill>
-    <race_skill>0.820</race_skill>
-    <stamina>0.87</stamina>
-    <start_reactions>0.83</start_reactions>
-    <tyre_management>0.70</tyre_management>
-    <vehicle_reliability>0.25</vehicle_reliability>
-    <weather_tyre_changes>0.35</weather_tyre_changes>
-    <wet_skill>0.36</wet_skill>
   </driver>
   <!-- Minardi M185: one car, Ford DFV for Brazil and Portugal, then the Motori Moderni turbo -->
   <driver livery_name="1986 Minardi #23 - A. De Cesaris">

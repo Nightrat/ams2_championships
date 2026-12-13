@@ -20,7 +20,6 @@ fn generate_html() -> String {
     <!-- Shown by server.js when the server says so: a multiplayer career is loaded, or a
          dedicated server is running (so it can always be stopped). -->
     <button class="tab-btn" data-tab="server" style="display:none">&#128421; Server</button>
-    <button class="tab-btn" data-tab="config">&#9965; Config<span id="tab-config-warn" class="tab-warn" title="No Custom AI Drivers folder is set" hidden>!</span></button>
     <button class="tab-btn" data-tab="carperf">&#128202; Car Performance</button>
     <button class="tab-btn" data-tab="driverperf">&#128100; Driver Performance</button>
   </div>
@@ -28,15 +27,19 @@ fn generate_html() -> String {
     <label class="save-switcher-label" for="save-select">Career</label>
     <select id="save-select" class="save-select"></select>
   </div>
+  <!-- Config sits apart, at the right edge of the header. -->
+  <div class="tab-bar">
+    <button class="tab-btn" data-tab="config">&#9965; Config<span id="tab-config-warn" class="tab-warn" title="No Custom AI Drivers folder is set" hidden>!</span></button>
+  </div>
 </header>
 <main>
   <div id="tab-career" class="tab-panel tab-panel-hidden">
     <div class="sub-tab-bar">
       <button class="sub-tab-btn sub-tab-active" data-career-sub="champs">Championships</button>
       <button class="sub-tab-btn" data-career-sub="paddock">Paddock</button>
+      <button class="sub-tab-btn" data-career-sub="finances">Finances</button>
       <button class="sub-tab-btn" data-career-sub="stats">Driver Stats</button>
       <button class="sub-tab-btn" data-career-sub="tracks">Track Stats</button>
-      <button class="sub-tab-btn" data-career-sub="finances">Finances</button>
       <button id="career-export-btn" class="career-export-btn">&#128229; Download HTML</button>
     </div>
     <div id="career-sub-champs" class="sub-tab-panel">
@@ -128,7 +131,6 @@ fn generate_html() -> String {
                   <th data-col="8" data-type="time">Best Lap</th>
                   <th data-col="9" data-type="time">Last Lap</th>
                   <th data-col="10" data-type="str">Car / Team</th>
-                  <th data-col="11" data-type="str">Tyre</th>
                 </tr>
               </thead>
               <tbody id="live-tbody">
@@ -197,7 +199,16 @@ fn generate_html() -> String {
     </div>
   </div>
   <div id="tab-config" class="tab-panel tab-panel-hidden">
-    <div class="config-panel config-panel-wide">
+    <div class="sub-tab-bar">
+      <button class="sub-tab-btn sub-tab-active" type="button" data-cfg-sub="saves">Careers</button>
+      <button class="sub-tab-btn" type="button" data-cfg-sub="general">General<span id="cfg-sub-general-warn" class="tab-warn" title="No Custom AI Drivers folder is set" hidden>!</span></button>
+      <button class="sub-tab-btn" type="button" data-cfg-sub="live">Live &amp; recording</button>
+      <button class="sub-tab-btn" type="button" data-cfg-sub="contracts">Teams &amp; contracts</button>
+      <button class="sub-tab-btn" type="button" data-cfg-sub="rating">Driver rating</button>
+      <button class="sub-tab-btn" type="button" data-cfg-sub="classes">Class years</button>
+    </div>
+    <!-- Careers sits outside the settings form: its inputs act at once and must not submit it. -->
+    <div id="config-sub-saves" class="config-panel config-panel-wide cfg-sub-panel">
       <h2 class="config-heading">Career Save Files</h2>
       <p class="config-note">A career is <strong>singleplayer</strong> (race the AI: pick a roster, sign for a team, one season at a time)
          or <strong>multiplayer</strong> (race people: no roster, no team, no contracts, as many seasons at once as you like).
@@ -205,7 +216,7 @@ fn generate_html() -> String {
       <p class="config-note">Each save is a separate career — its own championships, sessions and stats.
          A save is a folder in <code id="saves-dir-label">…</code> holding a <code>career.json</code>; recorded sessions
          always go into the active one. Track radar maps are shared by all saves.
-         Change the folder under <em>Server Configuration</em> below.</p>
+         Change the folder under <em>General</em>.</p>
       <ul id="saves-list" class="saves-list"></ul>
       <div class="config-actions">
         <input class="config-input" id="save-new-name" type="text" placeholder="New career name" maxlength="64" />
@@ -217,11 +228,13 @@ fn generate_html() -> String {
         <span id="saves-msg" class="config-save-msg"></span>
       </div>
     </div>
-    <div class="config-panel">
-      <h2 class="config-heading">Server Configuration</h2>
-      <p class="config-note">Changes are saved to <code>config.json</code> next to the executable.
+    <!-- Every settings sub-tab is a part of one form, so one Save keeps them all. -->
+    <div id="config-settings" class="config-panel sub-tab-panel-hidden">
+      <p class="config-note">Changes are saved to <code>config.json</code> next to the executable, all sub-tabs at once.
          Settings marked <span class="config-restart-badge">restart</span> take effect after restarting the server.</p>
       <form id="config-form" autocomplete="off">
+        <div id="config-sub-general" class="cfg-sub-panel sub-tab-panel-hidden">
+        <h2 class="config-heading">General</h2>
         <div class="config-group">
           <label class="config-label" for="cfg-port">Port <span class="config-restart-badge">restart</span></label>
           <input class="config-input" id="cfg-port" name="port" type="number" min="1" max="65535" />
@@ -250,11 +263,17 @@ fn generate_html() -> String {
           <input class="config-input config-input-wide" id="cfg-custom-ai-dir" name="custom_ai_dir" type="text" placeholder="e.g. D:\SteamLibrary\steamapps\common\Automobilista 2\UserData\CustomAIDrivers" />
           <span class="config-hint">Folder with AMS2 Custom AI Driver XML files. Assign one to a championship (Manage tab) to show team/livery names instead of the AMS2 car class. A roster only works where the class&rsquo;s custom liveries are installed &mdash; AMS2 silently ignores an entry naming a livery it does not own. In a singleplayer career the rating, every team&rsquo;s requirement and every contract are derived from the season&rsquo;s roster, so a season raced on stock AI scores its points but cannot be judged. Race it at full grid size too: set as many opponents as the roster has cars, since your finish is judged against where your car ranks across the whole roster.</span>
         </div>
+        </div>
+        <div id="config-sub-classes" class="cfg-sub-panel sub-tab-panel-hidden">
+        <h2 class="config-heading">Class years</h2>
         <div class="config-group">
           <label class="config-label">Class season years</label>
           <div id="cfg-class-years" class="config-class-years"></div>
           <span class="config-hint">The real-world season each class is raced in. It labels and orders the Car Performance and Driver Performance tables &mdash; nothing else reads it, so no rating, contract or result moves with it. Each box shows the built-in year greyed out; type over it to correct it, and clear it to go back. Classes AMS2 gives no year of its own &mdash; every mod, and Formula Edge (<code>FE-G1</code>), which is a fictional car and so is whatever season its liveries paint on it &mdash; are blank until you fill them in, and sort last until you do.</span>
         </div>
+        </div>
+        <div id="config-sub-live" class="cfg-sub-panel sub-tab-panel-hidden">
+        <h2 class="config-heading">Live &amp; recording</h2>
         <div class="config-group">
           <label class="config-label" for="cfg-poll-ms">Poll interval (ms)</label>
           <input class="config-input" id="cfg-poll-ms" name="poll_ms" type="number" min="50" max="5000" />
@@ -269,6 +288,21 @@ fn generate_html() -> String {
           </div>
           <span class="config-hint">Which session types to save automatically when AMS2 is running</span>
         </div>
+        <div class="config-group config-group-check">
+          <label class="config-label config-label-check">
+            <input id="cfg-show-track-map" name="show_track_map" type="checkbox" />
+            Show track radar in live view
+          </label>
+          <span class="config-hint">Displays the track map canvas next to the timing table</span>
+        </div>
+        <div class="config-group">
+          <label class="config-label" for="cfg-track-map-max-points">Track radar max points</label>
+          <input class="config-input" id="cfg-track-map-max-points" name="track_map_max_points" type="number" min="100" max="50000" />
+          <span class="config-hint">Maximum number of unique grid cells accumulated before collection stops (default 5000)</span>
+        </div>
+        </div>
+        <div id="config-sub-contracts" class="cfg-sub-panel sub-tab-panel-hidden">
+        <h2 class="config-heading">Teams &amp; contracts</h2>
         <div class="config-group config-group-check">
           <label class="config-label config-label-check">
             <input id="cfg-enforce-team-eligibility" name="enforce_team_eligibility" type="checkbox" />
@@ -313,8 +347,9 @@ fn generate_html() -> String {
           <input class="config-input" id="cfg-contract-buy-in" type="number" min="0" />
           <span class="config-hint">Credits per rating point short of a team's bar that a pay driver must bring. Only the slowest third of the grid sells a seat this way — a team short of money takes the sponsorship, a front-runner has no budget hole to plug and will not have you at any price. Set to 0 to switch pay-driver seats off entirely.</span>
         </div>
-        <details class="config-details">
-          <summary class="config-details-summary">Driver rating tuning</summary>
+        </div>
+        <div id="config-sub-rating" class="cfg-sub-panel sub-tab-panel-hidden">
+          <h2 class="config-heading">Driver rating tuning</h2>
           <div class="config-group">
             <span class="config-hint">A career records these when it is created and keeps them, so retuning here changes <em>new</em> careers only. Everything the rating decides &mdash; which seats were ever open, what a team asked, whether a contract could have been signed &mdash; would otherwise be rewritten backwards through seasons already raced. Use the button below to move the career you are playing onto these settings deliberately.</span>
           </div>
@@ -370,18 +405,6 @@ fn generate_html() -> String {
             <span class="config-hint">Save first, then apply. This moves every rating and every team bar in the career, including the ones past seasons were judged against, so a seat you earned may read differently afterwards.</span>
             <span id="cfg-rating-adopt-msg" class="config-hint"></span>
           </div>
-        </details>
-        <div class="config-group config-group-check">
-          <label class="config-label config-label-check">
-            <input id="cfg-show-track-map" name="show_track_map" type="checkbox" />
-            Show track radar in live view
-          </label>
-          <span class="config-hint">Displays the track map canvas next to the timing table</span>
-        </div>
-        <div class="config-group">
-          <label class="config-label" for="cfg-track-map-max-points">Track radar max points</label>
-          <input class="config-input" id="cfg-track-map-max-points" name="track_map_max_points" type="number" min="100" max="50000" />
-          <span class="config-hint">Maximum number of unique grid cells accumulated before collection stops (default 5000)</span>
         </div>
         <div class="config-actions">
           <button class="manage-btn manage-btn-primary" type="submit">Save</button>

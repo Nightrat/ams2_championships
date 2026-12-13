@@ -1543,7 +1543,7 @@ fn test_prepared_seasons_are_listed_oldest_first_with_what_they_replace() {
     let list = app.prefab_rosters();
     assert_eq!(list.len(), crate::roster::prefab::PREFABS.len());
     let p85 = list.iter().find(|p| p.id == "F1_1985").unwrap();
-    assert_eq!((p85.title.as_str(), p85.rounds, p85.cars), ("F1 1985", 16, 28));
+    assert_eq!((p85.title.as_str(), p85.rounds, p85.cars), ("F1 1985", 16, 26));
     assert!(p85.note.contains("F-Classic_Gen1.xml"), "{}", p85.note);
     // No livery mod in this install: the note says the grid needs one.
     assert!(p85.note.contains("livery mod"), "{}", p85.note);
