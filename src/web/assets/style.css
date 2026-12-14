@@ -1102,6 +1102,7 @@ body.hide-phantom-entries .driverperf-phantom-count::after { content: ' (hidden)
 /* ── Config tab ──────────────────────────────────────────────────────────────── */
 .config-panel { max-width: 640px; padding: 1.5rem 1rem; }
 .config-heading { font-size: 1.1rem; color: #e0e0e0; margin: 0 0 0.5rem; }
+.config-subheading { font-size: 0.95rem; color: #ccc; margin: 1.5rem 0 0.75rem; padding-top: 0.75rem; border-top: 1px solid #333; }
 .config-note { font-size: 0.82rem; color: #999; margin: 0 0 1.5rem; }
 .config-group { display: flex; flex-direction: column; gap: 0.25rem; margin-bottom: 1.1rem; }
 .config-group-check { flex-direction: row; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; }
@@ -1426,6 +1427,10 @@ header { display: flex; flex-wrap: wrap; align-items: flex-end; column-gap: 1rem
 .mood-text-concerned { color: #f0c674; }
 .mood-text-losing_patience { color: #e74c3c; }
 .review-lines { margin: 0.35rem 0 0.4rem; padding-left: 1.1rem; color: #c8c8d8; font-size: 0.85rem; line-height: 1.5; }
+.story-written { margin: 0.35rem 0 0.5rem; color: #d8d8e4; font-size: 0.88rem; line-height: 1.55; }
+.story-written p { margin: 0 0 0.5rem; }
+.story-writing { font-style: italic; }
+.story-writing-error { color: #e0a060; font-style: normal; }
 .champ-review { max-width: 900px; margin-bottom: 0.5rem; }
 .career-milestones { margin-top: 0.4rem; }
 .lineage-list { max-height: 16rem; overflow-y: auto; margin-top: 0.4rem; }

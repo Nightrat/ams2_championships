@@ -11,3 +11,4 @@ pub mod saves;
 pub mod seed;
 pub mod signed_rosters;
 pub mod story;
+pub mod written_story;

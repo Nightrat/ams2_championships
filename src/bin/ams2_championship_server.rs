@@ -15,10 +15,9 @@ use ams2_championship::web::http::{
 };
 use ams2_championship::game::server_setups::ServerSetup;
 use ams2_championship::service::{
-    exe_dir, startup, App, AppError, AppResult, CalendarEdit, ChampionshipPatch, ConfigPatch,
-    DriverAttrEdit,
-    LineagePatch, NewChampionship, NewServerSetup, ServerMachinePatch, SignRequest, SpotterPatch,
-    TeamScalarsEdit,
+    exe_dir, startup, AiPatch, App, AppError, AppResult, CalendarEdit, ChampionshipPatch,
+    ConfigPatch, DriverAttrEdit, LineagePatch, NewChampionship, NewServerSetup,
+    ServerMachinePatch, SignRequest, SpotterPatch, TeamScalarsEdit,
 };
 use ams2_championship::web::websocket::handle_websocket;
 
@@ -295,6 +294,22 @@ fn handle(mut stream: TcpStream, html: Arc<Vec<u8>>, app: &App, poll_ms: u64) {
             return;
         }
 
+        ("GET", "/api/ai") => return reply(&mut stream, Ok(app.ai_view())),
+        ("PATCH", "/api/ai") => {
+            // `parse`, not `parse_verbose`: serde's message can quote the value it choked on,
+            // and this body can carry the API key.
+            let parsed = parse::<AiPatch>(body);
+            with_body!(stream, parsed, |b| reply(&mut stream, app.patch_ai(b)));
+            return;
+        }
+        ("POST", "/api/ai/story/rewrite") => {
+            match app.rewrite_story() {
+                Ok(n) => json_ok(&mut stream, format!("{{\"removed\":{n}}}").as_bytes()),
+                Err(e) => fail(&mut stream, e),
+            }
+            return;
+        }
+
         ("GET", "/api/spotter/voices") => {
             let voices = ams2_championship::game::speech::list_voices();
             let json = serde_json::to_vec(&voices).unwrap_or_else(|_| b"[]".to_vec());
@@ -340,6 +355,14 @@ fn handle(mut stream: TcpStream, html: Arc<Vec<u8>>, app: &App, poll_ms: u64) {
                     .and_then(|v| v.parse().ok())
                     .unwrap_or(0);
                 return reply(&mut stream, Ok(app.server_status(since)));
+            }
+        }
+        // The model dropdowns: what an endpoint offers — the one typed in the box, else the
+        // stored one.
+        if let Some(rest) = path.strip_prefix("/api/ai/models") {
+            if rest.is_empty() || rest.starts_with('?') {
+                let endpoint = query_param(rest.trim_start_matches('?'), "endpoint").map(url_decode);
+                return reply(&mut stream, app.ai_models(endpoint.as_deref()));
             }
         }
     }

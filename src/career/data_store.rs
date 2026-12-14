@@ -1335,7 +1335,7 @@ const REPLACE_ATTEMPTS: u32 = 4;
 /// the backup [`persist`] has just taken covers the gap. Only the rename falls back: a temporary
 /// file that could not be *written* — a full disk — returns the error with `path` untouched,
 /// which is the whole point; writing in place then could leave it half-written.
-fn replace_file(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
+pub(crate) fn replace_file(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
     let mut name = path.file_name().unwrap_or_default().to_os_string();
     name.push(".tmp");
     let tmp = path.with_file_name(name);

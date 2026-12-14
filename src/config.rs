@@ -88,6 +88,97 @@ fn default_class_years() -> BTreeMap<String, u16> {
     [("FE-G1".to_string(), 1995)].into_iter().collect()
 }
 
+/// The endpoint a config that names none talks to: OpenRouter's OpenAI-compatible API.
+pub const DEFAULT_AI_ENDPOINT: &str = "https://openrouter.ai/api/v1";
+
+fn default_ai_endpoint() -> String {
+    DEFAULT_AI_ENDPOINT.into()
+}
+
+/// An endpoint as typed, made into the one stored and called: trimmed, without a trailing `/`,
+/// and blank meaning the default. Anything but `http://` or `https://` is refused, with the
+/// sentence to show.
+pub fn normalize_ai_endpoint(raw: &str) -> Result<String, &'static str> {
+    let url = raw.trim();
+    if url.is_empty() {
+        return Ok(default_ai_endpoint());
+    }
+    let lower = url.to_ascii_lowercase();
+    if !(lower.starts_with("http://") || lower.starts_with("https://")) {
+        return Err("The endpoint must start with http:// or https://.");
+    }
+    Ok(url.trim_end_matches('/').to_string())
+}
+
+/// The language models the app may use — **all optional**: with both uses switched off (the
+/// default) the spotter and the story work exactly as they do without any of this.
+///
+/// One connection, an OpenAI-compatible `chat/completions` API — OpenRouter, or a local server
+/// such as Ollama (`http://localhost:11434/v1`) or LM Studio (`http://localhost:1234/v1`) — and
+/// two uses, each with its own switch and model, because they want different things: the race
+/// engineer on the radio needs a fast model, the story a good writer.
+///
+/// **`api_key` never leaves the server.** It is written to `config.json` and read by the code
+/// that calls the endpoint, and nothing else: every view of the config sent to the browser goes
+/// through [`Config::without_secrets`], and the page is told only whether a key is set. No
+/// `Debug` either, so the key cannot end up in a log by way of `{:?}`.
+///
+/// The aliases read the `engineer` block the first builds wrote, which held only the engineer.
+#[derive(Serialize, Deserialize, Clone, PartialEq)]
+pub struct AiConfig {
+    /// Base URL of the API, up to and including `/v1`.
+    #[serde(default = "default_ai_endpoint")]
+    pub endpoint: String,
+    /// Bearer token for the endpoint. OpenRouter needs one; a local server usually does not.
+    #[serde(default)]
+    pub api_key: Option<String>,
+    /// Whether the race engineer speaks.
+    #[serde(default, alias = "enabled")]
+    pub engineer_enabled: bool,
+    /// The engineer's model id as the endpoint names it (`vendor/model` on OpenRouter,
+    /// `name:tag` on Ollama).
+    #[serde(default, alias = "model")]
+    pub engineer_model: Option<String>,
+    /// TTS voice for the engineer — a different one from the spotter's, so the driver can tell
+    /// who is talking. `None` is the system default.
+    #[serde(default, alias = "voice")]
+    pub engineer_voice: Option<String>,
+    /// Whether a model writes the story. Off, the story is the templates' as it always was.
+    #[serde(default)]
+    pub story_enabled: bool,
+    /// The story's model id.
+    #[serde(default)]
+    pub story_model: Option<String>,
+}
+
+impl Default for AiConfig {
+    fn default() -> Self {
+        AiConfig {
+            endpoint: default_ai_endpoint(),
+            api_key: None,
+            engineer_enabled: false,
+            engineer_model: None,
+            engineer_voice: None,
+            story_enabled: false,
+            story_model: None,
+        }
+    }
+}
+
+impl AiConfig {
+    /// The key to send, if there is one: a hand-edited blank or padded value counts as none and
+    /// is trimmed, so a stray space cannot turn into a 401.
+    pub fn api_key(&self) -> Option<&str> {
+        self.api_key.as_deref().map(str::trim).filter(|k| !k.is_empty())
+    }
+
+    /// Whether the endpoint cannot answer without a key: OpenRouter. A local server usually
+    /// takes none, so only the hosted service is held to it.
+    pub fn needs_key(&self) -> bool {
+        self.endpoint.to_ascii_lowercase().contains("openrouter.ai")
+    }
+}
+
 /// Upper bound on every configurable money figure. Not a rule about what a career should be
 /// worth — just far enough out that a slipped digit cannot overflow the arithmetic downstream.
 const MONEY_MAX: i64 = 1_000_000_000;
@@ -149,6 +240,11 @@ pub struct Config {
     /// Spotter focus player name in multiplayer (None = viewed player).
     #[serde(default)]
     pub spotter_name: Option<String>,
+    /// The optional language models — the race engineer and the story — and the API key, which
+    /// is never sent to the browser; see [`AiConfig`]. `engineer` is what the first builds
+    /// called the block.
+    #[serde(default, alias = "engineer")]
+    pub ai: AiConfig,
     /// Folder containing AMS2 Custom AI Driver XML files (e.g. .../UserData/CustomAIDrivers).
     /// Used to look up team/livery names for drivers in a championship.
     #[serde(default)]
@@ -228,6 +324,17 @@ pub struct Config {
 }
 
 impl Config {
+    /// The config as it may be shown to the browser: the AI API key removed.
+    ///
+    /// The one way a `Config` leaves the server. A view that carries the config whole must be
+    /// built from this, never from the config as read — the key would otherwise travel in every
+    /// `GET /api/config`.
+    pub fn without_secrets(&self) -> Config {
+        let mut shown = self.clone();
+        shown.ai.api_key = None;
+        shown
+    }
+
     /// The rating tuning, clamped to sane ranges.
     ///
     /// Hand-edited config files are the norm here, so the bounds are enforced on the way out
@@ -343,7 +450,8 @@ impl Config {
 /// Machine-specific settings stay unset here on purpose: `saves_dir` (falls back to
 /// `championships` beside the executable), `active_career` (picked from the saves folder at
 /// startup), `custom_ai_dir`, and `spotter_voice` — unset means the system default voice,
-/// and one that is not installed on this machine falls back to that default.
+/// and one that is not installed on this machine falls back to that default. Both uses of a
+/// language model start switched off, pointed at OpenRouter, with no key, models or voice.
 impl Default for Config {
     fn default() -> Self {
         Config {
@@ -362,6 +470,7 @@ impl Default for Config {
             spotter_enabled: false,
             spotter_voice: None,
             spotter_name: None,
+            ai: AiConfig::default(),
             custom_ai_dir: None,
             enforce_team_eligibility: true,
             hide_locked_teams: false,

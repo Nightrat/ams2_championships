@@ -9,7 +9,7 @@ use std::collections::HashMap;
 
 use serde::Serialize;
 
-use super::{champ_roster_seats, not_found, App, AppResult};
+use super::{champ_roster_seats, not_found, story_writer, App, AppResult};
 use crate::career::contracts::TeamMood;
 use crate::career::data_store::{CareerData, Championship};
 use crate::career::story::{
@@ -45,6 +45,9 @@ pub struct SeasonStory {
     pub views: Vec<PaddockView>,
     /// The key of the view the Paddock opens on, until the player picks another.
     pub opens: &'static str,
+    /// How the model's writing of this season stands — `None` when story writing is off, and
+    /// then no written text is anywhere in the story.
+    pub writing: Option<super::story_writer::WritingStatus>,
 }
 
 /// One view of the Paddock's left column: a label for the switch, and the cards it shows by key
@@ -115,6 +118,8 @@ pub struct ReviewView {
     pub lines: Vec<String>,
     /// Its biggest headlines, in order.
     pub headlines: Vec<Headline>,
+    /// The season told by the story's model, when story writing is on and it is written.
+    pub written: Option<String>,
     /// Why there is no review, when there is none.
     pub reason: Option<String>,
 }
@@ -130,6 +135,11 @@ pub struct CareerStoryView {
     pub latest_finished: Option<String>,
     /// Why there is no career to tell, when there is none.
     pub reason: Option<String>,
+    /// The finished seasons told by the story's model, when story writing is on and it is
+    /// written.
+    pub written: Option<String>,
+    /// How that writing stands — `None` when story writing is off.
+    pub writing: Option<super::story_writer::WritingStatus>,
 }
 
 /// One season of the career.
@@ -253,11 +263,19 @@ pub struct NewsRound {
     pub round: usize,
     pub track: String,
     pub headlines: Vec<Headline>,
+    /// The round told by the story's model, when story writing is on and it is written.
+    pub report: Option<String>,
 }
 
 impl App {
     /// The story of championship `id` as it stands.
     pub fn season_story(&self, id: &str) -> AppResult<SeasonStory> {
+        self.season_story_as(id, true)
+    }
+
+    /// [`App::season_story`]; with `queue` false the model is asked for nothing, and only what
+    /// it has written already is in it.
+    pub(crate) fn season_story_as(&self, id: &str, queue: bool) -> AppResult<SeasonStory> {
         let data = self.data();
         let champ = data
             .championships
@@ -274,18 +292,61 @@ impl App {
         let facts = self.season_facts_rated(&data, champ, rated.as_ref().map(|(_, e)| e.as_slice()));
         let finished = champ.status == crate::career::data_store::ChampionshipStatus::Final;
         let (views, opens) = paddock_views(data.mode.uses_roster(), finished);
+        let mut review = review_view(&facts, finished);
+        let mut news = news_view(&facts);
+        let writing = self.write_season(&champ.name, &facts, &mut news, &mut review, queue);
         Ok(SeasonStory {
-            review: review_view(&facts, finished),
+            review,
+            writing,
             title: title_view(&facts, finished),
             mood: mood_view(&facts, data.mode.uses_roster()),
             targets: targets_view(&facts, data.mode.uses_roster()),
             interest: self.interest_view(&data, champ, &facts, rated.as_ref()),
             rival: rival_view(&facts),
             teammates: teammates_view(&facts, data.mode.uses_roster()),
-            news: news_view(&facts),
+            news,
             views,
             opens,
         })
+    }
+
+    /// The season's texts in the story model's words: the review of a finished season, then a
+    /// report for each round that made news, in the news' order.
+    fn write_season(
+        &self,
+        season: &str,
+        facts: &SeasonFacts,
+        news: &mut NewsView,
+        review: &mut ReviewView,
+        queue: bool,
+    ) -> Option<story_writer::WritingStatus> {
+        let texts = |hs: &[Headline]| hs.iter().map(|h| h.text.clone()).collect::<Vec<_>>();
+        // Where each piece's text goes: `None` the review, `Some(i)` the `i`th news round.
+        let mut slots = Vec::new();
+        let mut pieces = Vec::new();
+        if review.reason.is_none() {
+            pieces.push(story_writer::review_piece(season, facts, &review.lines, &texts(&review.headlines)));
+            slots.push(None);
+        }
+        for (i, told) in news.rounds.iter().enumerate() {
+            let piece = facts
+                .rounds
+                .iter()
+                .find(|r| r.number == told.round)
+                .and_then(|round| story_writer::round_piece(season, facts, round, &texts(&told.headlines)));
+            if let Some(piece) = piece {
+                pieces.push(piece);
+                slots.push(Some(i));
+            }
+        }
+        let (written, status) = self.written(&pieces, queue);
+        for (slot, text) in slots.into_iter().zip(written) {
+            match slot {
+                None => review.written = text,
+                Some(i) => news.rounds[i].report = text,
+            }
+        }
+        status
     }
 
     /// Everything the story rules may know about `champ`.
@@ -445,9 +506,23 @@ fn summary_line(f: &TitleFight) -> String {
     format!("{progress} \u{2014} {standing}")
 }
 
+/// One first of the career, as the career card says it.
+fn milestone_text(m: &biography::Milestone, season: &str) -> String {
+    templates::render(
+        &format!("career.{}", m.kind),
+        &[("track", m.track.clone()), ("round", m.round.to_string()), ("season", season.to_string())],
+        0,
+    )
+}
+
 impl App {
     /// The player's career, season by season, with its firsts.
     pub fn career_story(&self) -> CareerStoryView {
+        self.career_story_as(true)
+    }
+
+    /// [`App::career_story`]; with `queue` false the biography is only read, never asked for.
+    pub(crate) fn career_story_as(&self, queue: bool) -> CareerStoryView {
         let data = self.data();
         // Only the player's results and team are read, so no roster and no rating are needed.
         let seasons: Vec<(SeasonFacts, bool)> = data
@@ -475,7 +550,30 @@ impl App {
                 .unwrap_or_default()
         };
         let finished_ids: Vec<&str> = seasons.iter().filter(|(_, f)| *f).map(|(s, _)| s.champ_id.as_str()).collect();
+        // The biography is written from the finished seasons only: an open one changes with
+        // every race, and the text would be written again after each.
+        let told: Vec<(String, String)> = bio
+            .seasons
+            .iter()
+            .filter(|s| finished_ids.contains(&s.champ_id.as_str()))
+            .map(|s| (name_of(&s.champ_id), career_line(s)))
+            .collect();
+        let told_firsts: Vec<String> = bio
+            .milestones
+            .iter()
+            .filter(|m| finished_ids.contains(&m.champ_id.as_str()))
+            .map(|m| milestone_text(m, &name_of(&m.champ_id)))
+            .collect();
+        let (written, writing) = match story_writer::career_piece(&told, &told_firsts) {
+            Some(piece) => {
+                let (mut texts, status) = self.written(std::slice::from_ref(&piece), queue);
+                (texts.pop().flatten(), status)
+            }
+            None => (None, None),
+        };
         CareerStoryView {
+            written,
+            writing,
             latest_finished: bio
                 .seasons
                 .iter()
@@ -485,17 +583,7 @@ impl App {
             milestones: bio
                 .milestones
                 .iter()
-                .map(|m| {
-                    templates::render(
-                        &format!("career.{}", m.kind),
-                        &[
-                            ("track", m.track.clone()),
-                            ("round", m.round.to_string()),
-                            ("season", name_of(&m.champ_id)),
-                        ],
-                        0,
-                    )
-                })
+                .map(|m| milestone_text(m, &name_of(&m.champ_id)))
                 .collect(),
             seasons: bio
                 .seasons
@@ -691,6 +779,7 @@ fn review_view(facts: &SeasonFacts, finished: bool) -> ReviewView {
     ReviewView {
         lines,
         headlines: r.headlines,
+        written: None,
         reason: None,
     }
 }
@@ -961,6 +1050,7 @@ fn news_view(facts: &SeasonFacts) -> NewsView {
                 round: r.number,
                 track: r.track().unwrap_or_default().to_string(),
                 headlines: by_round.remove(&r.number)?,
+                report: None,
             })
         })
         .collect();

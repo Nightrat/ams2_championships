@@ -562,6 +562,304 @@ fn test_a_config_saved_unchanged_through_the_gui_patch_comes_back_the_same() {
     std::fs::remove_dir_all(&root).ok();
 }
 
+/// A config on disk holding an AI key, as the user may enter it by hand.
+fn config_with_ai_key(app: &App, key: &str) {
+    let mut cfg = app.config();
+    cfg.ai.api_key = Some(key.into());
+    cfg.ai.story_model = Some("vendor/model".into());
+    crate::config::save(&app.config_path, &cfg).unwrap();
+}
+
+#[test]
+fn test_the_config_view_says_a_key_is_set_without_carrying_it() {
+    let (app, root) = test_app("ai_view", CareerMode::Unset);
+    assert!(!app.config_view().ai_key_set);
+
+    config_with_ai_key(&app, "sk-or-view-secret");
+    let view = app.config_view();
+    assert!(view.ai_key_set);
+    assert_eq!(view.cfg.ai.story_model.as_deref(), Some("vendor/model"));
+    let json = serde_json::to_string(&view).unwrap();
+    assert!(!json.contains("sk-or-view-secret"), "the key reached the view: {json}");
+    std::fs::remove_dir_all(&root).ok();
+}
+
+#[test]
+fn test_saving_the_config_tab_keeps_the_ai_key_and_does_not_echo_it() {
+    // The form never holds the key, so a save from it must carry the stored one through rather
+    // than clear it — and its answer must not carry it either.
+    let (app, root) = test_app("ai_patch", CareerMode::Unset);
+    config_with_ai_key(&app, "sk-or-patch-secret");
+    let form = ConfigPatch::from_config(&app.config_view().cfg, Default::default());
+    let patched = app.patch_config(form).unwrap();
+    assert!(!serde_json::to_string(&patched).unwrap().contains("sk-or-patch-secret"));
+    assert_eq!(app.config().ai.api_key(), Some("sk-or-patch-secret"));
+    assert_eq!(app.config().ai.story_model.as_deref(), Some("vendor/model"));
+    std::fs::remove_dir_all(&root).ok();
+}
+
+fn key_patch(key: &str) -> AiPatch {
+    AiPatch {
+        api_key: Some(key.into()),
+        ..Default::default()
+    }
+}
+
+#[test]
+fn test_the_ai_key_is_set_kept_by_a_blank_box_and_removed_only_on_request() {
+    let (app, root) = test_app("ai_key", CareerMode::Unset);
+    assert!(!app.ai_view().key_set);
+
+    let view = app.patch_ai(key_patch("  sk-or-new  ")).unwrap();
+    assert!(view.key_set);
+    assert!(!serde_json::to_string(&view).unwrap().contains("sk-or-new"));
+    assert_eq!(app.config().ai.api_key(), Some("sk-or-new"));
+
+    // The box starts empty every time the page shows it: blank is "not changing it".
+    app.patch_ai(key_patch("   ")).unwrap();
+    app.patch_ai(AiPatch {
+        engineer_model: Some("vendor/model".into()),
+        ..Default::default()
+    })
+    .unwrap();
+    assert_eq!(app.config().ai.api_key(), Some("sk-or-new"));
+
+    let view = app
+        .patch_ai(AiPatch {
+            clear_key: true,
+            ..Default::default()
+        })
+        .unwrap();
+    assert!(!view.key_set);
+    assert_eq!(app.config().ai.api_key, None);
+    std::fs::remove_dir_all(&root).ok();
+}
+
+#[test]
+fn test_a_new_key_and_removing_the_key_at_once_is_refused_and_stores_nothing() {
+    let (app, root) = test_app("ai_both", CareerMode::Unset);
+    app.patch_ai(key_patch("sk-or-old")).unwrap();
+    let refused = app.patch_ai(AiPatch {
+        api_key: Some("sk-or-other".into()),
+        clear_key: true,
+        engineer_model: Some("vendor/model".into()),
+        ..Default::default()
+    });
+    assert!(matches!(refused, Err(AppError::BadRequest(_))));
+    assert_eq!(app.config().ai.api_key(), Some("sk-or-old"));
+    assert_eq!(app.config().ai.engineer_model, None);
+    std::fs::remove_dir_all(&root).ok();
+}
+
+#[test]
+fn test_neither_use_can_be_switched_on_unable_to_answer() {
+    let (app, root) = test_app("ai_enable", CareerMode::Unset);
+    let engineer_on = |model: Option<&str>| AiPatch {
+        engineer_enabled: Some(true),
+        engineer_model: model.map(Into::into),
+        ..Default::default()
+    };
+    let story_on = |model: Option<&str>| AiPatch {
+        story_enabled: Some(true),
+        story_model: model.map(Into::into),
+        ..Default::default()
+    };
+    // No model.
+    assert!(matches!(app.patch_ai(engineer_on(None)), Err(AppError::BadRequest(_))));
+    assert!(matches!(app.patch_ai(story_on(None)), Err(AppError::BadRequest(_))));
+    // OpenRouter, the default, with no key.
+    assert!(matches!(app.patch_ai(engineer_on(Some("vendor/fast"))), Err(AppError::BadRequest(_))));
+    assert!(matches!(app.patch_ai(story_on(Some("vendor/writer"))), Err(AppError::BadRequest(_))));
+    let cfg = app.config().ai;
+    assert!(!cfg.engineer_enabled && !cfg.story_enabled, "a refused change stores nothing");
+
+    // A local server needs no key.
+    let local = app
+        .patch_ai(AiPatch {
+            endpoint: Some("http://localhost:11434/v1".into()),
+            ..engineer_on(Some("llama3.1:8b"))
+        })
+        .unwrap();
+    assert!(local.engineer_enabled && !local.story_enabled);
+
+    // And OpenRouter is fine once it has one; the two uses keep their own models.
+    let hosted = app
+        .patch_ai(AiPatch {
+            endpoint: Some(String::new()),
+            api_key: Some("sk-or-key".into()),
+            ..story_on(Some("vendor/writer"))
+        })
+        .unwrap();
+    assert_eq!(hosted.endpoint, crate::config::DEFAULT_AI_ENDPOINT);
+    assert!(hosted.engineer_enabled && hosted.story_enabled);
+    assert_eq!(hosted.engineer_model.as_deref(), Some("llama3.1:8b"));
+    assert_eq!(hosted.story_model.as_deref(), Some("vendor/writer"));
+    std::fs::remove_dir_all(&root).ok();
+}
+
+#[test]
+fn test_the_ai_endpoint_models_and_voice_are_tidied_or_refused() {
+    let (app, root) = test_app("ai_fields", CareerMode::Unset);
+    let view = app
+        .patch_ai(AiPatch {
+            endpoint: Some(" http://localhost:1234/v1/ ".into()),
+            engineer_model: Some(" local-model ".into()),
+            engineer_voice: Some("Microsoft Sonia".into()),
+            story_model: Some(" writer ".into()),
+            ..Default::default()
+        })
+        .unwrap();
+    assert_eq!(view.endpoint, "http://localhost:1234/v1");
+    assert_eq!(view.engineer_model.as_deref(), Some("local-model"));
+    assert_eq!(view.engineer_voice.as_deref(), Some("Microsoft Sonia"));
+    assert_eq!(view.story_model.as_deref(), Some("writer"));
+
+    // Blank clears a model and goes back to the default voice.
+    let view = app
+        .patch_ai(AiPatch {
+            engineer_model: Some("  ".into()),
+            engineer_voice: Some(String::new()),
+            ..Default::default()
+        })
+        .unwrap();
+    assert_eq!(view.engineer_model, None);
+    assert_eq!(view.engineer_voice, None);
+    assert_eq!(view.story_model.as_deref(), Some("writer"), "left out, left alone");
+    assert_eq!(view.endpoint, "http://localhost:1234/v1", "left out, left alone");
+
+    assert!(matches!(
+        app.patch_ai(AiPatch {
+            endpoint: Some("localhost:1234/v1".into()),
+            ..Default::default()
+        }),
+        Err(AppError::BadRequest(_))
+    ));
+    assert_eq!(app.config().ai.endpoint, "http://localhost:1234/v1");
+    std::fs::remove_dir_all(&root).ok();
+}
+
+#[test]
+fn test_the_model_dropdowns_list_named_models_sorted_by_what_they_show() {
+    let (app, root) = test_app("ai_models", CareerMode::Unset);
+    let (url, seen) = crate::llm::tests::stand_in(
+        "200 OK",
+        r#"{"data":[{"id":"zeta/small","name":"Alpha: Small"},{"id":"beta/plain"},
+                    {"id":"gamma/same","name":"gamma/same"}]}"#,
+    );
+    let listed = app.ai_models(Some(&format!("{url}/"))).unwrap();
+    seen.join().unwrap();
+    assert_eq!(listed.endpoint, url, "asked as it would be stored");
+    assert_eq!(listed.error, None);
+    assert_eq!(listed.note, format!("3 models offered by {url}."));
+    let labels: Vec<&str> = listed.models.iter().map(|m| m.label.as_str()).collect();
+    assert_eq!(labels, ["Alpha: Small — zeta/small", "beta/plain", "gamma/same"]);
+    assert_eq!(listed.models[0].id, "zeta/small");
+    std::fs::remove_dir_all(&root).ok();
+}
+
+#[test]
+fn test_the_model_dropdowns_show_the_price_and_the_engineers_what_a_race_would_cost() {
+    // A race is costed at 50 calls of 1,500 tokens in and 40 out.
+    let (app, root) = test_app("ai_prices", CareerMode::Unset);
+    let (url, seen) = crate::llm::tests::stand_in(
+        "200 OK",
+        r#"{"data":[
+          {"id":"a/flat","pricing":{"prompt":"0.00000015","completion":"0.0000006"}},
+          {"id":"b/free","pricing":{"prompt":"0","completion":"0"}},
+          {"id":"c/peak","pricing":{"prompt":"0.00000015","completion":"0.0000006","overrides":[
+             {"utc_days":"monday","utc_start":100,"utc_end":400,"prompt":"0.0000003","completion":"0.0000012"}]}},
+          {"id":"d/long","pricing":{"prompt":"0.000008","completion":"0.00004","overrides":[
+             {"min_prompt_tokens":272000,"prompt":"0.000016","completion":"0.00006"}]}},
+          {"id":"e/cheap","pricing":{"prompt":"0.0000001","completion":"0.00000005"}},
+          {"id":"f/local"}
+        ]}"#,
+    );
+    let listed = app.ai_models(Some(&url)).unwrap();
+    seen.join().unwrap();
+    let story: Vec<&str> = listed.models.iter().map(|m| m.label.as_str()).collect();
+    assert_eq!(
+        story,
+        [
+            "a/flat · $0.15 / $0.60 per M tokens",
+            "b/free · free",
+            "c/peak · $0.15 / $0.60 per M tokens",
+            "d/long · $8.00 / $40.00 per M tokens",
+            // $0.10 and $0.05 a million, read as such rather than "$0.100" / "$0.050".
+            "e/cheap · $0.10 / $0.05 per M tokens",
+            "f/local",
+        ]
+    );
+    let engineer: Vec<&str> = listed.models.iter().map(|m| m.engineer_label.as_str()).collect();
+    assert_eq!(
+        engineer,
+        [
+            // 50 × (1500 × 0.15 + 40 × 0.60) per million = $0.01245.
+            "a/flat · $0.15 / $0.60 per M tokens, ≈ $0.012 per race",
+            "b/free · free",
+            // Twice that at the peak hours: a range.
+            "c/peak · $0.15 / $0.60 per M tokens, ≈ $0.012–$0.025 per race",
+            // The surcharge from 272,000 tokens on never applies to a 1,500-token prompt.
+            "d/long · $8.00 / $40.00 per M tokens, ≈ $0.68 per race",
+            "e/cheap · $0.10 / $0.05 per M tokens, ≈ $0.008 per race",
+            "f/local",
+        ]
+    );
+    std::fs::remove_dir_all(&root).ok();
+}
+
+#[test]
+fn test_the_stored_key_goes_only_to_the_stored_endpoint() {
+    let (app, root) = test_app("ai_models_key", CareerMode::Unset);
+    let (stored, seen) = crate::llm::tests::stand_in("200 OK", r#"{"data":[]}"#);
+    app.patch_ai(AiPatch {
+        endpoint: Some(stored.clone()),
+        api_key: Some("sk-or-only-here".into()),
+        ..Default::default()
+    })
+    .unwrap();
+
+    // The stored endpoint, asked for by default.
+    app.ai_models(None).unwrap();
+    assert!(seen.join().unwrap().contains("Bearer sk-or-only-here"));
+
+    // A different address typed in the box is asked without it.
+    let (typed, seen) = crate::llm::tests::stand_in("200 OK", r#"{"data":[]}"#);
+    let listed = app.ai_models(Some(&typed)).unwrap();
+    let request = seen.join().unwrap();
+    assert!(!request.to_ascii_lowercase().contains("authorization"), "{request}");
+    assert_eq!(listed.note, format!("{typed} offers no models."));
+    std::fs::remove_dir_all(&root).ok();
+}
+
+#[test]
+fn test_an_endpoint_that_cannot_list_is_a_note_not_a_failure() {
+    let (app, root) = test_app("ai_models_fail", CareerMode::Unset);
+    let (url, seen) = crate::llm::tests::stand_in("500 Internal Server Error", "{}");
+    let listed = app.ai_models(Some(&url)).unwrap();
+    seen.join().unwrap();
+    assert!(listed.models.is_empty());
+    assert!(listed.error.as_deref().unwrap().contains("500"));
+    assert_eq!(listed.note, listed.error.clone().unwrap());
+
+    assert!(matches!(
+        app.ai_models(Some("localhost:11434/v1")),
+        Err(AppError::BadRequest(_))
+    ));
+    std::fs::remove_dir_all(&root).ok();
+}
+
+#[test]
+fn test_a_spotter_change_keeps_the_ai_key() {
+    let (app, root) = test_app("ai_spotter", CareerMode::Unset);
+    config_with_ai_key(&app, "sk-or-spotter-secret");
+    app.patch_spotter(SpotterPatch {
+        enabled: Some(true),
+        ..Default::default()
+    });
+    assert_eq!(app.config().ai.api_key(), Some("sk-or-spotter-secret"));
+    std::fs::remove_dir_all(&root).ok();
+}
+
 #[test]
 fn test_the_live_frame_says_the_career_is_not_saved_until_a_save_succeeds() {
     // The recorder fails with nobody asking, usually just as AMS2 disconnects, so the frame
@@ -2197,5 +2495,190 @@ fn test_a_corrected_calendar_rules_the_seasons_raced_to_it_and_cannot_rewrite_th
     assert!(!back.edited);
     assert_eq!(back.rounds[1].circuit, "Estoril (Cascais)");
     assert!(!app.calendars_folder().join("F1_1985.json").exists());
+    std::fs::remove_dir_all(&root).ok();
+}
+
+// ── The story in a model's words ──────────────────────────────────────────────
+
+/// A career with one round raced and won by the player, and story writing switched on against
+/// `endpoint`. The writer is worked by hand ([`StoryWriter::write_queued`]), never by a thread.
+fn written_story_career(tag: &str, endpoint: &str) -> (App, PathBuf, String) {
+    use crate::career::data_store::{RecordedSession, SessionResult};
+    let (app, root) = test_app(tag, CareerMode::Multiplayer);
+    app.story_writer.manual.store(true, std::sync::atomic::Ordering::SeqCst);
+    let champ = app.create_championship(season("Club Cup")).unwrap();
+    app.add_round(&champ.id).unwrap();
+    let result = |name: &str, pos: u32, player: bool| SessionResult {
+        name: name.into(),
+        car_name: "F3".into(),
+        car_class: String::new(),
+        race_position: pos,
+        laps_completed: 10,
+        fastest_lap: 90.0 + pos as f32,
+        last_lap: 0.0,
+        dnf: false,
+        is_player: player,
+    };
+    app.store.write().unwrap().sessions.push(RecordedSession {
+        id: "s1".into(),
+        recorded_at: 1_709_210_096,
+        track: "Spa".into(),
+        track_variation: "GP".into(),
+        car_name: "F3".into(),
+        car_class: String::new(),
+        session_type: crate::career::data_store::SESSION_RACE,
+        results: vec![result("Me", 1, true), result("Bob", 2, false), result("Alice", 3, false)],
+        lap_chart: Vec::new(),
+    });
+    app.add_session_to_round(&champ.id, 0, "s1").unwrap();
+    let mut cfg = app.config();
+    cfg.ai.endpoint = endpoint.into();
+    cfg.ai.story_enabled = true;
+    cfg.ai.story_model = Some("vendor/writer".into());
+    crate::config::save(&app.config_path, &cfg).unwrap();
+    (app, root, champ.id)
+}
+
+const WRITTEN: &str = r#"{"choices":[{"message":{"content":"Me won at Spa.\n\nBob & Alice followed."}}]}"#;
+
+/// Points story writing at a stand-in answering `count` requests with `body`, has `ask` queue
+/// the pieces afresh (a job keeps the endpoint it was queued with), then works the queue.
+fn write_with(app: &App, status: &str, body: &str, count: usize, ask: impl FnOnce(&App)) -> Vec<String> {
+    let (url, seen) = crate::llm::tests::stand_in_for(status, body, count);
+    let mut cfg = app.config();
+    cfg.ai.endpoint = url;
+    crate::config::save(&app.config_path, &cfg).unwrap();
+    app.story_writer.forget_queue();
+    ask(app);
+    app.story_writer.write_queued(&app.data_path);
+    seen.join().unwrap()
+}
+
+#[test]
+fn test_the_story_is_written_once_kept_and_shown_beside_the_headlines() {
+    let (app, root, id) = written_story_career("written", "http://127.0.0.1:9/v1");
+    let story = app.season_story(&id).unwrap();
+    assert!(!story.news.rounds.is_empty(), "a won round makes news");
+    assert!(story.news.rounds[0].report.is_none());
+    let writing = story.writing.expect("story writing is on");
+    assert_eq!(writing.pending, 1);
+    assert!(writing.says.is_some());
+    // Asked again before it is written, nothing is queued twice.
+    assert_eq!(app.season_story(&id).unwrap().writing.unwrap().pending, 1);
+
+    let requests = write_with(&app, "200 OK", WRITTEN, 1, |a| {
+        a.season_story(&id).unwrap();
+    });
+    assert!(requests[0].contains("vendor/writer"), "{}", requests[0]);
+    assert!(requests[0].contains("race report"), "{}", requests[0]);
+    let story = app.season_story(&id).unwrap();
+    assert_eq!(story.news.rounds[0].report.as_deref(), Some("Me won at Spa.\n\nBob & Alice followed."));
+    let writing = story.writing.unwrap();
+    assert_eq!((writing.pending, writing.says, writing.note), (0, None, None));
+    assert!(root.join("career").join(crate::career::written_story::FILE).exists());
+
+    // Another model keeps what is written; the text goes into the export, escaped, as paragraphs.
+    let mut cfg = app.config();
+    cfg.ai.story_model = Some("vendor/other".into());
+    crate::config::save(&app.config_path, &cfg).unwrap();
+    assert!(app.season_story(&id).unwrap().news.rounds[0].report.is_some());
+    let html = app.career_export_html();
+    assert!(html.contains("<p>Me won at Spa.</p><p>Bob &amp; Alice followed.</p>"), "{html}");
+
+    // Off, the story is the template story alone.
+    cfg.ai.story_enabled = false;
+    crate::config::save(&app.config_path, &cfg).unwrap();
+    let story = app.season_story(&id).unwrap();
+    assert!(story.writing.is_none());
+    assert!(story.news.rounds[0].report.is_none());
+    assert!(app.career_story().writing.is_none());
+    std::fs::remove_dir_all(&root).ok();
+}
+
+#[test]
+fn test_the_export_never_sets_the_model_writing() {
+    let (app, root, id) = written_story_career("written_export", "http://127.0.0.1:9/v1");
+    let _ = app.career_export_html();
+    // Nothing was queued: the page's first visit finds its one piece still to be asked for.
+    assert_eq!(app.season_story(&id).unwrap().writing.unwrap().pending, 1);
+    let _ = app.career_export_html();
+    assert_eq!(app.season_story(&id).unwrap().writing.unwrap().pending, 1);
+    std::fs::remove_dir_all(&root).ok();
+}
+
+#[test]
+fn test_rewriting_the_story_forgets_every_written_piece() {
+    let (app, root, id) = written_story_career("written_rewrite", "http://127.0.0.1:9/v1");
+    write_with(&app, "200 OK", WRITTEN, 1, |a| {
+        a.season_story(&id).unwrap();
+    });
+    assert!(app.season_story(&id).unwrap().news.rounds[0].report.is_some());
+
+    assert_eq!(app.rewrite_story().unwrap(), 1);
+    assert!(!root.join("career").join(crate::career::written_story::FILE).exists());
+    let story = app.season_story(&id).unwrap();
+    assert!(story.news.rounds[0].report.is_none());
+    assert_eq!(story.writing.unwrap().pending, 1, "asked for again at once");
+    // Nothing written: nothing to forget.
+    let (fresh, fresh_root) = test_app("written_rewrite_none", CareerMode::Multiplayer);
+    assert_eq!(fresh.rewrite_story().unwrap(), 0);
+    std::fs::remove_dir_all(&root).ok();
+    std::fs::remove_dir_all(&fresh_root).ok();
+}
+
+#[test]
+fn test_a_failed_write_says_why_and_waits_before_asking_again() {
+    let (app, root, id) = written_story_career("written_fail", "http://127.0.0.1:9/v1");
+    write_with(&app, "500 Internal Server Error", r#"{"error":"down"}"#, 1, |a| {
+        a.season_story(&id).unwrap();
+    });
+    let writing = app.season_story(&id).unwrap().writing.unwrap();
+    assert_eq!(writing.pending, 0, "paused: nothing queued");
+    let note = writing.note.expect("the failure is told");
+    assert!(note.starts_with("The story could not be written:"), "{note}");
+    // Saving Config → AI ends the pause.
+    app.story_writer.settings_changed();
+    let writing = app.season_story(&id).unwrap().writing.unwrap();
+    assert_eq!((writing.pending, writing.note), (1, None));
+    std::fs::remove_dir_all(&root).ok();
+}
+
+#[test]
+fn test_a_piece_written_after_a_career_switch_is_dropped() {
+    let (app, root, id) = written_story_career("written_switch", "http://127.0.0.1:9/v1");
+    let other = root.join("other").join("career.json");
+    std::fs::create_dir_all(other.parent().unwrap()).unwrap();
+    write_with(&app, "200 OK", WRITTEN, 1, |a| {
+        a.season_story(&id).unwrap();
+        // Switched after the piece was asked for, before it is written.
+        *a.data_path.write().unwrap() = other.clone();
+    });
+    assert!(!root.join("career").join(crate::career::written_story::FILE).exists());
+    assert!(!other.parent().unwrap().join(crate::career::written_story::FILE).exists());
+    std::fs::remove_dir_all(&root).ok();
+}
+
+#[test]
+fn test_the_biography_is_written_from_finished_seasons_only() {
+    let (app, root, id) = written_story_career("written_career", "http://127.0.0.1:9/v1");
+    // An open season: no biography asked for.
+    let career = app.career_story();
+    assert!(career.written.is_none());
+    assert!(career.writing.is_none());
+    app.store
+        .write()
+        .unwrap()
+        .championships
+        .iter_mut()
+        .find(|c| c.id == id)
+        .unwrap()
+        .status = ChampionshipStatus::Final;
+    let career = app.career_story();
+    assert_eq!(career.writing.unwrap().pending, 1);
+    let requests = write_with(&app, "200 OK", WRITTEN, 1, |a| {
+        a.career_story();
+    });
+    assert!(requests[0].contains("career biography"), "{}", requests[0]);
+    assert!(app.career_story().written.is_some());
     std::fs::remove_dir_all(&root).ok();
 }

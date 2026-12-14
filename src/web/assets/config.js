@@ -66,8 +66,8 @@ function flagMissingAiDir(dir) {
 }
 
 // ── Sub-tabs ─────────────────────────────────────────────────────────────────
-// Careers and Calendars stand outside the settings form; every other sub-tab is one part of that
-// form, so the form's note and its single Save show with any of them and hide with those two.
+// Careers, Calendars and AI stand outside the settings form; every other sub-tab is one part
+// of that form, so the form's note and its single Save show with any of them and hide with those.
 function cfgShowSub(name) {
   document.querySelectorAll('#tab-config .sub-tab-btn').forEach(function (b) {
     b.classList.toggle('sub-tab-active', b.getAttribute('data-cfg-sub') === name);
@@ -76,8 +76,9 @@ function cfgShowSub(name) {
     p.classList.toggle('sub-tab-panel-hidden', p.id !== 'config-sub-' + name);
   });
   document.getElementById('config-settings').classList.toggle('sub-tab-panel-hidden',
-    name === 'saves' || name === 'calendars');
+    name === 'saves' || name === 'calendars' || name === 'ai');
   if (name === 'calendars') loadCalendars();
+  if (name === 'ai') loadAi();
 }
 
 document.querySelectorAll('#tab-config .sub-tab-btn').forEach(function (btn) {
@@ -414,4 +415,155 @@ document.getElementById('cal-reset').addEventListener('click', function () {
       ? 'Go back to the calendar ' + season.title + ' ships?'
       : 'Remove the calendar of ' + season.title + '? Its rounds then take any circuit.'))) return;
   calendarRequest('DELETE');
+});
+// ── AI ───────────────────────────────────────────────────────────────────────
+// Saved on its own through /api/ai, never with the settings form. The server never sends the key
+// back, only whether one is set, so the key box always starts empty: blank on Save keeps the
+// stored key, and removing it is its own button.
+
+function showAi(a) {
+  document.getElementById('ai-endpoint').value = a.endpoint || '';
+  document.getElementById('ai-endpoint').placeholder = a.default_endpoint;
+  var key = document.getElementById('ai-api-key');
+  key.value = '';
+  key.placeholder = a.key_set ? 'A key is stored (type to replace it)' : 'No key stored';
+  document.getElementById('ai-key-status').textContent = a.key_set ? 'A key is stored.' : 'No key stored.';
+  document.getElementById('ai-clear-key').disabled = !a.key_set;
+  document.getElementById('ai-engineer-enabled').checked = !!a.engineer_enabled;
+  document.getElementById('ai-engineer-model').setAttribute('data-saved', a.engineer_model || '');
+  document.getElementById('ai-engineer-voice').setAttribute('data-saved', a.engineer_voice || '');
+  document.getElementById('ai-story-enabled').checked = !!a.story_enabled;
+  document.getElementById('ai-story-model').setAttribute('data-saved', a.story_model || '');
+  selectAiVoice();
+  loadAiModels();
+}
+
+// A saved choice the list does not hold (a voice no longer installed, a model the endpoint no
+// longer lists or cannot be asked for) stays choosable, marked, so saving the tab does not
+// quietly drop it.
+function keepChoice(sel, value, mark) {
+  if (value && !Array.prototype.some.call(sel.options, function (o) { return o.value === value; })) {
+    var opt = document.createElement('option');
+    opt.value = value;
+    opt.textContent = value + ' (' + mark + ')';
+    sel.appendChild(opt);
+  }
+  sel.value = value;
+}
+
+function selectAiVoice() {
+  var sel = document.getElementById('ai-engineer-voice');
+  keepChoice(sel, sel.getAttribute('data-saved') || '', 'not installed');
+}
+
+// Both model dropdowns list what the endpoint in the box offers, asked through the server (which
+// holds the key); the engineer's shows what a race would cost. They follow the box before it is
+// saved; only the stored endpoint gets the key. An answer replaces the lists only if it is for
+// the latest request.
+var _aiModelsRequest = 0;
+function loadAiModels() {
+  var note = document.getElementById('ai-models-note');
+  var lists = [
+    { sel: document.getElementById('ai-engineer-model'), text: 'engineer_label' },
+    { sel: document.getElementById('ai-story-model'), text: 'label' }
+  ];
+  lists.forEach(function (l) { l.current = l.sel.value || l.sel.getAttribute('data-saved') || ''; });
+  var mine = ++_aiModelsRequest;
+  note.textContent = 'Asking the endpoint for its models…';
+  fetch('/api/ai/models?endpoint=' + encodeURIComponent(document.getElementById('ai-endpoint').value))
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      if (mine !== _aiModelsRequest) return;
+      lists.forEach(function (l) {
+        l.sel.innerHTML = '<option value="">Choose a model</option>';
+        (d.models || []).forEach(function (m) {
+          var opt = document.createElement('option');
+          opt.value = m.id;
+          opt.textContent = m[l.text];
+          l.sel.appendChild(opt);
+        });
+        keepChoice(l.sel, l.current, 'not listed');
+      });
+      // `note` on an answer; a refused endpoint (400) carries only `error`.
+      note.textContent = d.note || d.error || 'Could not ask the endpoint.';
+    })
+    .catch(function () {
+      if (mine === _aiModelsRequest) note.textContent = 'Could not ask the endpoint.';
+    });
+}
+
+document.getElementById('ai-models-refresh').addEventListener('click', loadAiModels);
+document.getElementById('ai-endpoint').addEventListener('change', loadAiModels);
+
+var _aiVoicesLoaded = false;
+function loadAi() {
+  setAiMsg('', false);
+  if (!_aiVoicesLoaded) {
+    _aiVoicesLoaded = true;
+    var sel = document.getElementById('ai-engineer-voice');
+    sel.innerHTML = '<option value="">Default voice</option>';
+    fetch('/api/spotter/voices').then(function (r) { return r.json(); }).then(function (voices) {
+      voices.forEach(function (v) {
+        var opt = document.createElement('option');
+        opt.value = v;
+        opt.textContent = v;
+        sel.appendChild(opt);
+      });
+      selectAiVoice();
+    }).catch(function () { _aiVoicesLoaded = false; });
+  }
+  fetch('/api/ai').then(function (r) { return r.json(); })
+    .then(showAi)
+    .catch(function () { setAiMsg('Could not load the AI settings.', true); });
+}
+
+function setAiMsg(text, isError) {
+  var el = document.getElementById('ai-msg');
+  el.textContent = text;
+  el.className = 'config-save-msg' + (text ? (isError ? ' config-save-msg-error' : ' config-save-msg-ok') : '');
+}
+
+function patchAi(body, done) {
+  setAiMsg('', false);
+  fetch('/api/ai', {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  }).then(function (r) {
+    return r.json().then(function (b) { return { ok: r.ok, body: b }; });
+  }).then(function (r) {
+    if (!r.ok) { setAiMsg(r.body.error || 'Not saved.', true); return; }
+    showAi(r.body);
+    setAiMsg(done, false);
+  }).catch(function () { setAiMsg('Not saved.', true); });
+}
+
+document.getElementById('ai-save').addEventListener('click', function () {
+  var body = {
+    endpoint: document.getElementById('ai-endpoint').value,
+    engineer_enabled: document.getElementById('ai-engineer-enabled').checked,
+    engineer_model: document.getElementById('ai-engineer-model').value,
+    engineer_voice: document.getElementById('ai-engineer-voice').value,
+    story_enabled: document.getElementById('ai-story-enabled').checked,
+    story_model: document.getElementById('ai-story-model').value
+  };
+  var key = document.getElementById('ai-api-key').value;
+  if (key.trim()) body.api_key = key;
+  patchAi(body, 'Saved.');
+});
+
+document.getElementById('ai-story-rewrite').addEventListener('click', function () {
+  if (!confirm('Forget every text the model has written for this career and have it written again? With a paid model this costs what writing it did.')) return;
+  setAiMsg('', false);
+  fetch('/api/ai/story/rewrite', { method: 'POST' }).then(function (r) {
+    return r.json().then(function (b) { return { ok: r.ok, body: b }; });
+  }).then(function (r) {
+    if (!r.ok) { setAiMsg(r.body.error || 'Not done.', true); return; }
+    setAiMsg(r.body.removed ? 'Forgotten: the Paddock writes it again.' : 'Nothing was written yet.', false);
+  }).catch(function () { setAiMsg('Not done.', true); });
+});
+
+document.getElementById('ai-clear-key').addEventListener('click', function () {
+  if (!confirm('Remove the stored API key?')) return;
+  patchAi({ clear_key: true }, 'Key removed.');
 });

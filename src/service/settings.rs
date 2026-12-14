@@ -1,5 +1,5 @@
-//! Settings: config.json, the rating tuning a career adopts from it, the spotter, and the track
-//! layouts the radar draws.
+//! Settings: config.json, the rating tuning a career adopts from it, the spotter, the race
+//! engineer and story models, and the track layouts the radar draws.
 
 use std::collections::BTreeMap;
 
@@ -29,8 +29,11 @@ pub struct ClassYearRow {
 /// The config, plus what the Config tab needs to explain it.
 #[derive(Serialize)]
 pub struct ConfigView {
+    /// Always [`Config::without_secrets`]: the AI API key is never in it.
     #[serde(flatten)]
     pub cfg: Config,
+    /// Whether an AI API key is stored — all the page learns about the key.
+    pub ai_key_set: bool,
     /// Whether the active career is actually being judged on the rating settings shown here.
     /// False once they have been edited without being adopted — the career keeps the tuning it
     /// was created with, so the tab must not imply otherwise.
@@ -49,7 +52,8 @@ pub struct ConfigView {
 }
 
 /// The Config tab's form. `active_career` is deliberately absent — the active career is owned
-/// by the saves operations — and so are the spotter fields, which [`App::patch_spotter`] owns.
+/// by the saves operations — and so are the spotter fields, which [`App::patch_spotter`] owns,
+/// and the language models, whose key the form never holds and so could only ever send back blank.
 #[derive(Deserialize, Debug, Clone)]
 pub struct ConfigPatch {
     pub port: u16,
@@ -177,11 +181,93 @@ fn default_margin() -> f32 {
 /// What saving the Config tab stored, and what it cannot apply until a restart.
 #[derive(Serialize)]
 pub struct ConfigPatched {
+    /// What was stored, through [`Config::without_secrets`] like every config the browser sees.
     pub config: Config,
     pub restart_required: Vec<&'static str>,
     /// Rebuilt rather than echoed back: saving may have changed the Custom AI folder, and with it
     /// which classes there are to answer for at all.
     pub classes: Vec<ClassYearRow>,
+}
+
+/// Config → AI: everything about the language models except the key itself.
+#[derive(Serialize, Debug, Clone, PartialEq)]
+pub struct AiView {
+    pub endpoint: String,
+    /// Whether a key is stored. The key is never sent back.
+    pub key_set: bool,
+    /// What a blank endpoint falls back to, so the page can say so.
+    pub default_endpoint: &'static str,
+    pub engineer_enabled: bool,
+    pub engineer_model: Option<String>,
+    /// `None` is the system default voice.
+    pub engineer_voice: Option<String>,
+    pub story_enabled: bool,
+    pub story_model: Option<String>,
+}
+
+/// A change from Config → AI. A field left out is left alone.
+///
+/// No `Debug`: it can carry the key.
+#[derive(Deserialize, Clone, Default)]
+pub struct AiPatch {
+    /// Blank goes back to the default endpoint.
+    #[serde(default)]
+    pub endpoint: Option<String>,
+    /// A new key. Blank keeps the stored one: the key box is always empty when the page shows
+    /// it, so blank means "not changing it", never "remove it".
+    #[serde(default)]
+    pub api_key: Option<String>,
+    /// Removes the stored key.
+    #[serde(default)]
+    pub clear_key: bool,
+    #[serde(default)]
+    pub engineer_enabled: Option<bool>,
+    /// Blank clears it.
+    #[serde(default)]
+    pub engineer_model: Option<String>,
+    /// Blank is the system default voice.
+    #[serde(default)]
+    pub engineer_voice: Option<String>,
+    #[serde(default)]
+    pub story_enabled: Option<bool>,
+    /// Blank clears it.
+    #[serde(default)]
+    pub story_model: Option<String>,
+}
+
+/// One entry of a model dropdown.
+#[derive(Serialize, Debug, Clone, PartialEq)]
+pub struct ModelOption {
+    pub id: String,
+    /// `Name — id` where the endpoint gives a name that says more than the id, else the id;
+    /// then, where the endpoint gives prices, `· $0.15 / $0.60 per M tokens` or `· free`.
+    pub label: String,
+    /// The label with what a race of engineer calls would cost added
+    /// (`…, ≈ $0.012 per race`), for the engineer's dropdown.
+    pub engineer_label: String,
+}
+
+/// The models an endpoint offers, for the model dropdowns.
+#[derive(Serialize, Debug, Clone, PartialEq)]
+pub struct AiModels {
+    /// The endpoint that was asked, as it would be stored.
+    pub endpoint: String,
+    /// Sorted by label, which groups them by maker.
+    pub models: Vec<ModelOption>,
+    /// Why there is no list: the endpoint unreachable, the key refused. An endpoint that cannot
+    /// answer is not this app's error, so it is not a 4xx/5xx.
+    pub error: Option<String>,
+    /// The line beside the dropdowns: how many models, or the error.
+    pub note: String,
+}
+
+/// How long the model dropdowns wait for an endpoint to list its models.
+const MODEL_LIST_TIMEOUT_SECS: u64 = 10;
+
+/// `Some(trimmed)` for text worth keeping, `None` for a blank box.
+fn filled(s: &str) -> Option<String> {
+    let s = s.trim();
+    (!s.is_empty()).then(|| s.to_string())
 }
 
 /// The spotter's settings as they stand in the running app.
@@ -212,7 +298,8 @@ impl App {
             classes: class_year_rows(&cfg),
             year_min: crate::roster::season_years::YEAR_MIN,
             year_max: crate::roster::season_years::YEAR_MAX,
-            cfg,
+            ai_key_set: cfg.ai.api_key().is_some(),
+            cfg: cfg.without_secrets(),
         }
     }
 
@@ -271,6 +358,7 @@ impl App {
             spotter_enabled: old_cfg.spotter_enabled,
             spotter_voice: old_cfg.spotter_voice,
             spotter_name: old_cfg.spotter_name,
+            ai: old_cfg.ai,
             custom_ai_dir: req.custom_ai_dir,
             enforce_team_eligibility: req.enforce_team_eligibility,
             hide_locked_teams: req.hide_locked_teams,
@@ -318,7 +406,7 @@ impl App {
 
         Ok(ConfigPatched {
             classes: class_year_rows(&new_cfg),
-            config: new_cfg,
+            config: new_cfg.without_secrets(),
             restart_required,
         })
     }
@@ -375,6 +463,99 @@ impl App {
         status
     }
 
+    pub fn ai_view(&self) -> AiView {
+        ai_view(&self.config().ai)
+    }
+
+    /// The models an endpoint offers: `endpoint` as typed in the box, or the stored one when
+    /// `None`, so the list can follow the box before it is saved.
+    ///
+    /// **The stored key goes only to the stored endpoint.** Any other address is asked without
+    /// one: a typed address is not where the user agreed to send their key, and OpenRouter
+    /// lists its models to anyone. So a new endpoint that needs a key lists its models once it
+    /// is saved with one.
+    pub fn ai_models(&self, endpoint: Option<&str>) -> AppResult<AiModels> {
+        let stored = self.config().ai;
+        let endpoint = match endpoint {
+            Some(typed) => crate::config::normalize_ai_endpoint(typed).map_err(bad)?,
+            None => stored.endpoint.clone(),
+        };
+        let key = if endpoint.eq_ignore_ascii_case(&stored.endpoint) {
+            stored.api_key()
+        } else {
+            None
+        };
+        Ok(match crate::llm::list_models(&endpoint, key, MODEL_LIST_TIMEOUT_SECS) {
+            Ok(found) => {
+                let models = model_options(found);
+                let note = match models.len() {
+                    0 => format!("{endpoint} offers no models."),
+                    1 => format!("1 model offered by {endpoint}."),
+                    n => format!("{n} models offered by {endpoint}."),
+                };
+                AiModels { models, endpoint, error: None, note }
+            }
+            Err(e) => AiModels {
+                endpoint,
+                models: vec![],
+                note: e.clone(),
+                error: Some(e),
+            },
+        })
+    }
+
+    /// Changes the language-model settings in config.json.
+    ///
+    /// Refuses, and stores nothing, rather than store a use that is switched on but could never
+    /// answer: one with no model, or any on OpenRouter with no key.
+    pub fn patch_ai(&self, patch: AiPatch) -> AppResult<AiView> {
+        let new_key = patch.api_key.as_deref().and_then(filled);
+        if patch.clear_key && new_key.is_some() {
+            return Err(bad("Either enter a new key or remove the stored one, not both."));
+        }
+
+        let mut cfg = self.config();
+        let ai = &mut cfg.ai;
+        if let Some(endpoint) = patch.endpoint {
+            ai.endpoint = crate::config::normalize_ai_endpoint(&endpoint).map_err(bad)?;
+        }
+        if patch.clear_key {
+            ai.api_key = None;
+        } else if new_key.is_some() {
+            ai.api_key = new_key;
+        }
+        if let Some(on) = patch.engineer_enabled {
+            ai.engineer_enabled = on;
+        }
+        if let Some(model) = patch.engineer_model {
+            ai.engineer_model = filled(&model);
+        }
+        if let Some(voice) = patch.engineer_voice {
+            ai.engineer_voice = filled(&voice);
+        }
+        if let Some(on) = patch.story_enabled {
+            ai.story_enabled = on;
+        }
+        if let Some(model) = patch.story_model {
+            ai.story_model = filled(&model);
+        }
+
+        if ai.engineer_enabled && ai.engineer_model.is_none() {
+            return Err(bad("Choose the engineer's model before switching the engineer on."));
+        }
+        if ai.story_enabled && ai.story_model.is_none() {
+            return Err(bad("Choose the story's model before switching story writing on."));
+        }
+        if (ai.engineer_enabled || ai.story_enabled) && ai.needs_key() && ai.api_key().is_none() {
+            return Err(bad("OpenRouter needs an API key before a model can be switched on."));
+        }
+
+        crate::config::save(&self.config_path, &cfg).map_err(internal)?;
+        // A model or key just changed: the story may try again at once after a failure.
+        self.story_writer.settings_changed();
+        Ok(ai_view(&cfg.ai))
+    }
+
     /// The saved radar layout for a track, as the JSON array it was saved as.
     pub fn track_layout(&self, track: &str) -> Option<Vec<u8>> {
         let file = self
@@ -396,6 +577,117 @@ impl App {
             .layouts_dir
             .join(format!("{}.json", crate::web::http::track_slug(track)));
         std::fs::write(&file, json).map_err(|e| internal(e.to_string()))
+    }
+}
+
+// What one race asks of the engineer, for the per-race estimate in the engineer.s model dropdown. An
+// estimate from the drafted prompt and fact sets: a system prompt and one set of facts per call,
+// a short line back, and about one call a lap over a typical race.
+/// Engineer calls in a race.
+const RACE_CALLS: f64 = 50.0;
+/// Tokens sent per call: the system prompt and one set of facts.
+const PROMPT_TOKENS_PER_CALL: u64 = 1_500;
+/// Tokens answered per call: one or two short sentences.
+const COMPLETION_TOKENS_PER_CALL: f64 = 40.0;
+
+/// What a race costs at one price, in US dollars.
+fn race_cost(p: &crate::llm::Price) -> f64 {
+    RACE_CALLS * (PROMPT_TOKENS_PER_CALL as f64 * p.prompt + COMPLETION_TOKENS_PER_CALL * p.completion)
+}
+
+/// Dollars as the dropdown writes them: two decimals, three below ten cents so cheap models
+/// do not all read "$0.01", and a floor below that.
+///
+/// Decided on the rounded figure — a price of $0.10 a million is 0.0999… once multiplied out,
+/// and would otherwise read "$0.100" — and a third decimal that is zero is dropped ("$0.05").
+fn usd(x: f64) -> String {
+    let rounded = (x * 1000.0).round() / 1000.0;
+    if rounded >= 0.1 {
+        format!("${x:.2}")
+    } else if rounded >= 0.001 {
+        let s = format!("${rounded:.3}");
+        s.strip_suffix('0').map(str::to_string).unwrap_or(s)
+    } else {
+        "under $0.001".to_string()
+    }
+}
+
+/// The price part of a dropdown entry, per million tokens in and out: `$0.15 / $0.60 per M
+/// tokens`, or `free`.
+fn price_note(pricing: &crate::llm::Pricing) -> String {
+    if pricing.base.is_free() {
+        return "free".to_string();
+    }
+    let per_m = |x: f64| usd(x * 1_000_000.0);
+    format!(
+        "{} / {} per M tokens",
+        per_m(pricing.base.prompt),
+        per_m(pricing.base.completion)
+    )
+}
+
+/// What a race of engineer calls would cost: `≈ $0.012 per race`, or a range where the price
+/// changes (by the hour on OpenRouter). An override that only starts at a prompt far longer
+/// than the engineer's is left out: it never applies here. `None` when it is free.
+fn race_cost_note(pricing: &crate::llm::Pricing) -> Option<String> {
+    if pricing.base.is_free() {
+        return None;
+    }
+    let costs: Vec<f64> = std::iter::once(&pricing.base)
+        .chain(
+            pricing
+                .overrides
+                .iter()
+                .filter(|o| o.min_prompt_tokens.is_none_or(|m| m <= PROMPT_TOKENS_PER_CALL))
+                .map(|o| &o.price),
+        )
+        .map(race_cost)
+        .collect();
+    let low = costs.iter().copied().fold(f64::INFINITY, f64::min);
+    let high = costs.iter().copied().fold(0.0, f64::max);
+    Some(if usd(low) == usd(high) {
+        format!("≈ {} per race", usd(low))
+    } else {
+        format!("≈ {}–{} per race", usd(low), usd(high))
+    })
+}
+
+/// The dropdowns' entries: named where the name adds something, priced where the endpoint says,
+/// sorted by what is shown.
+fn model_options(found: Vec<crate::llm::ModelInfo>) -> Vec<ModelOption> {
+    let mut options: Vec<ModelOption> = found
+        .into_iter()
+        .map(|m| {
+            let named = match &m.name {
+                Some(name) if !name.eq_ignore_ascii_case(&m.id) => format!("{name} — {}", m.id),
+                _ => m.id.clone(),
+            };
+            let label = match &m.pricing {
+                Some(p) => format!("{named} · {}", price_note(p)),
+                None => named,
+            };
+            let engineer_label = match m.pricing.as_ref().and_then(race_cost_note) {
+                Some(race) => format!("{label}, {race}"),
+                None => label.clone(),
+            };
+            ModelOption { id: m.id, label, engineer_label }
+        })
+        .collect();
+    options.sort_by_key(|o| o.label.to_lowercase());
+    options.dedup_by(|a, b| a.id == b.id);
+    options
+}
+
+fn ai_view(ai: &crate::config::AiConfig) -> AiView {
+    AiView {
+        endpoint: ai.endpoint.clone(),
+        key_set: ai.api_key().is_some(),
+        default_endpoint: crate::config::DEFAULT_AI_ENDPOINT,
+        engineer_enabled: ai.engineer_enabled,
+        engineer_model: ai.engineer_model.clone(),
+        engineer_voice: ai.engineer_voice.clone(),
+        story_enabled: ai.story_enabled,
+        story_model: ai.story_model.clone(),
     }
 }
 

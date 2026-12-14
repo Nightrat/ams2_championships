@@ -7,7 +7,7 @@
 
 use std::fmt::Write as _;
 
-use super::App;
+use super::{App, ReviewView};
 use crate::career::data_store::{
     ChampionshipStatus, ChampionshipView, DriverStat, LapChartEntry, SessionView, StandingsEntry,
     TrackStat, SESSION_PRACTICE, SESSION_QUALIFY, SESSION_RACE,
@@ -84,8 +84,20 @@ const CSS: &str = concat!(
     ".review-panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:0.4rem 1.5rem}",
     ".review-panel ul{margin:0;padding-left:1.2rem}",
     ".review-headlines{color:#555;font-size:0.88em}",
+    ".story-written{max-width:52rem;line-height:1.55;margin:0 0 0.8rem}",
+    ".story-written p{margin:0 0 0.5rem}",
     "@media print{body{background:#fff;padding:0}.toc{display:none}.champ-block{border:none;padding:0}}",
 );
+
+/// Text the story's model wrote, a paragraph per blank-line-separated block; nothing for `None`.
+fn written(h: &mut String, text: Option<&str>) {
+    let Some(text) = text else { return };
+    h.push_str("<div class=\"story-written\">");
+    for para in text.split("\n\n").map(str::trim).filter(|p| !p.is_empty()) {
+        let _ = write!(h, "<p>{}</p>", esc(para));
+    }
+    h.push_str("</div>");
+}
 
 fn esc(s: &str) -> String {
     let mut out = String::with_capacity(s.len());
@@ -166,11 +178,14 @@ impl App {
     /// The career as a story: a line per season raced, then the firsts. Left out when nothing
     /// has been raced.
     fn career_story_block(&self, h: &mut String) {
-        let story = self.career_story();
+        // Only what the story's model has written already: an export never sets it writing.
+        let story = self.career_story_as(false);
         if story.seasons.is_empty() {
             return;
         }
-        h.push_str("<h2>Career</h2>\n<div class=\"panel\"><ul class=\"career-story\">");
+        h.push_str("<h2>Career</h2>\n<div class=\"panel\">");
+        written(h, story.written.as_deref());
+        h.push_str("<ul class=\"career-story\">");
         for s in &story.seasons {
             let _ = write!(h, "<li><strong>{}</strong> \u{2014} {}</li>", esc(&s.name), esc(&s.line));
         }
@@ -186,15 +201,13 @@ impl App {
     }
 
     /// A finished season's review, above its standings.
-    fn review_block(&self, h: &mut String, champ: &ChampionshipView) {
-        let Ok(story) = self.season_story(&champ.id) else {
-            return;
-        };
-        let review = story.review;
+    fn review_block(h: &mut String, review: &ReviewView) {
         if review.lines.is_empty() {
             return;
         }
-        h.push_str("<div class=\"champ-section\"><h3>Season review</h3><div class=\"panel review-panel\"><ul>");
+        h.push_str("<div class=\"champ-section\"><h3>Season review</h3>");
+        written(h, review.written.as_deref());
+        h.push_str("<div class=\"panel review-panel\"><ul>");
         for line in &review.lines {
             let _ = write!(h, "<li>{}</li>", esc(line));
         }
@@ -219,8 +232,12 @@ impl App {
             esc(&champ.name),
             status_badge(&champ.status)
         );
+        // Only what the story's model has written already: an export never sets it writing.
+        let story = self.season_story_as(&champ.id, false).ok();
         if champ.status == ChampionshipStatus::Final {
-            self.review_block(h, champ);
+            if let Some(story) = &story {
+                Self::review_block(h, &story.review);
+            }
         }
         h.push_str("<div class=\"champ-section standings-row\"><div><h3>Driver Standings</h3>");
         standings(h, &champ.driver_standings, "Driver / Team");
@@ -260,9 +277,15 @@ impl App {
                 h,
                 "<details class=\"round\"><summary><span class=\"round-no\">R{}</span>\
                  <span class=\"round-track\">{track}</span>{pole}{winner}</summary>\
-                 <div class=\"round-body\"><div class=\"round-sessions\">",
+                 <div class=\"round-body\">",
                 i + 1
             );
+            let report = story
+                .as_ref()
+                .and_then(|st| st.news.rounds.iter().find(|r| r.round == i + 1))
+                .and_then(|r| r.report.as_deref());
+            written(h, report);
+            h.push_str("<div class=\"round-sessions\">");
             for s in &sessions {
                 self.session(h, s);
             }

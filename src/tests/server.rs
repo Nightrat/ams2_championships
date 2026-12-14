@@ -3612,6 +3612,88 @@ fn test_route_get_config_does_not_rewrite_the_file() {
 }
 
 #[test]
+fn test_route_ai_takes_a_key_and_never_sends_it_back() {
+    let (store, path) = make_saves_dir("ai_route");
+    let config = path.parent().unwrap().join("config.json");
+    let request = |method: &str, body: &str| {
+        let mut req = format!(
+            "{method} /api/ai HTTP/1.1\r\nHost: localhost\r\nContent-Length: {}\r\n\r\n",
+            body.len()
+        )
+        .into_bytes();
+        req.extend_from_slice(body.as_bytes());
+        call_with_config(store.clone(), path.clone(), req, Some(config.clone()))
+    };
+
+    let resp = request("PATCH", r#"{"api_key":"sk-or-route-key","engineer_model":"vendor/model"}"#);
+    assert!(status_line(&resp).contains("200"), "{resp}");
+    assert!(!resp.contains("sk-or-route-key"), "the key came back: {resp}");
+    assert_eq!(body_json(&resp)["key_set"], true);
+
+    let resp = request("GET", "");
+    assert!(!resp.contains("sk-or-route-key"), "the key came back: {resp}");
+    assert_eq!(body_json(&resp)["engineer_model"], "vendor/model");
+    assert!(std::fs::read_to_string(&config).unwrap().contains("sk-or-route-key"));
+
+    // A body that will not parse is refused without quoting it back.
+    let resp = request("PATCH", r#"{"api_key":"sk-or-bad-body","engineer_enabled":"yes"}"#);
+    assert!(status_line(&resp).contains("400"), "{resp}");
+    assert!(!resp.contains("sk-or-bad-body"), "the key was quoted back: {resp}");
+
+    // A rule refused is a 400 with the server's sentence.
+    let resp = request("PATCH", r#"{"story_enabled":true,"story_model":""}"#);
+    assert!(status_line(&resp).contains("400"), "{resp}");
+    assert!(body_json(&resp)["error"].as_str().unwrap().contains("model"), "{resp}");
+    let _ = std::fs::remove_dir_all(path.parent().unwrap());
+}
+
+#[test]
+fn test_route_ai_models_asks_the_endpoint_given_in_the_query() {
+    // Nothing listens there, so the answer names the address it tried — decoded from the query.
+    let port = {
+        let l = TcpListener::bind("127.0.0.1:0").unwrap();
+        l.local_addr().unwrap().port()
+    };
+    let (store, path) = make_test_store();
+    let resp = get(
+        store.clone(),
+        path.clone(),
+        &format!("/api/ai/models?endpoint=http%3A%2F%2F127.0.0.1%3A{port}%2Fv1%2F"),
+    );
+    assert!(status_line(&resp).contains("200"), "{resp}");
+    let v = body_json(&resp);
+    assert_eq!(v["endpoint"], format!("http://127.0.0.1:{port}/v1"));
+    assert!(v["error"].as_str().unwrap().starts_with("Could not reach"), "{resp}");
+    assert_eq!(v["models"].as_array().unwrap().len(), 0);
+
+    let resp = get(store, path, "/api/ai/models?endpoint=ftp%3A%2F%2Fexample");
+    assert!(status_line(&resp).contains("400"), "{resp}");
+}
+
+#[test]
+fn test_route_get_config_never_sends_the_ai_key() {
+    let (store, path) = make_saves_dir("cfg_ai_key");
+    let config = path.parent().unwrap().join("config.json");
+    std::fs::write(
+        &config,
+        r#"{"port":9123,"ai":{"api_key":"sk-or-route-secret","story_model":"vendor/model"}}"#,
+    )
+    .unwrap();
+    let resp = call_with_config(
+        store,
+        path.clone(),
+        b"GET /api/config HTTP/1.1\r\nHost: localhost\r\n\r\n".to_vec(),
+        Some(config),
+    );
+    assert!(status_line(&resp).contains("200"), "{resp}");
+    assert!(!resp.contains("sk-or-route-secret"), "the key left the server: {resp}");
+    let v = body_json(&resp);
+    assert_eq!(v["ai_key_set"], true);
+    assert_eq!(v["ai"]["story_model"], "vendor/model");
+    let _ = std::fs::remove_dir_all(path.parent().unwrap());
+}
+
+#[test]
 fn test_route_offers_does_not_renew_a_seat_held_in_another_series() {
     // End to end on the rule that stops a 1967 Ferrari drive opening a 1990 Ferrari. The signed
     // season here ran against a different Custom AI file, so its team is not held in this one.
@@ -6078,4 +6160,33 @@ fn test_route_server_settings_and_start_refuse_what_cannot_run() {
     assert!(resp.starts_with("HTTP/1.1 200"), "{resp}");
     assert!(resp.contains("\"state\":\"stopped\""), "{resp}");
     std::fs::remove_dir_all(&dir).ok();
+}
+
+#[test]
+fn test_route_ai_story_rewrite_forgets_what_the_model_wrote() {
+    let (store, flat) = make_saves_dir("ai_rewrite");
+    // Written text is kept in a career's folder, so this career is a folder-layout save.
+    let path = flat.parent().unwrap().join("career").join("career.json");
+    std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+    ams2_championship::career::data_store::persist(&store, &path).expect("fixture save must be written");
+    let file = path.parent().unwrap().join(ams2_championship::career::written_story::FILE);
+    std::fs::write(
+        &file,
+        r#"{"pieces":{"career":{"facts":"f","text":"Written.","model":"m"},"review:c1":{"facts":"g","text":"Also.","model":"m"}}}"#,
+    )
+    .unwrap();
+    let rewrite = || {
+        call(
+            store.clone(),
+            path.clone(),
+            b"POST /api/ai/story/rewrite HTTP/1.1\r\nHost: localhost\r\nContent-Length: 0\r\n\r\n".to_vec(),
+        )
+    };
+    let resp = rewrite();
+    assert!(status_line(&resp).contains("200"), "{resp}");
+    assert_eq!(body_json(&resp)["removed"], 2);
+    assert!(!file.exists());
+    // Nothing written: nothing to forget, and no error.
+    assert_eq!(body_json(&rewrite())["removed"], 0);
+    let _ = std::fs::remove_dir_all(flat.parent().unwrap());
 }

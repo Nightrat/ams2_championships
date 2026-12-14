@@ -85,6 +85,33 @@ function loadPaddock() {
     .catch(function () {});
 }
 
+// How often a page asks again while the story's model is still writing for it.
+var WRITING_POLL_MS = 5000;
+
+// Text the story's model wrote, a paragraph per blank-line-separated block; nothing when there is
+// none, which is always the case with story writing off.
+function writtenHtml(text) {
+  if (!text) return '';
+  return '<div class="story-written">' + text.split(/\n\s*\n/).map(function (p) {
+    return '<p>' + esc(p.trim()) + '</p>';
+  }).join('') + '</div>';
+}
+
+// What the server says about the model's writing for this page: still at it, or why it failed.
+function writingHtml(writing) {
+  if (!writing) return '';
+  return (writing.says ? '<div class="contract-note story-writing">' + esc(writing.says) + '</div>' : '') +
+    (writing.note ? '<div class="contract-note story-writing story-writing-error">' + esc(writing.note) + '</div>' : '');
+}
+
+function stillWriting(writing) { return !!(writing && writing.pending > 0); }
+
+// Whether the element is on screen — a page on another tab is not asked for again.
+function isShown(id) {
+  var el = document.getElementById(id);
+  return !!(el && el.offsetParent !== null);
+}
+
 // A finished season in sentences, and the headlines it is remembered for.
 function reviewCardHtml(view) {
   var title = '<div class="contract-title">Season review</div>';
@@ -93,6 +120,7 @@ function reviewCardHtml(view) {
       '<div class="contract-note">' + esc(view.reason) + '</div></div>';
   }
   return '<div class="contract-box story-box">' + title +
+    writtenHtml(view.written) +
     '<ul class="review-lines">' + view.lines.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>' +
     (view.headlines.length
       ? '<div class="news-round-title">Remembered for</div><ul class="news-list">' +
@@ -111,6 +139,7 @@ function careerCardHtml(view) {
       '<div class="contract-note">' + esc(view.reason) + '</div></div>';
   }
   return '<div class="contract-box story-box">' + title +
+    writingHtml(view.writing) + writtenHtml(view.written) +
     '<table class="contract-table story-table"><tbody>' +
       view.seasons.map(function (s) {
         return '<tr class="' + (s.champion ? 'story-row-player' : '') + '">' +
@@ -130,7 +159,11 @@ function loadPaddockCareer() {
   fetch('/api/career/story').then(function (r) { return r.json(); })
     .then(function (career) {
       var el = document.getElementById('paddock-career');
-      if (el) el.innerHTML = careerCardHtml(career);
+      if (!el) return;
+      el.innerHTML = careerCardHtml(career);
+      if (stillWriting(career.writing)) {
+        setTimeout(function () { if (isShown('paddock-career')) loadPaddockCareer(); }, WRITING_POLL_MS);
+      }
     })
     .catch(function () {});
 }
@@ -149,10 +182,10 @@ function loadChampReview(champId) {
     .catch(function () {});
 }
 
-function loadPaddockStory(champId) {
+function loadPaddockStory(champId, again) {
   var el = document.getElementById('paddock-story');
   if (!el) return;
-  el.innerHTML = '';
+  if (!again) el.innerHTML = '';
   fetch('/api/championships/' + encodeURIComponent(champId) + '/story')
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (story) {
@@ -163,10 +196,19 @@ function loadPaddockStory(champId) {
       paddockStory = story;
       // Two columns: the cards on the left, switched between the server's views, and the news —
       // the long part — on the right with its own scroll, the same whichever view is picked.
+      var oldNews = target.querySelector('.paddock-news .story-box');
+      var scroll = oldNews ? oldNews.scrollTop : 0;
       target.innerHTML =
         '<div id="paddock-side" class="paddock-side"></div>' +
-        '<div class="paddock-news">' + newsCardHtml(story.news) + '</div>';
+        '<div class="paddock-news">' + newsCardHtml(story.news, story.writing) + '</div>';
+      var newNews = target.querySelector('.paddock-news .story-box');
+      if (newNews) newNews.scrollTop = scroll;
       renderPaddockSide();
+      if (stillWriting(story.writing)) {
+        setTimeout(function () {
+          if (champId === paddockChampId && isShown('paddock-story')) loadPaddockStory(champId, true);
+        }, WRITING_POLL_MS);
+      }
     })
     .catch(function () {});
 }
@@ -374,7 +416,7 @@ function targetsCardHtml(view) {
 }
 
 // The news feed, newest round first. Headlines about the player stand out from the field's.
-function newsCardHtml(news) {
+function newsCardHtml(news, writing) {
   var title = '<div class="contract-title">Paddock news</div>';
   if (news.reason) {
     return '<div class="contract-box story-box">' + title +
@@ -383,13 +425,14 @@ function newsCardHtml(news) {
   var rounds = news.rounds.map(function (r) {
     return '<div class="news-round">' +
       '<div class="news-round-title">Round ' + r.round + (r.track ? ' — ' + esc(r.track) : '') + '</div>' +
+      writtenHtml(r.report) +
       '<ul class="news-list">' +
         r.headlines.map(function (h) {
           return '<li class="news-item' + (h.player ? ' news-item-player' : '') + '">' + esc(h.text) + '</li>';
         }).join('') +
       '</ul></div>';
   }).join('');
-  return '<div class="contract-box story-box">' + title + rounds + '</div>';
+  return '<div class="contract-box story-box">' + title + writingHtml(writing) + rounds + '</div>';
 }
 
 document.querySelectorAll('[data-career-sub="paddock"]').forEach(function (btn) {

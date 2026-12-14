@@ -555,3 +555,123 @@ fn test_a_new_config_only_ships_years_the_table_cannot_answer() {
         "a shipped override that the table already agrees with would be dropped on first save"
     );
 }
+
+// ── The language models ───────────────────────────────────────────────────────
+
+#[test]
+fn test_a_config_from_before_the_models_has_both_switched_off_on_openrouter() {
+    let path = tmp_path();
+    fs::write(&path, r#"{"port":9000}"#).unwrap();
+    let cfg = load_or_create(&path);
+    assert!(!cfg.ai.engineer_enabled);
+    assert!(!cfg.ai.story_enabled);
+    assert_eq!(cfg.ai.endpoint, DEFAULT_AI_ENDPOINT);
+    assert!(cfg.ai.api_key().is_none());
+    assert!(cfg.ai.engineer_model.is_none());
+    assert!(cfg.ai.engineer_voice.is_none());
+    assert!(cfg.ai.story_model.is_none());
+    let _ = fs::remove_file(&path);
+}
+
+#[test]
+fn test_the_engineer_block_the_first_builds_wrote_is_read_into_ai() {
+    // Keeps a key already entered when the block was still the engineer's alone.
+    let path = tmp_path();
+    fs::write(
+        &path,
+        r#"{"engineer":{"enabled":true,"endpoint":"http://localhost:1234/v1",
+            "api_key":"sk-or-kept","model":"local-model","voice":"Microsoft Sonia"}}"#,
+    )
+    .unwrap();
+    let ai = load_or_create(&path).ai;
+    assert!(ai.engineer_enabled);
+    assert_eq!(ai.endpoint, "http://localhost:1234/v1");
+    assert_eq!(ai.api_key(), Some("sk-or-kept"));
+    assert_eq!(ai.engineer_model.as_deref(), Some("local-model"));
+    assert_eq!(ai.engineer_voice.as_deref(), Some("Microsoft Sonia"));
+    assert!(!ai.story_enabled);
+    // And written back under its new name.
+    load_and_upgrade(&path);
+    let v: serde_json::Value = serde_json::from_str(&fs::read_to_string(&path).unwrap()).unwrap();
+    assert!(v.get("engineer").is_none(), "{v}");
+    assert_eq!(v["ai"]["api_key"], "sk-or-kept");
+    let _ = fs::remove_file(&path);
+}
+
+#[test]
+fn test_the_startup_upgrade_writes_the_ai_block_for_hand_editing() {
+    // The key can be entered by hand in config.json, so the block has to be there to fill in.
+    let path = tmp_path();
+    fs::write(&path, r#"{"port":9000}"#).unwrap();
+    load_and_upgrade(&path);
+    let v: serde_json::Value = serde_json::from_str(&fs::read_to_string(&path).unwrap()).unwrap();
+    let ai = &v["ai"];
+    for key in [
+        "endpoint",
+        "api_key",
+        "engineer_enabled",
+        "engineer_model",
+        "engineer_voice",
+        "story_enabled",
+        "story_model",
+    ] {
+        assert!(ai.get(key).is_some(), "expected ai.{key} in {v}");
+    }
+    let _ = fs::remove_file(&path);
+}
+
+#[test]
+fn test_the_ai_settings_round_trip_through_the_file() {
+    let path = tmp_path();
+    let cfg = Config {
+        ai: AiConfig {
+            endpoint: "http://localhost:11434/v1".into(),
+            api_key: Some("sk-or-test".into()),
+            engineer_enabled: true,
+            engineer_model: Some("llama3.1:8b".into()),
+            engineer_voice: Some("Microsoft Sonia".into()),
+            story_enabled: true,
+            story_model: Some("bigger:70b".into()),
+        },
+        ..Default::default()
+    };
+    save(&path, &cfg).unwrap();
+    let back = load_or_create(&path);
+    assert!(back.ai == cfg.ai);
+    let _ = fs::remove_file(&path);
+}
+
+#[test]
+fn test_a_blank_or_padded_key_is_read_as_none_or_trimmed() {
+    let mut ai = AiConfig {
+        api_key: Some("   ".into()),
+        ..Default::default()
+    };
+    assert_eq!(ai.api_key(), None);
+    ai.api_key = Some(" sk-or-abc \r\n".into());
+    assert_eq!(ai.api_key(), Some("sk-or-abc"));
+}
+
+#[test]
+fn test_the_config_shown_to_the_browser_has_no_key_and_nothing_else_missing() {
+    let cfg = Config {
+        ai: AiConfig {
+            api_key: Some("sk-or-secret".into()),
+            story_model: Some("vendor/model".into()),
+            ..Default::default()
+        },
+        ..Default::default()
+    };
+    let shown = cfg.without_secrets();
+    assert!(!serde_json::to_string(&shown).unwrap().contains("sk-or-secret"));
+    assert_eq!(shown.ai.story_model.as_deref(), Some("vendor/model"));
+    // Only the key goes: everything else is as stored.
+    let mut keyless = cfg.clone();
+    keyless.ai.api_key = None;
+    assert_eq!(
+        serde_json::to_value(&shown).unwrap(),
+        serde_json::to_value(&keyless).unwrap()
+    );
+    // The original is untouched — the key is still there for the code that calls the endpoint.
+    assert_eq!(cfg.ai.api_key(), Some("sk-or-secret"));
+}

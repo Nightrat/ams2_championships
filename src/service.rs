@@ -35,6 +35,7 @@ mod settings;
 mod signing;
 mod startup;
 mod story;
+mod story_writer;
 
 pub use calendars::{CalendarEdit, CalendarsView, SeasonCalendarView, TrackSeen};
 pub use career_saves::SavesView;
@@ -59,8 +60,8 @@ pub use performance::{
 };
 pub use prefabs::{LiveryMismatch, PrefabRosterView};
 pub use settings::{
-    class_year_rows, ClassYearRow, ConfigPatch, ConfigPatched, ConfigView, SpotterPatch,
-    SpotterStatus,
+    class_year_rows, AiModels, AiPatch, AiView, ClassYearRow, ConfigPatch, ConfigPatched,
+    ConfigView, ModelOption, SpotterPatch, SpotterStatus,
 };
 pub use signing::{FinancesView, OfferNote, OffersView, SignRequest, Signed};
 pub use startup::{exe_dir, startup, Startup};
@@ -69,6 +70,7 @@ pub use story::{
     CareerSeasonView, CareerStoryView, PaddockView, ReviewView, SeasonStory, TargetsView,
     TeammatesView, TitleView,
 };
+pub use story_writer::WritingStatus;
 
 /// Why an operation was refused. The variant says what *kind* of refusal it is, which the server
 /// turns into a status code, while the sentence itself is written once, here.
@@ -143,6 +145,9 @@ pub struct App {
     /// The dedicated server this app runs, if any — see [`App::start_server`]. Shared by every
     /// clone, like the store: there is one server per app, whatever career is loaded.
     server: std::sync::Arc<dedicated_server::ServerHost>,
+    /// Writes the story in a model's words when that is switched on — see [`story_writer`].
+    /// Shared by every clone: one queue, one writer thread at a time.
+    story_writer: std::sync::Arc<story_writer::StoryWriter>,
 }
 
 impl App {
@@ -163,6 +168,7 @@ impl App {
             spotter_focus,
             ride: Default::default(),
             server: Default::default(),
+            story_writer: Default::default(),
         }
     }
     /// The currently active save file. Cloned out of the shared lock so the guard is never held

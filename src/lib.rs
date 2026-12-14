@@ -8,12 +8,14 @@
 //!   save folders, the roster copy a signed season keeps, the driver rating, contracts and money.
 //! - [`config`] — `config.json`, read by all of the above.
 //! - [`format`] — how dates, lap times and money are written, for every front end rendering in Rust.
+//! - [`llm`] — the optional language models (race engineer, story), over an OpenAI-compatible API.
 //! - [`service`] — every operation a user can perform, as typed calls on `service::App`.
 //! - [`web`] — transport for the HTTP front end: request parsing, the WebSocket, the page.
 pub mod career;
 pub mod config;
 pub mod format;
 pub mod game;
+pub mod llm;
 pub mod roster;
 pub mod service;
 pub mod web;

@@ -6,6 +6,9 @@ edition = "2021"
 [dependencies]
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+# The race engineer's language model: blocking HTTP(S), TLS by the OS (SChannel on Windows).
+# Chosen as the lightest client — it adds three crates.
+minreq = { version = "2.14", features = ["https-native"] }
 
 [target.'cfg(windows)'.dependencies]
 windows-sys = { version = "0.52", features = [

@@ -213,6 +213,7 @@ fn generate_html() -> String {
       <button class="sub-tab-btn sub-tab-active" type="button" data-cfg-sub="saves">Careers</button>
       <button class="sub-tab-btn" type="button" data-cfg-sub="general">General<span id="cfg-sub-general-warn" class="tab-warn" title="No Custom AI Drivers folder is set" hidden>!</span></button>
       <button class="sub-tab-btn" type="button" data-cfg-sub="live">Live &amp; recording</button>
+      <button class="sub-tab-btn" type="button" data-cfg-sub="ai">AI</button>
       <button class="sub-tab-btn" type="button" data-cfg-sub="contracts">Teams &amp; contracts</button>
       <button class="sub-tab-btn" type="button" data-cfg-sub="rating">Driver rating</button>
       <button class="sub-tab-btn" type="button" data-cfg-sub="classes">Class years</button>
@@ -267,6 +268,79 @@ fn generate_html() -> String {
         <button id="cal-save" class="manage-btn manage-btn-primary" type="button">Save calendar</button>
         <button id="cal-reset" class="manage-btn manage-btn-danger" type="button" hidden>Reset to shipped</button>
         <span id="cal-msg" class="config-save-msg"></span>
+      </div>
+    </div>
+    <!-- AI, like Careers, sits outside the settings form: it saves on its own, so the API key
+         never travels with the rest of the config. The key box is never filled in by the page. -->
+    <div id="config-sub-ai" class="config-panel config-panel-wide cfg-sub-panel sub-tab-panel-hidden">
+      <h2 class="config-heading">AI</h2>
+      <p class="config-note">Optional language models, through OpenRouter or a model running on this computer
+         (Ollama, LM Studio). Both uses are off unless switched on here; without them the spotter and the story
+         work as they always have. Saved to <code>config.json</code> with its own Save button.</p>
+      <h3 class="config-subheading">Connection</h3>
+      <div class="config-group">
+        <label class="config-label" for="ai-endpoint">Endpoint</label>
+        <input class="config-input config-input-wide" id="ai-endpoint" type="text" list="ai-endpoints" />
+        <datalist id="ai-endpoints">
+          <option value="https://openrouter.ai/api/v1">OpenRouter</option>
+          <option value="http://localhost:11434/v1">Ollama on this computer</option>
+          <option value="http://localhost:1234/v1">LM Studio on this computer</option>
+        </datalist>
+        <span class="config-hint">An OpenAI-compatible API, up to and including <code>/v1</code>.</span>
+      </div>
+      <div class="config-group">
+        <label class="config-label" for="ai-api-key">API key</label>
+        <input class="config-input config-input-wide" id="ai-api-key" type="password" autocomplete="off" spellcheck="false" />
+        <span class="config-hint"><span id="ai-key-status"></span> Needed for OpenRouter; a local server usually takes none.
+          The key stays on this computer and is never shown again.</span>
+        <div class="config-actions">
+          <button id="ai-clear-key" class="manage-btn manage-btn-danger" type="button">Remove key</button>
+        </div>
+      </div>
+      <div class="config-group">
+        <span class="config-hint" id="ai-models-note">The models the endpoint above offers.</span>
+        <div class="config-actions">
+          <button id="ai-models-refresh" class="manage-btn" type="button" title="Ask the endpoint for its models again">&#x21bb; Refresh models</button>
+        </div>
+      </div>
+      <h3 class="config-subheading">Race engineer</h3>
+      <div class="config-group config-group-check">
+        <label class="config-label config-label-check">
+          <input id="ai-engineer-enabled" type="checkbox" />
+          Engineer on the radio
+        </label>
+        <span class="config-hint">Talks you through the race. The spotter keeps the quick calls either way.</span>
+      </div>
+      <div class="config-group">
+        <label class="config-label" for="ai-engineer-model">Model</label>
+        <select class="config-input config-input-wide" id="ai-engineer-model"></select>
+        <span class="config-hint">A fast one: a line that arrives late is no use. The cost per race is an estimate.</span>
+      </div>
+      <div class="config-group">
+        <label class="config-label" for="ai-engineer-voice">Voice</label>
+        <select class="config-input" id="ai-engineer-voice"></select>
+        <span class="config-hint">Pick a different voice from the spotter's, so you can tell who is talking.</span>
+      </div>
+      <h3 class="config-subheading">Story</h3>
+      <div class="config-group config-group-check">
+        <label class="config-label config-label-check">
+          <input id="ai-story-enabled" type="checkbox" />
+          A model writes the story
+        </label>
+        <span class="config-hint">The Paddock's story in a model's words. Off, it is written as it always has been.</span>
+      </div>
+      <div class="config-group">
+        <label class="config-label" for="ai-story-model">Model</label>
+        <select class="config-input config-input-wide" id="ai-story-model"></select>
+        <span class="config-hint">Speed matters less here than the writing.</span>
+      </div>
+      <div class="config-group">
+        <button id="ai-story-rewrite" class="manage-btn" type="button">Rewrite the story</button>
+        <span class="config-hint">Forgets what the model has written for this career, so it is written again &mdash; by the model chosen above &mdash; as the Paddock is opened.</span>
+      </div>
+      <div class="config-actions">
+        <button id="ai-save" class="manage-btn manage-btn-primary" type="button">Save</button>
+        <span id="ai-msg" class="config-save-msg"></span>
       </div>
     </div>
     <!-- Every settings sub-tab is a part of one form, so one Save keeps them all. -->
