@@ -25,6 +25,7 @@ mod calendars;
 mod career_saves;
 mod championships;
 mod dedicated_server;
+mod engineer;
 mod export;
 mod live;
 mod lineage;
@@ -148,6 +149,9 @@ pub struct App {
     /// Writes the story in a model's words when that is switched on — see [`story_writer`].
     /// Shared by every clone: one queue, one writer thread at a time.
     story_writer: std::sync::Arc<story_writer::StoryWriter>,
+    /// The engineer's last setup advice — see [`App::setup_note`]. Shared by every clone: the
+    /// engineer's thread writes it, the live frame reads it.
+    setup_note: std::sync::Arc<std::sync::Mutex<Option<engineer::SetupNote>>>,
 }
 
 impl App {
@@ -169,6 +173,7 @@ impl App {
             ride: Default::default(),
             server: Default::default(),
             story_writer: Default::default(),
+            setup_note: Default::default(),
         }
     }
     /// The currently active save file. Cloned out of the shared lock so the guard is never held

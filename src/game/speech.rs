@@ -11,7 +11,7 @@ use std::collections::VecDeque;
 use std::sync::{Arc, Condvar, Mutex};
 use std::time::{Duration, Instant};
 
-use crate::game::spotter::Call;
+use crate::game::spotter::{Call, CallKind};
 #[cfg(windows)]
 use crate::game::spotter::Focus;
 
@@ -27,9 +27,13 @@ pub(crate) struct SpeechQueue {
 
 impl SpeechQueue {
     /// Queues a call made at `now`. It replaces any call of the same kind still waiting: the
-    /// newer one is the truth (two gap calls, a yellow then a green).
+    /// newer one is the truth (two gap calls, a yellow then a green). The engineer's lines are
+    /// the exception: each is about its own moment (the qualifying debrief, then the briefing,
+    /// both in the race's lobby), so a later one never drops an earlier one.
     pub(crate) fn push(&mut self, call: Call, now: Instant) {
-        self.items.retain(|(c, _)| c.kind != call.kind);
+        if call.kind != CallKind::Engineer {
+            self.items.retain(|(c, _)| c.kind != call.kind);
+        }
         self.items.push_back((call, now));
     }
 
@@ -164,43 +168,84 @@ impl Drop for Tts {
     }
 }
 
-/// Start the speaker thread: it takes calls off `queue` and says them in the configured voice.
+/// One voice of the radio: its speech process, started ahead of the first line so that line is
+/// not late, and restarted when the voice chosen for it changes.
+#[cfg(windows)]
+#[derive(Default)]
+struct Voice {
+    tts: Option<Tts>,
+    /// The voice the process was started with; `None` before it is.
+    active: Option<Option<String>>,
+    failed_at: Option<Instant>,
+}
+
+#[cfg(windows)]
+impl Voice {
+    /// The process for `wanted`, started if need be. A voice that fails to start is retried
+    /// after a pause rather than on every line.
+    fn ready(&mut self, who: &str, wanted: &Option<String>) -> Option<&mut Tts> {
+        const RETRY: Duration = Duration::from_secs(10);
+        if self.active.as_ref() != Some(wanted) {
+            self.tts = None;
+            self.failed_at = None;
+        }
+        if self.tts.is_none() && self.failed_at.is_none_or(|t| t.elapsed() >= RETRY) {
+            self.active = Some(wanted.clone());
+            self.tts = Tts::spawn(wanted.as_deref());
+            if self.tts.is_none() {
+                eprintln!("{who}: failed to start the speech process");
+                self.failed_at = Some(Instant::now());
+            }
+        }
+        self.tts.as_mut()
+    }
+
+    /// Ends the process (after the line it is saying) and forgets it.
+    fn stop(&mut self) {
+        *self = Voice::default();
+    }
+
+    fn say(&mut self, who: &str, wanted: &Option<String>, line: &str) {
+        if let Some(t) = self.ready(who, wanted) {
+            if t.say(line).is_err() {
+                self.tts = None;
+            }
+        }
+    }
+}
+
+/// Start the speaker thread: it takes calls off `queue` and says each in its own voice — the
+/// engineer's lines ([`CallKind::Engineer`]) in the engineer's, everything else in the
+/// spotter's. One thread, so the two never talk over each other.
 ///
-/// Switching the spotter off ends the voice process once the line being spoken is done (at most
-/// one short call); the spotter thread empties the queue. A voice that fails to start is retried
-/// after a pause rather than on every call.
+/// Switching a voice's user off ends its process once the line being spoken is done; the
+/// spotter thread empties the queue when both are off.
 #[cfg(windows)]
 pub fn start(queue: Queue, focus: Focus) {
-    const RETRY: Duration = Duration::from_secs(10);
     std::thread::spawn(move || {
-        let mut tts: Option<Tts> = None;
-        let mut active_voice: Option<Option<String>> = None; // None = not started
-        let mut failed_at: Option<Instant> = None;
+        let mut spotter = Voice::default();
+        let mut engineer = Voice::default();
         loop {
             let next = queue.wait_pop(Duration::from_millis(250));
             let cfg = focus.lock().unwrap().clone();
-            if !cfg.enabled {
-                tts = None;
-                active_voice = None;
-                failed_at = None;
-                continue;
+            if cfg.enabled {
+                spotter.ready("Spotter", &cfg.voice);
+            } else {
+                spotter.stop();
             }
-            if active_voice.as_ref() != Some(&cfg.voice) {
-                tts = None;
-                failed_at = None;
+            if cfg.engineer {
+                engineer.ready("Engineer", &cfg.engineer_voice);
+            } else {
+                engineer.stop();
             }
-            if tts.is_none() && failed_at.is_none_or(|t| t.elapsed() >= RETRY) {
-                active_voice = Some(cfg.voice.clone());
-                tts = Tts::spawn(cfg.voice.as_deref());
-                if tts.is_none() {
-                    eprintln!("Spotter: failed to start the speech process");
-                    failed_at = Some(Instant::now());
+            match next {
+                Some(call) if call.kind == CallKind::Engineer && cfg.engineer => {
+                    engineer.say("Engineer", &cfg.engineer_voice, &call.text)
                 }
-            }
-            if let (Some(call), Some(t)) = (next, tts.as_mut()) {
-                if t.say(&call.text).is_err() {
-                    tts = None;
+                Some(call) if call.kind != CallKind::Engineer && cfg.enabled => {
+                    spotter.say("Spotter", &cfg.voice, &call.text)
                 }
+                _ => {}
             }
         }
     });

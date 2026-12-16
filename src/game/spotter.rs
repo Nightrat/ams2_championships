@@ -6,9 +6,10 @@ use std::time::{Duration, Instant};
 
 use crate::career::data_store::race_points;
 use crate::format::ordinal;
+use crate::game::engineer::{self, EngineerAsk};
 use crate::game::recorder::ams2::{
     GAME_STATE_IN_GAME, GAME_STATE_MENU_TIME_TICKING, GAME_STATE_PAUSED, RACE_STATE_FINISHED,
-    RACE_STATE_NOT_STARTED, RACE_STATE_RACING,
+    RACE_STATE_NOT_STARTED, RACE_STATE_RACING, SESSION_PRACTICE, SESSION_QUALIFY, SESSION_RACE,
 };
 #[cfg(windows)]
 use crate::game::shared_memory::read_live_session;
@@ -40,6 +41,10 @@ const FUEL_SAMPLES: usize = 3;
 /// The lap counts to go that are called as a race nears its end. One to go is "Last lap".
 const LAPS_TO_GO_CALLS: [u32; 2] = [5, 2];
 
+/// How long, and how many of, the spotter's calls the engineer is told about.
+const RADIO_MEMORY: Duration = Duration::from_secs(20);
+const RADIO_LINES: usize = 4;
+
 /// The laps to go at which a player in the title fight hears the championship as it stands —
 /// besides the last lap.
 const TITLE_CALL_AT: u32 = 5;
@@ -70,6 +75,8 @@ pub enum CallKind {
     Briefing,
     /// The championship as it would stand if the race ended now.
     Title,
+    /// A line of the race engineer's — said in the engineer's voice, not the spotter's.
+    Engineer,
 }
 
 impl CallKind {
@@ -82,6 +89,9 @@ impl CallKind {
             CallKind::Laps | CallKind::Title => 10,
             CallKind::Finish => 15,
             CallKind::Fuel | CallKind::Tyre(_) | CallKind::Briefing => 30,
+            // Counted from the moment it is about, not from when the model answered: a
+            // briefing that comes back long after the start is not said.
+            CallKind::Engineer => 45,
         };
         Duration::from_secs(secs)
     }
@@ -105,6 +115,12 @@ pub struct RaceBrief {
     pub rival: Option<String>,
     /// Set only while the player can still win the title.
     pub title: Option<TitleBrief>,
+    /// For the engineer: the season's name, the round ("round 3 of 16"), the player's team and
+    /// the points a race pays.
+    pub season: Option<String>,
+    pub round: Option<String>,
+    pub team: Option<String>,
+    pub points_system: Vec<i32>,
 }
 
 /// The championship going into the race, for a player still in the fight.
@@ -118,7 +134,7 @@ pub struct TitleBrief {
     pub points_system: Vec<i32>,
 }
 
-fn same_driver(a: &str, b: &str) -> bool {
+pub(crate) fn same_driver(a: &str, b: &str) -> bool {
     name_key(a) == name_key(b)
 }
 
@@ -144,7 +160,7 @@ impl RaceBrief {
 
     /// Whether the player at `pos` runs ahead of every teammate on track; `None` with no
     /// teammate running.
-    fn ahead_of_teammates(&self, data: &LiveSessionData, pos: u32) -> Option<bool> {
+    pub(crate) fn ahead_of_teammates(&self, data: &LiveSessionData, pos: u32) -> Option<bool> {
         let mates: Vec<u32> = data
             .participants
             .iter()
@@ -197,16 +213,23 @@ impl TitleBrief {
 
     /// The championship if the race finished as it runs now. A countback is never guessed at:
     /// "clinch" and "champion" need a strict lead.
-    fn as_it_stands(&self, data: &LiveSessionData, player: &ParticipantData) -> Option<String> {
+    /// The player's lead over the best-placed other contender if the race finished as it runs
+    /// now — negative when behind — with that contender's name as the field spells it.
+    pub(crate) fn lead_as_it_stands(&self, data: &LiveSessionData, player: &ParticipantData) -> Option<(String, i32)> {
         let pts = |pos: u32| race_points(&self.points_system, pos, false);
         let live = |name: &str| data.participants.iter().find(|p| same_driver(name, &p.name));
         let me = self.player_points + pts(player.race_position);
         let (rival, best) =
             self.leading_rival(|name, p| p + live(name).map_or(0, |q| pts(q.race_position)))?;
         let name = live(&rival).map_or(rival.clone(), |q| q.name.clone());
+        Some((name, me - best))
+    }
+
+    pub(crate) fn as_it_stands(&self, data: &LiveSessionData, player: &ParticipantData) -> Option<String> {
+        let (name, lead) = self.lead_as_it_stands(data, player)?;
         let per_race = self.points_system.first().copied().unwrap_or(0);
         let last = self.races_left_after == 0;
-        Some(match me - best {
+        Some(match lead {
             l if l > 0 && last => "As it stands, you are the champion".to_string(),
             l if l > 0 && l > self.races_left_after as i32 * per_race => {
                 "As it stands, you would clinch the title".to_string()
@@ -376,14 +399,30 @@ pub struct SpotterState {
     prev_tyre: [TyreWarning; 4],
     prev_best_lap: f32,
     track_key: String,
-    /// Whether the session `track_key` names is a race — the only one a brief is asked for.
-    race_session: bool,
+    /// Whether the session `track_key` names is practice, qualifying or a race — the ones a brief
+    /// is asked for (for the engineer's facts; the spotter's calls use it in a race only).
+    brief_session: bool,
     brief: Option<RaceBrief>,
     brief_asked: bool,
     /// Whether the grid briefing has been given (or the moment for it has passed).
     briefed: bool,
     /// Ahead of every teammate at the last position call, for a beat-the-teammate target.
     ahead_of_mates: Option<bool>,
+    /// Whether the race engineer is on: then the grid briefing and the debrief are asked of it
+    /// ([`Self::take_asks`]) instead of the briefing being called here. Set by the caller.
+    pub(crate) engineer: bool,
+    asks: Vec<EngineerAsk>,
+    /// Where the player started, as the grid briefing saw it — for the debrief.
+    grid_position: Option<u32>,
+    /// The last frame of the qualifying session with the player in it, and the career's brief
+    /// then — what the engineer's qualifying debrief is given once the session moves on.
+    last_qualifying: Option<(LiveSessionData, Option<RaceBrief>)>,
+    /// The engineer's watch on the race: phase 2.
+    race_watch: engineer::race::RaceWatch,
+    /// The player's car, lap by lap: setup advice after a run, the car's state in the race.
+    car_log: engineer::car::CarLog,
+    /// What the spotter said lately, so the engineer neither repeats nor contradicts it.
+    radio: VecDeque<(Instant, String)>,
 }
 
 fn fmt_lap_tts(secs: f32) -> String {
@@ -420,11 +459,18 @@ impl SpotterState {
             prev_tyre: [TyreWarning::Ok; 4],
             prev_best_lap: 0.0,
             track_key: String::new(),
-            race_session: false,
+            brief_session: false,
             brief: None,
             brief_asked: false,
             briefed: false,
             ahead_of_mates: None,
+            engineer: false,
+            asks: Vec::new(),
+            grid_position: None,
+            last_qualifying: None,
+            race_watch: Default::default(),
+            car_log: Default::default(),
+            radio: VecDeque::new(),
         }
     }
 
@@ -434,14 +480,58 @@ impl SpotterState {
     /// holds this race.
     fn reset_session(&mut self) {
         let track_key = std::mem::take(&mut self.track_key);
-        let race_session = self.race_session;
-        *self = Self { track_key, race_session, ..Self::new() };
+        let brief_session = self.brief_session;
+        let engineer = self.engineer;
+        // Kept: the end of qualifying is seen only when the session has moved on, and loading
+        // the race may pass through states that forget everything else.
+        let last_qualifying = self.last_qualifying.take();
+        // Asked already, not yet taken: what was asked stands.
+        let asks = std::mem::take(&mut self.asks);
+        *self = Self { track_key, brief_session, engineer, last_qualifying, asks, ..Self::new() };
     }
 
-    /// Whether the spotter wants the career's brief: once per race session, and again after a
-    /// reset. The caller answers with [`Self::set_brief`].
+    /// The qualifying debrief (engineer only). AMS2 runs qualifying largely with the game in a
+    /// menu with the clock ticking and the car never turning to finished, so its end is the
+    /// session moving on to the race — as the recorder sees it too. Each qualifying frame with
+    /// the player in it is kept, whatever the game state (a replay aside: its rows are another
+    /// session's), and the debrief is asked from the last one when a race frame follows. No
+    /// qualifying seen, no debrief.
+    fn watch_qualifying(&mut self, data: &LiveSessionData, now: Instant) {
+        if !matches!(
+            data.game_state,
+            GAME_STATE_IN_GAME | GAME_STATE_PAUSED | GAME_STATE_MENU_TIME_TICKING
+        ) {
+            return;
+        }
+        match data.session_state {
+            SESSION_QUALIFY => {
+                if data.participants.iter().any(|p| p.is_player) {
+                    let brief = self.brief.clone().filter(|_| self.brief_session);
+                    self.last_qualifying = Some((data.clone(), brief));
+                }
+            }
+            SESSION_RACE => {
+                if let Some((q, brief)) = self.last_qualifying.take() {
+                    if self.engineer {
+                        if let Some(player) = q.participants.iter().find(|p| p.is_player) {
+                            self.asks.push(engineer::qualifying_debrief(brief.as_ref(), &q, player, now));
+                        }
+                    }
+                }
+            }
+            _ => self.last_qualifying = None,
+        }
+    }
+
+    /// What the race engineer has been asked to speak about since the last call, oldest first.
+    pub(crate) fn take_asks(&mut self) -> Vec<EngineerAsk> {
+        std::mem::take(&mut self.asks)
+    }
+
+    /// Whether the spotter wants the career's brief: once per practice, qualifying or race
+    /// session, and again after a reset. The caller answers with [`Self::set_brief`].
     pub(crate) fn wants_brief(&self) -> bool {
-        self.race_session && !self.brief_asked
+        self.brief_session && !self.brief_asked
     }
 
     /// The career's brief for this race; `None` when the career has nothing to say about it.
@@ -494,22 +584,25 @@ impl SpotterState {
 
         if !data.connected {
             self.reset_session();
+            self.last_qualifying = None;
             return events;
         }
+        self.watch_qualifying(data, now);
 
-        // Only a session being driven is spoken about. Paused, or in a menu with the clock
-        // running, nothing is said and nothing is forgotten: what changed meanwhile is real and
-        // is called on return. Anything else — a replay (which refills the live rows with a
-        // race already run), a restart, the front end — is not this session's state at all, so
-        // it is forgotten and the car re-read silently when driving resumes.
+        // Only a session being driven is spoken about — and, in a menu with the clock running,
+        // the briefing in the race's lobby. Paused or in a menu, nothing else is said and nothing
+        // is forgotten: what changed meanwhile is real and is called on return. Anything else —
+        // a replay (which refills the live rows with a race already run), a restart, the front
+        // end — is not this session's state at all, so it is forgotten and the car re-read
+        // silently when driving resumes.
         match data.game_state {
-            GAME_STATE_IN_GAME => {}
-            GAME_STATE_PAUSED | GAME_STATE_MENU_TIME_TICKING => return events,
+            GAME_STATE_IN_GAME | GAME_STATE_PAUSED | GAME_STATE_MENU_TIME_TICKING => {}
             _ => {
                 self.reset_session();
                 return events;
             }
         }
+        let driving = data.game_state == GAME_STATE_IN_GAME;
 
         // Reset on track, session, or focus change
         let focus_key = focus.as_deref().unwrap_or("");
@@ -519,7 +612,7 @@ impl SpotterState {
         );
         if key != self.track_key {
             self.track_key = key;
-            self.race_session = data.session_state == 5;
+            self.brief_session = matches!(data.session_state, SESSION_RACE | SESSION_QUALIFY | SESSION_PRACTICE);
             self.reset_session();
             return events;
         }
@@ -545,17 +638,47 @@ impl SpotterState {
         // The career's brief speaks only about the career's own car.
         let career = self.brief.clone().filter(|_| is_race && player.is_player);
 
-        // ── Grid briefing (race only) ─────────────────────────────────────────
-        // Once, on the grid. Joined after the start, the moment has passed and it stays unsaid.
-        if let Some(b) = &career {
-            if !self.briefed {
+        // ── Race briefing (race only) ─────────────────────────────────────────
+        // Once, in the race's lobby — the menu before the player starts the race — once the
+        // career has answered what it says about it. Never on the grid or later: said during the
+        // start it only distracts, so a lobby the spotter missed leaves it unsaid. With the
+        // engineer on, the engineer gives it, with the spotter's words to fall back on.
+        if is_race && player.is_player && data.race_state == RACE_STATE_NOT_STARTED && player.race_position > 0 {
+            self.grid_position = Some(player.race_position);
+        }
+        if is_race && player.is_player && self.brief_asked && !self.briefed {
+            if data.game_state == GAME_STATE_MENU_TIME_TICKING && data.race_state == RACE_STATE_NOT_STARTED {
                 self.briefed = true;
-                if data.race_state == RACE_STATE_NOT_STARTED {
-                    if let Some(text) = b.briefing(data) {
-                        events.push(call(CallKind::Briefing, text));
-                    }
+                let text = career.as_ref().and_then(|b| b.briefing(data));
+                if self.engineer {
+                    self.asks.push(engineer::briefing(career.as_ref(), data, player, now, text));
+                } else if let Some(text) = text {
+                    events.push(call(CallKind::Briefing, text));
+                }
+            } else if driving {
+                self.briefed = true;
+            }
+        }
+        // ── The car, for the engineer ─────────────────────────────────────────
+        // Read through every session; a practice or qualifying run that ends with flying laps
+        // enough is the engineer's to give setup advice on — in the garage, so before the
+        // return below.
+        if self.engineer {
+            if let Some(run) = self.car_log.frame(data, player) {
+                let kind = match data.session_state {
+                    SESSION_PRACTICE => Some("practice"),
+                    SESSION_QUALIFY => Some("qualifying"),
+                    _ => None,
+                };
+                if let Some(kind) = kind {
+                    let brief = self.brief.as_ref().filter(|_| player.is_player);
+                    self.asks.push(engineer::car::setup_advice(kind, brief, data, player, &run, self.car_log.run_before(), now));
                 }
             }
+        }
+
+        if !driving {
+            return events;
         }
 
         // ── Position change (debounced) ───────────────────────────────────────
@@ -645,8 +768,13 @@ impl SpotterState {
             } else {
                 "Chequered flag".to_string()
             };
+            if self.engineer && player.is_player {
+                let brief = career.as_ref();
+                self.asks.push(engineer::debrief(brief, data, player, self.grid_position, &text, now));
+            }
             events.push(call(CallKind::Finish, text));
         }
+
         self.prev_race_state = data.race_state;
 
         // ── Fastest / personal-best lap ──────────────────────────────────────
@@ -756,6 +884,9 @@ impl SpotterState {
         // car's, so they are left unsaid.
         let viewed_car = player.is_player;
 
+        // What the engineer is told when the fuel warning escalates: level, use a lap, laps to run.
+        let mut fuel_short: Option<(f32, f32, f32)> = None;
+
         // ── Fuel (race only) ──────────────────────────────────────────────────
         // Measured per clean lap (`FuelTracker`) and set against what is left of the race: a
         // tank that lasts to the flag is fine however few laps it holds.
@@ -822,6 +953,9 @@ impl SpotterState {
 
             if warning > self.prev_fuel {
                 self.prev_fuel = warning;
+                if let (Some(per_lap), Some(needed)) = (self.fuel.per_lap(), needed) {
+                    fuel_short = Some((lvl, per_lap, needed));
+                }
                 events.push(Call {
                     text,
                     kind: CallKind::Fuel,
@@ -860,7 +994,61 @@ impl SpotterState {
             }
         }
 
+        // ── The race engineer, during the race (phase 2) ──────────────────────
+        // Asked here, once the spotter's calls for the frame are known: the engineer adds what
+        // they mean, and is told them.
+        self.remember_radio(&events, now);
+        if self.engineer && is_race && player.is_player {
+            let laps_to_go = (data.laps_in_event > 0).then(|| data.laps_in_event.saturating_sub(player.laps_completed));
+            let race = engineer::race::Now {
+                brief: career.as_ref(),
+                data,
+                player,
+                at: now,
+                laps_to_go,
+                radio: self.radio_lines(),
+                car: self.car_log.recent(),
+            };
+            if let Some((level, per_lap, needed)) = fuel_short {
+                self.asks.extend(engineer::race::fuel_short(&race, level, per_lap, needed));
+            }
+            let news = self.race_watch.cars(&race);
+            self.asks.extend(news);
+            if events.iter().any(|c| c.kind == CallKind::Position) {
+                let news = self.race_watch.settled(&race);
+                self.asks.extend(news);
+            }
+            if run_in {
+                self.asks.extend(engineer::race::title_run_in(&race));
+            }
+            if crossed_line {
+                let clean = !(player.in_pits || data.pit_mode != 0 || flag == FlagState::SafetyCar);
+                let strategy = self.race_watch.line(&race, clean);
+                self.asks.extend(strategy);
+            }
+        }
+
         events
+    }
+
+    /// Keeps the spotter's calls of the last [`RADIO_MEMORY`], at most [`RADIO_LINES`].
+    fn remember_radio(&mut self, calls: &[Call], now: Instant) {
+        for c in calls {
+            self.radio.push_back((now, c.text.clone()));
+        }
+        while self.radio.front().is_some_and(|(t, _)| now.saturating_duration_since(*t) > RADIO_MEMORY)
+            || self.radio.len() > RADIO_LINES
+        {
+            self.radio.pop_front();
+        }
+    }
+
+    /// The spotter's recent calls as the engineer's prompt gives them.
+    fn radio_lines(&self) -> Vec<serde_json::Value> {
+        self.radio
+            .iter()
+            .map(|(_, said)| serde_json::json!({ "who": "spotter", "said": said }))
+            .collect()
     }
 }
 
@@ -869,33 +1057,94 @@ pub struct SpotterConfig {
     pub enabled: bool,
     pub name: Option<String>,
     pub voice: Option<String>,
+    /// The race engineer on the radio (Config → AI), and its voice. Kept here, beside the
+    /// spotter's, because both speak through the one speaker thread.
+    pub engineer: bool,
+    pub engineer_voice: Option<String>,
 }
 
-/// Shared spotter configuration (enabled flag, focused player name, TTS voice).
+/// Shared radio configuration: the spotter (enabled flag, focused player name, TTS voice) and
+/// the race engineer.
 pub type Focus = std::sync::Arc<std::sync::Mutex<SpotterConfig>>;
 
-/// Start the spotter: a thread that reads the game every `poll_ms` and queues what to say, and
-/// the speaker thread that says it (`game::speech`). `brief` is asked once per race session for
-/// what the career says about it (the service's `App::race_brief`); it runs on the spotter
-/// thread with no lock held. Returns immediately; both threads run for the lifetime of the
-/// process.
+/// What the race engineer answers an ask with: the words to say, `None` to stay silent, or why
+/// it could not answer — and then the ask's fallback is said.
+pub type EngineerAnswer = Result<Option<String>, String>;
+
+/// Start the radio: a thread that reads the game every `poll_ms` and queues what the spotter
+/// says, a thread that asks the race engineer and queues its answer, and the speaker thread that
+/// says both (`game::speech`). `brief` is asked once per race session for what the career says
+/// about it (the service's `App::race_brief`); it runs on the spotter thread with no lock held.
+/// `engineer` answers the engineer's asks (the service's `App::engineer_line`) on its own
+/// thread, so a slow model never holds up the spotter. Returns immediately; the threads run for
+/// the lifetime of the process.
+///
+/// The engineer works with the spotter switched off: the game is read while either is on, and
+/// the spotter's own calls are queued only while it is.
 #[cfg(windows)]
 pub fn start(
     poll_ms: u64,
     focus: Focus,
     brief: impl Fn() -> Option<RaceBrief> + Send + 'static,
+    engineer: impl Fn(&EngineerAsk) -> EngineerAnswer + Send + 'static,
 ) {
     let queue = crate::game::speech::Queue::default();
     crate::game::speech::start(queue.clone(), focus.clone());
+    let (asks, asked) = std::sync::mpsc::channel::<EngineerAsk>();
+    {
+        let (queue, focus) = (queue.clone(), focus.clone());
+        std::thread::spawn(move || {
+            // The engineer's own last lines, told back to it so it does not repeat itself.
+            let mut said: VecDeque<String> = VecDeque::new();
+            for mut ask in asked {
+                if !focus.lock().unwrap().engineer {
+                    continue;
+                }
+                if ask.moment.starts_session() {
+                    said.clear();
+                }
+                // Asks pile up while the model answers: one already stale is not worth a call.
+                if ask.at.elapsed() > ask.moment.fresh_for() {
+                    continue;
+                }
+                ask.prompt = engineer::with_own_lines(&ask.prompt, said.make_contiguous());
+                let text = match engineer(&ask) {
+                    Ok(text) => text,
+                    Err(e) => {
+                        eprintln!("Engineer: {e}");
+                        ask.fallback.clone()
+                    }
+                };
+                if ask.at.elapsed() > ask.moment.fresh_for() {
+                    continue;
+                }
+                if let Some(text) = text {
+                    said.push_back(text.clone());
+                    if said.len() > 3 {
+                        said.pop_front();
+                    }
+                    queue.push_all(vec![call(CallKind::Engineer, text)], ask.at);
+                }
+            }
+        });
+    }
     std::thread::spawn(move || {
         let mut state = SpotterState::new();
         loop {
             let cfg = focus.lock().unwrap().clone();
-            if cfg.enabled {
+            if cfg.enabled || cfg.engineer {
                 let data = read_live_session();
                 let now = Instant::now();
-                let calls = state.update_at(&data, &cfg.name, now);
-                queue.push_all(calls, now);
+                state.engineer = cfg.engineer;
+                // The engineer alone follows the player: a spotter focus is the spotter's.
+                let follow = if cfg.enabled { cfg.name.clone() } else { None };
+                let calls = state.update_at(&data, &follow, now);
+                if cfg.enabled {
+                    queue.push_all(calls, now);
+                }
+                for ask in state.take_asks() {
+                    let _ = asks.send(ask);
+                }
                 if state.wants_brief() {
                     state.set_brief(brief());
                 }
@@ -915,5 +1164,6 @@ pub fn start(
     _poll_ms: u64,
     _focus: Focus,
     _brief: impl Fn() -> Option<RaceBrief> + Send + 'static,
+    _engineer: impl Fn(&EngineerAsk) -> EngineerAnswer + Send + 'static,
 ) {
 }

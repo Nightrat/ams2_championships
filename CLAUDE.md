@@ -45,7 +45,7 @@ HTTP request
 
 | Folder | Subject | Modules |
 |---|---|---|
-| `game/` | The running AMS2 process — and the AMS2 Dedicated Server the Server tab runs; the only Windows-specific and `unsafe` code | `shared_memory`, `recorder`, `spotter`, `speech`, `dedicated_server`, `server_api`, `server_setups` |
+| `game/` | The running AMS2 process — and the AMS2 Dedicated Server the Server tab runs; the only Windows-specific and `unsafe` code | `shared_memory`, `recorder`, `spotter`, `engineer`, `speech`, `dedicated_server`, `server_api`, `server_setups` |
 | `roster/` | The AI grid AMS2 can field, read from its install — plus the prepared season rosters compiled in (`prefab`) | `custom_ai`, `liveries`, `livery_image`, `season_years`, `prefab` |
 | `career/` | The save and everything judged on it | `data_store`, `lap_charts`, `saves`, `signed_rosters`, `driver_rating`, `contracts`, `lineage`, `story`, `seed`, `calendar`, `written_story` |
 | `config.rs` | `config.json` — top-level because every folder reads it | |
@@ -63,7 +63,7 @@ HTTP request
 
 - Methods answer `AppResult<T>`; `AppError` is `BadRequest | NotFound | Conflict | Unsupported | Internal`, and the binary's `status_of` is the **only** place those become 400/404/409/415/500. Write the sentence once, in the service; never format an HTTP status there.
 - **Request and view types live in the service and are the wire format** (`NewChampionship`, `OffersView`, `SeasonStory`, …): the JSON is defined once. Views are returned *owned*, so a caller is not tied to the store's lock.
-- By subject: `championships.rs` (seasons, rounds, session assignment, seat checks, grid check), `signing.rs` (offers, sign/unsign, roster restore, finances), `lineage.rs` (teams carried over between seasons), `career_saves.rs`, `performance.rs` (both performance tabs, livery preview), `live.rs` (live teams, banners), `live_frame.rs` (what `/ws` streams), `settings.rs` (config, rating adoption, spotter, the optional language models (engineer, story), track layouts), `prefabs.rs` (the prepared F1 seasons a singleplayer season can be created on), `calendars.rs` (Config → Calendars: the circuit of each round of a prepared season, as shipped or corrected), `story.rs` (the Paddock), `story_writer.rs` (the optional story in a model's words: the background writer and its pieces), `export.rs` (HTML export), `dedicated_server.rs` (the Server tab: this computer's server settings, named setups, start/stop, status and log). Shared roster/rating helpers (`champ_roster_file`, `champ_eligibility`, …) sit in `service.rs`.
+- By subject: `championships.rs` (seasons, rounds, session assignment, seat checks, grid check), `signing.rs` (offers, sign/unsign, roster restore, finances), `lineage.rs` (teams carried over between seasons), `career_saves.rs`, `performance.rs` (both performance tabs, livery preview), `live.rs` (live teams, banners), `live_frame.rs` (what `/ws` streams), `settings.rs` (config, rating adoption, spotter, the optional language models (engineer, story), track layouts), `engineer.rs` (the race engineer's words from its model), `prefabs.rs` (the prepared F1 seasons a singleplayer season can be created on), `calendars.rs` (Config → Calendars: the circuit of each round of a prepared season, as shipped or corrected), `story.rs` (the Paddock), `story_writer.rs` (the optional story in a model's words: the background writer and its pieces), `export.rs` (HTML export), `dedicated_server.rs` (the Server tab: this computer's server settings, named setups, start/stop, status and log). Shared roster/rating helpers (`champ_roster_file`, `champ_eligibility`, …) sit in `service.rs`.
 - A route that answers a fixed body (`{"ok":true}`, `{"removed":N}`) keeps that literal in the binary; the service returns `()` / the count.
 - `src/tests/service.rs` drives `App` directly with no TCP; routes are covered end to end in `src/tests/server.rs`.
 
@@ -104,7 +104,7 @@ Test files live in `src/tests/` and are wired into their parent module with `#[p
 
 - `src/tests/career/` — `data_store` (standings, countback, track stats), `saves`, `lap_charts`, `signed_rosters`, `driver_rating` (incl. `test_reference_career_rating_snapshot`), `contracts` (incl. the reference-career offer tests), `lineage`, `seed` (`hash64`, pinned: salaries and headline wording hang off it), `calendar` (a prepared season's circuits per round), `written_story` (the model's text kept in the career folder)
 - `src/tests/career/story/` — one file per story module; facts are built by hand through `story::test_support` (`support.rs`), no roster file
-- `src/tests/roster/`, `src/tests/game/recorder.rs`, `src/tests/game/spotter.rs`, `src/tests/game/speech.rs`, `src/tests/game/{dedicated_server,server_api,server_setups}.rs` (stand-in processes; never the real server), `src/tests/config.rs`, `src/tests/format.rs`, `src/tests/llm.rs` (a stand-in endpoint on loopback; never a real one), `src/tests/web/assets.rs` (every script loads)
+- `src/tests/roster/`, `src/tests/game/recorder.rs`, `src/tests/game/spotter.rs`, `src/tests/game/engineer/{race,car}.rs` (the engineer's moments in a race, the car's readings), `src/tests/game/speech.rs`, `src/tests/game/{dedicated_server,server_api,server_setups}.rs` (stand-in processes; never the real server), `src/tests/config.rs`, `src/tests/format.rs`, `src/tests/llm.rs` (a stand-in endpoint on loopback; never a real one), `src/tests/web/assets.rs` (every script loads)
 - `src/tests/service.rs` — `App` called directly; `src/tests/server.rs` — HTTP routes over real TCP loopback (`TcpListener::bind("127.0.0.1:0")`)
 
 ## Career mode (`CareerMode` in `career/data_store.rs`)
@@ -146,6 +146,6 @@ Read the matching file before changing its subject — each holds the reasoning 
 | `dev-notes/contracts.md` | offers, signing, salaries, prizes, sealing, renewals, pay drivers, team lineage, the economy settings, the Finances UI |
 | `dev-notes/story.md` | anything under `career/story/` or `service/story.rs`: the Paddock, headlines, templates, title fight, rival, targets, mood, interest, season review, career biography |
 | `dev-notes/dedicated-server.md` | the Server tab: `server_settings/` files, `server.cfg` and `sessionAttributes`, the server's HTTP API and its cached lists, starting/stopping (Ctrl-Break, job object), the stand-in process tests |
-| `dev-notes/live-and-game.md` | shared memory offsets, the recorder and replays, the spotter, the telemetry panel and ride height, the live frame, the `Active` championship |
+| `dev-notes/live-and-game.md` | shared memory offsets, the recorder and replays, the spotter, the race engineer, the telemetry panel and ride height, the live frame, the `Active` championship |
 | `dev-notes/architecture.md` | the full text of the application layer, HTTP server, hidden-attribute rule and per-file test list kept short above |
 | `dev-notes/history.md` | why the service layer exists (the dropped egui front end) and fixes made alongside it |

@@ -553,6 +553,12 @@ impl App {
         crate::config::save(&self.config_path, &cfg).map_err(internal)?;
         // A model or key just changed: the story may try again at once after a failure.
         self.story_writer.settings_changed();
+        // The radio picks the engineer up (or lets it go) at its next poll.
+        {
+            let mut radio = self.spotter_focus.lock().unwrap();
+            radio.engineer = cfg.ai.engineer_enabled;
+            radio.engineer_voice = cfg.ai.engineer_voice.clone();
+        }
         Ok(ai_view(&cfg.ai))
     }
 
@@ -580,15 +586,16 @@ impl App {
     }
 }
 
-// What one race asks of the engineer, for the per-race estimate in the engineer.s model dropdown. An
-// estimate from the drafted prompt and fact sets: a system prompt and one set of facts per call,
-// a short line back, and about one call a lap over a typical race.
-/// Engineer calls in a race.
-const RACE_CALLS: f64 = 50.0;
+// What one race weekend asks of the engineer, for the per-race estimate in the engineer's model
+// dropdown: a system prompt and one set of facts per call, a short line back. The engineer speaks
+// at moments, not every lap: the qualifying debrief, the briefing and the debrief, and in the
+// race fuel, rival news, the title run-in and a few strategy calls.
+/// Engineer calls in a race weekend.
+const RACE_CALLS: f64 = 15.0;
 /// Tokens sent per call: the system prompt and one set of facts.
 const PROMPT_TOKENS_PER_CALL: u64 = 1_500;
 /// Tokens answered per call: one or two short sentences.
-const COMPLETION_TOKENS_PER_CALL: f64 = 40.0;
+const COMPLETION_TOKENS_PER_CALL: f64 = 60.0;
 
 /// What a race costs at one price, in US dollars.
 fn race_cost(p: &crate::llm::Price) -> f64 {

@@ -1,8 +1,8 @@
 use super::*;
 use crate::game::recorder::ams2::{
-    GAME_STATE_IN_GAME, GAME_STATE_PAUSED, GAME_STATE_REPLAY, RACE_STATE_FINISHED, RACE_STATE_NOT_STARTED,
+    GAME_STATE_IN_GAME, GAME_STATE_MENU_TIME_TICKING, GAME_STATE_PAUSED, GAME_STATE_REPLAY, RACE_STATE_FINISHED, RACE_STATE_NOT_STARTED,
     RACE_STATE_RACING,
-    SESSION_RACE,
+    SESSION_QUALIFY, SESSION_RACE,
 };
 use crate::game::shared_memory::{disconnected, LiveSessionData, ParticipantData};
 
@@ -34,6 +34,7 @@ fn car(name: &str, pos: u32, gap: f32, laps: u32, laps_completed: u32) -> Partic
         interval_gap_secs: if pos == 1 { -1.0 } else { gap },
         interval_gap_laps: laps,
         in_pits: false,
+        race_state: 0,
     }
 }
 
@@ -433,7 +434,9 @@ fn title(player_points: i32, rivals: &[(&str, i32)], races_left_after: u32) -> T
     }
 }
 
-/// Four cars on the grid, the player third behind the rival Prost.
+/// Four cars on the grid, the player third behind the rival Prost. Not started is the race's
+/// lobby — the menu before the player starts the race, the clock running — as AMS2 reports it;
+/// anything later is on track.
 fn grid(race_state: u32) -> LiveSessionData {
     let mut d = race(vec![
         car("Nelson Piquet", 1, 0.0, 0, 0),
@@ -442,6 +445,16 @@ fn grid(race_state: u32) -> LiveSessionData {
         car("Allen Berg", 4, 0.0, 0, 0),
     ]);
     d.race_state = race_state;
+    if race_state == RACE_STATE_NOT_STARTED {
+        d.game_state = GAME_STATE_MENU_TIME_TICKING;
+    }
+    d
+}
+
+/// On the grid with the lights on: on track, not started.
+fn lights() -> LiveSessionData {
+    let mut d = grid(RACE_STATE_NOT_STARTED);
+    d.game_state = GAME_STATE_IN_GAME;
     d
 }
 
@@ -453,6 +466,7 @@ fn full_brief() -> RaceBrief {
         teammates: vec!["Allan Berg".into()],
         rival: Some("Alain Prost".into()),
         title: Some(title(20, &[("Nelson Piquet", 34)], 5)),
+        ..Default::default()
     }
 }
 
@@ -476,12 +490,29 @@ fn test_no_briefing_when_the_spotter_joins_after_the_start() {
 }
 
 #[test]
-fn test_a_brief_is_only_wanted_in_a_race() {
+fn test_the_briefing_is_never_said_on_the_grid() {
+    // Said during the start it only distracts: a lobby the spotter missed leaves it unsaid.
+    let t0 = Instant::now();
+    let mut s = briefed(&lights(), full_brief(), t0);
+    assert!(say(&mut s, &lights(), t0).is_empty());
+    // Nor after the lobby, where it was said.
+    let mut s = briefed(&grid(RACE_STATE_NOT_STARTED), full_brief(), t0);
+    assert_eq!(say(&mut s, &grid(RACE_STATE_NOT_STARTED), t0).len(), 1);
+    assert!(say(&mut s, &lights(), t0).is_empty());
+}
+
+#[test]
+fn test_a_brief_is_wanted_in_practice_qualifying_and_the_race_only() {
+    // The engineer's facts name the season and the weekend's target in every session of it.
     let t0 = Instant::now();
     let mut practice = middle(5.0, 5.0);
     practice.session_state = 1;
-    let s = warmed(&practice, t0);
-    assert!(!s.wants_brief());
+    assert!(warmed(&practice, t0).wants_brief());
+    assert!(warmed(&qualifying(GAME_STATE_IN_GAME), t0).wants_brief());
+    assert!(warmed(&middle(5.0, 5.0), t0).wants_brief());
+    let mut other = middle(5.0, 5.0);
+    other.session_state = 0;
+    assert!(!warmed(&other, t0).wants_brief());
 }
 
 #[test]
@@ -682,4 +713,431 @@ fn test_fuel_and_tyres_are_called_for_the_viewed_car() {
     let calls = s.update_at(&d, &None, t0);
     assert!(calls.iter().any(|c| c.kind == CallKind::Fuel), "{calls:?}");
     assert!(calls.iter().any(|c| matches!(c.kind, CallKind::Tyre(_))), "{calls:?}");
+}
+
+// ── the race engineer's moments ───────────────────────────────────────────────
+
+fn facts_of(ask: &EngineerAsk) -> serde_json::Value {
+    serde_json::from_str(&ask.prompt).expect("the engineer's prompt is JSON")
+}
+
+/// The finish: Prost first, the player second, Piquet third, Berg fourth.
+fn flag(race_state: u32) -> LiveSessionData {
+    let mut d = race(vec![
+        car("Alain Prost", 1, 0.0, 0, 10),
+        car("Me", 2, 0.0, 0, 10),
+        car("Nelson Piquet", 3, 0.0, 0, 10),
+        car("Allen Berg", 4, 0.0, 0, 10),
+    ]);
+    d.participants[0].fastest_lap_time = 90.1;
+    d.participants[1].fastest_lap_time = 90.4;
+    d.participants[2].fastest_lap_time = 90.2;
+    d.race_state = race_state;
+    d
+}
+
+/// A spotter with the engineer on and the career's brief, as the radio thread sets it up.
+fn with_engineer(brief: Option<RaceBrief>, t0: Instant) -> SpotterState {
+    let mut s = warmed(&grid(RACE_STATE_NOT_STARTED), t0);
+    s.set_brief(brief);
+    s.engineer = true;
+    s
+}
+
+#[test]
+fn test_with_the_engineer_on_the_grid_briefing_is_asked_of_it() {
+    let t0 = Instant::now();
+    let brief = RaceBrief { season: Some("F1 1986".into()), round: Some("round 3 of 16".into()), ..full_brief() };
+    let mut s = with_engineer(Some(brief), t0);
+    // Not said by the spotter: the engineer gives it, with the spotter's words to fall back on.
+    assert!(say(&mut s, &grid(RACE_STATE_NOT_STARTED), t0).is_empty());
+    let asks = s.take_asks();
+    assert_eq!(asks.len(), 1);
+    assert_eq!(asks[0].moment, crate::game::engineer::Moment::Briefing);
+    assert_eq!(
+        asks[0].fallback.as_deref(),
+        Some("Target: finish 8th or better. Your rival Alain Prost starts 2nd. \
+              Nelson Piquet leads the championship, 14 points ahead of you.")
+    );
+    let p = facts_of(&asks[0]);
+    assert_eq!(p["event"]["trigger"], "grid_briefing");
+    assert_eq!(p["session"]["series"], "F1 1986");
+    assert_eq!(p["session"]["round"], "round 3 of 16");
+    assert_eq!(p["session"]["driver"]["name"], "Me");
+    assert_eq!(p["facts"]["grid_position"], 3);
+    assert_eq!(p["facts"]["target"]["place"], 8);
+    assert_eq!(p["facts"]["rival"]["grid_position"], 2);
+    // The roster's "Allan" is the field's "Allen".
+    assert_eq!(p["facts"]["teammates"][0]["grid_position"], 4);
+    assert_eq!(p["facts"]["title"]["your_points"], 20);
+    // Once.
+    assert!(say(&mut s, &grid(RACE_STATE_NOT_STARTED), t0).is_empty());
+    assert!(s.take_asks().is_empty());
+}
+
+#[test]
+fn test_the_engineer_debriefs_at_the_flag_after_the_spotter_calls_it() {
+    let t0 = Instant::now();
+    let brief = RaceBrief { points_system: vec![9, 6, 4], ..full_brief() };
+    let mut s = with_engineer(Some(brief), t0);
+    say(&mut s, &grid(RACE_STATE_NOT_STARTED), t0);
+    s.take_asks();
+    say(&mut s, &flag(RACE_STATE_RACING), t0);
+    assert!(say(&mut s, &flag(RACE_STATE_FINISHED), t0).contains(&"Chequered flag, position 2".to_string()));
+    let asks = s.take_asks();
+    assert_eq!(asks.len(), 1);
+    assert_eq!(asks[0].moment, crate::game::engineer::Moment::Debrief);
+    assert_eq!(asks[0].fallback, None, "the spotter has already called the flag");
+    let p = facts_of(&asks[0]);
+    assert_eq!(p["event"]["trigger"], "debrief");
+    assert_eq!(p["facts"]["finish_position"], 2);
+    assert_eq!(p["facts"]["grid_position"], 3);
+    assert_eq!(p["facts"]["places_gained"], 1);
+    assert_eq!(p["facts"]["target"]["verdict"], "met");
+    assert_eq!(p["facts"]["points_scored"], 6);
+    assert_eq!(p["facts"]["rival"]["finish_position"], 1);
+    assert_eq!(p["facts"]["teammates"][0]["finish_position"], 4);
+    // Prost and Piquet were quicker.
+    assert_eq!(p["facts"]["best_lap"]["rank_in_race"], 3);
+    assert_eq!(p["recent_radio"][0]["said"], "Chequered flag, position 2");
+    assert!(p["facts"]["title_verdict"].is_string());
+}
+
+#[test]
+fn test_the_engineer_briefs_a_race_the_career_says_nothing_about() {
+    let t0 = Instant::now();
+    let mut s = with_engineer(None, t0);
+    assert!(say(&mut s, &grid(RACE_STATE_NOT_STARTED), t0).is_empty());
+    let asks = s.take_asks();
+    assert_eq!(asks.len(), 1);
+    assert_eq!(asks[0].fallback, None);
+    let p = facts_of(&asks[0]);
+    assert_eq!(p["facts"]["grid_position"], 3);
+    assert!(p["facts"]["title"].is_null());
+    assert!(p["facts"].get("target").is_none());
+}
+
+#[test]
+fn test_with_the_engineer_off_nothing_is_asked_of_it() {
+    let t0 = Instant::now();
+    let mut s = briefed(&grid(RACE_STATE_NOT_STARTED), full_brief(), t0);
+    assert_eq!(say(&mut s, &grid(RACE_STATE_NOT_STARTED), t0).len(), 1);
+    say(&mut s, &flag(RACE_STATE_RACING), t0);
+    say(&mut s, &flag(RACE_STATE_FINISHED), t0);
+    assert!(s.take_asks().is_empty());
+}
+
+#[test]
+fn test_the_engineer_says_nothing_about_another_drivers_race() {
+    let t0 = Instant::now();
+    let focus = Some("Alain Prost".to_string());
+    let mut s = SpotterState::new();
+    s.engineer = true;
+    let _ = s.update_at(&grid(RACE_STATE_NOT_STARTED), &focus, t0);
+    let _ = s.update_at(&grid(RACE_STATE_NOT_STARTED), &focus, t0);
+    s.set_brief(Some(full_brief()));
+    let _ = s.update_at(&grid(RACE_STATE_NOT_STARTED), &focus, t0);
+    let _ = s.update_at(&flag(RACE_STATE_RACING), &focus, t0);
+    let _ = s.update_at(&flag(RACE_STATE_FINISHED), &focus, t0);
+    assert!(s.take_asks().is_empty());
+}
+
+#[test]
+fn test_a_beat_the_teammate_target_is_judged_at_the_flag() {
+    let t0 = Instant::now();
+    let brief = RaceBrief { target_place: None, beat_teammates: true, target: Some("beat Berg".into()), ..full_brief() };
+    let mut s = with_engineer(Some(brief), t0);
+    say(&mut s, &grid(RACE_STATE_NOT_STARTED), t0);
+    say(&mut s, &flag(RACE_STATE_RACING), t0);
+    say(&mut s, &flag(RACE_STATE_FINISHED), t0);
+    let asks = s.take_asks();
+    let p = facts_of(asks.last().unwrap());
+    assert_eq!(p["facts"]["target"]["verdict"], "met");
+    // No points system known: no points claimed.
+    assert!(p["facts"].get("points_scored").is_none());
+}
+
+/// Qualifying: Piquet on pole on 1:30.000, Prost second on 1:30.200, the player third on 1:30.500,
+/// Berg fourth. `game_state`: on track, or in the menu with the clock running.
+fn qualifying(game_state: u32) -> LiveSessionData {
+    let mut d = race(vec![
+        car("Nelson Piquet", 1, 0.0, 0, 6),
+        car("Alain Prost", 2, 0.0, 0, 6),
+        car("Me", 3, 0.0, 0, 6),
+        car("Allen Berg", 4, 0.0, 0, 6),
+    ]);
+    for (p, lap) in d.participants.iter_mut().zip([90.0, 90.2, 90.5, 91.0]) {
+        p.fastest_lap_time = lap;
+    }
+    d.session_state = SESSION_QUALIFY;
+    d.game_state = game_state;
+    d.race_state = RACE_STATE_NOT_STARTED;
+    d
+}
+
+/// A spotter that has driven in qualifying, holding the career's brief, the engineer on or off.
+fn qualifying_with_engineer(engineer: bool, t0: Instant) -> SpotterState {
+    let mut s = warmed(&qualifying(GAME_STATE_IN_GAME), t0);
+    assert!(s.wants_brief());
+    s.set_brief(Some(full_brief()));
+    s.engineer = engineer;
+    s
+}
+
+/// The qualifying debriefs asked so far.
+fn qualifying_asks(s: &mut SpotterState) -> Vec<EngineerAsk> {
+    s.take_asks()
+        .into_iter()
+        .filter(|a| a.moment == crate::game::engineer::Moment::QualifyingDebrief)
+        .collect()
+}
+
+#[test]
+fn test_the_engineer_debriefs_qualifying_when_the_session_moves_on_to_the_race() {
+    let t0 = Instant::now();
+    let mut s = qualifying_with_engineer(true, t0);
+    say(&mut s, &qualifying(GAME_STATE_IN_GAME), t0);
+    // Back in the garage, the clock still running: qualifying is not over.
+    say(&mut s, &qualifying(GAME_STATE_MENU_TIME_TICKING), t0);
+    assert!(s.take_asks().is_empty(), "not while it runs");
+    // The race's lobby: qualifying is over.
+    say(&mut s, &grid(RACE_STATE_NOT_STARTED), t0);
+    let asks = qualifying_asks(&mut s);
+    assert_eq!(asks.len(), 1);
+    assert_eq!(asks[0].fallback, None);
+    let p = facts_of(&asks[0]);
+    assert_eq!(p["event"]["trigger"], "qualifying_debrief");
+    assert_eq!(p["session"]["type"], "qualifying");
+    assert_eq!(p["facts"]["qualified"], 3);
+    assert_eq!(p["facts"]["best_lap"], "1:30.500");
+    assert_eq!(p["facts"]["gap_to_pole"], "0.500");
+    assert_eq!(p["facts"]["car_ahead"]["name"], "Alain Prost");
+    assert_eq!(p["facts"]["car_ahead"]["gap"], "0.300");
+    // The target is the race's; the verdict is how the grid slot stands against it.
+    assert_eq!(p["facts"]["race_target"]["text"], "finish 8th or better");
+    assert_eq!(p["facts"]["race_target"]["starts_inside_it"], true);
+    assert_eq!(p["facts"]["rival"]["qualified"], 2);
+    assert_eq!(p["facts"]["teammates"][0]["qualified"], 4);
+    // Once.
+    say(&mut s, &grid(RACE_STATE_NOT_STARTED), t0);
+    assert!(qualifying_asks(&mut s).is_empty());
+}
+
+#[test]
+fn test_loading_the_race_keeps_the_qualifying_for_its_debrief_and_leaving_drops_it() {
+    let t0 = Instant::now();
+    let mut s = qualifying_with_engineer(true, t0);
+    say(&mut s, &qualifying(GAME_STATE_MENU_TIME_TICKING), t0);
+    let mut loading = qualifying(GAME_STATE_MENU_TIME_TICKING);
+    loading.game_state = 5; // restarting: the race loading
+    say(&mut s, &loading, t0);
+    say(&mut s, &grid(RACE_STATE_NOT_STARTED), t0);
+    assert_eq!(qualifying_asks(&mut s).len(), 1);
+
+    // Left the game between qualifying and the race: nothing to debrief.
+    let mut s = qualifying_with_engineer(true, t0);
+    say(&mut s, &qualifying(GAME_STATE_MENU_TIME_TICKING), t0);
+    say(&mut s, &disconnected(), t0);
+    say(&mut s, &grid(RACE_STATE_NOT_STARTED), t0);
+    assert!(qualifying_asks(&mut s).is_empty());
+}
+
+#[test]
+fn test_no_qualifying_debrief_without_a_qualifying_or_with_the_engineer_off() {
+    let t0 = Instant::now();
+    // Straight into the race's lobby.
+    let mut s = SpotterState::new();
+    s.engineer = true;
+    for _ in 0..3 {
+        say(&mut s, &grid(RACE_STATE_NOT_STARTED), t0);
+    }
+    assert!(qualifying_asks(&mut s).is_empty());
+    // The engineer off.
+    let mut s = qualifying_with_engineer(false, t0);
+    say(&mut s, &qualifying(GAME_STATE_MENU_TIME_TICKING), t0);
+    say(&mut s, &grid(RACE_STATE_NOT_STARTED), t0);
+    assert!(s.take_asks().is_empty());
+}
+
+#[test]
+fn test_pole_has_no_gap_to_pole() {
+    let t0 = Instant::now();
+    let pole = |game_state: u32| {
+        let mut d = qualifying(game_state);
+        d.participants[0].name = "Me".into();
+        d.participants[0].is_player = true;
+        d.participants[2].name = "Ayrton Senna".into();
+        d.participants[2].is_player = false;
+        d
+    };
+    let mut s = warmed(&pole(GAME_STATE_IN_GAME), t0);
+    s.set_brief(None);
+    s.engineer = true;
+    say(&mut s, &pole(GAME_STATE_MENU_TIME_TICKING), t0);
+    say(&mut s, &grid(RACE_STATE_NOT_STARTED), t0);
+    let p = facts_of(&qualifying_asks(&mut s)[0]);
+    assert_eq!(p["facts"]["qualified"], 1);
+    assert!(p["facts"].get("gap_to_pole").is_none());
+    assert!(p["facts"].get("car_ahead").is_none());
+    assert!(p["facts"].get("race_target").is_none());
+}
+
+// ── the race engineer during the race (phase 2) ───────────────────────────────
+
+/// The moments asked of the engineer, by trigger.
+fn triggers(asks: &[EngineerAsk]) -> Vec<&'static str> {
+    asks.iter().map(|a| a.moment.trigger()).collect()
+}
+
+#[test]
+fn test_with_five_to_go_in_a_title_fight_the_engineer_is_asked_beside_the_spotter() {
+    let t0 = Instant::now();
+    let at = |laps: u32| {
+        let mut d = race(vec![
+            car("Nelson Piquet", 1, 0.0, 0, laps),
+            car("Me", 2, 5.0, 0, laps),
+            car("Alain Prost", 3, 5.0, 0, laps),
+        ]);
+        d.laps_in_event = 10;
+        d
+    };
+    let brief = RaceBrief { title: Some(title(20, &[("Nelson Piquet", 22)], 3)), points_system: vec![9, 6, 4], ..Default::default() };
+    let mut s = briefed(&at(4), brief, t0);
+    s.engineer = true;
+    let said = say(&mut s, &at(5), t0);
+    assert!(said.contains(&"5 laps to go".to_string()), "{said:?}");
+    let asks = s.take_asks();
+    assert!(triggers(&asks).contains(&"title_run_in"), "{:?}", triggers(&asks));
+    // The engineer is told what the spotter just said.
+    let run_in = asks.iter().find(|a| a.moment.trigger() == "title_run_in").unwrap();
+    let radio = facts_of(run_in)["recent_radio"].clone();
+    assert!(radio.as_array().unwrap().iter().any(|r| r["said"] == "5 laps to go"), "{radio}");
+}
+
+#[test]
+fn test_running_short_of_fuel_asks_the_engineer_for_the_saving() {
+    let t0 = Instant::now();
+    let mut s = warmed(&fuel_frame(0, 22.0, 12), t0);
+    s.set_brief(None);
+    s.engineer = true;
+    let mut asked = Vec::new();
+    for n in 1..=8 {
+        say(&mut s, &fuel_frame(n, 22.0 - 2.0 * n as f32, 12), t0);
+        asked.extend(s.take_asks());
+    }
+    let fuel: Vec<_> = asked.iter().filter(|a| a.moment.trigger() == "fuel_short").collect();
+    assert_eq!(fuel.len(), 1, "once per escalation: {:?}", triggers(&asked));
+    let f = facts_of(fuel[0]);
+    assert_eq!(f["facts"]["use_per_lap_litres"], "2.00");
+}
+
+#[test]
+fn test_no_engineer_during_the_race_when_it_is_off() {
+    let t0 = Instant::now();
+    let mut s = warmed(&fuel_frame(0, 22.0, 12), t0);
+    s.set_brief(Some(full_brief()));
+    for n in 1..=11 {
+        say(&mut s, &fuel_frame(n, 22.0 - 2.0 * n as f32, 12), t0);
+    }
+    assert!(s.take_asks().is_empty());
+}
+
+// ── the car, for the engineer ─────────────────────────────────────────────────
+
+/// The player alone, `laps` laps done, at speed with warm tyres; `session` practice or race.
+fn driven(session: u32, laps: u32, in_pits: bool) -> LiveSessionData {
+    let mut me = car("Me", 1, 0.0, 0, laps);
+    me.in_pits = in_pits;
+    me.last_lap_time = 91.0;
+    let mut d = race(vec![me]);
+    d.session_state = session;
+    d.laps_in_event = 20;
+    let t = &mut d.player_telemetry;
+    t.speed = 50.0;
+    t.tyre_temp_left = [85.0; 4];
+    t.tyre_temp_center = [88.0; 4];
+    t.tyre_temp_right = [85.0; 4];
+    d
+}
+
+#[test]
+fn test_a_practice_run_ends_with_setup_advice_from_the_engineer() {
+    let t0 = Instant::now();
+    let mut s = warmed(&driven(1, 0, false), t0);
+    s.set_brief(None);
+    s.engineer = true;
+    for laps in 0..=3 {
+        say(&mut s, &driven(1, laps, false), t0);
+    }
+    assert!(s.take_asks().is_empty(), "nothing while the run goes on");
+    say(&mut s, &driven(1, 3, true), t0);
+    let asks = s.take_asks();
+    assert_eq!(triggers(&asks), ["setup_advice"]);
+    let p = facts_of(&asks[0]);
+    assert_eq!(p["session"]["type"], "practice");
+    assert_eq!(p["facts"]["flying_laps"], 2);
+    assert_eq!(p["facts"]["car"]["tyres"]["front_left"]["middle_minus_edges_c"], "+3");
+}
+
+#[test]
+fn test_each_qualifying_run_gets_setup_advice_against_the_run_before() {
+    let t0 = Instant::now();
+    let garage = |laps| {
+        let mut d = driven(SESSION_QUALIFY, laps, false);
+        d.game_state = GAME_STATE_MENU_TIME_TICKING;
+        d
+    };
+    let mut s = warmed(&driven(SESSION_QUALIFY, 0, false), t0);
+    s.set_brief(None);
+    s.engineer = true;
+    for laps in 0..=3 {
+        say(&mut s, &driven(SESSION_QUALIFY, laps, false), t0);
+    }
+    say(&mut s, &garage(3), t0);
+    let first = s.take_asks();
+    assert_eq!(triggers(&first), ["setup_advice"]);
+    let p = facts_of(&first[0]);
+    assert_eq!(p["session"]["type"], "qualifying");
+    assert!(p["facts"]["previous_run"].is_null(), "nothing to compare the first run with");
+
+    for laps in 3..=6 {
+        say(&mut s, &driven(SESSION_QUALIFY, laps, false), t0);
+    }
+    say(&mut s, &garage(6), t0);
+    let second = s.take_asks();
+    assert_eq!(triggers(&second), ["setup_advice"]);
+    let p = facts_of(&second[0]);
+    assert_eq!(p["facts"]["flying_laps"], 2);
+    assert_eq!(p["facts"]["previous_run"]["flying_laps"], 2);
+    assert!(p["facts"]["previous_run"]["car"]["tyres"]["front_left"].is_object());
+}
+
+#[test]
+fn test_no_setup_advice_with_the_engineer_off() {
+    let t0 = Instant::now();
+    let mut s = warmed(&driven(1, 0, false), t0);
+    s.set_brief(None);
+    for laps in 0..=3 {
+        say(&mut s, &driven(1, laps, false), t0);
+    }
+    say(&mut s, &driven(1, 3, true), t0);
+    assert!(s.take_asks().is_empty());
+}
+
+#[test]
+fn test_the_engineers_race_moments_carry_the_car() {
+    let t0 = Instant::now();
+    let mut s = warmed(&driven(SESSION_RACE, 0, false), t0);
+    s.set_brief(Some(RaceBrief { points_system: vec![9, 6, 4], ..Default::default() }));
+    s.engineer = true;
+    let mut asks = Vec::new();
+    for laps in 1..=6 {
+        say(&mut s, &driven(SESSION_RACE, laps, false), t0);
+        asks.extend(s.take_asks());
+    }
+    // Leading alone and scoring: bring it home, once the laps allow a call.
+    let strategy = asks.iter().find(|a| a.moment.trigger() == "strategy").expect("a strategy call");
+    let p = facts_of(strategy);
+    assert_eq!(p["facts"]["stance"], "bring_it_home");
+    assert!(p["facts"]["car"]["tyres"]["front_left"].is_object(), "{p}");
 }

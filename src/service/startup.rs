@@ -91,6 +91,8 @@ pub fn startup(exe_dir: &Path) -> Result<Startup, String> {
         enabled: cfg.spotter_enabled,
         voice: cfg.spotter_voice.clone(),
         name: cfg.spotter_name.clone(),
+        engineer: cfg.ai.engineer_enabled,
+        engineer_voice: cfg.ai.engineer_voice.clone(),
     }));
     let app = App::new(
         store,
@@ -100,10 +102,16 @@ pub fn startup(exe_dir: &Path) -> Result<Startup, String> {
         config_path,
         spotter_focus.clone(),
     );
-    // The spotter asks the career what it says about each race through a clone of the app: the
-    // handles are shared, so a save switch reaches it too.
+    // The spotter asks the career what it says about each race, and the engineer for its words,
+    // through clones of the app: the handles are shared, so a save switch reaches them too.
     let briefer = app.clone();
-    spotter::start(cfg.poll_ms, spotter_focus, move || briefer.race_brief());
+    let engineer = app.clone();
+    spotter::start(
+        cfg.poll_ms,
+        spotter_focus,
+        move || briefer.race_brief(),
+        move |ask| engineer.engineer_line(ask),
+    );
 
     Ok(Startup {
         app,

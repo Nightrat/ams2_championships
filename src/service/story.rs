@@ -564,7 +564,9 @@ impl App {
             .filter(|m| finished_ids.contains(&m.champ_id.as_str()))
             .map(|m| milestone_text(m, &name_of(&m.champ_id)))
             .collect();
-        let (written, writing) = match story_writer::career_piece(&told, &told_firsts) {
+        // The name the latest season recorded: the story calls the player by it, never "you".
+        let name = seasons.iter().rev().find_map(|(f, _)| story_writer::player_name(f));
+        let (written, writing) = match story_writer::career_piece(name.as_deref(), &told, &told_firsts) {
             Some(piece) => {
                 let (mut texts, status) = self.written(std::slice::from_ref(&piece), queue);
                 (texts.pop().flatten(), status)
@@ -1060,6 +1062,14 @@ fn news_view(facts: &SeasonFacts) -> NewsView {
     NewsView { rounds, reason }
 }
 
+/// The round about to be raced, as the engineer says it: "round 3 of 16" — the first with no
+/// race yet. `None` once every round has one.
+fn brief_round(facts: &SeasonFacts) -> Option<String> {
+    let raced = facts.rounds.iter().filter(|r| r.race().is_some()).count();
+    let total = facts.rounds.len();
+    (raced < total).then(|| format!("round {} of {total}", raced + 1))
+}
+
 impl App {
     /// What the career says about the race being driven, for the voice spotter: the `Active`
     /// season's target for this weekend (the next unraced round's), the rival and teammates, and
@@ -1100,6 +1110,10 @@ impl App {
             teammates: teammate::teammates(&facts).into_iter().map(String::from).collect(),
             rival: so_far.rivalry.current().map(|r| r.name),
             title,
+            season: Some(champ.name.clone()),
+            round: brief_round(&facts),
+            team: facts.player_team.clone(),
+            points_system: facts.points_system.clone(),
         })
     }
 }

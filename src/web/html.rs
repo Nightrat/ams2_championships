@@ -151,6 +151,10 @@ fn generate_html() -> String {
         </div>
       </div>
       <div id="live-sub-setup" class="live-subpanel live-subpanel-hidden">
+        <div id="setup-advice" class="setup-advice" hidden>
+          <div class="setup-advice-title">Race engineer &middot; <span id="setup-advice-about"></span></div>
+          <div id="setup-advice-said" class="setup-advice-said"></div>
+        </div>
         <div id="setup-panel" class="setup-panel">
           <div class="setup-no-data">Connect to AMS2 to see telemetry.</div>
         </div>
@@ -309,7 +313,7 @@ fn generate_html() -> String {
           <input id="ai-engineer-enabled" type="checkbox" />
           Engineer on the radio
         </label>
-        <span class="config-hint">Talks you through the race. The spotter keeps the quick calls either way.</span>
+        <span class="config-hint">Debriefs your qualifying and briefs you on the race in the menu before you start it, then debriefs you after the flag, in its own voice. The spotter keeps the quick calls either way, and need not be on.</span>
       </div>
       <div class="config-group">
         <label class="config-label" for="ai-engineer-model">Model</label>

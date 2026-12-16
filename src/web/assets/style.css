@@ -616,6 +616,10 @@ table { border-collapse: collapse; width: 100%; }
 /* Damage panel */
 .setup-panel { padding: 0.5rem 0; }
 .setup-no-data { color: #555; font-style: italic; font-size: 0.82rem; }
+.setup-advice { margin: 0.5rem 0; padding: 0.5rem 0.75rem; border-left: 3px solid #e74c3c; background: rgba(231, 76, 60, 0.07); }
+.setup-advice[hidden] { display: none; }
+.setup-advice-title { font-size: 0.75rem; color: #888; margin-bottom: 0.25rem; }
+.setup-advice-said { font-size: 0.9rem; line-height: 1.4; }
 .dmg-head { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.7rem; }
 .dmg-state { font-size: 0.78rem; font-weight: 700; padding: 2px 9px; border-radius: 3px; letter-spacing: 0.04em; }
 .dmg-state-ok  { background: #1e8449; color: #fff; }

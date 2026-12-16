@@ -75,6 +75,7 @@ fn make_participant(name: &str, pos: u32, laps: u32, fl: f32, car: &str) -> Part
         interval_gap_secs: 0.0,
         interval_gap_laps: 0,
         in_pits: false,
+        race_state: 0,
     }
 }
 

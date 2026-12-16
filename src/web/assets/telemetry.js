@@ -145,7 +145,24 @@ function buildDamagePanel(tel, frozen) {
     '</div>';
 }
 
+// The race engineer's last setup advice at this track (`setup_advice`, from the
+// server), above the readings. Apart from the panel so a held reading still
+// lets new advice in: it comes while the car sits in the garage.
+var setupAdviceShown = null;
+function updateSetupAdvice(note) {
+  var box = document.getElementById('setup-advice');
+  if (!box) return;
+  var key = note ? note.about + '\n' + note.said : '';
+  if (key === setupAdviceShown) return;
+  setupAdviceShown = key;
+  box.hidden = !note;
+  if (!note) return;
+  document.getElementById('setup-advice-about').textContent = note.about;
+  document.getElementById('setup-advice-said').textContent = note.said;
+}
+
 function updateSetupPanel(d) {
+  updateSetupAdvice(d.setup_advice || null);
   var panel = document.getElementById('setup-panel');
   if (!panel) return;
 

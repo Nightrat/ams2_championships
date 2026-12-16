@@ -34,6 +34,9 @@ strategy, quotes, team radio, reasons for a retirement, or anything else the fac
 - The headlines are true; retell them in your own words.
 - The numbers are correct. Do not recalculate them.
 - \"player\" is the driver whose career this is; the story is theirs.
+- Always call the player by the name in \"player\", in the third person. Never address the \
+reader: no \"you\" or \"your\", even where the summary or the headlines say \"you\" — they mean \
+the player.
 
 STYLE
 - English, past tense, in the voice of a motorsport journalist: concrete and measured, no hype, \
@@ -254,14 +257,18 @@ impl App {
 // ── The pieces ───────────────────────────────────────────────────────────────
 
 /// The player as the facts know them: the name telemetry recorded, and the team.
-fn player(facts: &SeasonFacts) -> serde_json::Value {
-    let name = facts
+/// The player's name as the season's telemetry recorded it — what the story calls them by.
+pub(crate) fn player_name(facts: &SeasonFacts) -> Option<String> {
+    facts
         .rounds
         .iter()
         .flat_map(|r| &r.sessions)
         .find_map(|s| s.player())
-        .map(|p| p.name.clone());
-    serde_json::json!({ "name": name, "team": facts.player_team })
+        .map(|p| p.name.clone())
+}
+
+fn player(facts: &SeasonFacts) -> serde_json::Value {
+    serde_json::json!({ "name": player_name(facts), "team": facts.player_team })
 }
 
 /// A session's top [`RESULT_ROWS`] and the player, wherever they finished.
@@ -340,12 +347,13 @@ pub(crate) fn review_piece(season: &str, facts: &SeasonFacts, lines: &[String], 
 /// The career so far, from its finished seasons and its firsts. `None` before a season is
 /// finished — an open season changes with every race, and the biography would be rewritten after
 /// each one.
-pub(crate) fn career_piece(seasons: &[(String, String)], milestones: &[String]) -> Option<Piece> {
+pub(crate) fn career_piece(player: Option<&str>, seasons: &[(String, String)], milestones: &[String]) -> Option<Piece> {
     if seasons.is_empty() {
         return None;
     }
     let input = serde_json::json!({
         "piece": "career biography",
+        "player": { "name": player },
         "length": "150 to 250 words, two or three paragraphs",
         "seasons": seasons
             .iter()

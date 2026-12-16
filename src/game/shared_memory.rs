@@ -34,6 +34,9 @@ pub struct ParticipantData {
     pub interval_gap_laps: u32,
     /// True when the participant is in the pit lane or garage (mCurrentSector == -1).
     pub in_pits: bool,
+    /// The car's own race state (mRaceStates): not started, racing, finished, disqualified,
+    /// retired, DNF — the `RACE_STATE_*` values of `game::recorder::ams2`. 0 = unknown.
+    pub race_state: u32,
 }
 
 /// Player car telemetry from the AMS2 shared memory (player's car only).
@@ -332,6 +335,10 @@ pub fn read_live_session() -> LiveSessionData {
     const OFF_BEST_S3: usize = 8688;
     const OFF_FASTEST_LAP_TIMES: usize = 8944;
     const OFF_LAST_LAP_TIMES: usize = 9200;
+    // bool mLapsInvalidated[64] at 9456, then unsigned int mRaceStates[64]: counted forward
+    // from mLastLapTimes, and it lands mCarNames (11056, verified) exactly after mPitModes,
+    // mOrientations[64][3] and mSpeeds.
+    const OFF_RACE_STATES: usize = 9520;
     // ── Flags, pit info and car state ─────────────────────────────────────────
     // These do NOT follow mLastLapTimes. They sit between the single-value sector
     // times and mSpeed, which anchors them: counting back field by field from
@@ -520,6 +527,8 @@ pub fn read_live_session() -> LiveSessionData {
                 interval_gap_secs: 0.0,
                 interval_gap_laps: 0,
                 in_pits: ri32(ptr, base + P_CURRENT_SECTOR) < 0,
+                // Low bits only: older headers kept flags above the state.
+                race_state: ru32(ptr, OFF_RACE_STATES + stride4) & 0x7,
             });
         }
         // Sort by race position; unset (0) positions go to the end

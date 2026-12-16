@@ -33,6 +33,9 @@ pub struct LiveFrame {
     /// recorder fails with nobody asking, typically just as a race ends and AMS2 disconnects; the
     /// Live tab shows it whether or not the game is connected.
     pub save_error: Option<String>,
+    /// The race engineer's last setup advice at this track, for the Telemetry tab — see
+    /// [`App::setup_note`]. `None` with the engineer off or before its first advice.
+    pub setup_advice: Option<super::engineer::SetupNote>,
 }
 
 /// The fastest of everyone on track. `0.0` is "nobody has set one", the same unset convention
@@ -223,7 +226,9 @@ impl App {
         };
         let save_error = self.data().save_error.clone();
         let session_best = session_bests(&data);
+        let setup_advice = self.setup_note(&crate::format::track(&data.track_location, &data.track_variation));
         LiveFrame {
+            setup_advice,
             sectors: sector_cells(&data, &session_best),
             session_best,
             can_record: crate::game::recorder::recordable(&data).is_ok(),

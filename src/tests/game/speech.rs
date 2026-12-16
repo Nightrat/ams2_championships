@@ -47,3 +47,13 @@ fn test_clear_empties_the_queue() {
     q.clear();
     assert_eq!(q.pop(t0), None);
 }
+
+#[test]
+fn test_an_engineer_line_never_replaces_another() {
+    // The qualifying debrief and the race briefing both come in the race's lobby.
+    let t0 = Instant::now();
+    let mut q = SpeechQueue::default();
+    q.push(c(CallKind::Engineer, "P three, a tenth off Prost.", false), t0);
+    q.push(c(CallKind::Engineer, "Target is eighth.", false), t0);
+    assert_eq!(texts(&mut q, t0), vec!["P three, a tenth off Prost.", "Target is eighth."]);
+}

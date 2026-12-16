@@ -205,6 +205,7 @@ fn driver(name: &str, player: bool, lap: f32, sectors: [f32; 3], in_pits: bool) 
         interval_gap_secs: 0.0,
         interval_gap_laps: 0,
         in_pits,
+        race_state: 0,
     }
 }
 
@@ -794,13 +795,13 @@ fn test_the_model_dropdowns_show_the_price_and_the_engineers_what_a_race_would_c
         engineer,
         [
             // 50 × (1500 × 0.15 + 40 × 0.60) per million = $0.01245.
-            "a/flat · $0.15 / $0.60 per M tokens, ≈ $0.012 per race",
+            "a/flat · $0.15 / $0.60 per M tokens, ≈ $0.004 per race",
             "b/free · free",
             // Twice that at the peak hours: a range.
-            "c/peak · $0.15 / $0.60 per M tokens, ≈ $0.012–$0.025 per race",
+            "c/peak · $0.15 / $0.60 per M tokens, ≈ $0.004–$0.008 per race",
             // The surcharge from 272,000 tokens on never applies to a 1,500-token prompt.
-            "d/long · $8.00 / $40.00 per M tokens, ≈ $0.68 per race",
-            "e/cheap · $0.10 / $0.05 per M tokens, ≈ $0.008 per race",
+            "d/long · $8.00 / $40.00 per M tokens, ≈ $0.22 per race",
+            "e/cheap · $0.10 / $0.05 per M tokens, ≈ $0.002 per race",
             "f/local",
         ]
     );
@@ -2679,6 +2680,133 @@ fn test_the_biography_is_written_from_finished_seasons_only() {
         a.career_story();
     });
     assert!(requests[0].contains("career biography"), "{}", requests[0]);
+    // The player is told by name, never as "you".
+    assert!(requests[0].contains(r#"\"player\":{\"name\":\"Me\"}"#), "{}", requests[0]);
+    assert!(requests[0].contains("Never address the reader"), "{}", requests[0]);
     assert!(app.career_story().written.is_some());
+    std::fs::remove_dir_all(&root).ok();
+}
+
+// ── The race engineer ─────────────────────────────────────────────────────────
+
+fn engineer_ask() -> crate::game::engineer::EngineerAsk {
+    crate::game::engineer::EngineerAsk {
+        moment: crate::game::engineer::Moment::Briefing,
+        at: std::time::Instant::now(),
+        prompt: r#"{"event":{"trigger":"grid_briefing"},"facts":{"grid_position":9}}"#.into(),
+        fallback: Some("Target: finish 8th or better.".into()),
+    }
+}
+
+/// The engineer on, against `endpoint`.
+fn engineer_on(app: &App, endpoint: &str) {
+    let mut cfg = app.config();
+    cfg.ai.endpoint = endpoint.into();
+    cfg.ai.engineer_enabled = true;
+    cfg.ai.engineer_model = Some("vendor/fast".into());
+    crate::config::save(&app.config_path, &cfg).unwrap();
+}
+
+#[test]
+fn test_the_engineer_speaks_the_models_line_as_one_clean_line() {
+    let (app, root) = test_app("engineer_line", CareerMode::Unset);
+    let (url, seen) = crate::llm::tests::stand_in(
+        "200 OK",
+        r#"{"choices":[{"message":{"content":"\"Ninth on the grid, target is eighth.\n Capelli starts seventh.\""}}]}"#,
+    );
+    engineer_on(&app, &url);
+    assert_eq!(
+        app.engineer_line(&engineer_ask()).unwrap().as_deref(),
+        Some("Ninth on the grid, target is eighth. Capelli starts seventh.")
+    );
+    let request = seen.join().unwrap();
+    assert!(request.contains("vendor/fast"), "{request}");
+    assert!(request.contains("race engineer on the team radio"), "{request}");
+    assert!(request.contains("grid_briefing"), "{request}");
+    std::fs::remove_dir_all(&root).ok();
+}
+
+#[test]
+fn test_setup_advice_is_kept_for_the_telemetry_tab_at_its_track() {
+    let (app, root) = test_app("engineer_setup_note", CareerMode::Unset);
+    let (url, seen) = crate::llm::tests::stand_in(
+        "200 OK",
+        r#"{"choices":[{"message":{"content":"Front left runs hot inside: take a click of camber out."}}]}"#,
+    );
+    engineer_on(&app, &url);
+    let ask = crate::game::engineer::EngineerAsk {
+        moment: crate::game::engineer::Moment::SetupAdvice,
+        at: std::time::Instant::now(),
+        prompt: r#"{"session":{"type":"qualifying","track":"Spa \u2013 GP"},"event":{"trigger":"setup_advice"},"facts":{"flying_laps":3,"best_lap":"1:12.345"}}"#.into(),
+        fallback: None,
+    };
+    assert!(app.frame_of(live([0.0; 4])).setup_advice.is_none(), "nothing before the first advice");
+    app.engineer_line(&ask).unwrap();
+    seen.join().unwrap();
+    let note = app.frame_of(live([0.0; 4])).setup_advice.expect("kept, at this track");
+    assert_eq!(note.about, "After the qualifying run: 3 flying laps, best 1:12.345");
+    assert_eq!(note.said, "Front left runs hot inside: take a click of camber out.");
+    assert!(app.setup_note("Interlagos").is_none(), "another track");
+    assert!(app.setup_note("").is_none(), "no game");
+    std::fs::remove_dir_all(&root).ok();
+}
+
+#[test]
+fn test_other_engineer_lines_are_not_setup_advice() {
+    let (app, root) = test_app("engineer_no_note", CareerMode::Unset);
+    let (url, seen) = crate::llm::tests::stand_in("200 OK", r#"{"choices":[{"message":{"content":"P9, target P8."}}]}"#);
+    engineer_on(&app, &url);
+    app.engineer_line(&engineer_ask()).unwrap();
+    seen.join().unwrap();
+    assert!(app.frame_of(live([0.0; 4])).setup_advice.is_none());
+    std::fs::remove_dir_all(&root).ok();
+}
+
+#[test]
+fn test_the_engineer_may_stay_silent() {
+    let (app, root) = test_app("engineer_silent", CareerMode::Unset);
+    let (url, seen) = crate::llm::tests::stand_in("200 OK", r#"{"choices":[{"message":{"content":" <silent> "}}]}"#);
+    engineer_on(&app, &url);
+    assert_eq!(app.engineer_line(&engineer_ask()), Ok(None));
+    seen.join().unwrap();
+    std::fs::remove_dir_all(&root).ok();
+}
+
+#[test]
+fn test_an_engineer_that_is_off_or_cannot_answer_is_an_error_the_radio_falls_back_on() {
+    let (app, root) = test_app("engineer_off", CareerMode::Unset);
+    // Off: nothing is asked of any endpoint.
+    assert!(app.engineer_line(&engineer_ask()).is_err());
+    // On, but the endpoint fails.
+    let (url, seen) = crate::llm::tests::stand_in("503 Service Unavailable", "{}");
+    engineer_on(&app, &url);
+    assert!(app.engineer_line(&engineer_ask()).is_err());
+    seen.join().unwrap();
+    // On OpenRouter with no key.
+    let mut cfg = app.config();
+    cfg.ai.endpoint = crate::config::DEFAULT_AI_ENDPOINT.into();
+    crate::config::save(&app.config_path, &cfg).unwrap();
+    assert!(app.engineer_line(&engineer_ask()).is_err());
+    std::fs::remove_dir_all(&root).ok();
+}
+
+#[test]
+fn test_saving_the_ai_tab_switches_the_engineer_on_the_radio() {
+    let (app, root) = test_app("engineer_radio", CareerMode::Unset);
+    app.patch_ai(AiPatch {
+        endpoint: Some("http://127.0.0.1:1234/v1".into()),
+        engineer_enabled: Some(true),
+        engineer_model: Some("local/model".into()),
+        engineer_voice: Some("Microsoft Sonia".into()),
+        ..Default::default()
+    })
+    .unwrap();
+    {
+        let radio = app.spotter_focus.lock().unwrap();
+        assert!(radio.engineer);
+        assert_eq!(radio.engineer_voice.as_deref(), Some("Microsoft Sonia"));
+    }
+    app.patch_ai(AiPatch { engineer_enabled: Some(false), ..Default::default() }).unwrap();
+    assert!(!app.spotter_focus.lock().unwrap().engineer);
     std::fs::remove_dir_all(&root).ok();
 }
