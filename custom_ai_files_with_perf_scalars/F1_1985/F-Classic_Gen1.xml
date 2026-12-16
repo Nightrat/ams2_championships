@@ -48,7 +48,7 @@ against the 1986 file's own tuning of a 1986 team with a similar gap on the same
 needs lower weight and drag than g1m1 for the same lap; RAM on the Lotus model takes Minardi's
 1986 offset from Williams, applied to the Lotus). McLaren's Sunday edge, Alfa/Toleman/RAM/Haas
 fragility and Lauda's run of failures come from race_skill and vehicle_reliability.
-power_scalar is kept within 0.90-1.00. The 1986 file's per-race overrides are not carried over.
+power_scalar is kept within 0.90-1.00. Retuned after five rounds raced in a career, where McLaren, Renault, Williams, Toleman and Ligier qualified further from pole than their real gap: they are lighter and slicker by what that gap asks (about 0.2% lap time per 1% weight, 0.15% per 1% drag), and Renault has the power of the other Renault-engined teams. The 1986 file's per-race overrides are not carried over.
 The grid is cut to 26: RAM (Winkelhock, Alliot) is left out, because Azure Circuit (Monaco)
 holds only 26 cars, and with 28 two cars were always empty there, so the car check could not
 prove which car the player drove. The manifest edit and the RAM paint are still installed with
@@ -60,9 +60,9 @@ the season, unused, so RAM can be put back by restoring its two driver blocks.
     <!-- team: McLaren-TAG -->
     <name>Alain Prost</name>
     <country>FRA</country>
-    <weight_scalar>0.972</weight_scalar>
+    <weight_scalar>0.943</weight_scalar>
     <power_scalar>0.996</power_scalar>
-    <drag_scalar>0.988</drag_scalar>
+    <drag_scalar>0.959</drag_scalar>
     <aggression>0.70</aggression>
     <avoidance_of_forced_mistakes>0.77</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.88</avoidance_of_mistakes>
@@ -77,15 +77,15 @@ the season, unused, so RAM can be put back by restoring its two driver blocks.
     <tyre_management>0.95</tyre_management>
     <vehicle_reliability>0.80</vehicle_reliability>
     <weather_tyre_changes>0.86</weather_tyre_changes>
-    <wet_skill>0.95</wet_skill>
+    <wet_skill>0.60</wet_skill>
   </driver>
   <driver livery_name="1986 McLaren #2 - K. Rosberg">
     <!-- team: McLaren-TAG -->
     <name>Niki Lauda</name>
     <country>AUT</country>
-    <weight_scalar>0.972</weight_scalar>
+    <weight_scalar>0.943</weight_scalar>
     <power_scalar>0.996</power_scalar>
-    <drag_scalar>0.988</drag_scalar>
+    <drag_scalar>0.959</drag_scalar>
     <aggression>0.55</aggression>
     <avoidance_of_forced_mistakes>0.85</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.92</avoidance_of_mistakes>
@@ -107,9 +107,9 @@ the season, unused, so RAM can be put back by restoring its two driver blocks.
     <!-- team: Williams-Honda -->
     <name>Nigel Mansell</name>
     <country>GBR</country>
-    <weight_scalar>1.003</weight_scalar>
+    <weight_scalar>0.989</weight_scalar>
     <power_scalar>1.000</power_scalar>
-    <drag_scalar>1.004</drag_scalar>
+    <drag_scalar>0.990</drag_scalar>
     <aggression>0.92</aggression>
     <avoidance_of_forced_mistakes>0.49</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.66</avoidance_of_mistakes>
@@ -124,15 +124,15 @@ the season, unused, so RAM can be put back by restoring its two driver blocks.
     <tyre_management>0.95</tyre_management>
     <vehicle_reliability>0.65</vehicle_reliability>
     <weather_tyre_changes>0.70</weather_tyre_changes>
-    <wet_skill>0.57</wet_skill>
+    <wet_skill>0.80</wet_skill>
   </driver>
   <driver livery_name="1986 Williams #6 - N. Piquet">
     <!-- team: Williams-Honda -->
     <name>Keke Rosberg</name>
     <country>FIN</country>
-    <weight_scalar>1.003</weight_scalar>
+    <weight_scalar>0.989</weight_scalar>
     <power_scalar>1.000</power_scalar>
-    <drag_scalar>1.004</drag_scalar>
+    <drag_scalar>0.990</drag_scalar>
     <aggression>0.99</aggression>
     <avoidance_of_forced_mistakes>0.45</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.67</avoidance_of_mistakes>
@@ -265,7 +265,7 @@ the season, unused, so RAM can be put back by restoring its two driver blocks.
     <tyre_management>0.99</tyre_management>
     <vehicle_reliability>0.45</vehicle_reliability>
     <weather_tyre_changes>0.58</weather_tyre_changes>
-    <wet_skill>0.55</wet_skill>
+    <wet_skill>0.65</wet_skill>
   </driver>
   <driver livery_name="1986 Brabham #8 - E. De Angelis">
     <!-- team: Brabham-BMW -->
@@ -274,9 +274,9 @@ the season, unused, so RAM can be put back by restoring its two driver blocks.
     <weight_scalar>1.005</weight_scalar>
     <power_scalar>0.990</power_scalar>
     <drag_scalar>1.010</drag_scalar>
-    <aggression>0.12</aggression>
-    <avoidance_of_forced_mistakes>0.12</avoidance_of_forced_mistakes>
-    <avoidance_of_mistakes>0.41</avoidance_of_mistakes>
+    <aggression>0.55</aggression>
+    <avoidance_of_forced_mistakes>0.55</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.72</avoidance_of_mistakes>
     <blue_flag_conceding>0.16</blue_flag_conceding>
     <consistency>0.84</consistency>
     <defending>0.14</defending>
@@ -288,16 +288,16 @@ the season, unused, so RAM can be put back by restoring its two driver blocks.
     <tyre_management>0.54</tyre_management>
     <vehicle_reliability>0.50</vehicle_reliability>
     <weather_tyre_changes>0.81</weather_tyre_changes>
-    <wet_skill>0.18</wet_skill>
+    <wet_skill>0.60</wet_skill>
   </driver>
   <!-- Renault RE60 (works team, last year): Tambay in his own 1986 Lola livery, Warwick in the second Zakspeed one -->
   <driver livery_name="1986 Lola #16 - P. Tambay">
     <!-- team: Renault -->
     <name>Patrick Tambay</name>
     <country>FRA</country>
-    <weight_scalar>0.999</weight_scalar>
-    <power_scalar>0.962</power_scalar>
-    <drag_scalar>1.010</drag_scalar>
+    <weight_scalar>0.960</weight_scalar>
+    <power_scalar>0.977</power_scalar>
+    <drag_scalar>0.971</drag_scalar>
     <aggression>0.52</aggression>
     <avoidance_of_forced_mistakes>0.33</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.67</avoidance_of_mistakes>
@@ -318,10 +318,10 @@ the season, unused, so RAM can be put back by restoring its two driver blocks.
     <!-- team: Renault -->
     <name>Derek Warwick</name>
     <country>GBR</country>
-    <weight_scalar>0.999</weight_scalar>
-    <power_scalar>0.962</power_scalar>
-    <drag_scalar>1.010</drag_scalar>
-    <aggression>0.40</aggression>
+    <weight_scalar>0.960</weight_scalar>
+    <power_scalar>0.977</power_scalar>
+    <drag_scalar>0.971</drag_scalar>
+    <aggression>0.78</aggression>
     <avoidance_of_forced_mistakes>0.22</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.58</avoidance_of_mistakes>
     <blue_flag_conceding>0.36</blue_flag_conceding>
@@ -335,7 +335,7 @@ the season, unused, so RAM can be put back by restoring its two driver blocks.
     <tyre_management>0.61</tyre_management>
     <vehicle_reliability>0.45</vehicle_reliability>
     <weather_tyre_changes>0.64</weather_tyre_changes>
-    <wet_skill>0.32</wet_skill>
+    <wet_skill>0.75</wet_skill>
   </driver>
   <!-- Haas-Lola THL1 (Beatrice, Hart turbo): one car for Alan Jones from Monza, back from retirement and never finished a race; in his own 1986 Lola livery -->
   <driver livery_name="1986 Lola #15 - A. Jones">
@@ -390,9 +390,9 @@ the season, unused, so RAM can be put back by restoring its two driver blocks.
     <!-- team: Ligier-Renault -->
     <name>Andrea de Cesaris</name>
     <country>ITA</country>
-    <weight_scalar>1.011</weight_scalar>
+    <weight_scalar>1.000</weight_scalar>
     <power_scalar>0.978</power_scalar>
-    <drag_scalar>1.022</drag_scalar>
+    <drag_scalar>1.011</drag_scalar>
     <aggression>0.90</aggression>
     <avoidance_of_forced_mistakes>0.45</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.55</avoidance_of_mistakes>
@@ -413,9 +413,9 @@ the season, unused, so RAM can be put back by restoring its two driver blocks.
     <!-- team: Ligier-Renault -->
     <name>Jacques Laffite</name>
     <country>FRA</country>
-    <weight_scalar>1.011</weight_scalar>
+    <weight_scalar>1.000</weight_scalar>
     <power_scalar>0.978</power_scalar>
-    <drag_scalar>1.022</drag_scalar>
+    <drag_scalar>1.011</drag_scalar>
     <aggression>0.34</aggression>
     <avoidance_of_forced_mistakes>0.31</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.56</avoidance_of_mistakes>
@@ -484,9 +484,9 @@ the season, unused, so RAM can be put back by restoring its two driver blocks.
     <!-- team: Toleman-Hart -->
     <name>Teo Fabi</name>
     <country>ITA</country>
-    <weight_scalar>1.001</weight_scalar>
+    <weight_scalar>0.987</weight_scalar>
     <power_scalar>0.958</power_scalar>
-    <drag_scalar>1.015</drag_scalar>
+    <drag_scalar>1.001</drag_scalar>
     <aggression>0.58</aggression>
     <avoidance_of_forced_mistakes>0.33</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.63</avoidance_of_mistakes>
@@ -507,9 +507,9 @@ the season, unused, so RAM can be put back by restoring its two driver blocks.
     <!-- team: Toleman-Hart -->
     <name>Piercarlo Ghinzani</name>
     <country>ITA</country>
-    <weight_scalar>1.001</weight_scalar>
+    <weight_scalar>0.987</weight_scalar>
     <power_scalar>0.958</power_scalar>
-    <drag_scalar>1.015</drag_scalar>
+    <drag_scalar>1.001</drag_scalar>
     <aggression>0.34</aggression>
     <avoidance_of_forced_mistakes>0.26</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.59</avoidance_of_mistakes>
@@ -673,9 +673,9 @@ the season, unused, so RAM can be put back by restoring its two driver blocks.
     <!-- team: McLaren-TAG -->
     <name>John Watson</name>
     <country>GBR</country>
-    <weight_scalar>0.972</weight_scalar>
+    <weight_scalar>0.943</weight_scalar>
     <power_scalar>0.996</power_scalar>
-    <drag_scalar>0.988</drag_scalar>
+    <drag_scalar>0.959</drag_scalar>
     <aggression>0.85</aggression>
     <avoidance_of_forced_mistakes>0.75</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.70</avoidance_of_mistakes>
@@ -697,9 +697,9 @@ the season, unused, so RAM can be put back by restoring its two driver blocks.
     <!-- team: Ligier-Renault -->
     <name>Philippe Streiff</name>
     <country>FRA</country>
-    <weight_scalar>1.011</weight_scalar>
+    <weight_scalar>1.000</weight_scalar>
     <power_scalar>0.978</power_scalar>
-    <drag_scalar>1.022</drag_scalar>
+    <drag_scalar>1.011</drag_scalar>
     <aggression>0.52</aggression>
     <avoidance_of_forced_mistakes>0.58</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.75</avoidance_of_mistakes>

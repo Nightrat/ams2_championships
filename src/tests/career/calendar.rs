@@ -134,7 +134,8 @@ fn test_the_1985_calendar_takes_the_circuits_as_the_game_reports_them() {
 fn test_only_a_season_on_a_prepared_season_with_a_calendar_has_one() {
     assert_eq!(of_season(&season(Some("F1_1985"), vec![]), &no_overrides()).len(), 16);
     assert!(of_season(&season(None, vec![]), &no_overrides()).is_empty());
-    assert!(of_season(&season(Some("F1_1986"), vec![]), &no_overrides()).is_empty());
+    assert_eq!(of_season(&season(Some("F1_1986"), vec![]), &no_overrides()).len(), 16);
+    assert!(of_season(&season(Some("F1_1988"), vec![]), &no_overrides()).is_empty());
 }
 
 #[test]
@@ -193,8 +194,8 @@ fn test_the_users_calendar_wins_over_the_shipped_one_and_reset_brings_it_back() 
     assert_eq!(of_prefab(&dir, "F1_1985"), mine);
     assert_eq!(of_season(&season(Some("F1_1985"), vec![]), &dir), mine);
     // A season that ships none can be given one.
-    write_override(&dir, "F1_1986", &mine).unwrap();
-    assert_eq!(of_prefab(&dir, "F1_1986").len(), 1);
+    write_override(&dir, "F1_1988", &mine).unwrap();
+    assert_eq!(of_prefab(&dir, "F1_1988").len(), 1);
     remove_override(&dir, "F1_1985").unwrap();
     assert_eq!(of_prefab(&dir, "F1_1985").len(), 16);
     remove_override(&dir, "F1_1985").unwrap(); // nothing left to remove is not an error
@@ -250,6 +251,22 @@ fn test_a_calendar_may_not_contradict_what_has_been_raced() {
     let one = vec![round("Jacarepagua", &[])];
     assert!(contradiction(&two, &one, &sessions).unwrap().contains("only 1 round"));
 }
+#[test]
+fn test_the_1986_stand_ins_are_all_raced_on_the_shipped_calendar() {
+    let p = crate::roster::prefab::find("F1_1986").unwrap();
+    let stand_ins = crate::roster::custom_ai::stand_ins_str(p.roster_text());
+    assert_eq!(stand_ins.len(), 23);
+    assert_eq!(stand_in_warnings(&shipped("F1_1986"), &stand_ins), Vec::<String>::new());
+}
+
+#[test]
+fn test_the_1987_stand_ins_are_all_raced_on_the_shipped_calendar() {
+    let p = crate::roster::prefab::find("F1_1987").unwrap();
+    let stand_ins = crate::roster::custom_ai::stand_ins_str(p.roster_text());
+    assert_eq!(stand_ins.len(), 4);
+    assert_eq!(stand_in_warnings(&shipped("F1_1987"), &stand_ins), Vec::<String>::new());
+}
+
 #[test]
 fn test_stand_ins_are_warned_about_only_when_no_round_is_raced_at_their_circuit() {
     let p = crate::roster::prefab::find("F1_1985").unwrap();

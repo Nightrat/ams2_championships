@@ -145,6 +145,8 @@ pub const PREFABS: &[Prefab] = &[
         }]
     ),
     prefab!("F1_1986", 1986, "F-Classic_Gen1", 16),
+    // No 1987 livery pack exists: the season races the 1986 pack's cars, as 1985 does.
+    prefab!("F1_1987", 1987, "F-Classic_Gen1", 16),
     prefab!("F1_1988", 1988, "F-Classic_Gen2", 16),
     // No 1989 livery pack exists: the season races the 1990 pack's cars, as 1985 races 1986's.
     prefab!("F1_1989", 1989, "F-Classic_Gen3", 16, &[LEYTON_HOUSE_16]),
@@ -159,13 +161,29 @@ pub const PREFABS: &[Prefab] = &[
 /// circuit each round is raced at — see [`crate::career::calendar`]. A season without one takes
 /// any circuit in any round. `test_every_calendar_file_is_shipped` keeps this list and the
 /// folders in step.
-const CALENDARS: &[(&str, &str)] = &[(
-    "F1_1985",
-    include_str!(concat!(
-        env!("CARGO_MANIFEST_DIR"),
-        "/custom_ai_files_with_perf_scalars/F1_1985/calendar.txt"
-    )),
-)];
+const CALENDARS: &[(&str, &str)] = &[
+    (
+        "F1_1985",
+        include_str!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/custom_ai_files_with_perf_scalars/F1_1985/calendar.txt"
+        )),
+    ),
+    (
+        "F1_1986",
+        include_str!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/custom_ai_files_with_perf_scalars/F1_1986/calendar.txt"
+        )),
+    ),
+    (
+        "F1_1987",
+        include_str!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/custom_ai_files_with_perf_scalars/F1_1987/calendar.txt"
+        )),
+    ),
+];
 
 /// The shipped season a request names, if there is one.
 pub fn find(id: &str) -> Option<&'static Prefab> {

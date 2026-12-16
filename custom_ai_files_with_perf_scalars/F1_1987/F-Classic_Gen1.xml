@@ -1,0 +1,736 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!-- season: 1987 -->
+<!--
+F1 1987 for F-Classic_Gen1, on the 1986 F1 skinpack (F1_Season_1986) already installed for this class.
+No 1987 livery pack exists for AMS2. The 1986 cars are the closer match in performance (the 1987
+field was the 1986 turbo cars developed, at about 900 hp in the race), so 1987 races them, as 1985
+does; every block names its 1987 team in a "team:" comment (AMS2 ignores comments; ams2_career
+reads the team from them). The paint stays 1986's: Lotus is black and gold, not Camel yellow.
+
+Seat mapping (1987 number in brackets):
+  McLaren #1/#2    TAG: Prost [1], Johansson [2]          Williams #5/#6   Honda: Mansell [5], Piquet [6]
+  Lotus #11/#12    Honda: Nakajima [11], Senna [12]       Ferrari #27/#28  Alboreto [27], Berger [28]
+  Benetton #19/#20 Ford turbo: Fabi [19], Boutsen [20]    Brabham #7/#8    BMW: Patrese [7], de Cesaris [8]
+  Arrows #17/#18   Megatron: Warwick [17], Cheever [18]   Ligier #25/#26   Megatron: Arnoux [25], Ghinzani [26]
+  Zakspeed #14/#29 Brundle [9], Danner [10]               Minardi #23/#24  Campos [23], Nannini [24]
+  Tyrrell #3/#4    Cosworth DFZ: Palmer [3], Streiff [4]  Osella #21       Alfa Romeo: Caffi [21]
+  Lola #15         Larrousse-Lola DFZ: Alliot [30]        Lola #16         March DFZ: Capelli [16]
+  Osella #22       AGS DFZ: Fabre [14]
+26 cars, so every grid holds the whole roster (Monaco's Azure Circuit takes 26). Left out: the
+second Larrousse (Dalmas, R14-16), Osella's second car (Tarquini R2, Forini R11-13) and Coloni
+(Larini, R11 and R13, never qualified). The RAM liveries of the 1985 season are not used.
+Stand-ins at the end: Patrese in the Williams #5 and Modena in the Brabham #7 at Adelaide (Mansell
+was hurt at Suzuka), Moreno in the AGS at Suzuka and Adelaide. Ligier and Larrousse missed
+Brazil, and Mansell did not start at Suzuka; those cars still race there.
+
+Car pace follows the real 1987 qualifying gap to pole, averaged over the season's 16 rounds
+(team's best car, from each race's classification): Williams 0.2%, Lotus 1.5%, Ferrari 1.6%,
+McLaren 1.7%, Benetton 2.3%, Brabham 3.4%, Arrows 4.2%, Ligier 6.4%, Minardi 6.4%, Zakspeed
+7.0%; the naturally aspirated Lola 8.8%, Tyrrell 9.0%, March 9.9%; Osella 11.2%, AGS 13.0%.
+Each car is set from a pace model measured in a 1985 career on these cars: the lap gap is the
+car model's own offset (g1m2 about 1.2% slower than g1m1 at equal scalars, lotus_98t 0.2%
+faster) plus the scalars (about 0.1% lap time per 1% power, 0.2% per 1% weight, 0.15% per 1%
+drag) plus the driver (about 1.25% per 0.1 qualifying_skill). The naturally aspirated cars have
+power 0.90, the lowest AMS2 accepts: every scalar must be within 0.90-1.10, and one outside it is
+ignored, not clamped. McLaren, Ferrari and Benetton need weight and drag close to 0.90 to run
+within 2% of the Williams on the slower model. A first calibration: check it against a career.
+race_skill follows qualifying_skill; vehicle_reliability is the team's 1987 record. Traits
+(aggression, wet skill, ...) come from the driver's 1986 entry, else his nearest later season;
+Fabre and Campos are new.
+-->
+<custom_ai_drivers>
+  <driver livery_name="1986 McLaren #1 - A. Prost">
+    <!-- team: McLaren-TAG -->
+    <name>Alain Prost</name>
+    <country>FRA</country>
+    <weight_scalar>0.905</weight_scalar>
+    <power_scalar>1.000</power_scalar>
+    <drag_scalar>0.905</drag_scalar>
+    <aggression>0.70</aggression>
+    <avoidance_of_forced_mistakes>0.77</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.88</avoidance_of_mistakes>
+    <blue_flag_conceding>1.00</blue_flag_conceding>
+    <consistency>0.98</consistency>
+    <defending>0.70</defending>
+    <fuel_management>0.96</fuel_management>
+    <qualifying_skill>0.950</qualifying_skill>
+    <race_skill>0.974</race_skill>
+    <stamina>0.97</stamina>
+    <start_reactions>0.96</start_reactions>
+    <tyre_management>0.93</tyre_management>
+    <vehicle_reliability>0.85</vehicle_reliability>
+    <weather_tyre_changes>0.86</weather_tyre_changes>
+    <wet_skill>0.60</wet_skill>
+  </driver>
+  <driver livery_name="1986 McLaren #2 - K. Rosberg">
+    <!-- team: McLaren-TAG -->
+    <name>Stefan Johansson</name>
+    <country>SWE</country>
+    <weight_scalar>0.905</weight_scalar>
+    <power_scalar>1.000</power_scalar>
+    <drag_scalar>0.905</drag_scalar>
+    <aggression>0.52</aggression>
+    <avoidance_of_forced_mistakes>0.40</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.69</avoidance_of_mistakes>
+    <blue_flag_conceding>0.56</blue_flag_conceding>
+    <consistency>0.89</consistency>
+    <defending>0.57</defending>
+    <fuel_management>0.74</fuel_management>
+    <qualifying_skill>0.880</qualifying_skill>
+    <race_skill>0.938</race_skill>
+    <stamina>0.89</stamina>
+    <start_reactions>0.85</start_reactions>
+    <tyre_management>0.71</tyre_management>
+    <vehicle_reliability>0.85</vehicle_reliability>
+    <weather_tyre_changes>0.37</weather_tyre_changes>
+    <wet_skill>0.55</wet_skill>
+  </driver>
+  <driver livery_name="1986 Tyrrell #3 - M. Brundle">
+    <!-- team: Tyrrell-Ford -->
+    <name>Jonathan Palmer</name>
+    <country>GBR</country>
+    <weight_scalar>1.031</weight_scalar>
+    <power_scalar>0.900</power_scalar>
+    <drag_scalar>1.031</drag_scalar>
+    <aggression>0.36</aggression>
+    <avoidance_of_forced_mistakes>0.43</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.67</avoidance_of_mistakes>
+    <blue_flag_conceding>0.57</blue_flag_conceding>
+    <consistency>0.87</consistency>
+    <defending>0.33</defending>
+    <fuel_management>0.67</fuel_management>
+    <qualifying_skill>0.800</qualifying_skill>
+    <race_skill>0.887</race_skill>
+    <stamina>0.85</stamina>
+    <start_reactions>0.67</start_reactions>
+    <tyre_management>0.62</tyre_management>
+    <vehicle_reliability>0.85</vehicle_reliability>
+    <weather_tyre_changes>0.83</weather_tyre_changes>
+    <wet_skill>0.36</wet_skill>
+  </driver>
+  <driver livery_name="1986 Tyrrell #4 - P. Streiff">
+    <!-- team: Tyrrell-Ford -->
+    <name>Philippe Streiff</name>
+    <country>FRA</country>
+    <weight_scalar>1.031</weight_scalar>
+    <power_scalar>0.900</power_scalar>
+    <drag_scalar>1.031</drag_scalar>
+    <aggression>0.52</aggression>
+    <avoidance_of_forced_mistakes>0.58</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.75</avoidance_of_mistakes>
+    <blue_flag_conceding>0.77</blue_flag_conceding>
+    <consistency>0.87</consistency>
+    <defending>0.55</defending>
+    <fuel_management>0.62</fuel_management>
+    <qualifying_skill>0.790</qualifying_skill>
+    <race_skill>0.872</race_skill>
+    <stamina>0.86</stamina>
+    <start_reactions>0.81</start_reactions>
+    <tyre_management>0.62</tyre_management>
+    <vehicle_reliability>0.85</vehicle_reliability>
+    <weather_tyre_changes>0.75</weather_tyre_changes>
+    <wet_skill>0.56</wet_skill>
+  </driver>
+  <driver livery_name="1986 Williams #5 - N. Mansell">
+    <!-- team: Williams-Honda -->
+    <name>Nigel Mansell</name>
+    <country>GBR</country>
+    <weight_scalar>0.911</weight_scalar>
+    <power_scalar>1.000</power_scalar>
+    <drag_scalar>0.911</drag_scalar>
+    <aggression>0.92</aggression>
+    <avoidance_of_forced_mistakes>0.49</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.66</avoidance_of_mistakes>
+    <blue_flag_conceding>0.50</blue_flag_conceding>
+    <consistency>0.97</consistency>
+    <defending>0.79</defending>
+    <fuel_management>0.92</fuel_management>
+    <qualifying_skill>0.990</qualifying_skill>
+    <race_skill>0.975</race_skill>
+    <stamina>1.00</stamina>
+    <start_reactions>0.92</start_reactions>
+    <tyre_management>0.95</tyre_management>
+    <vehicle_reliability>0.85</vehicle_reliability>
+    <weather_tyre_changes>0.70</weather_tyre_changes>
+    <wet_skill>0.80</wet_skill>
+  </driver>
+  <driver livery_name="1986 Williams #6 - N. Piquet">
+    <!-- team: Williams-Honda -->
+    <name>Nelson Piquet</name>
+    <country>BRA</country>
+    <weight_scalar>0.911</weight_scalar>
+    <power_scalar>1.000</power_scalar>
+    <drag_scalar>0.911</drag_scalar>
+    <aggression>0.93</aggression>
+    <avoidance_of_forced_mistakes>0.89</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.87</avoidance_of_mistakes>
+    <blue_flag_conceding>0.93</blue_flag_conceding>
+    <consistency>0.99</consistency>
+    <defending>0.93</defending>
+    <fuel_management>0.93</fuel_management>
+    <qualifying_skill>0.970</qualifying_skill>
+    <race_skill>0.975</race_skill>
+    <stamina>0.97</stamina>
+    <start_reactions>0.95</start_reactions>
+    <tyre_management>0.99</tyre_management>
+    <vehicle_reliability>0.85</vehicle_reliability>
+    <weather_tyre_changes>0.58</weather_tyre_changes>
+    <wet_skill>0.65</wet_skill>
+  </driver>
+  <driver livery_name="1986 Brabham #7 - R. Patrese">
+    <!-- team: Brabham-BMW -->
+    <name>Riccardo Patrese</name>
+    <country>ITA</country>
+    <weight_scalar>0.963</weight_scalar>
+    <power_scalar>1.000</power_scalar>
+    <drag_scalar>0.963</drag_scalar>
+    <aggression>0.53</aggression>
+    <avoidance_of_forced_mistakes>0.43</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.67</avoidance_of_mistakes>
+    <blue_flag_conceding>0.52</blue_flag_conceding>
+    <consistency>0.89</consistency>
+    <defending>0.51</defending>
+    <fuel_management>0.78</fuel_management>
+    <qualifying_skill>0.880</qualifying_skill>
+    <race_skill>0.918</race_skill>
+    <stamina>0.90</stamina>
+    <start_reactions>0.82</start_reactions>
+    <tyre_management>0.76</tyre_management>
+    <vehicle_reliability>0.45</vehicle_reliability>
+    <weather_tyre_changes>0.66</weather_tyre_changes>
+    <wet_skill>0.51</wet_skill>
+  </driver>
+  <driver livery_name="1986 Brabham #8 - E. De Angelis">
+    <!-- team: Brabham-BMW -->
+    <name>Andrea de Cesaris</name>
+    <country>ITA</country>
+    <weight_scalar>0.963</weight_scalar>
+    <power_scalar>1.000</power_scalar>
+    <drag_scalar>0.963</drag_scalar>
+    <aggression>0.88</aggression>
+    <avoidance_of_forced_mistakes>0.32</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.53</avoidance_of_mistakes>
+    <blue_flag_conceding>0.31</blue_flag_conceding>
+    <consistency>0.88</consistency>
+    <defending>0.39</defending>
+    <fuel_management>0.67</fuel_management>
+    <qualifying_skill>0.870</qualifying_skill>
+    <race_skill>0.903</race_skill>
+    <stamina>0.86</stamina>
+    <start_reactions>0.68</start_reactions>
+    <tyre_management>0.62</tyre_management>
+    <vehicle_reliability>0.45</vehicle_reliability>
+    <weather_tyre_changes>0.71</weather_tyre_changes>
+    <wet_skill>0.38</wet_skill>
+  </driver>
+  <driver livery_name="1986 Ferrari #28 - S. Johansson">
+    <!-- team: Ferrari -->
+    <name>Gerhard Berger</name>
+    <country>AUT</country>
+    <weight_scalar>0.906</weight_scalar>
+    <power_scalar>1.000</power_scalar>
+    <drag_scalar>0.906</drag_scalar>
+    <aggression>0.73</aggression>
+    <avoidance_of_forced_mistakes>0.66</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.77</avoidance_of_mistakes>
+    <blue_flag_conceding>0.71</blue_flag_conceding>
+    <consistency>0.95</consistency>
+    <defending>0.75</defending>
+    <fuel_management>0.85</fuel_management>
+    <qualifying_skill>0.960</qualifying_skill>
+    <race_skill>0.959</race_skill>
+    <stamina>0.95</stamina>
+    <start_reactions>0.80</start_reactions>
+    <tyre_management>0.88</tyre_management>
+    <vehicle_reliability>0.65</vehicle_reliability>
+    <weather_tyre_changes>0.61</weather_tyre_changes>
+    <wet_skill>0.75</wet_skill>
+  </driver>
+  <driver livery_name="1986 Ferrari #27 - M. Alboreto">
+    <!-- team: Ferrari -->
+    <name>Michele Alboreto</name>
+    <country>ITA</country>
+    <weight_scalar>0.906</weight_scalar>
+    <power_scalar>1.000</power_scalar>
+    <drag_scalar>0.906</drag_scalar>
+    <aggression>0.59</aggression>
+    <avoidance_of_forced_mistakes>0.32</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.65</avoidance_of_mistakes>
+    <blue_flag_conceding>0.59</blue_flag_conceding>
+    <consistency>0.91</consistency>
+    <defending>0.55</defending>
+    <fuel_management>0.75</fuel_management>
+    <qualifying_skill>0.920</qualifying_skill>
+    <race_skill>0.939</race_skill>
+    <stamina>0.90</stamina>
+    <start_reactions>0.81</start_reactions>
+    <tyre_management>0.77</tyre_management>
+    <vehicle_reliability>0.65</vehicle_reliability>
+    <weather_tyre_changes>0.36</weather_tyre_changes>
+    <wet_skill>0.54</wet_skill>
+  </driver>
+  <driver livery_name="1986 Lotus #12 - A. Senna">
+    <!-- team: Lotus-Honda -->
+    <name>Ayrton Senna</name>
+    <country>BRA</country>
+    <weight_scalar>0.950</weight_scalar>
+    <power_scalar>1.000</power_scalar>
+    <drag_scalar>0.950</drag_scalar>
+    <aggression>0.97</aggression>
+    <avoidance_of_forced_mistakes>0.87</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.89</avoidance_of_mistakes>
+    <blue_flag_conceding>0.91</blue_flag_conceding>
+    <consistency>0.99</consistency>
+    <defending>0.97</defending>
+    <fuel_management>0.99</fuel_management>
+    <qualifying_skill>0.980</qualifying_skill>
+    <race_skill>0.970</race_skill>
+    <stamina>1.00</stamina>
+    <start_reactions>0.93</start_reactions>
+    <tyre_management>0.94</tyre_management>
+    <vehicle_reliability>0.85</vehicle_reliability>
+    <weather_tyre_changes>0.78</weather_tyre_changes>
+    <wet_skill>0.93</wet_skill>
+  </driver>
+  <driver livery_name="1986 Lotus #11 - J. Dumfries">
+    <!-- team: Lotus-Honda -->
+    <name>Satoru Nakajima</name>
+    <country>JPN</country>
+    <weight_scalar>0.950</weight_scalar>
+    <power_scalar>1.000</power_scalar>
+    <drag_scalar>0.950</drag_scalar>
+    <aggression>0.96</aggression>
+    <avoidance_of_forced_mistakes>0.40</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.40</avoidance_of_mistakes>
+    <blue_flag_conceding>0.52</blue_flag_conceding>
+    <consistency>0.87</consistency>
+    <defending>0.58</defending>
+    <fuel_management>0.75</fuel_management>
+    <qualifying_skill>0.800</qualifying_skill>
+    <race_skill>0.877</race_skill>
+    <stamina>0.85</stamina>
+    <start_reactions>0.48</start_reactions>
+    <tyre_management>0.74</tyre_management>
+    <vehicle_reliability>0.85</vehicle_reliability>
+    <weather_tyre_changes>0.41</weather_tyre_changes>
+    <wet_skill>0.36</wet_skill>
+  </driver>
+  <driver livery_name="1986 Zakspeed #14 - J. Palmer">
+    <!-- team: Zakspeed -->
+    <name>Martin Brundle</name>
+    <country>GBR</country>
+    <weight_scalar>1.013</weight_scalar>
+    <power_scalar>0.960</power_scalar>
+    <drag_scalar>1.013</drag_scalar>
+    <aggression>0.78</aggression>
+    <avoidance_of_forced_mistakes>0.63</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.80</avoidance_of_mistakes>
+    <blue_flag_conceding>0.76</blue_flag_conceding>
+    <consistency>0.90</consistency>
+    <defending>0.50</defending>
+    <fuel_management>0.79</fuel_management>
+    <qualifying_skill>0.860</qualifying_skill>
+    <race_skill>0.908</race_skill>
+    <stamina>0.92</stamina>
+    <start_reactions>0.81</start_reactions>
+    <tyre_management>0.79</tyre_management>
+    <vehicle_reliability>0.45</vehicle_reliability>
+    <weather_tyre_changes>0.75</weather_tyre_changes>
+    <wet_skill>0.76</wet_skill>
+  </driver>
+  <driver livery_name="1986 Zakspeed #29 - H. Rothengatter">
+    <!-- team: Zakspeed -->
+    <name>Christian Danner</name>
+    <country>DEU</country>
+    <weight_scalar>1.013</weight_scalar>
+    <power_scalar>0.960</power_scalar>
+    <drag_scalar>1.013</drag_scalar>
+    <aggression>0.17</aggression>
+    <avoidance_of_forced_mistakes>0.25</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.48</avoidance_of_mistakes>
+    <blue_flag_conceding>0.20</blue_flag_conceding>
+    <consistency>0.82</consistency>
+    <defending>0.17</defending>
+    <fuel_management>0.59</fuel_management>
+    <qualifying_skill>0.760</qualifying_skill>
+    <race_skill>0.856</race_skill>
+    <stamina>0.81</stamina>
+    <start_reactions>0.67</start_reactions>
+    <tyre_management>0.57</tyre_management>
+    <vehicle_reliability>0.45</vehicle_reliability>
+    <weather_tyre_changes>0.85</weather_tyre_changes>
+    <wet_skill>0.16</wet_skill>
+  </driver>
+  <driver livery_name="1986 Lola #15 - A. Jones">
+    <!-- team: Larrousse-Lola -->
+    <name>Philippe Alliot</name>
+    <country>FRA</country>
+    <weight_scalar>1.026</weight_scalar>
+    <power_scalar>0.900</power_scalar>
+    <drag_scalar>1.026</drag_scalar>
+    <aggression>0.40</aggression>
+    <avoidance_of_forced_mistakes>0.27</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.55</avoidance_of_mistakes>
+    <blue_flag_conceding>0.39</blue_flag_conceding>
+    <consistency>0.86</consistency>
+    <defending>0.35</defending>
+    <fuel_management>0.69</fuel_management>
+    <qualifying_skill>0.800</qualifying_skill>
+    <race_skill>0.877</race_skill>
+    <stamina>0.87</stamina>
+    <start_reactions>0.83</start_reactions>
+    <tyre_management>0.70</tyre_management>
+    <vehicle_reliability>0.75</vehicle_reliability>
+    <weather_tyre_changes>0.35</weather_tyre_changes>
+    <wet_skill>0.36</wet_skill>
+  </driver>
+  <driver livery_name="1986 Lola #16 - P. Tambay">
+    <!-- team: March-Ford -->
+    <name>Ivan Capelli</name>
+    <country>ITA</country>
+    <weight_scalar>1.064</weight_scalar>
+    <power_scalar>0.900</power_scalar>
+    <drag_scalar>1.064</drag_scalar>
+    <aggression>0.35</aggression>
+    <avoidance_of_forced_mistakes>0.34</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.58</avoidance_of_mistakes>
+    <blue_flag_conceding>0.32</blue_flag_conceding>
+    <consistency>0.86</consistency>
+    <defending>0.32</defending>
+    <fuel_management>0.67</fuel_management>
+    <qualifying_skill>0.820</qualifying_skill>
+    <race_skill>0.887</race_skill>
+    <stamina>0.87</stamina>
+    <start_reactions>0.65</start_reactions>
+    <tyre_management>0.63</tyre_management>
+    <vehicle_reliability>0.55</vehicle_reliability>
+    <weather_tyre_changes>0.61</weather_tyre_changes>
+    <wet_skill>0.31</wet_skill>
+  </driver>
+  <driver livery_name="1986 Arrows #17 - M. Surer">
+    <!-- team: Arrows-Megatron -->
+    <name>Derek Warwick</name>
+    <country>GBR</country>
+    <weight_scalar>0.951</weight_scalar>
+    <power_scalar>1.000</power_scalar>
+    <drag_scalar>0.951</drag_scalar>
+    <aggression>0.78</aggression>
+    <avoidance_of_forced_mistakes>0.22</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.58</avoidance_of_mistakes>
+    <blue_flag_conceding>0.36</blue_flag_conceding>
+    <consistency>0.86</consistency>
+    <defending>0.33</defending>
+    <fuel_management>0.64</fuel_management>
+    <qualifying_skill>0.880</qualifying_skill>
+    <race_skill>0.918</race_skill>
+    <stamina>0.86</stamina>
+    <start_reactions>0.61</start_reactions>
+    <tyre_management>0.61</tyre_management>
+    <vehicle_reliability>0.55</vehicle_reliability>
+    <weather_tyre_changes>0.64</weather_tyre_changes>
+    <wet_skill>0.75</wet_skill>
+  </driver>
+  <driver livery_name="1986 Arrows #18 - T. Boutsen">
+    <!-- team: Arrows-Megatron -->
+    <name>Eddie Cheever</name>
+    <country>USA</country>
+    <weight_scalar>0.951</weight_scalar>
+    <power_scalar>1.000</power_scalar>
+    <drag_scalar>0.951</drag_scalar>
+    <aggression>0.51</aggression>
+    <avoidance_of_forced_mistakes>0.36</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.60</avoidance_of_mistakes>
+    <blue_flag_conceding>0.53</blue_flag_conceding>
+    <consistency>0.92</consistency>
+    <defending>0.59</defending>
+    <fuel_management>0.76</fuel_management>
+    <qualifying_skill>0.870</qualifying_skill>
+    <race_skill>0.913</race_skill>
+    <stamina>0.90</stamina>
+    <start_reactions>0.66</start_reactions>
+    <tyre_management>0.79</tyre_management>
+    <vehicle_reliability>0.55</vehicle_reliability>
+    <weather_tyre_changes>0.38</weather_tyre_changes>
+    <wet_skill>0.55</wet_skill>
+  </driver>
+  <driver livery_name="1986 Benetton #19 - T. Fabi">
+    <!-- team: Benetton-Ford -->
+    <name>Teo Fabi</name>
+    <country>ITA</country>
+    <weight_scalar>0.904</weight_scalar>
+    <power_scalar>1.000</power_scalar>
+    <drag_scalar>0.904</drag_scalar>
+    <aggression>0.58</aggression>
+    <avoidance_of_forced_mistakes>0.33</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.63</avoidance_of_mistakes>
+    <blue_flag_conceding>0.57</blue_flag_conceding>
+    <consistency>0.89</consistency>
+    <defending>0.58</defending>
+    <fuel_management>0.73</fuel_management>
+    <qualifying_skill>0.900</qualifying_skill>
+    <race_skill>0.919</race_skill>
+    <stamina>0.92</stamina>
+    <start_reactions>0.85</start_reactions>
+    <tyre_management>0.75</tyre_management>
+    <vehicle_reliability>0.70</vehicle_reliability>
+    <weather_tyre_changes>0.34</weather_tyre_changes>
+    <wet_skill>0.57</wet_skill>
+  </driver>
+  <driver livery_name="1986 Benetton #20 - G. Berger">
+    <!-- team: Benetton-Ford -->
+    <name>Thierry Boutsen</name>
+    <country>BEL</country>
+    <weight_scalar>0.904</weight_scalar>
+    <power_scalar>1.000</power_scalar>
+    <drag_scalar>0.904</drag_scalar>
+    <aggression>0.53</aggression>
+    <avoidance_of_forced_mistakes>0.37</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.68</avoidance_of_mistakes>
+    <blue_flag_conceding>0.53</blue_flag_conceding>
+    <consistency>0.90</consistency>
+    <defending>0.52</defending>
+    <fuel_management>0.72</fuel_management>
+    <qualifying_skill>0.890</qualifying_skill>
+    <race_skill>0.933</race_skill>
+    <stamina>0.90</stamina>
+    <start_reactions>0.64</start_reactions>
+    <tyre_management>0.70</tyre_management>
+    <vehicle_reliability>0.70</vehicle_reliability>
+    <weather_tyre_changes>0.69</weather_tyre_changes>
+    <wet_skill>0.59</wet_skill>
+  </driver>
+  <driver livery_name="1986 Osella #21 - P. Ghinzani">
+    <!-- team: Osella-Alfa Romeo -->
+    <name>Alex Caffi</name>
+    <country>ITA</country>
+    <weight_scalar>1.100</weight_scalar>
+    <power_scalar>0.950</power_scalar>
+    <drag_scalar>1.100</drag_scalar>
+    <aggression>0.53</aggression>
+    <avoidance_of_forced_mistakes>0.22</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.38</avoidance_of_mistakes>
+    <blue_flag_conceding>0.98</blue_flag_conceding>
+    <consistency>0.43</consistency>
+    <defending>0.16</defending>
+    <fuel_management>0.33</fuel_management>
+    <qualifying_skill>0.680</qualifying_skill>
+    <race_skill>0.815</race_skill>
+    <stamina>0.59</stamina>
+    <start_reactions>0.74</start_reactions>
+    <tyre_management>0.68</tyre_management>
+    <vehicle_reliability>0.25</vehicle_reliability>
+    <weather_tyre_changes>0.82</weather_tyre_changes>
+    <wet_skill>0.56</wet_skill>
+  </driver>
+  <driver livery_name="1986 Osella #22 - C. Danner">
+    <!-- team: AGS-Ford -->
+    <name>Pascal Fabre</name>
+    <country>FRA</country>
+    <weight_scalar>1.091</weight_scalar>
+    <power_scalar>0.900</power_scalar>
+    <drag_scalar>1.091</drag_scalar>
+    <aggression>0.35</aggression>
+    <avoidance_of_forced_mistakes>0.50</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.60</avoidance_of_mistakes>
+    <blue_flag_conceding>0.70</blue_flag_conceding>
+    <consistency>0.82</consistency>
+    <defending>0.40</defending>
+    <fuel_management>0.65</fuel_management>
+    <qualifying_skill>0.550</qualifying_skill>
+    <race_skill>0.748</race_skill>
+    <stamina>0.85</stamina>
+    <start_reactions>0.65</start_reactions>
+    <tyre_management>0.65</tyre_management>
+    <vehicle_reliability>0.60</vehicle_reliability>
+    <weather_tyre_changes>0.60</weather_tyre_changes>
+    <wet_skill>0.45</wet_skill>
+  </driver>
+  <driver livery_name="1986 Minardi #24 - A. Nannini">
+    <!-- team: Minardi-Motori Moderni -->
+    <name>Alessandro Nannini</name>
+    <country>ITA</country>
+    <weight_scalar>1.026</weight_scalar>
+    <power_scalar>0.960</power_scalar>
+    <drag_scalar>1.026</drag_scalar>
+    <aggression>0.53</aggression>
+    <avoidance_of_forced_mistakes>0.35</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.65</avoidance_of_mistakes>
+    <blue_flag_conceding>0.55</blue_flag_conceding>
+    <consistency>0.92</consistency>
+    <defending>0.52</defending>
+    <fuel_management>0.78</fuel_management>
+    <qualifying_skill>0.850</qualifying_skill>
+    <race_skill>0.903</race_skill>
+    <stamina>0.89</stamina>
+    <start_reactions>0.62</start_reactions>
+    <tyre_management>0.72</tyre_management>
+    <vehicle_reliability>0.30</vehicle_reliability>
+    <weather_tyre_changes>0.68</weather_tyre_changes>
+    <wet_skill>0.58</wet_skill>
+  </driver>
+  <driver livery_name="1986 Minardi #23 - A. De Cesaris">
+    <!-- team: Minardi-Motori Moderni -->
+    <name>Adrián Campos</name>
+    <country>ESP</country>
+    <weight_scalar>1.026</weight_scalar>
+    <power_scalar>0.960</power_scalar>
+    <drag_scalar>1.026</drag_scalar>
+    <aggression>0.45</aggression>
+    <avoidance_of_forced_mistakes>0.45</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.55</avoidance_of_mistakes>
+    <blue_flag_conceding>0.65</blue_flag_conceding>
+    <consistency>0.80</consistency>
+    <defending>0.40</defending>
+    <fuel_management>0.60</fuel_management>
+    <qualifying_skill>0.720</qualifying_skill>
+    <race_skill>0.836</race_skill>
+    <stamina>0.80</stamina>
+    <start_reactions>0.60</start_reactions>
+    <tyre_management>0.60</tyre_management>
+    <vehicle_reliability>0.30</vehicle_reliability>
+    <weather_tyre_changes>0.55</weather_tyre_changes>
+    <wet_skill>0.40</wet_skill>
+  </driver>
+  <driver livery_name="1986 Ligier #25 - R. Arnoux">
+    <!-- team: Ligier-Megatron -->
+    <name>René Arnoux</name>
+    <country>FRA</country>
+    <weight_scalar>1.038</weight_scalar>
+    <power_scalar>1.000</power_scalar>
+    <drag_scalar>1.038</drag_scalar>
+    <aggression>0.57</aggression>
+    <avoidance_of_forced_mistakes>0.41</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.63</avoidance_of_mistakes>
+    <blue_flag_conceding>0.57</blue_flag_conceding>
+    <consistency>0.89</consistency>
+    <defending>0.52</defending>
+    <fuel_management>0.71</fuel_management>
+    <qualifying_skill>0.850</qualifying_skill>
+    <race_skill>0.903</race_skill>
+    <stamina>0.91</stamina>
+    <start_reactions>0.82</start_reactions>
+    <tyre_management>0.75</tyre_management>
+    <vehicle_reliability>0.55</vehicle_reliability>
+    <weather_tyre_changes>0.47</weather_tyre_changes>
+    <wet_skill>0.54</wet_skill>
+  </driver>
+  <driver livery_name="1986 Ligier #26 - J. Laffite">
+    <!-- team: Ligier-Megatron -->
+    <name>Piercarlo Ghinzani</name>
+    <country>ITA</country>
+    <weight_scalar>1.038</weight_scalar>
+    <power_scalar>1.000</power_scalar>
+    <drag_scalar>1.038</drag_scalar>
+    <aggression>0.34</aggression>
+    <avoidance_of_forced_mistakes>0.26</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.59</avoidance_of_mistakes>
+    <blue_flag_conceding>0.35</blue_flag_conceding>
+    <consistency>0.85</consistency>
+    <defending>0.40</defending>
+    <fuel_management>0.67</fuel_management>
+    <qualifying_skill>0.780</qualifying_skill>
+    <race_skill>0.867</race_skill>
+    <stamina>0.87</stamina>
+    <start_reactions>0.61</start_reactions>
+    <tyre_management>0.68</tyre_management>
+    <vehicle_reliability>0.55</vehicle_reliability>
+    <weather_tyre_changes>0.49</weather_tyre_changes>
+    <wet_skill>0.37</wet_skill>
+  </driver>
+  <!-- stand-in, R16 Adelaide: Patrese for Mansell (injured at Suzuka) -->
+  <driver livery_name="1986 Williams #5 - N. Mansell" tracks="Adelaide_Historic">
+    <!-- team: Williams-Honda -->
+    <name>Riccardo Patrese</name>
+    <country>ITA</country>
+    <weight_scalar>0.911</weight_scalar>
+    <power_scalar>1.000</power_scalar>
+    <drag_scalar>0.911</drag_scalar>
+    <aggression>0.53</aggression>
+    <avoidance_of_forced_mistakes>0.43</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.67</avoidance_of_mistakes>
+    <blue_flag_conceding>0.52</blue_flag_conceding>
+    <consistency>0.89</consistency>
+    <defending>0.51</defending>
+    <fuel_management>0.78</fuel_management>
+    <qualifying_skill>0.880</qualifying_skill>
+    <race_skill>0.918</race_skill>
+    <stamina>0.90</stamina>
+    <start_reactions>0.82</start_reactions>
+    <tyre_management>0.76</tyre_management>
+    <vehicle_reliability>0.85</vehicle_reliability>
+    <weather_tyre_changes>0.66</weather_tyre_changes>
+    <wet_skill>0.51</wet_skill>
+  </driver>
+  <!-- stand-in, R16 Adelaide: Modena for Patrese (to Williams) -->
+  <driver livery_name="1986 Brabham #7 - R. Patrese" tracks="Adelaide_Historic">
+    <!-- team: Brabham-BMW -->
+    <name>Stefano Modena</name>
+    <country>ITA</country>
+    <weight_scalar>0.963</weight_scalar>
+    <power_scalar>1.000</power_scalar>
+    <drag_scalar>0.963</drag_scalar>
+    <aggression>0.51</aggression>
+    <avoidance_of_forced_mistakes>0.34</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.43</avoidance_of_mistakes>
+    <blue_flag_conceding>0.96</blue_flag_conceding>
+    <consistency>0.65</consistency>
+    <defending>0.32</defending>
+    <fuel_management>0.41</fuel_management>
+    <qualifying_skill>0.780</qualifying_skill>
+    <race_skill>0.867</race_skill>
+    <stamina>0.82</stamina>
+    <start_reactions>0.67</start_reactions>
+    <tyre_management>0.68</tyre_management>
+    <vehicle_reliability>0.45</vehicle_reliability>
+    <weather_tyre_changes>0.80</weather_tyre_changes>
+    <wet_skill>0.58</wet_skill>
+  </driver>
+  <!-- stand-in, R15 Suzuka: Moreno for Fabre -->
+  <driver livery_name="1986 Osella #22 - C. Danner" tracks="Kansai_Classic,Kansai_GP">
+    <!-- team: AGS-Ford -->
+    <name>Roberto Moreno</name>
+    <country>BRA</country>
+    <weight_scalar>1.091</weight_scalar>
+    <power_scalar>0.900</power_scalar>
+    <drag_scalar>1.091</drag_scalar>
+    <aggression>0.59</aggression>
+    <avoidance_of_forced_mistakes>0.34</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.41</avoidance_of_mistakes>
+    <blue_flag_conceding>0.94</blue_flag_conceding>
+    <consistency>0.58</consistency>
+    <defending>0.32</defending>
+    <fuel_management>0.49</fuel_management>
+    <qualifying_skill>0.660</qualifying_skill>
+    <race_skill>0.805</race_skill>
+    <stamina>0.71</stamina>
+    <start_reactions>0.72</start_reactions>
+    <tyre_management>0.72</tyre_management>
+    <vehicle_reliability>0.60</vehicle_reliability>
+    <weather_tyre_changes>0.75</weather_tyre_changes>
+    <wet_skill>0.55</wet_skill>
+  </driver>
+  <!-- stand-in, R16 Adelaide: Moreno for Fabre -->
+  <driver livery_name="1986 Osella #22 - C. Danner" tracks="Adelaide_Historic">
+    <!-- team: AGS-Ford -->
+    <name>Roberto Moreno</name>
+    <country>BRA</country>
+    <weight_scalar>1.091</weight_scalar>
+    <power_scalar>0.900</power_scalar>
+    <drag_scalar>1.091</drag_scalar>
+    <aggression>0.59</aggression>
+    <avoidance_of_forced_mistakes>0.34</avoidance_of_forced_mistakes>
+    <avoidance_of_mistakes>0.41</avoidance_of_mistakes>
+    <blue_flag_conceding>0.94</blue_flag_conceding>
+    <consistency>0.58</consistency>
+    <defending>0.32</defending>
+    <fuel_management>0.49</fuel_management>
+    <qualifying_skill>0.660</qualifying_skill>
+    <race_skill>0.805</race_skill>
+    <stamina>0.71</stamina>
+    <start_reactions>0.72</start_reactions>
+    <tyre_management>0.72</tyre_management>
+    <vehicle_reliability>0.60</vehicle_reliability>
+    <weather_tyre_changes>0.75</weather_tyre_changes>
+    <wet_skill>0.55</wet_skill>
+  </driver>
+</custom_ai_drivers>

@@ -1,0 +1,39 @@
+# The 1987 Formula One calendar, one round per line, in order:
+#
+#   round | circuit as shown | AMS2 track location | accepted layouts (blank: any)
+#
+# Location and layouts are what AMS2 reports while the session runs (mTrackLocation and
+# mTrackVariation in shared memory), which is not always the id a Custom AI file's tracks= uses.
+# A session counts for a round when its location contains the location given here (case and
+# punctuation ignored) and, if layouts are listed, its layout is one of them. The layouts are the
+# ones closest to the 1987 circuit.
+#
+# Read from recorded sessions: Jacarepagua, Imola, Azure_Circuit, SpaFrancorchamps, Silverstone,
+# Hockenheim, Spielberg, Monza, Cascais, Adelaide. The layouts of the Hungaroring, Jerez, Ibarra
+# and Kansai are the names the AMS2 Dedicated Server lists, which match the game's for every
+# circuit both were seen on; their locations are not read from a running session yet.
+#
+# AMS2 has no Paul Ricard of its own: the French GP needs a track mod that reports location
+# "Le_Castellet", layout "Formula One". AMS2 has no Mexico City and no mod of it exists: the
+# Mexican GP is raced at Ibarra (Ecuador), at much the same altitude. Suzuka is AMS2's Kansai, its
+# Classic layout the one of 1987. Silverstone's 1987 circuit (the new Bridge chicane) is not in
+# AMS2; the 1975 layout is the nearest. Monaco is the Azure Circuit, Estoril is Cascais. Detroit
+# accepts any layout: its 1987 circuit is the one the roster pack names Detroit_1988, and the game
+# reported "detroit1991" for the 1991 one. Correct a round on Config -> Calendars with "Use loaded
+# track" once it has been driven.
+Brazilian GP | Jacarepaguá | Jacarepagua | Jacarepagua_Historic
+San Marino GP | Imola | Imola | Imola_GP_1988
+Belgian GP | Spa-Francorchamps | SpaFrancorchamps | Spa_Francorchamps_1993
+Monaco GP | Monaco (Azure Circuit) | Azure_Circuit | Azure_Circuit_2021
+Detroit GP | Detroit | Detroit |
+French GP | Paul Ricard | Le_Castellet | Formula One
+British GP | Silverstone | Silverstone | Silverstone_1975
+German GP | Hockenheim | Hockenheim | Hockenheim_1988
+Hungarian GP | Hungaroring | Hungaroring | Hungaroring_GP_2025
+Austrian GP | Österreichring | Spielberg | Spielberg_Historic
+Italian GP | Monza | Monza | Monza_1991
+Portuguese GP | Estoril (Cascais) | Cascais | Cascais_1988
+Spanish GP | Jerez | Jerez | Jerez_GP1988
+Mexican GP | Ibarra (for Mexico City) | Ibarra | Ibarra2
+Japanese GP | Suzuka (Kansai) | Kansai | Kansai_Classic
+Australian GP | Adelaide | Adelaide | Adelaide_Historic
