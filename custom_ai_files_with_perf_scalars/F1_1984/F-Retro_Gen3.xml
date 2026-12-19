@@ -73,6 +73,10 @@ and vehicle_reliability. power_scalar is kept within 0.90-1.00.
         <vehicle_reliability>0.15</vehicle_reliability>
         <setup_downforce>0.300</setup_downforce>
         <setup_downforce_randomness>0.200</setup_downforce_randomness>
+        <traction_skill>0.55</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.60</line_skill>
+        <overdrive_style>0.45</overdrive_style>
     </driver>
     <driver livery_name="Brabham-BMW #6 Patrese">
         <name>Teo Fabi</name>
@@ -96,6 +100,10 @@ and vehicle_reliability. power_scalar is kept within 0.90-1.00.
         <vehicle_reliability>0.15</vehicle_reliability>
         <setup_downforce>0.400</setup_downforce>
         <setup_downforce_randomness>0.200</setup_downforce_randomness>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.50</line_skill>
+        <overdrive_style>0.50</overdrive_style>
     </driver>
 
     <!-- McLaren-TAG MP4/2: 12 wins of 16, best race car and the most frugal -->
@@ -122,6 +130,10 @@ and vehicle_reliability. power_scalar is kept within 0.90-1.00.
         <vehicle_reliability>0.55</vehicle_reliability>
         <setup_downforce>0.500</setup_downforce>
         <setup_downforce_randomness>0.200</setup_downforce_randomness>
+        <traction_skill>0.65</traction_skill>
+        <brake_skill>0.45</brake_skill>
+        <line_skill>0.75</line_skill>
+        <overdrive_style>0.25</overdrive_style>
     </driver>
     <driver livery_name="McLaren-Ford #8 Lauda">
         <!-- team: McLaren-TAG -->
@@ -146,6 +158,10 @@ and vehicle_reliability. power_scalar is kept within 0.90-1.00.
         <vehicle_reliability>0.50</vehicle_reliability>
         <setup_downforce>0.450</setup_downforce>
         <setup_downforce_randomness>0.200</setup_downforce_randomness>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.75</line_skill>
+        <overdrive_style>0.35</overdrive_style>
     </driver>
 
     <!-- Lotus-Renault 95T: quick and well balanced. De Angelis was 3rd without a win, scoring in
@@ -176,6 +192,10 @@ and vehicle_reliability. power_scalar is kept within 0.90-1.00.
         <vehicle_reliability>0.60</vehicle_reliability>
         <setup_downforce>0.500</setup_downforce>
         <setup_downforce_randomness>0.200</setup_downforce_randomness>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.50</line_skill>
+        <overdrive_style>0.50</overdrive_style>
     </driver>
     <driver livery_name="Lotus-Ford #12 Mansell">
         <!-- team: Lotus-Renault -->
@@ -200,6 +220,10 @@ and vehicle_reliability. power_scalar is kept within 0.90-1.00.
         <vehicle_reliability>0.35</vehicle_reliability>
         <setup_downforce>0.300</setup_downforce>
         <setup_downforce_randomness>0.200</setup_downforce_randomness>
+        <traction_skill>0.55</traction_skill>
+        <brake_skill>0.60</brake_skill>
+        <line_skill>0.45</line_skill>
+        <overdrive_style>0.60</overdrive_style>
     </driver>
 
     <!-- Renault RE50: competitive early (Tambay pole at Dijon, Warwick four podiums), unreliable -->
@@ -225,6 +249,10 @@ and vehicle_reliability. power_scalar is kept within 0.90-1.00.
         <vehicle_reliability>0.25</vehicle_reliability>
         <setup_downforce>0.300</setup_downforce>
         <setup_downforce_randomness>0.200</setup_downforce_randomness>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.55</brake_skill>
+        <line_skill>0.50</line_skill>
+        <overdrive_style>0.55</overdrive_style>
     </driver>
     <driver livery_name="Renault #16 Cheever">
         <name>Derek Warwick</name>
@@ -248,6 +276,10 @@ and vehicle_reliability. power_scalar is kept within 0.90-1.00.
         <vehicle_reliability>0.25</vehicle_reliability>
         <setup_downforce>0.350</setup_downforce>
         <setup_downforce_randomness>0.200</setup_downforce_randomness>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.55</brake_skill>
+        <line_skill>0.45</line_skill>
+        <overdrive_style>0.55</overdrive_style>
     </driver>
 
     <!-- Williams-Honda FW09: big power, poor chassis; Rosberg won Dallas, both cars fragile -->
@@ -274,6 +306,10 @@ and vehicle_reliability. power_scalar is kept within 0.90-1.00.
         <vehicle_reliability>0.20</vehicle_reliability>
         <setup_downforce>0.350</setup_downforce>
         <setup_downforce_randomness>0.200</setup_downforce_randomness>
+        <traction_skill>0.60</traction_skill>
+        <brake_skill>0.65</brake_skill>
+        <line_skill>0.40</line_skill>
+        <overdrive_style>0.80</overdrive_style>
     </driver>
     <driver livery_name="Williams-Ford #2 Laffite">
         <!-- team: Williams-Honda -->
@@ -298,6 +334,10 @@ and vehicle_reliability. power_scalar is kept within 0.90-1.00.
         <vehicle_reliability>0.25</vehicle_reliability>
         <setup_downforce>0.600</setup_downforce>
         <setup_downforce_randomness>0.200</setup_downforce_randomness>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.50</line_skill>
+        <overdrive_style>0.50</overdrive_style>
     </driver>
 
     <!-- Ferrari 126C4: won Zolder, strong on Sunday, lost ground through the year -->
@@ -323,6 +363,10 @@ and vehicle_reliability. power_scalar is kept within 0.90-1.00.
         <vehicle_reliability>0.40</vehicle_reliability>
         <setup_downforce>0.450</setup_downforce>
         <setup_downforce_randomness>0.200</setup_downforce_randomness>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.50</line_skill>
+        <overdrive_style>0.50</overdrive_style>
     </driver>
     <driver livery_name="Ferrari #28 Arnoux">
         <name>René Arnoux</name>
@@ -346,6 +390,10 @@ and vehicle_reliability. power_scalar is kept within 0.90-1.00.
         <vehicle_reliability>0.45</vehicle_reliability>
         <setup_downforce>0.100</setup_downforce>
         <setup_downforce_randomness>0.200</setup_downforce_randomness>
+        <traction_skill>0.55</traction_skill>
+        <brake_skill>0.60</brake_skill>
+        <line_skill>0.45</line_skill>
+        <overdrive_style>0.60</overdrive_style>
     </driver>
 
     <!-- Toleman-Hart TG183B/TG184: Senna's rookie year, 2nd at Monaco, podiums at Brands and Estoril -->
@@ -371,6 +419,10 @@ and vehicle_reliability. power_scalar is kept within 0.90-1.00.
         <vehicle_reliability>0.30</vehicle_reliability>
         <setup_downforce>0.400</setup_downforce>
         <setup_downforce_randomness>0.200</setup_downforce_randomness>
+        <traction_skill>0.55</traction_skill>
+        <brake_skill>0.70</brake_skill>
+        <line_skill>0.65</line_skill>
+        <overdrive_style>0.65</overdrive_style>
     </driver>
 
     <!-- ATS-BMW D7: strong engine, weak team; Winkelhock a qualifier, rarely a finisher -->
@@ -396,6 +448,10 @@ and vehicle_reliability. power_scalar is kept within 0.90-1.00.
         <vehicle_reliability>0.05</vehicle_reliability>
         <setup_downforce>0.250</setup_downforce>
         <setup_downforce_randomness>0.200</setup_downforce_randomness>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.50</line_skill>
+        <overdrive_style>0.50</overdrive_style>
     </driver>
 
     <!-- Alfa Romeo 184T (Benetton): powerful but heavy and thirsty, often out of fuel -->
@@ -421,6 +477,10 @@ and vehicle_reliability. power_scalar is kept within 0.90-1.00.
         <vehicle_reliability>0.15</vehicle_reliability>
         <setup_downforce>0.550</setup_downforce>
         <setup_downforce_randomness>0.200</setup_downforce_randomness>
+        <traction_skill>0.55</traction_skill>
+        <brake_skill>0.55</brake_skill>
+        <line_skill>0.55</line_skill>
+        <overdrive_style>0.50</overdrive_style>
     </driver>
     <driver livery_name="Alfa Romeo #23 Baldi">
         <name>Eddie Cheever</name>
@@ -444,6 +504,10 @@ and vehicle_reliability. power_scalar is kept within 0.90-1.00.
         <vehicle_reliability>0.15</vehicle_reliability>
         <setup_downforce>0.350</setup_downforce>
         <setup_downforce_randomness>0.200</setup_downforce_randomness>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.45</line_skill>
+        <overdrive_style>0.55</overdrive_style>
     </driver>
 
     <!-- Ligier-Renault JS23: a step back for the team; Hesnault a rookie, de Cesaris quick and wild -->
@@ -470,6 +534,10 @@ and vehicle_reliability. power_scalar is kept within 0.90-1.00.
         <vehicle_reliability>0.30</vehicle_reliability>
         <setup_downforce>0.700</setup_downforce>
         <setup_downforce_randomness>0.200</setup_downforce_randomness>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.50</line_skill>
+        <overdrive_style>0.50</overdrive_style>
     </driver>
     <driver livery_name="Ligier-Ford #26 Boesel">
         <!-- team: Ligier-Renault -->
@@ -494,6 +562,10 @@ and vehicle_reliability. power_scalar is kept within 0.90-1.00.
         <vehicle_reliability>0.25</vehicle_reliability>
         <setup_downforce>0.300</setup_downforce>
         <setup_downforce_randomness>0.200</setup_downforce_randomness>
+        <traction_skill>0.55</traction_skill>
+        <brake_skill>0.60</brake_skill>
+        <line_skill>0.30</line_skill>
+        <overdrive_style>0.70</overdrive_style>
     </driver>
 
     <!-- Arrows A6 (DFV) / A7 (BMW from mid-season): midfield-to-back, Boutsen the quicker -->
@@ -520,6 +592,10 @@ and vehicle_reliability. power_scalar is kept within 0.90-1.00.
         <vehicle_reliability>0.30</vehicle_reliability>
         <setup_downforce>0.300</setup_downforce>
         <setup_downforce_randomness>0.200</setup_downforce_randomness>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.50</line_skill>
+        <overdrive_style>0.50</overdrive_style>
     </driver>
     <driver livery_name="Arrows-Ford #30 Boutsen">
         <!-- team: Arrows-BMW -->
@@ -544,6 +620,10 @@ and vehicle_reliability. power_scalar is kept within 0.90-1.00.
         <vehicle_reliability>0.30</vehicle_reliability>
         <setup_downforce>0.450</setup_downforce>
         <setup_downforce_randomness>0.200</setup_downforce_randomness>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.45</brake_skill>
+        <line_skill>0.65</line_skill>
+        <overdrive_style>0.40</overdrive_style>
     </driver>
 
     <!-- Tyrrell-Ford 012: the last non-turbo car, slow on the straights, nimble and light -->
@@ -569,6 +649,10 @@ and vehicle_reliability. power_scalar is kept within 0.90-1.00.
         <vehicle_reliability>0.50</vehicle_reliability>
         <setup_downforce>0.550</setup_downforce>
         <setup_downforce_randomness>0.200</setup_downforce_randomness>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.55</brake_skill>
+        <line_skill>0.50</line_skill>
+        <overdrive_style>0.55</overdrive_style>
     </driver>
     <driver livery_name="Tyrrell-Ford #4 Sullivan">
         <name>Stefan Bellof</name>
@@ -592,6 +676,10 @@ and vehicle_reliability. power_scalar is kept within 0.90-1.00.
         <vehicle_reliability>0.45</vehicle_reliability>
         <setup_downforce>0.600</setup_downforce>
         <setup_downforce_randomness>0.200</setup_downforce_randomness>
+        <traction_skill>0.60</traction_skill>
+        <brake_skill>0.65</brake_skill>
+        <line_skill>0.35</line_skill>
+        <overdrive_style>0.75</overdrive_style>
     </driver>
 
     <!-- Osella-Alfa Romeo FA1F in the Theodore livery: Ghinzani, 5th at Dallas -->
@@ -618,6 +706,10 @@ and vehicle_reliability. power_scalar is kept within 0.90-1.00.
         <vehicle_reliability>0.20</vehicle_reliability>
         <setup_downforce>0.550</setup_downforce>
         <setup_downforce_randomness>0.200</setup_downforce_randomness>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.50</line_skill>
+        <overdrive_style>0.50</overdrive_style>
     </driver>
 
     <!-- Spirit-Hart 101: one car, at the back -->
@@ -644,6 +736,10 @@ and vehicle_reliability. power_scalar is kept within 0.90-1.00.
         <vehicle_reliability>0.35</vehicle_reliability>
         <setup_downforce>0.550</setup_downforce>
         <setup_downforce_randomness>0.200</setup_downforce_randomness>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.50</line_skill>
+        <overdrive_style>0.50</overdrive_style>
     </driver>
 
     <!-- RAM-Hart 01/02 (Skoal Bandit) in the BT52's white liveries: two rookies, ~9.4% off
@@ -672,6 +768,10 @@ and vehicle_reliability. power_scalar is kept within 0.90-1.00.
         <vehicle_reliability>0.15</vehicle_reliability>
         <setup_downforce>0.550</setup_downforce>
         <setup_downforce_randomness>0.200</setup_downforce_randomness>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.55</brake_skill>
+        <line_skill>0.40</line_skill>
+        <overdrive_style>0.60</overdrive_style>
     </driver>
     <driver livery_name="RAM-Hart #10 Palmer">
         <name>Jonathan Palmer</name>
@@ -695,5 +795,9 @@ and vehicle_reliability. power_scalar is kept within 0.90-1.00.
         <vehicle_reliability>0.15</vehicle_reliability>
         <setup_downforce>0.550</setup_downforce>
         <setup_downforce_randomness>0.200</setup_downforce_randomness>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.50</line_skill>
+        <overdrive_style>0.50</overdrive_style>
     </driver>
 </custom_ai_drivers>

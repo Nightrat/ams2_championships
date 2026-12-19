@@ -2,10 +2,12 @@
 <!-- season: 1989 -->
 <!--F1 1989 Season (F-Classic_Gen3) for ams2_career, built on the F1 1990 Season livery pack.
 
-The 3.5-litre atmospheric formula began in 1989, so the season runs on the Gen3 cars. No 1989
-livery pack exists, so - as the 1985 season runs on 1986 paint - each 1989 team races the 1990
-livery of the same team (March as Leyton House, Larrousse as Lola-Lamborghini, Lotus on the
-Lotus-Lamborghini). The livery names are the 1990 ones; a team: comment gives
+AMS2 V1.7 added the 1989 cars as F-Classic_Gen3 (the 1990 cars became F-Classic_Gen4), so the
+season runs on the real 1989 cars. No 1989 livery pack exists, so - as the 1985 season runs on
+1986 paint - each 1989 team races the 1990 livery of the same team (March as Leyton House,
+Larrousse as Lola-Lamborghini, Lotus on the Lotus-Lamborghini): the 1990 pack's manifests in the
+formula_classic_g3m* folders reach the 1989 cars. McLaren races Reiza's own MP4/5 liveries
+(#1 Senna, #2 Prost). The other livery names are the 1990 ones; a team: comment gives
 Lotus and March their 1989 names (AMS2 ignores comments). Driver profiles are those of jusk -
 IMMERSION Modding Group, taken from their 1988, 1990 and 1991 rosters; race and qualifying skill
 are set on a driver-only scale, and the scalars give each car its 1989 pace (qualifying gap to
@@ -20,7 +22,8 @@ only once its main manifest is edited (the same edit the 1990 season installs).
 1 Brazil, 2 San Marino, 3 Monaco, 4 Mexico, 5 USA (Phoenix), 6 Canada, 7 France, 8 Britain,
 9 Germany, 10 Hungary, 11 Belgium, 12 Italy, 13 Portugal, 14 Spain, 15 Japan, 16 Australia
 -->
-<custom_ai_drivers>	<driver livery_name="McLaren-Honda #27 A. Senna">
+<custom_ai_drivers>	<driver livery_name="McLaren MP4/5 #1">
+		<!-- team: McLaren-Honda -->
 		<name>Ayrton Senna</name>
 		<country>BRA</country>
 		<race_skill>0.99</race_skill>
@@ -41,8 +44,13 @@ only once its main manifest is edited (the same edit the 1990 season installs).
 		<power_scalar>1.000</power_scalar>
 		<weight_scalar>0.974</weight_scalar>
 		<drag_scalar>0.974</drag_scalar>
+		<traction_skill>0.55</traction_skill>
+		<brake_skill>0.70</brake_skill>
+		<line_skill>0.65</line_skill>
+		<overdrive_style>0.65</overdrive_style>
 	</driver>
-	<driver livery_name="McLaren-Honda #28 G. Berger">
+	<driver livery_name="McLaren MP4/5 #2">
+		<!-- team: McLaren-Honda -->
 		<name>Alain Prost</name>
 		<country>FRA</country>
 		<race_skill>0.99</race_skill>
@@ -63,6 +71,10 @@ only once its main manifest is edited (the same edit the 1990 season installs).
 		<power_scalar>1.000</power_scalar>
 		<weight_scalar>0.974</weight_scalar>
 		<drag_scalar>0.974</drag_scalar>
+		<traction_skill>0.65</traction_skill>
+		<brake_skill>0.45</brake_skill>
+		<line_skill>0.75</line_skill>
+		<overdrive_style>0.25</overdrive_style>
 	</driver>
 	<driver livery_name="Tyrrell-Ford #3 S. Nakajima">
         <aggression>0.36</aggression>
@@ -85,6 +97,10 @@ only once its main manifest is edited (the same edit the 1990 season installs).
         <vehicle_reliability>0.29</vehicle_reliability>
         <weather_tyre_changes>0.73</weather_tyre_changes>
         <wet_skill>0.53</wet_skill>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.50</line_skill>
+        <overdrive_style>0.50</overdrive_style>
     </driver>
 	<driver livery_name="Tyrrell-Ford #4 J. Alesi">
 		<name>Jean Alesi</name>
@@ -107,6 +123,10 @@ only once its main manifest is edited (the same edit the 1990 season installs).
 		<power_scalar>0.910</power_scalar>
 		<weight_scalar>0.975</weight_scalar>
 		<drag_scalar>0.975</drag_scalar>
+		<traction_skill>0.60</traction_skill>
+		<brake_skill>0.65</brake_skill>
+		<line_skill>0.40</line_skill>
+		<overdrive_style>0.80</overdrive_style>
 	</driver>
 	<driver livery_name="Williams-Renault #5 T. Boutsen">
 		<name>Thierry Boutsen</name>
@@ -129,6 +149,10 @@ only once its main manifest is edited (the same edit the 1990 season installs).
 		<power_scalar>0.960</power_scalar>
 		<weight_scalar>0.976</weight_scalar>
 		<drag_scalar>0.976</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.45</brake_skill>
+		<line_skill>0.65</line_skill>
+		<overdrive_style>0.40</overdrive_style>
 	</driver>
 	<driver livery_name="Williams-Renault #6 R. Patrese">
 		<name>Riccardo Patrese</name>
@@ -151,6 +175,10 @@ only once its main manifest is edited (the same edit the 1990 season installs).
 		<power_scalar>0.960</power_scalar>
 		<weight_scalar>0.976</weight_scalar>
 		<drag_scalar>0.976</drag_scalar>
+		<traction_skill>0.55</traction_skill>
+		<brake_skill>0.55</brake_skill>
+		<line_skill>0.55</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>
 	<driver livery_name="Brabham-Judd #7 G. Foitek">
 		 <name>Martin Brundle</name>
@@ -173,6 +201,10 @@ only once its main manifest is edited (the same edit the 1990 season installs).
 		<power_scalar>0.920</power_scalar>
 		<weight_scalar>0.977</weight_scalar>
 		<drag_scalar>0.977</drag_scalar>
+		 <traction_skill>0.50</traction_skill>
+		 <brake_skill>0.55</brake_skill>
+		 <line_skill>0.50</line_skill>
+		 <overdrive_style>0.55</overdrive_style>
 	</driver>
 	<driver livery_name="Brabham-Judd #8 S. Modena">
 		<name>Stefano Modena</name>
@@ -195,6 +227,10 @@ only once its main manifest is edited (the same edit the 1990 season installs).
 		<power_scalar>0.920</power_scalar>
 		<weight_scalar>0.977</weight_scalar>
 		<drag_scalar>0.977</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.55</brake_skill>
+		<line_skill>0.45</line_skill>
+		<overdrive_style>0.55</overdrive_style>
 	</driver>
 	<driver livery_name="Arrows-Ford #9 M. Alboreto">
 		<name>Derek Warwick</name>
@@ -217,6 +253,10 @@ only once its main manifest is edited (the same edit the 1990 season installs).
 		<power_scalar>0.910</power_scalar>
 		<weight_scalar>0.977</weight_scalar>
 		<drag_scalar>0.977</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.55</brake_skill>
+		<line_skill>0.45</line_skill>
+		<overdrive_style>0.55</overdrive_style>
 	</driver>
 	<driver livery_name="Arrows-Ford #10 B. Schneider">
         <aggression>0.53</aggression>
@@ -239,6 +279,10 @@ only once its main manifest is edited (the same edit the 1990 season installs).
         <vehicle_reliability>0.44</vehicle_reliability>
         <weather_tyre_changes>0.84</weather_tyre_changes>
         <wet_skill>0.56</wet_skill>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.45</line_skill>
+        <overdrive_style>0.55</overdrive_style>
     </driver>
 	<driver livery_name="Lotus-Lamborghini #11 D. Warwick">
 		<!-- team: Lotus-Judd -->
@@ -262,6 +306,10 @@ only once its main manifest is edited (the same edit the 1990 season installs).
 		<power_scalar>0.920</power_scalar>
 		<weight_scalar>0.981</weight_scalar>
 		<drag_scalar>0.981</drag_scalar>
+		<traction_skill>0.55</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.60</line_skill>
+		<overdrive_style>0.45</overdrive_style>
 	</driver>
 	<driver livery_name="Lotus-Lamborghini #12 M. Donnelly">
 		<!-- team: Lotus-Judd -->
@@ -285,6 +333,10 @@ only once its main manifest is edited (the same edit the 1990 season installs).
 		<power_scalar>0.920</power_scalar>
 		<weight_scalar>0.981</weight_scalar>
 		<drag_scalar>0.981</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>
 	<driver livery_name="Osella-Ford #14 O. Grouillard">
 		<name>Nicola Larini</name>
@@ -307,6 +359,10 @@ only once its main manifest is edited (the same edit the 1990 season installs).
 		<power_scalar>0.910</power_scalar>
 		<weight_scalar>0.984</weight_scalar>
 		<drag_scalar>0.984</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>
 	<driver livery_name="Leyton House-Judd #15 M. Gugelmin">
 		<!-- team: March-Judd -->
@@ -330,6 +386,10 @@ only once its main manifest is edited (the same edit the 1990 season installs).
 		<power_scalar>0.920</power_scalar>
 		<weight_scalar>0.981</weight_scalar>
 		<drag_scalar>0.981</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>
 	<driver livery_name="Leyton House-Judd #16 I. Capelli">
 		<!-- team: March-Judd -->
@@ -353,6 +413,10 @@ only once its main manifest is edited (the same edit the 1990 season installs).
 		<power_scalar>0.920</power_scalar>
 		<weight_scalar>0.981</weight_scalar>
 		<drag_scalar>0.981</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>
 	<driver livery_name="AGS-Ford #17 G. Tarquini">
 		<name>Gabriele Tarquini</name>
@@ -375,6 +439,10 @@ only once its main manifest is edited (the same edit the 1990 season installs).
 		<power_scalar>0.910</power_scalar>
 		<weight_scalar>0.990</weight_scalar>
 		<drag_scalar>0.990</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>
 	<driver livery_name="Benetton-Ford #19 A. Nannini">
 		<name>Alessandro Nannini</name>
@@ -397,6 +465,10 @@ only once its main manifest is edited (the same edit the 1990 season installs).
 		<power_scalar>0.930</power_scalar>
 		<weight_scalar>0.976</weight_scalar>
 		<drag_scalar>0.976</drag_scalar>
+		<traction_skill>0.55</traction_skill>
+		<brake_skill>0.55</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.55</overdrive_style>
 	</driver>
 	<driver livery_name="Benetton-Ford #20 N. Piquet">
 		<name>Emanuele Pirro</name>
@@ -419,6 +491,10 @@ only once its main manifest is edited (the same edit the 1990 season installs).
 		<power_scalar>0.930</power_scalar>
 		<weight_scalar>0.976</weight_scalar>
 		<drag_scalar>0.976</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>
 	<driver livery_name="Minardi-Ford #23 P. Martini">
 		<name>Pierluigi Martini</name>
@@ -441,6 +517,10 @@ only once its main manifest is edited (the same edit the 1990 season installs).
 		<power_scalar>0.910</power_scalar>
 		<weight_scalar>0.980</weight_scalar>
 		<drag_scalar>0.980</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.70</line_skill>
+		<overdrive_style>0.40</overdrive_style>
 	</driver>
 	<driver livery_name="Minardi-Ford #24 P. Barilla">
         <aggression>0.17</aggression>
@@ -463,6 +543,10 @@ only once its main manifest is edited (the same edit the 1990 season installs).
         <vehicle_reliability>0.33</vehicle_reliability>
         <weather_tyre_changes>0.4</weather_tyre_changes>
         <wet_skill>0.36</wet_skill>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.50</line_skill>
+        <overdrive_style>0.50</overdrive_style>
     </driver>
 	<driver livery_name="Ligier-Ford #25 N. Larini">
         <aggression>0.17</aggression>
@@ -485,6 +569,10 @@ only once its main manifest is edited (the same edit the 1990 season installs).
         <vehicle_reliability>0.62</vehicle_reliability>
         <weather_tyre_changes>0.27</weather_tyre_changes>
         <wet_skill>0.35</wet_skill>
+        <traction_skill>0.55</traction_skill>
+        <brake_skill>0.60</brake_skill>
+        <line_skill>0.45</line_skill>
+        <overdrive_style>0.60</overdrive_style>
     </driver>
 	<driver livery_name="Ligier-Ford #26 P. Alliot">
 		<name>Olivier Grouillard</name>
@@ -507,6 +595,10 @@ only once its main manifest is edited (the same edit the 1990 season installs).
 		<power_scalar>0.910</power_scalar>
 		<weight_scalar>0.985</weight_scalar>
 		<drag_scalar>0.985</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.40</line_skill>
+		<overdrive_style>0.55</overdrive_style>
 	</driver>
 	<driver livery_name="Ferrari #1 A. Prost">
 		<name>Nigel Mansell</name>
@@ -529,6 +621,10 @@ only once its main manifest is edited (the same edit the 1990 season installs).
 		<power_scalar>0.970</power_scalar>
 		<weight_scalar>0.973</weight_scalar>
 		<drag_scalar>0.973</drag_scalar>
+		<traction_skill>0.55</traction_skill>
+		<brake_skill>0.60</brake_skill>
+		<line_skill>0.45</line_skill>
+		<overdrive_style>0.60</overdrive_style>
 	</driver>
 	<driver livery_name="Ferrari #2 N. Mansell">
 		<name>Gerhard Berger</name>
@@ -551,6 +647,10 @@ only once its main manifest is edited (the same edit the 1990 season installs).
 		<power_scalar>0.970</power_scalar>
 		<weight_scalar>0.973</weight_scalar>
 		<drag_scalar>0.973</drag_scalar>
+		<traction_skill>0.55</traction_skill>
+		<brake_skill>0.60</brake_skill>
+		<line_skill>0.45</line_skill>
+		<overdrive_style>0.55</overdrive_style>
 	</driver>
 	<driver livery_name="Lola-Lamborghini #29 E. Bernard">
 		<name>Philippe Alliot</name>
@@ -573,6 +673,10 @@ only once its main manifest is edited (the same edit the 1990 season installs).
 		<power_scalar>0.930</power_scalar>
 		<weight_scalar>0.984</weight_scalar>
 		<drag_scalar>0.984</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.55</brake_skill>
+		<line_skill>0.40</line_skill>
+		<overdrive_style>0.60</overdrive_style>
 	</driver>
 	<driver livery_name="Lola-Lamborghini #30 A. Suzuki">
 		<name>Michele Alboreto</name>
@@ -595,5 +699,9 @@ only once its main manifest is edited (the same edit the 1990 season installs).
 		<power_scalar>0.930</power_scalar>
 		<weight_scalar>0.984</weight_scalar>
 		<drag_scalar>0.984</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>
 </custom_ai_drivers>

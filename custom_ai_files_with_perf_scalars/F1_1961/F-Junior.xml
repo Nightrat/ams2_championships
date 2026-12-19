@@ -1,0 +1,661 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!-- season: 1961 -->
+<!-- The 1961 grid of the F1 1961-1965 pack (V1.07): the 20 cars its
+     formula_junior1961.xml fields, with team and number annotations (from the
+     numbers painted on the pack's cars) and driving styles from driving_styles.tsv. -->
+<!--F1 1961-1965 by Richard Swales (Ricky Richards)-->
+<custom_ai_drivers>
+	<driver livery_name="Wolfgang von Trips 1961">
+		<!-- team: Ferrari -->
+		<!-- number: 2 -->
+		<name>Wolfgang von Trips</name>
+		<country>DEU</country>
+		<race_skill>0.942</race_skill>
+		<qualifying_skill>0.946</qualifying_skill>
+		<aggression>0.61</aggression>
+		<defending>0.39</defending>
+		<stamina>0.42</stamina>
+		<consistency>1.002</consistency>
+		<start_reactions>0.44</start_reactions>
+		<wet_skill>0.970</wet_skill>
+		<tyre_management>0.45</tyre_management>
+		<fuel_management>0.48</fuel_management>
+		<alt_blue_flag_conceding>0.17</alt_blue_flag_conceding>
+		<blue_flag_conceding>0</blue_flag_conceding>
+		<weather_tyre_changes>0.7</weather_tyre_changes>
+		<avoidance_of_mistakes>0.657</avoidance_of_mistakes>
+		<avoidance_of_forced_mistakes>0.378</avoidance_of_forced_mistakes>
+		<vehicle_reliability>1.084</vehicle_reliability>
+		<power_scalar>1.100</power_scalar>
+		<weight_scalar>1.044</weight_scalar>
+		<drag_scalar>0.900</drag_scalar>
+		<setup_downforce>0.500</setup_downforce>
+		<setup_downforce_randomness>0.500</setup_downforce_randomness>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
+	</driver>
+	<driver livery_name="Phil Hill 1961">
+		<!-- team: Ferrari -->
+		<!-- number: 4 -->
+		<name>Phil Hill</name>
+		<country>USA</country>
+		<race_skill>0.852</race_skill>
+		<qualifying_skill>1.0</qualifying_skill>
+		<aggression>0.36</aggression>
+		<defending>0.335</defending>
+		<stamina>0.39</stamina>
+		<consistency>0.912</consistency>
+		<start_reactions>0.41</start_reactions>
+		<wet_skill>0.963</wet_skill>
+		<tyre_management>0.48</tyre_management>
+		<fuel_management>0.23</fuel_management>
+		<blue_flag_conceding>0.42</blue_flag_conceding>
+		<weather_tyre_changes>0.3</weather_tyre_changes>
+		<avoidance_of_mistakes>0.833</avoidance_of_mistakes>
+		<avoidance_of_forced_mistakes>0.73</avoidance_of_forced_mistakes>
+		<vehicle_reliability>1.084</vehicle_reliability>
+		<power_scalar>1.100</power_scalar>
+		<weight_scalar>1.044</weight_scalar>
+		<drag_scalar>0.900</drag_scalar>
+		<setup_downforce>0.500</setup_downforce>
+		<setup_downforce_randomness>0.500</setup_downforce_randomness>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
+	</driver>
+	<driver livery_name="Stirling Moss 1961">
+		<!-- team: Rob Walker Racing -->
+		<!-- number: 14 -->
+		<name>Stirling Moss</name>
+		<country>GBR</country>
+		<race_skill>0.938</race_skill>
+		<qualifying_skill>0.937</qualifying_skill>
+		<aggression>0.21</aggression>
+		<defending>0.595</defending>
+		<stamina>0.6</stamina>
+		<consistency>0.908</consistency>
+		<start_reactions>0.62</start_reactions>
+		<wet_skill>1.000</wet_skill>
+		<tyre_management>0.57</tyre_management>
+		<fuel_management>0.68</fuel_management>
+		<blue_flag_conceding>0.57</blue_flag_conceding>
+		<weather_tyre_changes>0.23</weather_tyre_changes>
+		<avoidance_of_mistakes>0.886</avoidance_of_mistakes>
+		<avoidance_of_forced_mistakes>0.836</avoidance_of_forced_mistakes>
+		<vehicle_reliability>0.640</vehicle_reliability>
+		<power_scalar>1.000</power_scalar>
+		<weight_scalar>1.000</weight_scalar>
+		<drag_scalar>1.000</drag_scalar>
+		<setup_downforce>0.500</setup_downforce>
+		<setup_downforce_randomness>0.500</setup_downforce_randomness>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
+	</driver>
+	<driver livery_name="Stirling Moss 1961" tracks="Azure_Circuit,Azure_Circuit_88,Azure_Circuit_2021,Nurb_1971_Nords,Nurb_1971_Suds,Nurb_1971_Gesamt">
+		<!-- team: Rob Walker Racing -->
+		<!-- number: 14 -->
+		<name>Stirling Moss</name>
+		<country>GBR</country>
+		<race_skill>1.00</race_skill>
+		<qualifying_skill>1.00</qualifying_skill>
+	</driver>
+	<driver livery_name="Richie Ginther 1961">
+		<!-- team: Ferrari -->
+		<!-- number: 6 -->
+		<name>Richie Ginther</name>
+		<country>USA</country>
+		<race_skill>0.824</race_skill>
+		<qualifying_skill>0.878</qualifying_skill>
+		<aggression>0.77</aggression>
+		<defending>0.36</defending>
+		<stamina>0.44</stamina>
+		<consistency>0.884</consistency>
+		<start_reactions>0.46</start_reactions>
+		<wet_skill>1.000</wet_skill>
+		<tyre_management>0.35</tyre_management>
+		<fuel_management>0.64</fuel_management>
+		<blue_flag_conceding>0.13</blue_flag_conceding>
+		<weather_tyre_changes>0.2</weather_tyre_changes>
+		<avoidance_of_mistakes>0.852</avoidance_of_mistakes>
+		<avoidance_of_forced_mistakes>0.768</avoidance_of_forced_mistakes>
+		<vehicle_reliability>1.084</vehicle_reliability>
+		<power_scalar>1.100</power_scalar>
+		<weight_scalar>1.044</weight_scalar>
+		<drag_scalar>0.900</drag_scalar>
+		<setup_downforce>0.500</setup_downforce>
+		<setup_downforce_randomness>0.500</setup_downforce_randomness>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
+	</driver>
+	<driver livery_name="Jack Brabham 1961">
+		<!-- team: Cooper-Climax -->
+		<!-- number: 30 -->
+		<name>Jack Brabham</name>
+		<country>AUS</country>
+		<race_skill>1.000</race_skill>
+		<qualifying_skill>0.928</qualifying_skill>
+		<aggression>0.67</aggression>
+		<defending>0.24</defending>
+		<stamina>0.32</stamina>
+		<consistency>0.875</consistency>
+		<start_reactions>0.34</start_reactions>
+		<wet_skill>1.000</wet_skill>
+		<tyre_management>0.47</tyre_management>
+		<fuel_management>0.54</fuel_management>
+		<blue_flag_conceding>0.13</blue_flag_conceding>
+		<weather_tyre_changes>0.65</weather_tyre_changes>
+		<avoidance_of_mistakes>0.806</avoidance_of_mistakes>
+		<avoidance_of_forced_mistakes>0.676</avoidance_of_forced_mistakes>
+		<vehicle_reliability>0.757</vehicle_reliability>
+		<power_scalar>1.000</power_scalar>
+		<weight_scalar>1.100</weight_scalar>
+		<drag_scalar>1.000</drag_scalar>
+		<setup_downforce>0.500</setup_downforce>
+		<setup_downforce_randomness>0.500</setup_downforce_randomness>
+		<traction_skill>0.60</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.45</line_skill>
+		<overdrive_style>0.65</overdrive_style>
+	</driver>
+	<driver livery_name="Jack Brabham 1961" tracks="Monza_1971,Monza_1971_10k,Monza_1971_10knc,Watkins_Glen_S,Nurb_1971_Nords,Nurb_1971_Suds,Nurb_1971_Gesamt">
+		<!-- team: Cooper-Climax -->
+		<!-- number: 30 -->
+		<name>Jack Brabham</name>
+		<vehicle_reliability>0.25</vehicle_reliability>
+		<power_scalar>1.100</power_scalar>
+	</driver>
+	<driver livery_name="John Surtees 1961">
+		<!-- team: Yeoman Credit -->
+		<!-- number: 24 -->
+		<name>John Surtees</name>
+		<country>GBR</country>
+		<race_skill>0.999</race_skill>
+		<qualifying_skill>0.895</qualifying_skill>
+		<aggression>0.25</aggression>
+		<defending>0.26</defending>
+		<stamina>0.59</stamina>
+		<consistency>0.859</consistency>
+		<start_reactions>0.61</start_reactions>
+		<wet_skill>0.951</wet_skill>
+		<tyre_management>0.26</tyre_management>
+		<fuel_management>0.72</fuel_management>
+		<blue_flag_conceding>0.41</blue_flag_conceding>
+		<weather_tyre_changes>0.25</weather_tyre_changes>
+		<avoidance_of_mistakes>0.861</avoidance_of_mistakes>
+		<avoidance_of_forced_mistakes>0.786</avoidance_of_forced_mistakes>
+		<vehicle_reliability>0.757</vehicle_reliability>
+		<power_scalar>1.000</power_scalar>
+		<weight_scalar>1.100</weight_scalar>
+		<drag_scalar>1.000</drag_scalar>
+		<setup_downforce>0.500</setup_downforce>
+		<setup_downforce_randomness>0.500</setup_downforce_randomness>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
+	</driver>
+	<driver livery_name="Dan Gurney 1961">
+		<!-- team: Porsche -->
+		<!-- number: 20 -->
+		<name>Dan Gurney</name>
+		<country>USA</country>
+		<race_skill>0.875</race_skill>
+		<qualifying_skill>0.832</qualifying_skill>
+		<aggression>0.22</aggression>
+		<defending>0.215</defending>
+		<stamina>0.57</stamina>
+		<consistency>0.835</consistency>
+		<start_reactions>0.59</start_reactions>
+		<wet_skill>1.040</wet_skill>
+		<tyre_management>0.42</tyre_management>
+		<fuel_management>0.69</fuel_management>
+		<blue_flag_conceding>0.48</blue_flag_conceding>
+		<weather_tyre_changes>0.77</weather_tyre_changes>
+		<avoidance_of_mistakes>0.892</avoidance_of_mistakes>
+		<avoidance_of_forced_mistakes>0.848</avoidance_of_forced_mistakes>
+		<vehicle_reliability>1.179</vehicle_reliability>
+		<power_scalar>1.100</power_scalar>
+		<weight_scalar>1.100</weight_scalar>
+		<drag_scalar>1.000</drag_scalar>
+		<setup_downforce>0.500</setup_downforce>
+		<setup_downforce_randomness>0.500</setup_downforce_randomness>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.40</brake_skill>
+		<line_skill>0.65</line_skill>
+		<overdrive_style>0.40</overdrive_style>
+	</driver>
+	<driver livery_name="Innes Ireland 1961">
+		<!-- team: Lotus-Climax -->
+		<!-- number: 32 -->
+		<name>Innes Ireland</name>
+		<country>GBR</country>
+		<race_skill>0.867</race_skill>
+		<qualifying_skill>0.772</qualifying_skill>
+		<aggression>0.46</aggression>
+		<defending>0.25</defending>
+		<stamina>0.53</stamina>
+		<consistency>0.827</consistency>
+		<start_reactions>0.55</start_reactions>
+		<wet_skill>0.881</wet_skill>
+		<tyre_management>0.44</tyre_management>
+		<fuel_management>0.33</fuel_management>
+		<blue_flag_conceding>0.22</blue_flag_conceding>
+		<weather_tyre_changes>0.47</weather_tyre_changes>
+		<avoidance_of_mistakes>0.708</avoidance_of_mistakes>
+		<avoidance_of_forced_mistakes>0.48</avoidance_of_forced_mistakes>
+		<vehicle_reliability>0.640</vehicle_reliability>
+		<power_scalar>1.000</power_scalar>
+		<weight_scalar>1.000</weight_scalar>
+		<drag_scalar>1.000</drag_scalar>
+		<setup_downforce>0.500</setup_downforce>
+		<setup_downforce_randomness>0.500</setup_downforce_randomness>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
+	</driver>
+	<driver livery_name="Jim Clark 1961">
+		<!-- team: Lotus-Climax -->
+		<!-- number: 34 -->
+		<name>Jim Clark</name>
+		<country>GBR</country>
+		<race_skill>0.867</race_skill>
+		<qualifying_skill>0.840</qualifying_skill>
+		<aggression>0.28</aggression>
+		<defending>0.3</defending>
+		<stamina>0.83</stamina>
+		<consistency>0.827</consistency>
+		<start_reactions>0.6</start_reactions>
+		<wet_skill>1.021</wet_skill>
+		<tyre_management>0.38</tyre_management>
+		<fuel_management>0.75</fuel_management>
+		<blue_flag_conceding>0.34</blue_flag_conceding>
+		<weather_tyre_changes>0.22</weather_tyre_changes>
+		<avoidance_of_mistakes>0.893</avoidance_of_mistakes>
+		<avoidance_of_forced_mistakes>0.85</avoidance_of_forced_mistakes>
+		<vehicle_reliability>0.640</vehicle_reliability>
+		<power_scalar>1.000</power_scalar>
+		<weight_scalar>1.000</weight_scalar>
+		<drag_scalar>1.000</drag_scalar>
+		<setup_downforce>0.500</setup_downforce>
+		<setup_downforce_randomness>0.500</setup_downforce_randomness>
+		<traction_skill>0.55</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.70</line_skill>
+		<overdrive_style>0.35</overdrive_style>
+	</driver>
+	<driver livery_name="Graham Hill 1961">
+		<!-- team: BRM-Climax -->
+		<!-- number: 38 -->
+		<name>Graham Hill</name>
+		<country>GBR</country>
+		<race_skill>0.843</race_skill>
+		<qualifying_skill>0.887</qualifying_skill>
+		<aggression>0.51</aggression>
+		<defending>0.295</defending>
+		<stamina>0.4</stamina>
+		<consistency>0.803</consistency>
+		<start_reactions>0.42</start_reactions>
+		<wet_skill>1.001</wet_skill>
+		<tyre_management>0.37</tyre_management>
+		<fuel_management>0.38</fuel_management>
+		<blue_flag_conceding>0.37</blue_flag_conceding>
+		<weather_tyre_changes>0.48</weather_tyre_changes>
+		<avoidance_of_mistakes>0.802</avoidance_of_mistakes>
+		<avoidance_of_forced_mistakes>0.668</avoidance_of_forced_mistakes>
+		<vehicle_reliability>0.651</vehicle_reliability>
+		<power_scalar>1.000</power_scalar>
+		<weight_scalar>1.000</weight_scalar>
+		<drag_scalar>1.000</drag_scalar>
+		<setup_downforce>0.500</setup_downforce>
+		<setup_downforce_randomness>0.500</setup_downforce_randomness>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
+	</driver>
+	<driver livery_name="Graham Hill 1961" tracks="Azure_Circuit,Azure_Circuit_88,Azure_Circuit_2021">
+		<!-- team: BRM-Climax -->
+		<!-- number: 38 -->
+		<name>Graham Hill</name>
+		<country>GBR</country>
+		<race_skill>0.893</race_skill>
+		<qualifying_skill>0.937</qualifying_skill>
+	</driver>
+	<driver livery_name="Bruce McLaren 1961">
+		<!-- team: Cooper-Climax -->
+		<!-- number: 28 -->
+		<name>Bruce McLaren</name>
+		<country>NZL</country>
+		<race_skill>0.929</race_skill>
+		<qualifying_skill>0.866</qualifying_skill>
+		<aggression>0.55</aggression>
+		<defending>0.575</defending>
+		<stamina>0.73</stamina>
+		<consistency>0.789</consistency>
+		<start_reactions>0.75</start_reactions>
+		<wet_skill>1.025</wet_skill>
+		<tyre_management>0.22</tyre_management>
+		<fuel_management>0.42</fuel_management>
+		<blue_flag_conceding>0.21</blue_flag_conceding>
+		<weather_tyre_changes>0.55</weather_tyre_changes>
+		<avoidance_of_mistakes>0.88</avoidance_of_mistakes>
+		<avoidance_of_forced_mistakes>0.824</avoidance_of_forced_mistakes>
+		<vehicle_reliability>0.757</vehicle_reliability>
+		<power_scalar>1.000</power_scalar>
+		<weight_scalar>1.100</weight_scalar>
+		<drag_scalar>1.000</drag_scalar>
+		<setup_downforce>0.500</setup_downforce>
+		<setup_downforce_randomness>0.500</setup_downforce_randomness>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.45</brake_skill>
+		<line_skill>0.65</line_skill>
+		<overdrive_style>0.40</overdrive_style>
+	</driver>
+	<driver livery_name="Jo Bonnier 1961">
+		<!-- team: Porsche -->
+		<!-- number: 18 -->
+		<name>Jo Bonnier</name>
+		<country>SWE</country>
+		<race_skill>0.826</race_skill>
+		<qualifying_skill>0.840</qualifying_skill>
+		<aggression>0.22</aggression>
+		<defending>0.21</defending>
+		<stamina>0.54</stamina>
+		<consistency>0.786</consistency>
+		<start_reactions>0.56</start_reactions>
+		<wet_skill>0.968</wet_skill>
+		<tyre_management>0.45</tyre_management>
+		<fuel_management>0.69</fuel_management>
+		<blue_flag_conceding>0.48</blue_flag_conceding>
+		<weather_tyre_changes>0.77</weather_tyre_changes>
+		<avoidance_of_mistakes>0.875</avoidance_of_mistakes>
+		<avoidance_of_forced_mistakes>0.814</avoidance_of_forced_mistakes>
+		<vehicle_reliability>1.179</vehicle_reliability>
+		<power_scalar>1.100</power_scalar>
+		<weight_scalar>1.100</weight_scalar>
+		<drag_scalar>1.000</drag_scalar>
+		<setup_downforce>0.500</setup_downforce>
+		<setup_downforce_randomness>0.500</setup_downforce_randomness>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
+	</driver>
+	<driver livery_name="Tony Brooks 1961">
+		<!-- team: BRM-Climax -->
+		<!-- number: 36 -->
+		<name>Tony Brooks</name>
+		<country>GBR</country>
+		<race_skill>0.795</race_skill>
+		<qualifying_skill>0.840</qualifying_skill>
+		<aggression>0.49</aggression>
+		<defending>0.49</defending>
+		<stamina>0.57</stamina>
+		<consistency>0.755</consistency>
+		<start_reactions>0.59</start_reactions>
+		<wet_skill>0.974</wet_skill>
+		<tyre_management>0.36</tyre_management>
+		<fuel_management>0.36</fuel_management>
+		<blue_flag_conceding>0.45</blue_flag_conceding>
+		<weather_tyre_changes>0.47</weather_tyre_changes>
+		<avoidance_of_mistakes>0.757</avoidance_of_mistakes>
+		<avoidance_of_forced_mistakes>0.578</avoidance_of_forced_mistakes>
+		<vehicle_reliability>0.651</vehicle_reliability>
+		<power_scalar>1.000</power_scalar>
+		<weight_scalar>1.000</weight_scalar>
+		<drag_scalar>1.000</drag_scalar>
+		<setup_downforce>0.500</setup_downforce>
+		<setup_downforce_randomness>0.500</setup_downforce_randomness>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
+	</driver>
+	<driver livery_name="Roy Salvadori 1961">
+		<!-- team: Yeoman Credit -->
+		<!-- number: 25 -->
+		<name>Roy Salvadori</name>
+		<country>GBR</country>
+		<race_skill>0.886</race_skill>
+		<qualifying_skill>0.794</qualifying_skill>
+		<aggression>0.76</aggression>
+		<defending>0.51</defending>
+		<stamina>0.34</stamina>
+		<consistency>0.746</consistency>
+		<start_reactions>0.36</start_reactions>
+		<wet_skill>0.939</wet_skill>
+		<tyre_management>0.73</tyre_management>
+		<fuel_management>0.63</fuel_management>
+		<blue_flag_conceding>0.52</blue_flag_conceding>
+		<weather_tyre_changes>0.77</weather_tyre_changes>
+		<avoidance_of_mistakes>0.879</avoidance_of_mistakes>
+		<avoidance_of_forced_mistakes>0.822</avoidance_of_forced_mistakes>
+		<vehicle_reliability>0.757</vehicle_reliability>
+		<power_scalar>1.000</power_scalar>
+		<weight_scalar>1.100</weight_scalar>
+		<drag_scalar>1.000</drag_scalar>
+		<setup_downforce>0.500</setup_downforce>
+		<setup_downforce_randomness>0.500</setup_downforce_randomness>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
+	</driver>
+	<driver livery_name="Jackie Lewis 1961">
+		<!-- team: H&L Motors -->
+		<!-- number: 40 -->
+		<name>Jackie Lewis</name>
+		<country>GBR</country>
+		<race_skill>0.846</race_skill>
+		<qualifying_skill>0.781</qualifying_skill>
+		<aggression>0.38</aggression>
+		<defending>0.6</defending>
+		<stamina>0.68</stamina>
+		<consistency>0.756</consistency>
+		<start_reactions>0.7</start_reactions>
+		<wet_skill>0.861</wet_skill>
+		<tyre_management>0.23</tyre_management>
+		<fuel_management>0.25</fuel_management>
+		<blue_flag_conceding>0.44</blue_flag_conceding>
+		<weather_tyre_changes>0.37</weather_tyre_changes>
+		<avoidance_of_mistakes>0.578</avoidance_of_mistakes>
+		<avoidance_of_forced_mistakes>0.22</avoidance_of_forced_mistakes>
+		<vehicle_reliability>0.757</vehicle_reliability>
+		<power_scalar>1.000</power_scalar>
+		<weight_scalar>1.100</weight_scalar>
+		<drag_scalar>1.000</drag_scalar>
+		<setup_downforce>0.500</setup_downforce>
+		<setup_downforce_randomness>0.500</setup_downforce_randomness>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
+	</driver>
+	<driver livery_name="Masten Gregory 1961">
+		<!-- team: Camoradi -->
+		<!-- number: 44 -->
+		<name>Masten Gregory</name>
+		<country>USA</country>
+		<race_skill>0.793</race_skill>
+		<qualifying_skill>0.721</qualifying_skill>
+		<aggression>0.44</aggression>
+		<defending>0.24</defending>
+		<stamina>0.52</stamina>
+		<consistency>0.653</consistency>
+		<start_reactions>0.54</start_reactions>
+		<wet_skill>0.833</wet_skill>
+		<tyre_management>0.31</tyre_management>
+		<fuel_management>0.31</fuel_management>
+		<blue_flag_conceding>0.4</blue_flag_conceding>
+		<weather_tyre_changes>0.47</weather_tyre_changes>
+		<avoidance_of_mistakes>0.874</avoidance_of_mistakes>
+		<avoidance_of_forced_mistakes>0.812</avoidance_of_forced_mistakes>
+		<vehicle_reliability>0.757</vehicle_reliability>
+		<power_scalar>1.000</power_scalar>
+		<weight_scalar>1.100</weight_scalar>
+		<drag_scalar>1.000</drag_scalar>
+		<setup_downforce>0.500</setup_downforce>
+		<setup_downforce_randomness>0.500</setup_downforce_randomness>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
+	</driver>
+	<driver livery_name="Masten Gregory 1961" tracks="Nurb_1971_Nords,Nurb_1971_Suds,Nurb_1971_Gesamt">
+		<!-- team: Camoradi -->
+		<!-- number: 44 -->
+		<name>Ian Burgess</name>
+		<country>GBR</country>
+		<race_skill>0.745</race_skill>
+		<qualifying_skill>0.575</qualifying_skill>
+		<aggression>0.7</aggression>
+		<defending>0.49</defending>
+		<stamina>0.62</stamina>
+		<consistency>0.605</consistency>
+		<start_reactions>0.64</start_reactions>
+		<wet_skill>0.807</wet_skill>
+		<tyre_management>0.53</tyre_management>
+		<fuel_management>0.57</fuel_management>
+		<blue_flag_conceding>0.56</blue_flag_conceding>
+		<weather_tyre_changes>0.67</weather_tyre_changes>
+		<avoidance_of_mistakes>0.864</avoidance_of_mistakes>
+		<avoidance_of_forced_mistakes>0.792</avoidance_of_forced_mistakes>
+		<vehicle_reliability>0.640</vehicle_reliability>
+		<power_scalar>1.000</power_scalar>
+		<weight_scalar>1.100</weight_scalar>
+		<drag_scalar>1.000</drag_scalar>
+		<setup_downforce>0.500</setup_downforce>
+		<setup_downforce_randomness>0.500</setup_downforce_randomness>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
+	</driver>
+	<driver livery_name="Lorenzo Bandini 1961">
+		<!-- team: Scuderia Centro Sud -->
+		<!-- number: 46 -->
+		<name>Lorenzo Bandini</name>
+		<country>ITA</country>
+		<race_skill>0.739</race_skill>
+		<qualifying_skill>0.758</qualifying_skill>
+		<aggression>0.27</aggression>
+		<defending>0.485</defending>
+		<stamina>0.64</stamina>
+		<consistency>0.649</consistency>
+		<start_reactions>0.66</start_reactions>
+		<wet_skill>0.932</wet_skill>
+		<tyre_management>0.25</tyre_management>
+		<fuel_management>0.74</fuel_management>
+		<blue_flag_conceding>0.43</blue_flag_conceding>
+		<weather_tyre_changes>0.32</weather_tyre_changes>
+		<avoidance_of_mistakes>0.755</avoidance_of_mistakes>
+		<avoidance_of_forced_mistakes>0.574</avoidance_of_forced_mistakes>
+		<vehicle_reliability>0.628</vehicle_reliability>
+		<power_scalar>1.000</power_scalar>
+		<weight_scalar>1.100</weight_scalar>
+		<drag_scalar>1.030</drag_scalar>
+		<setup_downforce>0.500</setup_downforce>
+		<setup_downforce_randomness>0.500</setup_downforce_randomness>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
+	</driver>
+	<driver livery_name="Maurice Trintignant 1961">
+		<!-- team: Scuderia Serenissima -->
+		<!-- number: 26 -->
+		<name>Maurice Trintignant</name>
+		<country>FRA</country>
+		<race_skill>0.757</race_skill>
+		<qualifying_skill>0.724</qualifying_skill>
+		<aggression>0.38</aggression>
+		<defending>0.305</defending>
+		<stamina>0.16</stamina>
+		<consistency>0.617</consistency>
+		<start_reactions>0.18</start_reactions>
+		<wet_skill>0.944</wet_skill>
+		<tyre_management>0.85</tyre_management>
+		<fuel_management>0.25</fuel_management>
+		<blue_flag_conceding>0.24</blue_flag_conceding>
+		<weather_tyre_changes>0.5</weather_tyre_changes>
+		<avoidance_of_mistakes>0.857</avoidance_of_mistakes>
+		<avoidance_of_forced_mistakes>0.778</avoidance_of_forced_mistakes>
+		<vehicle_reliability>0.628</vehicle_reliability>
+		<power_scalar>1.000</power_scalar>
+		<weight_scalar>1.100</weight_scalar>
+		<drag_scalar>1.030</drag_scalar>
+		<setup_downforce>0.500</setup_downforce>
+		<setup_downforce_randomness>0.500</setup_downforce_randomness>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
+	</driver>
+	<driver livery_name="Carel Godin de Beaufort 1961">
+		<!-- team: Ecurie Maarsbergen -->
+		<name>Carel Godin de Beaufort</name>
+		<country>NLD</country>
+		<race_skill>0.644</race_skill>
+		<qualifying_skill>0.468</qualifying_skill>
+		<aggression>0.51</aggression>
+		<defending>0.32</defending>
+		<stamina>0.6</stamina>
+		<consistency>0.3</consistency>
+		<start_reactions>0.62</start_reactions>
+		<wet_skill>0.970</wet_skill>
+		<tyre_management>0.27</tyre_management>
+		<fuel_management>0.38</fuel_management>
+		<blue_flag_conceding>0.17</blue_flag_conceding>
+		<weather_tyre_changes>0.66</weather_tyre_changes>
+		<avoidance_of_mistakes>0.859</avoidance_of_mistakes>
+		<avoidance_of_forced_mistakes>0.782</avoidance_of_forced_mistakes>
+		<vehicle_reliability>1.179</vehicle_reliability>
+		<power_scalar>1.100</power_scalar>
+		<weight_scalar>1.100</weight_scalar>
+		<drag_scalar>1.000</drag_scalar>
+		<setup_downforce>0.500</setup_downforce>
+		<setup_downforce_randomness>0.500</setup_downforce_randomness>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
+	</driver>
+	<driver livery_name="Henry Taylor 1961">
+		<!-- team: UDT Laystall -->
+		<!-- number: 16 -->
+		<name>Henry Taylor</name>
+		<country>GBR</country>
+		<race_skill>0.601</race_skill>
+		<qualifying_skill>0.545</qualifying_skill>
+		<aggression>0.33</aggression>
+		<defending>0.33</defending>
+		<stamina>0.61</stamina>
+		<consistency>0.561</consistency>
+		<start_reactions>0.63</start_reactions>
+		<wet_skill>0.563</wet_skill>
+		<tyre_management>0.4</tyre_management>
+		<fuel_management>0.2</fuel_management>
+		<blue_flag_conceding>0.49</blue_flag_conceding>
+		<weather_tyre_changes>0.33</weather_tyre_changes>
+		<avoidance_of_mistakes>0.602</avoidance_of_mistakes>
+		<avoidance_of_forced_mistakes>0.268</avoidance_of_forced_mistakes>
+		<vehicle_reliability>0.640</vehicle_reliability>
+		<power_scalar>1.000</power_scalar>
+		<weight_scalar>1.000</weight_scalar>
+		<drag_scalar>1.000</drag_scalar>
+		<setup_downforce>0.500</setup_downforce>
+		<setup_downforce_randomness>0.500</setup_downforce_randomness>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
+	</driver>
+</custom_ai_drivers>

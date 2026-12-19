@@ -53,6 +53,10 @@ To recreate the races with historical weather use the dates below with a 2pm rac
 		<avoidance_of_mistakes>0.59</avoidance_of_mistakes>
 		<avoidance_of_forced_mistakes>0.52</avoidance_of_forced_mistakes>
 		<vehicle_reliability>0.54</vehicle_reliability>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>
 	<driver livery_name="Williams-Renault #2 A. Prost">
 		<name>Alain Prost</name>
@@ -75,6 +79,10 @@ To recreate the races with historical weather use the dates below with a 2pm rac
 		<avoidance_of_mistakes>0.69</avoidance_of_mistakes>
 		<avoidance_of_forced_mistakes>0.59</avoidance_of_forced_mistakes>
 		<vehicle_reliability>1.18</vehicle_reliability>
+		<traction_skill>0.65</traction_skill>
+		<brake_skill>0.45</brake_skill>
+		<line_skill>0.75</line_skill>
+		<overdrive_style>0.25</overdrive_style>
 	</driver>
 	<driver livery_name="Tyrrell-Yamaha #3 U. Katayama">
 		<name>Ukyo Katayama</name>
@@ -97,6 +105,10 @@ To recreate the races with historical weather use the dates below with a 2pm rac
 		<avoidance_of_mistakes>0.36</avoidance_of_mistakes>
 		<avoidance_of_forced_mistakes>0.21</avoidance_of_forced_mistakes>
 		<vehicle_reliability>0.28</vehicle_reliability>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>
 	<driver livery_name="Tyrrell-Yamaha #4 A. de Cesaris">
 		<name>Andrea de Cesaris</name>
@@ -119,6 +131,10 @@ To recreate the races with historical weather use the dates below with a 2pm rac
 		<avoidance_of_mistakes>0.42</avoidance_of_mistakes>
 		<avoidance_of_forced_mistakes>0.24</avoidance_of_forced_mistakes>
 		<vehicle_reliability>0.34</vehicle_reliability>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.55</brake_skill>
+		<line_skill>0.45</line_skill>
+		<overdrive_style>0.60</overdrive_style>
 	</driver>
 	<driver livery_name="Benetton-Ford #5 M. Schumacher">
 		<name>Michael Schumacher</name>
@@ -141,6 +157,10 @@ To recreate the races with historical weather use the dates below with a 2pm rac
 		<avoidance_of_mistakes>0.48</avoidance_of_mistakes>
 		<avoidance_of_forced_mistakes>0.39</avoidance_of_forced_mistakes>
 		<vehicle_reliability>0.48</vehicle_reliability>
+		<traction_skill>0.65</traction_skill>
+		<brake_skill>0.55</brake_skill>
+		<line_skill>0.65</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>
 	<driver livery_name="Benetton-Ford #6 R. Patrese">
 		<name>Riccardo Patrese</name>
@@ -163,6 +183,10 @@ To recreate the races with historical weather use the dates below with a 2pm rac
 		<avoidance_of_mistakes>0.48</avoidance_of_mistakes>
 		<avoidance_of_forced_mistakes>0.32</avoidance_of_forced_mistakes>
 		<vehicle_reliability>0.61</vehicle_reliability>
+		<traction_skill>0.55</traction_skill>
+		<brake_skill>0.55</brake_skill>
+		<line_skill>0.55</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>
 	<driver livery_name="McLaren-Ford #7 M. Andretti">
 		<name>Michael Andretti</name>
@@ -185,6 +209,10 @@ To recreate the races with historical weather use the dates below with a 2pm rac
 		<avoidance_of_mistakes>0.24</avoidance_of_mistakes>
 		<avoidance_of_forced_mistakes>0.21</avoidance_of_forced_mistakes>
 		<vehicle_reliability>0.77</vehicle_reliability>
+		<traction_skill>0.45</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.45</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>
 	<driver livery_name="McLaren-Ford #8 A. Senna">
 		<name>Ayrton Senna</name>
@@ -207,6 +235,10 @@ To recreate the races with historical weather use the dates below with a 2pm rac
 		<avoidance_of_mistakes>0.64</avoidance_of_mistakes>
 		<avoidance_of_forced_mistakes>0.56</avoidance_of_forced_mistakes>
 		<vehicle_reliability>0.54</vehicle_reliability>
+		<traction_skill>0.55</traction_skill>
+		<brake_skill>0.70</brake_skill>
+		<line_skill>0.65</line_skill>
+		<overdrive_style>0.65</overdrive_style>
 	</driver>
 	<driver livery_name="Footwork-Mugen #9 D. Warwick">
 		<name>Derek Warwick</name>
@@ -229,6 +261,10 @@ To recreate the races with historical weather use the dates below with a 2pm rac
 		<avoidance_of_mistakes>0.51</avoidance_of_mistakes>
 		<avoidance_of_forced_mistakes>0.47</avoidance_of_forced_mistakes>
 		<vehicle_reliability>0.63</vehicle_reliability>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.55</brake_skill>
+		<line_skill>0.45</line_skill>
+		<overdrive_style>0.55</overdrive_style>
 	</driver>
 	<driver livery_name="Footwork-Mugen #10 A. Suzuki">
 		<name>Aguri Suzuki</name>
@@ -251,6 +287,10 @@ To recreate the races with historical weather use the dates below with a 2pm rac
 		<avoidance_of_mistakes>0.38</avoidance_of_mistakes>
 		<avoidance_of_forced_mistakes>0.24</avoidance_of_forced_mistakes>
 		<vehicle_reliability>0.50</vehicle_reliability>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>
 	<driver livery_name="Lotus-Ford #11 A. Zanardi">
 		<name>Alessandro Zanardi</name>
@@ -273,6 +313,10 @@ To recreate the races with historical weather use the dates below with a 2pm rac
 		<avoidance_of_mistakes>0.46</avoidance_of_mistakes>
 		<avoidance_of_forced_mistakes>0.37</avoidance_of_forced_mistakes>
 		<vehicle_reliability>0.41</vehicle_reliability>
+		<traction_skill>0.45</traction_skill>
+		<brake_skill>0.55</brake_skill>
+		<line_skill>0.45</line_skill>
+		<overdrive_style>0.60</overdrive_style>
 	</driver>
 	<driver livery_name="Lotus-Ford #12 J. Herbert">
 		<name>Johnny Herbert</name>
@@ -295,6 +339,10 @@ To recreate the races with historical weather use the dates below with a 2pm rac
 		<avoidance_of_mistakes>0.39</avoidance_of_mistakes>
 		<avoidance_of_forced_mistakes>0.29</avoidance_of_forced_mistakes>
 		<vehicle_reliability>0.43</vehicle_reliability>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.40</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.55</overdrive_style>
 	</driver>
 	<driver livery_name="Jordan-Hart #14 R. Barrichello">
 		<name>Rubens Barrichello</name>
@@ -317,6 +365,10 @@ To recreate the races with historical weather use the dates below with a 2pm rac
 		<avoidance_of_mistakes>0.54</avoidance_of_mistakes>
 		<avoidance_of_forced_mistakes>0.48</avoidance_of_forced_mistakes>
 		<vehicle_reliability>0.37</vehicle_reliability>
+		<traction_skill>0.55</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.60</line_skill>
+		<overdrive_style>0.55</overdrive_style>
 	</driver>
 	<driver livery_name="Jordan-Hart #15 I. Capelli">
 		<name>Thierry Boutsen</name>
@@ -339,6 +391,10 @@ To recreate the races with historical weather use the dates below with a 2pm rac
 		<avoidance_of_mistakes>0.42</avoidance_of_mistakes>
 		<avoidance_of_forced_mistakes>0.29</avoidance_of_forced_mistakes>
 		<vehicle_reliability>0.31</vehicle_reliability>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.45</brake_skill>
+		<line_skill>0.65</line_skill>
+		<overdrive_style>0.40</overdrive_style>
 	</driver>
 	<driver livery_name="Larrousse-Lamborghini #19 P. Alliot">
 		<name>Philippe Alliot</name>
@@ -361,6 +417,10 @@ To recreate the races with historical weather use the dates below with a 2pm rac
 		<avoidance_of_mistakes>0.29</avoidance_of_mistakes>
 		<avoidance_of_forced_mistakes>0.23</avoidance_of_forced_mistakes>
 		<vehicle_reliability>0.70</vehicle_reliability>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.55</brake_skill>
+		<line_skill>0.40</line_skill>
+		<overdrive_style>0.60</overdrive_style>
 	</driver>
 	<driver livery_name="Larrousse-Lamborghini #20 E. Comas">
 		<name>Érik Comas</name>
@@ -383,6 +443,10 @@ To recreate the races with historical weather use the dates below with a 2pm rac
 		<avoidance_of_mistakes>0.39</avoidance_of_mistakes>
 		<avoidance_of_forced_mistakes>0.28</avoidance_of_forced_mistakes>
 		<vehicle_reliability>0.31</vehicle_reliability>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>
 	<driver livery_name="Lola-Ferrari #21 M. Alboreto">
 		<name>Michele Alboreto</name>
@@ -405,6 +469,10 @@ To recreate the races with historical weather use the dates below with a 2pm rac
 		<avoidance_of_mistakes>0.41</avoidance_of_mistakes>
 		<avoidance_of_forced_mistakes>0.28</avoidance_of_forced_mistakes>
 		<vehicle_reliability>0.31</vehicle_reliability>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>
 	<driver livery_name="Lola-Ferrari #22 L. Badoer">
 		<name>Luca Badoer</name>
@@ -427,6 +495,10 @@ To recreate the races with historical weather use the dates below with a 2pm rac
 		<avoidance_of_mistakes>0.45</avoidance_of_mistakes>
 		<avoidance_of_forced_mistakes>0.29</avoidance_of_forced_mistakes>
 		<vehicle_reliability>0.35</vehicle_reliability>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>
 	<driver livery_name="Minardi-Ford #23 C. Fittipaldi">
 		<name>Christian Fittipaldi</name>
@@ -449,6 +521,10 @@ To recreate the races with historical weather use the dates below with a 2pm rac
 		<avoidance_of_mistakes>0.36</avoidance_of_mistakes>
 		<avoidance_of_forced_mistakes>0.26</avoidance_of_forced_mistakes>
 		<vehicle_reliability>0.58</vehicle_reliability>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.60</line_skill>
+		<overdrive_style>0.45</overdrive_style>
 	</driver>
 	<driver livery_name="Minardi-Ford #24 F. Barbazza">
 		<name>Fabrizio Barbazza</name>
@@ -471,6 +547,10 @@ To recreate the races with historical weather use the dates below with a 2pm rac
 		<avoidance_of_mistakes>0.28</avoidance_of_mistakes>
 		<avoidance_of_forced_mistakes>0.12</avoidance_of_forced_mistakes>
 		<vehicle_reliability>0.45</vehicle_reliability>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>
 	<driver livery_name="Ligier-Renault #25 M. Brundle">
 		<name>Martin Brundle</name>
@@ -493,6 +573,10 @@ To recreate the races with historical weather use the dates below with a 2pm rac
 		<avoidance_of_mistakes>0.51</avoidance_of_mistakes>
 		<avoidance_of_forced_mistakes>0.34</avoidance_of_forced_mistakes>
 		<vehicle_reliability>0.74</vehicle_reliability>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.55</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.55</overdrive_style>
 	</driver>
 	<driver livery_name="Ligier-Renault #26 M. Blundell">
 		<name>Mark Blundell</name>
@@ -515,6 +599,10 @@ To recreate the races with historical weather use the dates below with a 2pm rac
 		<avoidance_of_mistakes>0.42</avoidance_of_mistakes>
 		<avoidance_of_forced_mistakes>0.31</avoidance_of_forced_mistakes>
 		<vehicle_reliability>1.02</vehicle_reliability>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>
 	<driver livery_name="Scuderia Ferrari #27 J. Alesi">
 		<name>Jean Alesi</name>
@@ -537,6 +625,10 @@ To recreate the races with historical weather use the dates below with a 2pm rac
 		<avoidance_of_mistakes>0.52</avoidance_of_mistakes>
 		<avoidance_of_forced_mistakes>0.41</avoidance_of_forced_mistakes>
 		<vehicle_reliability>0.32</vehicle_reliability>
+		<traction_skill>0.60</traction_skill>
+		<brake_skill>0.65</brake_skill>
+		<line_skill>0.40</line_skill>
+		<overdrive_style>0.80</overdrive_style>
 	</driver>
 	<driver livery_name="Scuderia Ferrari #28 G. Berger">
 		<name>Gerhard Berger</name>
@@ -559,6 +651,10 @@ To recreate the races with historical weather use the dates below with a 2pm rac
 		<avoidance_of_mistakes>0.59</avoidance_of_mistakes>
 		<avoidance_of_forced_mistakes>0.44</avoidance_of_forced_mistakes>
 		<vehicle_reliability>0.38</vehicle_reliability>
+		<traction_skill>0.55</traction_skill>
+		<brake_skill>0.60</brake_skill>
+		<line_skill>0.45</line_skill>
+		<overdrive_style>0.55</overdrive_style>
 	</driver>
 	<driver livery_name="Sauber-Mercedes #29 K. Wendlinger">
 		<name>Karl Wendlinger</name>
@@ -581,6 +677,10 @@ To recreate the races with historical weather use the dates below with a 2pm rac
 		<avoidance_of_mistakes>0.36</avoidance_of_mistakes>
 		<avoidance_of_forced_mistakes>0.24</avoidance_of_forced_mistakes>
 		<vehicle_reliability>0.33</vehicle_reliability>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>
 	<driver livery_name="Sauber-Mercedes #30 JJ. Lehto">
 		<name>JJ Lehto</name>
@@ -603,5 +703,9 @@ To recreate the races with historical weather use the dates below with a 2pm rac
 		<avoidance_of_mistakes>0.39</avoidance_of_mistakes>
 		<avoidance_of_forced_mistakes>0.30</avoidance_of_forced_mistakes>
 		<vehicle_reliability>0.38</vehicle_reliability>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.60</overdrive_style>
 	</driver>
 </custom_ai_drivers>

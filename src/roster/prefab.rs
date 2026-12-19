@@ -20,7 +20,12 @@
 //! dropped RAM to fit Monaco's 26 slots; the edit and paint still install, unused.) Or it can
 //! name textures the mod ships but its main manifest does not use ([`Manifest::mod_files`]):
 //! the 1990 Leyton House #16, which the pack only fields from its per-round manifests. The 1989
-//! season shares that edit: no 1989 pack exists, so it races the 1990 cars.
+//! season shares that edit: no 1989 pack exists, so its cars wear the 1990 paint.
+//!
+//! A pack can also carry **one manifest per season** and a selector script that copies the
+//! chosen one over its main manifest — the F1 1961-1965 pack for the Formula Junior. A season on
+//! such a pack names its manifest ([`Selection`]) and installing does what the script does, with
+//! the pack's own file: nothing of the pack ships here.
 
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -46,6 +51,21 @@ pub struct Manifest {
     pub mod_files: &'static [&'static str],
 }
 
+/// One of a livery pack's own manifests that a season makes the main one,
+/// `Overrides/<model>/<model>.xml` — what the pack's selector script does.
+///
+/// The F1 1961-1965 pack declares 20 cars per season in `formula_junior1961.xml` …
+/// `formula_junior1965.xml` (plus per-round and what-if variants), all in the same slots, and AMS2
+/// reads only `formula_junior.xml`. Its one roster binds every season's names, and only the
+/// season whose manifest is the main one has liveries. Copying the pack's file rather than
+/// shipping a copy keeps the pack's work out of this program and follows the pack's updates.
+pub struct Selection {
+    /// The car model folder under `Overrides`.
+    pub model: &'static str,
+    /// The pack's manifest for this season, beside the main one (`formula_junior1962.xml`).
+    pub source: &'static str,
+}
+
 /// One shipped season.
 pub struct Prefab {
     /// The season folder's name, which is also what a request names it by (`F1_1985`).
@@ -57,6 +77,8 @@ pub struct Prefab {
     pub rounds: u32,
     pub roster: &'static [u8],
     pub manifests: &'static [Manifest],
+    /// The pack manifest this season makes the main one, for a pack that keeps one per season.
+    pub selection: Option<Selection>,
 }
 
 macro_rules! season_file {
@@ -80,29 +102,66 @@ macro_rules! prefab {
             rounds: $rounds,
             roster: season_file!($dir, $class, ".xml"),
             manifests: prefab!(@manifests $($manifests)?),
+            selection: None,
         }
     };
     (@manifests) => { &[] };
     (@manifests $m:expr) => { $m };
 }
 
+/// A season of the F1 1961-1965 pack for the Formula Junior: its manifest made the main one.
+/// The pack lifts every car's `power_scalar` above 1.00 (1.04 in 1962 up to 1.10 in 1965) so the
+/// Junior car runs near 1.5-litre Formula One pace; its rosters keep that, the one class that
+/// does — see `dev-notes/rosters.md`.
+macro_rules! junior {
+    ($dir:literal, $year:literal, $rounds:literal) => {
+        Prefab {
+            id: $dir,
+            year: $year,
+            class: "F-Junior",
+            rounds: $rounds,
+            roster: season_file!($dir, "F-Junior.xml"),
+            manifests: &[],
+            selection: Some(Selection {
+                model: "formula_junior",
+                source: concat!("formula_junior", $year, ".xml"),
+            }),
+        }
+    };
+}
+
 /// The 1990 pack's g3m4 car has eleven entries for the ten slots the pack uses, so its main
-/// manifest leaves Capelli's Leyton House #16 out; the edit puts it in slot 61. The 1990 season
-/// needs it, and so does 1989, whose March runs as Leyton House. Kept in `F1_1990/`.
-const LEYTON_HOUSE_16: Manifest = Manifest {
-    model: "formula_classic_g3m4",
-    edited: season_file!("F1_1990", "formula_classic_g3m4.xml"),
-    original: season_file!("F1_1990", "formula_classic_g3m4.original.xml"),
-    files: &[],
-    mod_files: &[
-        "F1_Season_1990/body16.dds",
-        "F1_Season_1990/preview16.dds",
-        "F1_Season_1990/Helmets/90_Capelli_helmet.dds",
-    ],
-};
+/// manifest leaves Capelli's Leyton House #16 out; the edit puts it in slot 61. Kept in `F1_1990/`.
+///
+/// The pack was made for `formula_classic_g3m4`, which AMS2 V1.7 turned into a **1989** car (the
+/// new F-Classic_Gen3); the 1990 car became `formula_classic_g4m4` (F-Classic_Gen4). So the same
+/// edit is wanted in two folders: 1989, whose March runs as Leyton House, takes it where the pack
+/// was installed, and 1990 where the pack has to be copied for the 1990 cars to wear it. The
+/// manifest's texture paths are relative to its own folder, so the bytes are the same in both.
+const fn leyton_house_16(model: &'static str) -> Manifest {
+    Manifest {
+        model,
+        edited: season_file!("F1_1990", "formula_classic_g3m4.xml"),
+        original: season_file!("F1_1990", "formula_classic_g3m4.original.xml"),
+        files: &[],
+        mod_files: &[
+            "F1_Season_1990/body16.dds",
+            "F1_Season_1990/preview16.dds",
+            "F1_Season_1990/Helmets/90_Capelli_helmet.dds",
+        ],
+    }
+}
 
 /// Every shipped season, oldest first.
 pub const PREFABS: &[Prefab] = &[
+    // The pack's base grid for each season. Its per-round grids (1961 Monaco, Spa, Nürburgring,
+    // Monza; 1964 Watkins Glen) need their own manifest each round, which nothing switches, so
+    // those rounds run the base grid.
+    junior!("F1_1961", 1961, 8),
+    junior!("F1_1962", 1962, 9),
+    junior!("F1_1963", 1963, 10),
+    junior!("F1_1964", 1964, 10),
+    junior!("F1_1965", 1965, 10),
     prefab!("F1_1967", 1967, "F-Vintage_Gen1", 11),
     prefab!("F1_1969", 1969, "F-Vintage_Gen2", 11),
     prefab!("F1_1974", 1974, "F-Retro_Gen1", 15),
@@ -148,10 +207,11 @@ pub const PREFABS: &[Prefab] = &[
     // No 1987 livery pack exists: the season races the 1986 pack's cars, as 1985 does.
     prefab!("F1_1987", 1987, "F-Classic_Gen1", 16),
     prefab!("F1_1988", 1988, "F-Classic_Gen2", 16),
-    // No 1989 livery pack exists: the season races the 1990 pack's cars, as 1985 races 1986's.
-    prefab!("F1_1989", 1989, "F-Classic_Gen3", 16, &[LEYTON_HOUSE_16]),
-    prefab!("F1_1990", 1990, "F-Classic_Gen3", 16, &[LEYTON_HOUSE_16]),
-    prefab!("F1_1991", 1991, "F-Classic_Gen4", 16),
+    // No 1989 livery pack exists: the real 1989 cars (AMS2 V1.7) wear the 1990 pack's paint, as
+    // 1985 races 1986's; McLaren races Reiza's own MP4/5 liveries.
+    prefab!("F1_1989", 1989, "F-Classic_Gen3", 16, &[leyton_house_16("formula_classic_g3m4")]),
+    prefab!("F1_1990", 1990, "F-Classic_Gen4", 16, &[leyton_house_16("formula_classic_g4m4")]),
+    prefab!("F1_1991", 1991, "F-Classic_Gen5", 16),
     prefab!("F1_1992", 1992, "F-Hitech_Gen1", 16),
     prefab!("F1_1993", 1993, "F-Hitech_Gen2", 16),
     prefab!("F1_1995", 1995, "FE-G1", 17),
@@ -162,6 +222,41 @@ pub const PREFABS: &[Prefab] = &[
 /// any circuit in any round. `test_every_calendar_file_is_shipped` keeps this list and the
 /// folders in step.
 const CALENDARS: &[(&str, &str)] = &[
+    (
+        "F1_1961",
+        include_str!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/custom_ai_files_with_perf_scalars/F1_1961/calendar.txt"
+        )),
+    ),
+    (
+        "F1_1962",
+        include_str!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/custom_ai_files_with_perf_scalars/F1_1962/calendar.txt"
+        )),
+    ),
+    (
+        "F1_1963",
+        include_str!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/custom_ai_files_with_perf_scalars/F1_1963/calendar.txt"
+        )),
+    ),
+    (
+        "F1_1964",
+        include_str!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/custom_ai_files_with_perf_scalars/F1_1964/calendar.txt"
+        )),
+    ),
+    (
+        "F1_1965",
+        include_str!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/custom_ai_files_with_perf_scalars/F1_1965/calendar.txt"
+        )),
+    ),
     (
         "F1_1985",
         include_str!(concat!(
@@ -248,6 +343,9 @@ pub enum LiveryDrift {
     Replaced { path: String, missing: bool },
     /// The edit is in place, but a file it names is missing or not the one shipped.
     File { path: String, missing: bool },
+    /// The pack's main manifest is another of its own seasons (its selector was run, or the pack
+    /// reinstalled): selecting this season's again puts it right. See [`Selection`].
+    Unselected { path: String, season: String },
 }
 
 impl LiveryDrift {
@@ -271,6 +369,55 @@ impl Manifest {
             Ok(have) if same_text(&have, self.edited) => ManifestState::Applied,
             Ok(have) if same_text(&have, self.original) => ManifestState::Original,
             _ => ManifestState::Foreign,
+        }
+    }
+}
+
+impl Selection {
+    fn main_path(&self, overrides: &Path) -> PathBuf {
+        overrides.join(self.model).join(format!("{}.xml", self.model))
+    }
+
+    fn source_path(&self, overrides: &Path) -> PathBuf {
+        overrides.join(self.model).join(self.source)
+    }
+
+    /// The source manifest, when the pack is installed with it.
+    fn source_bytes(&self, overrides: &Path) -> Option<Vec<u8>> {
+        fs::read(self.source_path(overrides)).ok()
+    }
+
+    /// Where the pack's main manifest stands: already this season's ([`ManifestState::Applied`]);
+    /// another of the pack's own manifests, or gone, with this season's there to copy
+    /// ([`ManifestState::Original`]); or anything else — no source to copy, or a main manifest
+    /// that is none of the pack's (edited by hand, another pack) — left alone
+    /// ([`ManifestState::Foreign`]). The pack's manifests are the `<model>*.xml` files beside the
+    /// main one, compared as text.
+    pub fn state(&self, overrides: &Path) -> ManifestState {
+        let Some(source) = self.source_bytes(overrides) else {
+            return ManifestState::Foreign;
+        };
+        let main_path = self.main_path(overrides);
+        let Ok(main) = fs::read(&main_path) else {
+            return ManifestState::Original;
+        };
+        if same_text(&main, &source) {
+            return ManifestState::Applied;
+        }
+        let Ok(entries) = fs::read_dir(overrides.join(self.model)) else {
+            return ManifestState::Foreign;
+        };
+        let is_the_packs = entries.flatten().any(|e| {
+            let name = e.file_name().to_string_lossy().to_lowercase();
+            e.path() != main_path
+                && name.starts_with(&self.model.to_lowercase())
+                && name.ends_with(".xml")
+                && fs::read(e.path()).is_ok_and(|b| same_text(&main, &b))
+        });
+        if is_the_packs {
+            ManifestState::Original
+        } else {
+            ManifestState::Foreign
         }
     }
 }
@@ -310,6 +457,16 @@ impl Prefab {
                     installed.extend(
                         liveries::parse_manifest_entries(&text).into_iter().map(|e| e.name),
                     );
+                }
+            }
+            if let Some(s) = &self.selection {
+                if s.state(&overrides) == ManifestState::Original {
+                    if let Some(bytes) = s.source_bytes(&overrides) {
+                        let text = String::from_utf8_lossy(&bytes);
+                        installed.extend(
+                            liveries::parse_manifest_entries(&text).into_iter().map(|e| e.name),
+                        );
+                    }
                 }
             }
         }
@@ -382,6 +539,15 @@ impl Prefab {
                         .map_err(|e| format!("cannot write {}: {e}", path.display()))?;
                 }
             }
+            if let Some(s) = &self.selection {
+                if s.state(&overrides) == ManifestState::Original {
+                    if let Some(bytes) = s.source_bytes(&overrides) {
+                        let path = s.main_path(&overrides);
+                        fs::write(&path, bytes)
+                            .map_err(|e| format!("cannot write {}: {e}", path.display()))?;
+                    }
+                }
+            }
         }
         Ok(())
     }
@@ -412,6 +578,26 @@ impl Prefab {
                         }
                     }
                 }
+            }
+        }
+        if let Some(s) = &self.selection {
+            let main = format!("{0}/{0}.xml", s.model);
+            match s.state(&overrides) {
+                ManifestState::Applied => {}
+                ManifestState::Original => drift.push(LiveryDrift::Unselected {
+                    path: main,
+                    season: format!("{}/{}", s.model, s.source),
+                }),
+                // The season's own manifest gone means the pack is; otherwise the main one is
+                // none of the pack's.
+                ManifestState::Foreign => drift.push(if s.source_bytes(&overrides).is_none() {
+                    LiveryDrift::Replaced {
+                        path: format!("{}/{}", s.model, s.source),
+                        missing: true,
+                    }
+                } else {
+                    LiveryDrift::Replaced { path: main, missing: false }
+                }),
             }
         }
         Some(drift)

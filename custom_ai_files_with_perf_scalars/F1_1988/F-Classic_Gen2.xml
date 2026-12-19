@@ -23,6 +23,10 @@
         <vehicle_reliability>0.83</vehicle_reliability>
         <weather_tyre_changes>0.54</weather_tyre_changes>
         <wet_skill>0.38</wet_skill>
+        <traction_skill>0.55</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.60</line_skill>
+        <overdrive_style>0.45</overdrive_style>
     </driver>
     <driver livery_name="1988 Lotus #2 - S. Nakajima">
         <aggression>0.96</aggression>
@@ -45,6 +49,10 @@
         <vehicle_reliability>0.68</vehicle_reliability>
         <weather_tyre_changes>0.41</weather_tyre_changes>
         <wet_skill>0.36</wet_skill>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.50</line_skill>
+        <overdrive_style>0.50</overdrive_style>
     </driver>
     <driver livery_name="1988 Tyrrell #3 - J. Palmer">
         <aggression>0.36</aggression>
@@ -67,6 +75,10 @@
         <vehicle_reliability>0.46</vehicle_reliability>
         <weather_tyre_changes>0.73</weather_tyre_changes>
         <wet_skill>0.53</wet_skill>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.50</line_skill>
+        <overdrive_style>0.50</overdrive_style>
     </driver>
     <driver livery_name="1988 Tyrrell #4 - J. Bailey">
         <aggression>0.4</aggression>
@@ -89,6 +101,10 @@
         <vehicle_reliability>0.25</vehicle_reliability>
         <weather_tyre_changes>0.43</weather_tyre_changes>
         <wet_skill>0.15</wet_skill>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.50</line_skill>
+        <overdrive_style>0.50</overdrive_style>
     </driver>
     <driver livery_name="1988 Williams #5 - N. Mansell">
         <aggression>0.7</aggression>
@@ -111,6 +127,10 @@
         <vehicle_reliability>0.21</vehicle_reliability>
         <weather_tyre_changes>0.71</weather_tyre_changes>
         <wet_skill>0.77</wet_skill>
+        <traction_skill>0.55</traction_skill>
+        <brake_skill>0.60</brake_skill>
+        <line_skill>0.45</line_skill>
+        <overdrive_style>0.60</overdrive_style>
     </driver>
     <driver livery_name="1988 Williams #6 - R. Patrese">
         <aggression>0.5</aggression>
@@ -133,6 +153,10 @@
         <vehicle_reliability>0.64</vehicle_reliability>
         <weather_tyre_changes>0.3</weather_tyre_changes>
         <wet_skill>0.53</wet_skill>
+        <traction_skill>0.55</traction_skill>
+        <brake_skill>0.55</brake_skill>
+        <line_skill>0.55</line_skill>
+        <overdrive_style>0.50</overdrive_style>
     </driver>
     <driver livery_name="1988 Zakspeed #9 - P. Ghinzani">
         <aggression>0.16</aggression>
@@ -155,6 +179,10 @@
         <vehicle_reliability>0.27</vehicle_reliability>
         <weather_tyre_changes>0.64</weather_tyre_changes>
         <wet_skill>0.15</wet_skill>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.50</line_skill>
+        <overdrive_style>0.50</overdrive_style>
     </driver>
     <driver livery_name="1988 Zakspeed #10 - B. Schneider">
         <aggression>0.14</aggression>
@@ -177,6 +205,10 @@
         <vehicle_reliability>0.2</vehicle_reliability>
         <weather_tyre_changes>0.83</weather_tyre_changes>
         <wet_skill>0.14</wet_skill>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.50</line_skill>
+        <overdrive_style>0.50</overdrive_style>
     </driver>
     <driver livery_name="1988 McLaren #11 - A. Prost">
         <aggression>0.74</aggression>
@@ -199,6 +231,10 @@
         <vehicle_reliability>0.95</vehicle_reliability>
         <weather_tyre_changes>0.7</weather_tyre_changes>
         <wet_skill>0.31</wet_skill>
+        <traction_skill>0.65</traction_skill>
+        <brake_skill>0.45</brake_skill>
+        <line_skill>0.75</line_skill>
+        <overdrive_style>0.25</overdrive_style>
     </driver>
     <driver livery_name="1988 McLaren #12 - A. Senna">
         <aggression>0.94</aggression>
@@ -221,6 +257,10 @@
         <vehicle_reliability>0.82</vehicle_reliability>
         <weather_tyre_changes>0.54</weather_tyre_changes>
         <wet_skill>0.93</wet_skill>
+        <traction_skill>0.55</traction_skill>
+        <brake_skill>0.70</brake_skill>
+        <line_skill>0.65</line_skill>
+        <overdrive_style>0.65</overdrive_style>
     </driver>
     <driver livery_name="1988 AGS #14 - P. Streiff">
         <aggression>0.31</aggression>
@@ -243,6 +283,10 @@
         <vehicle_reliability>0.41</vehicle_reliability>
         <weather_tyre_changes>0.28</weather_tyre_changes>
         <wet_skill>0.34</wet_skill>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.50</line_skill>
+        <overdrive_style>0.50</overdrive_style>
     </driver>
     <driver livery_name="1988 March #15 - M. Gugelmin">
         <aggression>0.51</aggression>
@@ -265,6 +309,10 @@
         <vehicle_reliability>0.62</vehicle_reliability>
         <weather_tyre_changes>0.61</weather_tyre_changes>
         <wet_skill>0.58</wet_skill>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.50</line_skill>
+        <overdrive_style>0.50</overdrive_style>
     </driver>
     <driver livery_name="1988 March #16 - I. Capelli">
         <aggression>0.51</aggression>
@@ -287,6 +335,10 @@
         <vehicle_reliability>0.64</vehicle_reliability>
         <weather_tyre_changes>0.58</weather_tyre_changes>
         <wet_skill>0.54</wet_skill>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.50</line_skill>
+        <overdrive_style>0.50</overdrive_style>
     </driver>
     <driver livery_name="1988 Arrows #17 - D. Warwick">
         <aggression>0.54</aggression>
@@ -309,6 +361,10 @@
         <vehicle_reliability>0.68</vehicle_reliability>
         <weather_tyre_changes>0.78</weather_tyre_changes>
         <wet_skill>0.52</wet_skill>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.55</brake_skill>
+        <line_skill>0.45</line_skill>
+        <overdrive_style>0.55</overdrive_style>
     </driver>
     <driver livery_name="1988 Arrows #18 - E. Cheever">
         <aggression>0.53</aggression>
@@ -331,6 +387,10 @@
         <vehicle_reliability>0.61</vehicle_reliability>
         <weather_tyre_changes>0.84</weather_tyre_changes>
         <wet_skill>0.56</wet_skill>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.45</line_skill>
+        <overdrive_style>0.55</overdrive_style>
     </driver>
     <driver livery_name="1988 Benetton #19 - A. Nannini">
         <aggression>0.77</aggression>
@@ -353,6 +413,10 @@
         <vehicle_reliability>0.81</vehicle_reliability>
         <weather_tyre_changes>0.49</weather_tyre_changes>
         <wet_skill>0.73</wet_skill>
+        <traction_skill>0.55</traction_skill>
+        <brake_skill>0.55</brake_skill>
+        <line_skill>0.50</line_skill>
+        <overdrive_style>0.55</overdrive_style>
     </driver>
     <driver livery_name="1988 Benetton #20 - T. Boutsen">
         <aggression>0.71</aggression>
@@ -375,6 +439,10 @@
         <vehicle_reliability>0.89</vehicle_reliability>
         <weather_tyre_changes>0.34</weather_tyre_changes>
         <wet_skill>0.8</wet_skill>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.45</brake_skill>
+        <line_skill>0.65</line_skill>
+        <overdrive_style>0.40</overdrive_style>
     </driver>
     <driver livery_name="1988 Rial #22 - A. De Cesaris">
         <aggression>0.77</aggression>
@@ -397,6 +465,10 @@
         <vehicle_reliability>0.27</vehicle_reliability>
         <weather_tyre_changes>0.51</weather_tyre_changes>
         <wet_skill>0.34</wet_skill>
+        <traction_skill>0.55</traction_skill>
+        <brake_skill>0.60</brake_skill>
+        <line_skill>0.30</line_skill>
+        <overdrive_style>0.70</overdrive_style>
     </driver>
     <driver livery_name="1988 Minardi #24 - L. Pérez-Sala">
         <aggression>0.17</aggression>
@@ -419,6 +491,10 @@
         <vehicle_reliability>0.46</vehicle_reliability>
         <weather_tyre_changes>0.4</weather_tyre_changes>
         <wet_skill>0.36</wet_skill>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.50</line_skill>
+        <overdrive_style>0.50</overdrive_style>
     </driver>
     <driver livery_name="1988 Ligier #25 - R. Arnoux">
         <aggression>0.17</aggression>
@@ -441,6 +517,10 @@
         <vehicle_reliability>0.47</vehicle_reliability>
         <weather_tyre_changes>0.27</weather_tyre_changes>
         <wet_skill>0.35</wet_skill>
+        <traction_skill>0.55</traction_skill>
+        <brake_skill>0.60</brake_skill>
+        <line_skill>0.45</line_skill>
+        <overdrive_style>0.60</overdrive_style>
     </driver>
     <driver livery_name="1988 Ligier #26 - S. Johansson">
         <aggression>0.11</aggression>
@@ -463,6 +543,10 @@
         <vehicle_reliability>0.44</vehicle_reliability>
         <weather_tyre_changes>0.39</weather_tyre_changes>
         <wet_skill>0.35</wet_skill>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.50</line_skill>
+        <overdrive_style>0.50</overdrive_style>
     </driver>
     <driver livery_name="1988 Ferrari #27 - M. Alboreto">
         <aggression>0.33</aggression>
@@ -485,6 +569,10 @@
         <vehicle_reliability>0.88</vehicle_reliability>
         <weather_tyre_changes>0.87</weather_tyre_changes>
         <wet_skill>0.55</wet_skill>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.50</line_skill>
+        <overdrive_style>0.50</overdrive_style>
     </driver>
     <driver livery_name="1988 Ferrari #28 - G. Berger">
         <aggression>0.74</aggression>
@@ -507,6 +595,10 @@
         <vehicle_reliability>0.85</vehicle_reliability>
         <weather_tyre_changes>0.85</weather_tyre_changes>
         <wet_skill>0.74</wet_skill>
+        <traction_skill>0.55</traction_skill>
+        <brake_skill>0.60</brake_skill>
+        <line_skill>0.45</line_skill>
+        <overdrive_style>0.55</overdrive_style>
     </driver>
     <driver livery_name="1988 Lola #29 - Y. Dalmas">
         <aggression>0.38</aggression>
@@ -529,6 +621,10 @@
         <vehicle_reliability>0.48</vehicle_reliability>
         <weather_tyre_changes>0.79</weather_tyre_changes>
         <wet_skill>0.31</wet_skill>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.50</line_skill>
+        <overdrive_style>0.50</overdrive_style>
     </driver>
     <driver livery_name="1988 Lola #30 - P. Alliot">
         <aggression>0.39</aggression>
@@ -551,6 +647,10 @@
         <vehicle_reliability>0.46</vehicle_reliability>
         <weather_tyre_changes>0.75</weather_tyre_changes>
         <wet_skill>0.34</wet_skill>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.55</brake_skill>
+        <line_skill>0.40</line_skill>
+        <overdrive_style>0.60</overdrive_style>
     </driver>
     <driver livery_name="1988 Minardi #23 - A. Campos">
         <aggression>0.36</aggression>
@@ -573,5 +673,9 @@
         <vehicle_reliability>0.69</vehicle_reliability>
         <weather_tyre_changes>0.5</weather_tyre_changes>
         <wet_skill>0.37</wet_skill>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.70</line_skill>
+        <overdrive_style>0.40</overdrive_style>
     </driver>
 </custom_ai_drivers>

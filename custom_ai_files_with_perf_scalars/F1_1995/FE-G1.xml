@@ -23,6 +23,10 @@
     <vehicle_reliability>0.99</vehicle_reliability>
     <weather_tyre_changes>0.75</weather_tyre_changes>
     <wet_skill>0.96</wet_skill>
+    <traction_skill>0.65</traction_skill>
+    <brake_skill>0.55</brake_skill>
+    <line_skill>0.65</line_skill>
+    <overdrive_style>0.50</overdrive_style>
   </driver>
   <driver livery_name="1995 Benetton #2 - J. Herbert">
     <name>Johnny Herbert</name>
@@ -45,6 +49,10 @@
     <vehicle_reliability>0.85</vehicle_reliability>
     <weather_tyre_changes>0.50</weather_tyre_changes>
     <wet_skill>0.51</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.40</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.55</overdrive_style>
   </driver>
   <driver livery_name="1995 Tyrrell #3 - U. Katayama">
     <name>Ukyo Katayama</name>
@@ -67,6 +75,10 @@
     <vehicle_reliability>0.69</vehicle_reliability>
     <weather_tyre_changes>0.35</weather_tyre_changes>
     <wet_skill>0.36</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.50</overdrive_style>
   </driver>
   <driver livery_name="1995 Tyrrell #4 - M. Salo">
     <name>Mika Salo</name>
@@ -89,6 +101,10 @@
     <vehicle_reliability>0.66</vehicle_reliability>
     <weather_tyre_changes>0.49</weather_tyre_changes>
     <wet_skill>0.56</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.50</overdrive_style>
   </driver>
   <driver livery_name="1995 Williams #5 - D. Hill">
     <name>Damon Hill</name>
@@ -111,6 +127,10 @@
     <vehicle_reliability>0.81</vehicle_reliability>
     <weather_tyre_changes>0.61</weather_tyre_changes>
     <wet_skill>0.74</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.50</overdrive_style>
   </driver>
   <driver livery_name="1995 Williams #6 - D. Coulthard">
     <name>David Coulthard</name>
@@ -133,6 +153,10 @@
     <vehicle_reliability>0.84</vehicle_reliability>
     <weather_tyre_changes>0.43</weather_tyre_changes>
     <wet_skill>0.77</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.65</line_skill>
+    <overdrive_style>0.35</overdrive_style>
   </driver>
   <driver livery_name="1995 McLaren #7 - M. Blundell">
     <name>Mark Blundell</name>
@@ -155,6 +179,10 @@
     <vehicle_reliability>0.84</vehicle_reliability>
     <weather_tyre_changes>0.28</weather_tyre_changes>
     <wet_skill>0.53</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.50</overdrive_style>
   </driver>
   <driver livery_name="1995 McLaren #8 - M. Häkkinen">
     <name>Mika Häkkinen</name>
@@ -177,6 +205,10 @@
     <vehicle_reliability>0.80</vehicle_reliability>
     <weather_tyre_changes>0.71</weather_tyre_changes>
     <wet_skill>0.51</wet_skill>
+    <traction_skill>0.60</traction_skill>
+    <brake_skill>0.60</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.70</overdrive_style>
   </driver>
   <driver livery_name="1995 Footwork #10 - T. Inoue">
     <name>Taki Inoue</name>
@@ -199,6 +231,10 @@
     <vehicle_reliability>0.21</vehicle_reliability>
     <weather_tyre_changes>0.27</weather_tyre_changes>
     <wet_skill>0.17</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.50</overdrive_style>
   </driver>
   <driver livery_name="1995 Simtek #11 - D. Schiattarella">
     <name>Domenico Schiattarella</name>
@@ -221,6 +257,10 @@
     <vehicle_reliability>0.27</vehicle_reliability>
     <weather_tyre_changes>0.60</weather_tyre_changes>
     <wet_skill>0.14</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.50</overdrive_style>
   </driver>
   <driver livery_name="1995 Simtek #12 - J. Verstappen">
     <name>Jos Verstappen</name>
@@ -243,6 +283,10 @@
     <vehicle_reliability>0.46</vehicle_reliability>
     <weather_tyre_changes>0.39</weather_tyre_changes>
     <wet_skill>0.51</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.45</line_skill>
+    <overdrive_style>0.60</overdrive_style>
   </driver>
   <driver livery_name="1995 Jordan #14 - R. Barrichello">
     <name>Rubens Barrichello</name>
@@ -265,6 +309,10 @@
     <vehicle_reliability>0.61</vehicle_reliability>
     <weather_tyre_changes>0.58</weather_tyre_changes>
     <wet_skill>0.54</wet_skill>
+    <traction_skill>0.55</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.60</line_skill>
+    <overdrive_style>0.55</overdrive_style>
   </driver>
   <driver livery_name="1995 Jordan #15 - E. Irvine">
     <name>Eddie Irvine</name>
@@ -287,6 +335,10 @@
     <vehicle_reliability>0.65</vehicle_reliability>
     <weather_tyre_changes>0.44</weather_tyre_changes>
     <wet_skill>0.74</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.55</brake_skill>
+    <line_skill>0.45</line_skill>
+    <overdrive_style>0.55</overdrive_style>
   </driver>
   <driver livery_name="1995 Pacific #16 - B. Gachot">
     <name>Bertrand Gachot</name>
@@ -309,6 +361,10 @@
     <vehicle_reliability>0.30</vehicle_reliability>
     <weather_tyre_changes>0.50</weather_tyre_changes>
     <wet_skill>0.14</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.50</overdrive_style>
   </driver>
   <driver livery_name="1995 Pacific #17 - A. Montermini">
     <name>Andrea Montermini</name>
@@ -331,6 +387,10 @@
     <vehicle_reliability>0.24</vehicle_reliability>
     <weather_tyre_changes>0.75</weather_tyre_changes>
     <wet_skill>0.14</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.50</overdrive_style>
   </driver>
   <driver livery_name="1995 Forti #21 - P. Diniz">
     <name>Pedro Diniz</name>
@@ -353,6 +413,10 @@
     <vehicle_reliability>0.29</vehicle_reliability>
     <weather_tyre_changes>0.64</weather_tyre_changes>
     <wet_skill>0.20</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.55</line_skill>
+    <overdrive_style>0.45</overdrive_style>
   </driver>
   <driver livery_name="1995 Forti #22 - R. Moreno">
     <name>Roberto Moreno</name>
@@ -375,6 +439,10 @@
     <vehicle_reliability>0.21</vehicle_reliability>
     <weather_tyre_changes>0.82</weather_tyre_changes>
     <wet_skill>0.30</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.65</line_skill>
+    <overdrive_style>0.45</overdrive_style>
   </driver>
   <driver livery_name="1995 Minardi #23 - P. Martini">
     <name>Pierluigi Martini</name>
@@ -397,6 +465,10 @@
     <vehicle_reliability>0.46</vehicle_reliability>
     <weather_tyre_changes>0.57</weather_tyre_changes>
     <wet_skill>0.35</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.70</line_skill>
+    <overdrive_style>0.40</overdrive_style>
   </driver>
   <driver livery_name="1995 Minardi #24 - L. Badoer">
     <name>Luca Badoer</name>
@@ -419,6 +491,10 @@
     <vehicle_reliability>0.44</vehicle_reliability>
     <weather_tyre_changes>0.28</weather_tyre_changes>
     <wet_skill>0.32</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.50</overdrive_style>
   </driver>
   <driver livery_name="1995 Ligier #26 - O. Panis">
     <name>Olivier Panis</name>
@@ -441,6 +517,10 @@
     <vehicle_reliability>0.63</vehicle_reliability>
     <weather_tyre_changes>0.29</weather_tyre_changes>
     <wet_skill>0.56</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.60</line_skill>
+    <overdrive_style>0.45</overdrive_style>
   </driver>
   <driver livery_name="1995 Ferrari #27 - J. Alesi">
     <name>Jean Alesi</name>
@@ -463,6 +543,10 @@
     <vehicle_reliability>0.67</vehicle_reliability>
     <weather_tyre_changes>0.57</weather_tyre_changes>
     <wet_skill>0.79</wet_skill>
+    <traction_skill>0.60</traction_skill>
+    <brake_skill>0.65</brake_skill>
+    <line_skill>0.40</line_skill>
+    <overdrive_style>0.80</overdrive_style>
   </driver>
   <driver livery_name="1995 Ferrari #28 - G. Berger">
     <name>Gerhard Berger</name>
@@ -485,6 +569,10 @@
     <vehicle_reliability>0.69</vehicle_reliability>
     <weather_tyre_changes>0.28</weather_tyre_changes>
     <wet_skill>0.54</wet_skill>
+    <traction_skill>0.55</traction_skill>
+    <brake_skill>0.60</brake_skill>
+    <line_skill>0.45</line_skill>
+    <overdrive_style>0.55</overdrive_style>
   </driver>
   <driver livery_name="1995 Sauber #30 - H-H. Frentzen">
     <name>Heinz-Harald Frentzen</name>
@@ -507,6 +595,10 @@
     <vehicle_reliability>0.85</vehicle_reliability>
     <weather_tyre_changes>0.72</weather_tyre_changes>
     <wet_skill>0.76</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.50</overdrive_style>
   </driver>
   <driver livery_name="1995 Footwork #9 - G. Morbidelli">
     <name>Gianni Morbidelli</name>
@@ -529,6 +621,10 @@
     <vehicle_reliability>0.47</vehicle_reliability>
     <weather_tyre_changes>0.30</weather_tyre_changes>
     <wet_skill>0.35</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.50</overdrive_style>
   </driver>
   <driver livery_name="1995 Ligier #25 - M. Brundle">
     <name>Martin Brundle</name>
@@ -551,6 +647,10 @@
     <vehicle_reliability>0.88</vehicle_reliability>
     <weather_tyre_changes>0.71</weather_tyre_changes>
     <wet_skill>0.77</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.55</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.55</overdrive_style>
   </driver>
   <driver livery_name="1995 Sauber #29 - J-C. Boullion">
     <name>Jean-Christophe Boullion</name>
@@ -573,5 +673,9 @@
     <vehicle_reliability>0.45</vehicle_reliability>
     <weather_tyre_changes>0.46</weather_tyre_changes>
     <wet_skill>0.39</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.40</line_skill>
+    <overdrive_style>0.60</overdrive_style>
   </driver>
 </custom_ai_drivers>

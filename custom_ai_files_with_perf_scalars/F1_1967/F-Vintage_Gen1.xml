@@ -45,6 +45,10 @@ Changelog v0.1:
 	    <power_scalar>0.96</power_scalar>
 	    <weight_scalar>0.92</weight_scalar>
 	    <drag_scalar>0.93</drag_scalar>
+		<traction_skill>0.60</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.45</line_skill>
+		<overdrive_style>0.65</overdrive_style>
 	</driver>
 	<driver livery_name="Brabham-Repco #1 J. Brabham" tracks="Kyalami_Historic">
         <qualifying_skill>0.98</qualifying_skill>
@@ -70,6 +74,10 @@ Changelog v0.1:
 	    <power_scalar>0.96</power_scalar>
 	    <weight_scalar>0.92</weight_scalar>
 	    <drag_scalar>0.93</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>
 	<driver livery_name="Brabham-Repco #2 D. Hulme" tracks="Kyalami_Historic">
         <qualifying_skill>0.98</qualifying_skill>
@@ -99,6 +107,10 @@ Changelog v0.1:
 	    <power_scalar>1.00</power_scalar>
 	    <weight_scalar>0.93</weight_scalar>
 	    <drag_scalar>0.90</drag_scalar>
+		<traction_skill>0.55</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.70</line_skill>
+		<overdrive_style>0.35</overdrive_style>
 	</driver>
 	<driver livery_name="Lotus-Ford Cosworth #6 G. Hill">
 		<name>Graham Hill</name>
@@ -120,6 +132,10 @@ Changelog v0.1:
 	    <power_scalar>1.00</power_scalar>
 	    <weight_scalar>0.93</weight_scalar>
 	    <drag_scalar>0.90</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>
 	<driver livery_name="Lotus-Ford Cosworth #6 G. Hill" tracks="Kyalami_Historic">
         <race_skill>0.89</race_skill> 
@@ -150,6 +166,10 @@ Changelog v0.1:
 	    <power_scalar>0.96</power_scalar>
 	    <weight_scalar>1.04</weight_scalar>
 	    <drag_scalar>1.03</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>
 	<driver livery_name="Cooper-Maserati #12 J. Siffert" tracks="Monza_1971">
         <race_skill>0.48</race_skill> 
@@ -175,6 +195,10 @@ Changelog v0.1:
 	    <power_scalar>0.98</power_scalar>
 	    <weight_scalar>1.03</weight_scalar>
 	    <drag_scalar>1.02</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.45</brake_skill>
+		<line_skill>0.65</line_skill>
+		<overdrive_style>0.40</overdrive_style>
 	</driver>
 	<driver livery_name="McLaren-BRM #14 B. McLaren" tracks="Monza_1971">
         <race_skill>0.60</race_skill> 
@@ -201,6 +225,10 @@ Changelog v0.1:
 	    <power_scalar>0.96</power_scalar>
 	    <weight_scalar>0.92</weight_scalar>
 	    <drag_scalar>0.93</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>
 	<driver livery_name="BRM #3 J. Stewart">
 		<name>Jackie Stewart</name>
@@ -222,6 +250,10 @@ Changelog v0.1:
 	    <power_scalar>0.99</power_scalar>
 	    <weight_scalar>1.08</weight_scalar>
 	    <drag_scalar>1.06</drag_scalar>
+		<traction_skill>0.55</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.70</line_skill>
+		<overdrive_style>0.35</overdrive_style>
 	</driver>
 	<driver livery_name="BRM #3 J. Stewart" tracks="Spa_Francorchamps_1993,Nordschleife_2020,Nordschleife_2020_24hr">
         <race_skill>0.91</race_skill> 
@@ -248,6 +280,10 @@ Changelog v0.1:
 	    <power_scalar>0.99</power_scalar>
 	    <weight_scalar>1.08</weight_scalar>
 	    <drag_scalar>1.06</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>
 	<driver livery_name="Honda #7 J. Surtees">
 		<name>John Surtees</name>
@@ -269,6 +305,10 @@ Changelog v0.1:
 	    <power_scalar>1.00</power_scalar>
 	    <weight_scalar>1.10</weight_scalar>
 	    <drag_scalar>1.00</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>
 	<driver livery_name="Honda #7 J. Surtees" tracks="Monza_1971">
         <race_skill>0.64</race_skill> 
@@ -294,6 +334,10 @@ Changelog v0.1:
 	    <power_scalar>0.90</power_scalar>
 	    <weight_scalar>0.96</weight_scalar>
 	    <drag_scalar>1.05</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>
 	<driver livery_name="Matra-Ford Cosworth #20 J-P. Beltoise">
 		<name>Jean-Pierre Beltoise</name>
@@ -315,6 +359,10 @@ Changelog v0.1:
 	    <power_scalar>0.94</power_scalar>
 	    <weight_scalar>0.97</weight_scalar>
 	    <drag_scalar>1.00</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>
 	<driver livery_name="Matra-Ford Cosworth #29 J. Ickx">
 		<name>Jacky Ickx</name>
@@ -336,6 +384,10 @@ Changelog v0.1:
 	    <power_scalar>0.94</power_scalar>
 	    <weight_scalar>0.97</weight_scalar>
 	    <drag_scalar>1.00</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.60</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>
 	<driver livery_name="Matra-Ford Cosworth #29 J. Ickx" tracks="Nordschleife_2020,Nordschleife_2020_24hr">
         <race_skill>0.85</race_skill> 
@@ -362,6 +414,10 @@ Changelog v0.1:
 	    <power_scalar>0.98</power_scalar>
 	    <weight_scalar>1.00</weight_scalar>
 	    <drag_scalar>0.98</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>
 	<driver livery_name="Ferrari #8 C. Amon" tracks="Monza_1971">
         <race_skill>0.66</race_skill> 
@@ -387,6 +443,10 @@ Changelog v0.1:
 	    <power_scalar>0.98</power_scalar>
 	    <weight_scalar>1.00</weight_scalar>
 	    <drag_scalar>0.98</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>
 	<driver livery_name="Ferrari #18 L. Bandini" tracks="Azure_Circuit_2021">
         <qualifying_skill>0.95</qualifying_skill>
@@ -416,6 +476,10 @@ Changelog v0.1:
 	    <power_scalar>0.98</power_scalar>
 	    <weight_scalar>1.00</weight_scalar>
 	    <drag_scalar>0.98</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>
 	<driver livery_name="Ferrari #19 L. Scarfiotti" tracks="Monza_1971">
         <race_skill>0.55</race_skill> 
@@ -441,6 +505,10 @@ Changelog v0.1:
 	    <power_scalar>0.96</power_scalar>
 	    <weight_scalar>1.04</weight_scalar>
 	    <drag_scalar>1.03</drag_scalar>
+		<traction_skill>0.55</traction_skill>
+		<brake_skill>0.70</brake_skill>
+		<line_skill>0.40</line_skill>
+		<overdrive_style>0.70</overdrive_style>
 	</driver>
 	<driver livery_name="Cooper-Maserati #30 J. Rindt" tracks="Spa_Francorchamps_1993">
         <race_skill>0.89</race_skill> 
@@ -471,6 +539,10 @@ Changelog v0.1:
 	    <power_scalar>0.96</power_scalar>
 	    <weight_scalar>1.04</weight_scalar>
 	    <drag_scalar>1.03</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.65</line_skill>
+		<overdrive_style>0.45</overdrive_style>
 	</driver>
 	<driver livery_name="Cooper-Maserati #11 P. Rodriguez" tracks="Kyalami_Historic">
         <race_skill>0.91</race_skill> 
@@ -501,6 +573,10 @@ Changelog v0.1:
 	    <power_scalar>0.92</power_scalar>
 	    <weight_scalar>0.95</weight_scalar>
 	    <drag_scalar>0.92</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.40</brake_skill>
+		<line_skill>0.65</line_skill>
+		<overdrive_style>0.40</overdrive_style>
 	</driver>
 	<driver livery_name="Eagle-Climax #10 D. Gurney" tracks="Spa_Francorchamps_1993">
         <race_skill>0.95</race_skill> 
@@ -531,8 +607,12 @@ Changelog v0.1:
 	    <power_scalar>0.92</power_scalar>
 	    <weight_scalar>0.95</weight_scalar>
 	    <drag_scalar>0.92</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>
-	<driver livery_name="Eagle-Climax #22 R. Ginther" tracks ="Monza_1971">
+	<driver livery_name="Eagle-Climax #22 R. Ginther" tracks="Monza_1971">
         <race_skill>0.49</race_skill> 
         <qualifying_skill>0.50</qualifying_skill>
 	</driver>

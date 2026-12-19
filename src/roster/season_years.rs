@@ -21,8 +21,10 @@ pub const SEASON_YEARS: &[(&str, u16)] = &[
     ("F-Retro_Gen3", 1983),
     ("F-Classic_Gen1", 1986),
     ("F-Classic_Gen2", 1988),
-    ("F-Classic_Gen3", 1990),
-    ("F-Classic_Gen4", 1991),
+    // AMS2 V1.7 added the 1989 MP4/5 as Gen3 and moved the 1990 and 1991 cars up one.
+    ("F-Classic_Gen3", 1989),
+    ("F-Classic_Gen4", 1990),
+    ("F-Classic_Gen5", 1991),
     ("F-Hitech_Gen1", 1992),
     ("F-Hitech_Gen2", 1993),
     ("F-V10_Gen1", 1997),
@@ -64,7 +66,7 @@ pub fn season_year_with(class: &str, overrides: &BTreeMap<String, u16>) -> Optio
 ///
 /// That is a different fact from the class's year: [`season_year_with`] says which season the
 /// **car model** is, and a roster can field another season's grid on it — the prepared 1985
-/// season runs on F-Classic_Gen1, the 1986 cars, and 1989 on the 1990 ones. AMS2 ignores
+/// season runs on F-Classic_Gen1, the 1986 cars, and 1987 on them too. AMS2 ignores
 /// comments, so the line costs the game nothing.
 ///
 /// Only the header counts — the text before `<custom_ai_drivers` — so a comment inside a driver

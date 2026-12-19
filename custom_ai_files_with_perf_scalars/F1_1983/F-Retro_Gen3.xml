@@ -23,6 +23,10 @@
         <vehicle_reliability>0.5</vehicle_reliability>
 		<setup_downforce>0.350</setup_downforce>
 		<setup_downforce_randomness>0.200</setup_downforce_randomness>
+        <traction_skill>0.60</traction_skill>
+        <brake_skill>0.65</brake_skill>
+        <line_skill>0.40</line_skill>
+        <overdrive_style>0.80</overdrive_style>
 	</driver>
 	<driver livery_name="Williams-Ford #2 Laffite">
         <name>Jacques Laffite</name>
@@ -46,6 +50,10 @@
         <vehicle_reliability>0.35</vehicle_reliability>
 		<setup_downforce>0.60</setup_downforce>
 		<setup_downforce_randomness>0.200</setup_downforce_randomness>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.50</line_skill>
+        <overdrive_style>0.50</overdrive_style>
     </driver>
 
 	<driver livery_name="Tyrrell-Ford #3 Alboreto">
@@ -70,6 +78,10 @@
         <vehicle_reliability>0.5</vehicle_reliability>
 		<setup_downforce>0.550</setup_downforce>
 		<setup_downforce_randomness>0.200</setup_downforce_randomness>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.50</line_skill>
+        <overdrive_style>0.50</overdrive_style>
     </driver>
 	<driver livery_name="Tyrrell-Ford #4 Sullivan">
         <name>Danny Sullivan</name>
@@ -93,6 +105,10 @@
         <vehicle_reliability>0.3</vehicle_reliability>
 		<setup_downforce>0.450</setup_downforce>
 		<setup_downforce_randomness>0.200</setup_downforce_randomness>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.50</line_skill>
+        <overdrive_style>0.50</overdrive_style>
     </driver>
 	
 	<driver livery_name="Brabham-BMW #5 Piquet">
@@ -117,6 +133,10 @@
         <vehicle_reliability>0.3</vehicle_reliability>
 		<setup_downforce>0.300</setup_downforce>
 		<setup_downforce_randomness>0.200</setup_downforce_randomness>
+        <traction_skill>0.55</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.60</line_skill>
+        <overdrive_style>0.45</overdrive_style>
     </driver>
     <driver livery_name="Brabham-BMW #6 Patrese">
         <name>Riccardo Patrese</name>
@@ -140,6 +160,10 @@
         <vehicle_reliability>0.1</vehicle_reliability>
 		<setup_downforce>0.650</setup_downforce>
 		<setup_downforce_randomness>0.200</setup_downforce_randomness>
+        <traction_skill>0.55</traction_skill>
+        <brake_skill>0.55</brake_skill>
+        <line_skill>0.55</line_skill>
+        <overdrive_style>0.50</overdrive_style>
     </driver>
 			 
     <driver livery_name="McLaren-Ford #7 Watson">
@@ -164,6 +188,10 @@
         <vehicle_reliability>0.5</vehicle_reliability>
 		<setup_downforce>0.300</setup_downforce>
 		<setup_downforce_randomness>0.200</setup_downforce_randomness>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.50</line_skill>
+        <overdrive_style>0.50</overdrive_style>
     </driver>
 	<driver livery_name="McLaren-Ford #8 Lauda">
         <name>Niki Lauda</name>
@@ -187,6 +215,10 @@
         <vehicle_reliability>0.4</vehicle_reliability>
 		<setup_downforce>0.500</setup_downforce>
 		<setup_downforce_randomness>0.200</setup_downforce_randomness>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.75</line_skill>
+        <overdrive_style>0.35</overdrive_style>
     </driver>
 	
 	 <driver livery_name="ATS-BMW #9 Winkelhock">
@@ -211,6 +243,10 @@
         <vehicle_reliability>0</vehicle_reliability>
 		<setup_downforce>0.250</setup_downforce>
 		<setup_downforce_randomness>0.200</setup_downforce_randomness>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.50</line_skill>
+        <overdrive_style>0.50</overdrive_style>
     </driver>
     
 	<driver livery_name="Lotus-Renault #11 de Angelis">
@@ -235,6 +271,10 @@
         <vehicle_reliability>0.3</vehicle_reliability>
 		<setup_downforce>0.500</setup_downforce>
 		<setup_downforce_randomness>0.200</setup_downforce_randomness>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.50</line_skill>
+        <overdrive_style>0.50</overdrive_style>
     </driver>
     <driver livery_name="Lotus-Ford #12 Mansell">
         <name>Nigel Mansell</name>
@@ -258,6 +298,10 @@
         <vehicle_reliability>0.35</vehicle_reliability>
 		<setup_downforce>0.200</setup_downforce>
 		<setup_downforce_randomness>0.200</setup_downforce_randomness>
+        <traction_skill>0.55</traction_skill>
+        <brake_skill>0.60</brake_skill>
+        <line_skill>0.45</line_skill>
+        <overdrive_style>0.60</overdrive_style>
     </driver>
 	
 	<driver livery_name="Renault #15 Prost">
@@ -282,6 +326,10 @@
         <vehicle_reliability>0.36</vehicle_reliability>
 		<setup_downforce>0.600</setup_downforce>
 		<setup_downforce_randomness>0.200</setup_downforce_randomness>
+        <traction_skill>0.65</traction_skill>
+        <brake_skill>0.45</brake_skill>
+        <line_skill>0.75</line_skill>
+        <overdrive_style>0.25</overdrive_style>
     </driver>
     
 	<driver livery_name="Renault #16 Cheever">
@@ -306,6 +354,10 @@
         <vehicle_reliability>0.35</vehicle_reliability>
 		<setup_downforce>0.350</setup_downforce>
 		<setup_downforce_randomness>0.200</setup_downforce_randomness>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.45</line_skill>
+        <overdrive_style>0.55</overdrive_style>
     </driver>
 	
     <driver livery_name="Alfa Romeo #22 de Cesaris">
@@ -330,6 +382,10 @@
         <vehicle_reliability>0.1</vehicle_reliability>
 		<setup_downforce>0.250</setup_downforce>
 		<setup_downforce_randomness>0.200</setup_downforce_randomness>
+        <traction_skill>0.55</traction_skill>
+        <brake_skill>0.60</brake_skill>
+        <line_skill>0.30</line_skill>
+        <overdrive_style>0.70</overdrive_style>
     </driver>
     <driver livery_name="Alfa Romeo #23 Baldi">
         <name>Mauro Baldi</name>
@@ -353,6 +409,10 @@
         <vehicle_reliability>0.1</vehicle_reliability>
 		<setup_downforce>0.550</setup_downforce>
 		<setup_downforce_randomness>0.200</setup_downforce_randomness>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.50</line_skill>
+        <overdrive_style>0.50</overdrive_style>
     </driver>    
 	
     <driver livery_name="Ligier-Ford #25 Jarier">
@@ -377,6 +437,10 @@
         <vehicle_reliability>0.3</vehicle_reliability>
 		<setup_downforce>0.750</setup_downforce>
 		<setup_downforce_randomness>0.200</setup_downforce_randomness>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.50</line_skill>
+        <overdrive_style>0.50</overdrive_style>
     </driver>
     <driver livery_name="Ligier-Ford #26 Boesel">
         <name>Raul Boesel</name>
@@ -400,6 +464,10 @@
         <vehicle_reliability>0.25</vehicle_reliability>
 		<setup_downforce>0.850</setup_downforce>
 		<setup_downforce_randomness>0.200</setup_downforce_randomness>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.50</line_skill>
+        <overdrive_style>0.50</overdrive_style>
     </driver>
 	
 	<driver livery_name="Ferrari #27 Tambay">
@@ -424,6 +492,10 @@
         <vehicle_reliability>0.35</vehicle_reliability>
 		<setup_downforce>0.150</setup_downforce>
 		<setup_downforce_randomness>0.200</setup_downforce_randomness>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.55</brake_skill>
+        <line_skill>0.50</line_skill>
+        <overdrive_style>0.55</overdrive_style>
     </driver>
 	<driver livery_name="Ferrari #28 Arnoux">
         <name>René Arnoux</name>
@@ -447,6 +519,10 @@
         <vehicle_reliability>0.4</vehicle_reliability>
 		<setup_downforce>0.050</setup_downforce>
 		<setup_downforce_randomness>0.200</setup_downforce_randomness>
+        <traction_skill>0.55</traction_skill>
+        <brake_skill>0.60</brake_skill>
+        <line_skill>0.45</line_skill>
+        <overdrive_style>0.60</overdrive_style>
     </driver>	
 	
 	 <driver livery_name="Arrows-Ford #29 Surer">
@@ -471,6 +547,10 @@
         <vehicle_reliability>0.35</vehicle_reliability>
 		<setup_downforce>0.300</setup_downforce>
 		<setup_downforce_randomness>0.200</setup_downforce_randomness>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.50</line_skill>
+        <overdrive_style>0.50</overdrive_style>
     </driver>
 	<driver livery_name="Arrows-Ford #30 Boutsen">
         <name>Thierry Boutsen</name>
@@ -494,6 +574,10 @@
         <vehicle_reliability>0.3</vehicle_reliability>
 		<setup_downforce>0.450</setup_downforce>
 		<setup_downforce_randomness>0.200</setup_downforce_randomness>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.45</brake_skill>
+        <line_skill>0.65</line_skill>
+        <overdrive_style>0.40</overdrive_style>
     </driver>
 	
 	<driver livery_name="Theodore-Ford #33 Guerrero">
@@ -518,6 +602,10 @@
         <vehicle_reliability>0.3</vehicle_reliability>
 		<setup_downforce>0.750</setup_downforce>
 		<setup_downforce_randomness>0.200</setup_downforce_randomness>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.50</line_skill>
+        <overdrive_style>0.50</overdrive_style>
     </driver>
      <driver livery_name="Theodore-Ford #34 Cecotto">
         <name>Johnny Cecotto</name>
@@ -541,6 +629,10 @@
         <vehicle_reliability>0.3</vehicle_reliability>
 		<setup_downforce>0.550</setup_downforce>
 		<setup_downforce_randomness>0.200</setup_downforce_randomness>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.50</line_skill>
+        <overdrive_style>0.50</overdrive_style>
     </driver>
 		
 	<driver livery_name="Toleman-Hart #35 Warwick">
@@ -565,6 +657,10 @@
         <vehicle_reliability>0.15</vehicle_reliability>
 		<setup_downforce>0.300</setup_downforce>
 		<setup_downforce_randomness>0.200</setup_downforce_randomness>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.55</brake_skill>
+        <line_skill>0.45</line_skill>
+        <overdrive_style>0.55</overdrive_style>
     </driver>
 	<driver livery_name="Toleman-Hart #36 Giacomelli">
         <name>Bruno Giacomelli</name>
@@ -588,6 +684,10 @@
         <vehicle_reliability>0</vehicle_reliability>
 		<setup_downforce>0.500</setup_downforce>
 		<setup_downforce_randomness>0.200</setup_downforce_randomness>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.50</line_skill>
+        <overdrive_style>0.50</overdrive_style>
     </driver>
 	
 	<driver livery_name="Spirit-Honda #40 Johansson">
@@ -612,5 +712,9 @@
         <vehicle_reliability>0.15</vehicle_reliability>
 		<setup_downforce>0.300</setup_downforce>
 		<setup_downforce_randomness>0.200</setup_downforce_randomness>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.50</line_skill>
+        <overdrive_style>0.50</overdrive_style>
     </driver>
 </custom_ai_drivers>

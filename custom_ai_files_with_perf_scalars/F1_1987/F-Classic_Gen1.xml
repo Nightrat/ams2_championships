@@ -61,6 +61,10 @@ Fabre and Campos are new.
     <vehicle_reliability>0.85</vehicle_reliability>
     <weather_tyre_changes>0.86</weather_tyre_changes>
     <wet_skill>0.60</wet_skill>
+    <traction_skill>0.65</traction_skill>
+    <brake_skill>0.45</brake_skill>
+    <line_skill>0.75</line_skill>
+    <overdrive_style>0.25</overdrive_style>
   </driver>
   <driver livery_name="1986 McLaren #2 - K. Rosberg">
     <!-- team: McLaren-TAG -->
@@ -84,6 +88,10 @@ Fabre and Campos are new.
     <vehicle_reliability>0.85</vehicle_reliability>
     <weather_tyre_changes>0.37</weather_tyre_changes>
     <wet_skill>0.55</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.50</overdrive_style>
   </driver>
   <driver livery_name="1986 Tyrrell #3 - M. Brundle">
     <!-- team: Tyrrell-Ford -->
@@ -107,6 +115,10 @@ Fabre and Campos are new.
     <vehicle_reliability>0.85</vehicle_reliability>
     <weather_tyre_changes>0.83</weather_tyre_changes>
     <wet_skill>0.36</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.50</overdrive_style>
   </driver>
   <driver livery_name="1986 Tyrrell #4 - P. Streiff">
     <!-- team: Tyrrell-Ford -->
@@ -130,6 +142,10 @@ Fabre and Campos are new.
     <vehicle_reliability>0.85</vehicle_reliability>
     <weather_tyre_changes>0.75</weather_tyre_changes>
     <wet_skill>0.56</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.50</overdrive_style>
   </driver>
   <driver livery_name="1986 Williams #5 - N. Mansell">
     <!-- team: Williams-Honda -->
@@ -153,6 +169,10 @@ Fabre and Campos are new.
     <vehicle_reliability>0.85</vehicle_reliability>
     <weather_tyre_changes>0.70</weather_tyre_changes>
     <wet_skill>0.80</wet_skill>
+    <traction_skill>0.55</traction_skill>
+    <brake_skill>0.60</brake_skill>
+    <line_skill>0.45</line_skill>
+    <overdrive_style>0.60</overdrive_style>
   </driver>
   <driver livery_name="1986 Williams #6 - N. Piquet">
     <!-- team: Williams-Honda -->
@@ -176,6 +196,10 @@ Fabre and Campos are new.
     <vehicle_reliability>0.85</vehicle_reliability>
     <weather_tyre_changes>0.58</weather_tyre_changes>
     <wet_skill>0.65</wet_skill>
+    <traction_skill>0.55</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.60</line_skill>
+    <overdrive_style>0.45</overdrive_style>
   </driver>
   <driver livery_name="1986 Brabham #7 - R. Patrese">
     <!-- team: Brabham-BMW -->
@@ -199,6 +223,10 @@ Fabre and Campos are new.
     <vehicle_reliability>0.45</vehicle_reliability>
     <weather_tyre_changes>0.66</weather_tyre_changes>
     <wet_skill>0.51</wet_skill>
+    <traction_skill>0.55</traction_skill>
+    <brake_skill>0.55</brake_skill>
+    <line_skill>0.55</line_skill>
+    <overdrive_style>0.50</overdrive_style>
   </driver>
   <driver livery_name="1986 Brabham #8 - E. De Angelis">
     <!-- team: Brabham-BMW -->
@@ -222,6 +250,10 @@ Fabre and Campos are new.
     <vehicle_reliability>0.45</vehicle_reliability>
     <weather_tyre_changes>0.71</weather_tyre_changes>
     <wet_skill>0.38</wet_skill>
+    <traction_skill>0.55</traction_skill>
+    <brake_skill>0.60</brake_skill>
+    <line_skill>0.30</line_skill>
+    <overdrive_style>0.70</overdrive_style>
   </driver>
   <driver livery_name="1986 Ferrari #28 - S. Johansson">
     <!-- team: Ferrari -->
@@ -245,6 +277,10 @@ Fabre and Campos are new.
     <vehicle_reliability>0.65</vehicle_reliability>
     <weather_tyre_changes>0.61</weather_tyre_changes>
     <wet_skill>0.75</wet_skill>
+    <traction_skill>0.55</traction_skill>
+    <brake_skill>0.60</brake_skill>
+    <line_skill>0.45</line_skill>
+    <overdrive_style>0.55</overdrive_style>
   </driver>
   <driver livery_name="1986 Ferrari #27 - M. Alboreto">
     <!-- team: Ferrari -->
@@ -268,6 +304,10 @@ Fabre and Campos are new.
     <vehicle_reliability>0.65</vehicle_reliability>
     <weather_tyre_changes>0.36</weather_tyre_changes>
     <wet_skill>0.54</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.50</overdrive_style>
   </driver>
   <driver livery_name="1986 Lotus #12 - A. Senna">
     <!-- team: Lotus-Honda -->
@@ -291,6 +331,10 @@ Fabre and Campos are new.
     <vehicle_reliability>0.85</vehicle_reliability>
     <weather_tyre_changes>0.78</weather_tyre_changes>
     <wet_skill>0.93</wet_skill>
+    <traction_skill>0.55</traction_skill>
+    <brake_skill>0.70</brake_skill>
+    <line_skill>0.65</line_skill>
+    <overdrive_style>0.65</overdrive_style>
   </driver>
   <driver livery_name="1986 Lotus #11 - J. Dumfries">
     <!-- team: Lotus-Honda -->
@@ -314,6 +358,10 @@ Fabre and Campos are new.
     <vehicle_reliability>0.85</vehicle_reliability>
     <weather_tyre_changes>0.41</weather_tyre_changes>
     <wet_skill>0.36</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.50</overdrive_style>
   </driver>
   <driver livery_name="1986 Zakspeed #14 - J. Palmer">
     <!-- team: Zakspeed -->
@@ -337,6 +385,10 @@ Fabre and Campos are new.
     <vehicle_reliability>0.45</vehicle_reliability>
     <weather_tyre_changes>0.75</weather_tyre_changes>
     <wet_skill>0.76</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.55</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.55</overdrive_style>
   </driver>
   <driver livery_name="1986 Zakspeed #29 - H. Rothengatter">
     <!-- team: Zakspeed -->
@@ -360,6 +412,10 @@ Fabre and Campos are new.
     <vehicle_reliability>0.45</vehicle_reliability>
     <weather_tyre_changes>0.85</weather_tyre_changes>
     <wet_skill>0.16</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.50</overdrive_style>
   </driver>
   <driver livery_name="1986 Lola #15 - A. Jones">
     <!-- team: Larrousse-Lola -->
@@ -383,6 +439,10 @@ Fabre and Campos are new.
     <vehicle_reliability>0.75</vehicle_reliability>
     <weather_tyre_changes>0.35</weather_tyre_changes>
     <wet_skill>0.36</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.55</brake_skill>
+    <line_skill>0.40</line_skill>
+    <overdrive_style>0.60</overdrive_style>
   </driver>
   <driver livery_name="1986 Lola #16 - P. Tambay">
     <!-- team: March-Ford -->
@@ -406,6 +466,10 @@ Fabre and Campos are new.
     <vehicle_reliability>0.55</vehicle_reliability>
     <weather_tyre_changes>0.61</weather_tyre_changes>
     <wet_skill>0.31</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.50</overdrive_style>
   </driver>
   <driver livery_name="1986 Arrows #17 - M. Surer">
     <!-- team: Arrows-Megatron -->
@@ -429,6 +493,10 @@ Fabre and Campos are new.
     <vehicle_reliability>0.55</vehicle_reliability>
     <weather_tyre_changes>0.64</weather_tyre_changes>
     <wet_skill>0.75</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.55</brake_skill>
+    <line_skill>0.45</line_skill>
+    <overdrive_style>0.55</overdrive_style>
   </driver>
   <driver livery_name="1986 Arrows #18 - T. Boutsen">
     <!-- team: Arrows-Megatron -->
@@ -452,6 +520,10 @@ Fabre and Campos are new.
     <vehicle_reliability>0.55</vehicle_reliability>
     <weather_tyre_changes>0.38</weather_tyre_changes>
     <wet_skill>0.55</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.45</line_skill>
+    <overdrive_style>0.55</overdrive_style>
   </driver>
   <driver livery_name="1986 Benetton #19 - T. Fabi">
     <!-- team: Benetton-Ford -->
@@ -475,6 +547,10 @@ Fabre and Campos are new.
     <vehicle_reliability>0.70</vehicle_reliability>
     <weather_tyre_changes>0.34</weather_tyre_changes>
     <wet_skill>0.57</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.50</overdrive_style>
   </driver>
   <driver livery_name="1986 Benetton #20 - G. Berger">
     <!-- team: Benetton-Ford -->
@@ -498,6 +574,10 @@ Fabre and Campos are new.
     <vehicle_reliability>0.70</vehicle_reliability>
     <weather_tyre_changes>0.69</weather_tyre_changes>
     <wet_skill>0.59</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.45</brake_skill>
+    <line_skill>0.65</line_skill>
+    <overdrive_style>0.40</overdrive_style>
   </driver>
   <driver livery_name="1986 Osella #21 - P. Ghinzani">
     <!-- team: Osella-Alfa Romeo -->
@@ -521,6 +601,10 @@ Fabre and Campos are new.
     <vehicle_reliability>0.25</vehicle_reliability>
     <weather_tyre_changes>0.82</weather_tyre_changes>
     <wet_skill>0.56</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.45</brake_skill>
+    <line_skill>0.60</line_skill>
+    <overdrive_style>0.45</overdrive_style>
   </driver>
   <driver livery_name="1986 Osella #22 - C. Danner">
     <!-- team: AGS-Ford -->
@@ -544,6 +628,10 @@ Fabre and Campos are new.
     <vehicle_reliability>0.60</vehicle_reliability>
     <weather_tyre_changes>0.60</weather_tyre_changes>
     <wet_skill>0.45</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.50</overdrive_style>
   </driver>
   <driver livery_name="1986 Minardi #24 - A. Nannini">
     <!-- team: Minardi-Motori Moderni -->
@@ -567,6 +655,10 @@ Fabre and Campos are new.
     <vehicle_reliability>0.30</vehicle_reliability>
     <weather_tyre_changes>0.68</weather_tyre_changes>
     <wet_skill>0.58</wet_skill>
+    <traction_skill>0.55</traction_skill>
+    <brake_skill>0.55</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.55</overdrive_style>
   </driver>
   <driver livery_name="1986 Minardi #23 - A. De Cesaris">
     <!-- team: Minardi-Motori Moderni -->
@@ -590,6 +682,10 @@ Fabre and Campos are new.
     <vehicle_reliability>0.30</vehicle_reliability>
     <weather_tyre_changes>0.55</weather_tyre_changes>
     <wet_skill>0.40</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.50</overdrive_style>
   </driver>
   <driver livery_name="1986 Ligier #25 - R. Arnoux">
     <!-- team: Ligier-Megatron -->
@@ -613,6 +709,10 @@ Fabre and Campos are new.
     <vehicle_reliability>0.55</vehicle_reliability>
     <weather_tyre_changes>0.47</weather_tyre_changes>
     <wet_skill>0.54</wet_skill>
+    <traction_skill>0.55</traction_skill>
+    <brake_skill>0.60</brake_skill>
+    <line_skill>0.45</line_skill>
+    <overdrive_style>0.60</overdrive_style>
   </driver>
   <driver livery_name="1986 Ligier #26 - J. Laffite">
     <!-- team: Ligier-Megatron -->
@@ -636,6 +736,10 @@ Fabre and Campos are new.
     <vehicle_reliability>0.55</vehicle_reliability>
     <weather_tyre_changes>0.49</weather_tyre_changes>
     <wet_skill>0.37</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.50</overdrive_style>
   </driver>
   <!-- stand-in, R16 Adelaide: Patrese for Mansell (injured at Suzuka) -->
   <driver livery_name="1986 Williams #5 - N. Mansell" tracks="Adelaide_Historic">
@@ -660,6 +764,10 @@ Fabre and Campos are new.
     <vehicle_reliability>0.85</vehicle_reliability>
     <weather_tyre_changes>0.66</weather_tyre_changes>
     <wet_skill>0.51</wet_skill>
+    <traction_skill>0.55</traction_skill>
+    <brake_skill>0.55</brake_skill>
+    <line_skill>0.55</line_skill>
+    <overdrive_style>0.50</overdrive_style>
   </driver>
   <!-- stand-in, R16 Adelaide: Modena for Patrese (to Williams) -->
   <driver livery_name="1986 Brabham #7 - R. Patrese" tracks="Adelaide_Historic">
@@ -684,6 +792,10 @@ Fabre and Campos are new.
     <vehicle_reliability>0.45</vehicle_reliability>
     <weather_tyre_changes>0.80</weather_tyre_changes>
     <wet_skill>0.58</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.55</brake_skill>
+    <line_skill>0.45</line_skill>
+    <overdrive_style>0.55</overdrive_style>
   </driver>
   <!-- stand-in, R15 Suzuka: Moreno for Fabre -->
   <driver livery_name="1986 Osella #22 - C. Danner" tracks="Kansai_Classic,Kansai_GP">
@@ -708,6 +820,10 @@ Fabre and Campos are new.
     <vehicle_reliability>0.60</vehicle_reliability>
     <weather_tyre_changes>0.75</weather_tyre_changes>
     <wet_skill>0.55</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.65</line_skill>
+    <overdrive_style>0.45</overdrive_style>
   </driver>
   <!-- stand-in, R16 Adelaide: Moreno for Fabre -->
   <driver livery_name="1986 Osella #22 - C. Danner" tracks="Adelaide_Historic">
@@ -732,5 +848,9 @@ Fabre and Campos are new.
     <vehicle_reliability>0.60</vehicle_reliability>
     <weather_tyre_changes>0.75</weather_tyre_changes>
     <wet_skill>0.55</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.65</line_skill>
+    <overdrive_style>0.45</overdrive_style>
   </driver>
 </custom_ai_drivers>

@@ -22,6 +22,10 @@
         <power_scalar>0.97</power_scalar>
         <weight_scalar>1.00</weight_scalar>
         <drag_scalar>0.96</drag_scalar>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.75</line_skill>
+        <overdrive_style>0.35</overdrive_style>
      </driver>
      <driver livery_name="Brabham-Alfa Romeo #2 J. Watson"> 
         <name>John Watson</name>     
@@ -43,6 +47,10 @@
         <power_scalar>0.97</power_scalar>
         <weight_scalar>1.00</weight_scalar>
         <drag_scalar>0.96</drag_scalar>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.50</line_skill>
+        <overdrive_style>0.50</overdrive_style>
      </driver>    
      <driver livery_name="Tyrrell-Ford Cosworth #3 D. Pironi"> 
         <name>Didier Pironi</name>     
@@ -64,6 +72,10 @@
         <power_scalar>0.94</power_scalar>
         <weight_scalar>0.96</weight_scalar>
         <drag_scalar>0.97</drag_scalar>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.50</line_skill>
+        <overdrive_style>0.50</overdrive_style>
     </driver>
     <driver livery_name="Tyrrell-Ford Cosworth #4 P. Depailler"> 
         <name>Patrick Depailler</name>     
@@ -85,6 +97,10 @@
         <power_scalar>0.94</power_scalar>
         <weight_scalar>0.96</weight_scalar>
         <drag_scalar>0.97</drag_scalar>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.50</line_skill>
+        <overdrive_style>0.50</overdrive_style>
     </driver>
     <driver livery_name="Lotus-Ford Cosworth #5 M. Andretti"> 
         <name>Mario Andretti</name>     
@@ -106,6 +122,10 @@
         <power_scalar>0.97</power_scalar>
         <weight_scalar>0.91</weight_scalar>
         <drag_scalar>0.90</drag_scalar>
+        <traction_skill>0.55</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.60</line_skill>
+        <overdrive_style>0.50</overdrive_style>
     </driver>
     <driver livery_name="Lotus-Ford Cosworth #6 R. Peterson"> 
         <name>Ronnie Peterson</name>     
@@ -127,6 +147,10 @@
         <power_scalar>0.97</power_scalar>
         <weight_scalar>0.91</weight_scalar>
         <drag_scalar>0.90</drag_scalar>
+        <traction_skill>0.60</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.40</line_skill>
+        <overdrive_style>0.80</overdrive_style>
     </driver>
     <driver livery_name="McLaren-Ford Cosworth #7 J. Hunt"> 
         <name>James Hunt</name>  
@@ -148,6 +172,10 @@
         <power_scalar>0.94</power_scalar>
         <weight_scalar>0.98</weight_scalar>
         <drag_scalar>0.90</drag_scalar>
+        <traction_skill>0.55</traction_skill>
+        <brake_skill>0.55</brake_skill>
+        <line_skill>0.45</line_skill>
+        <overdrive_style>0.70</overdrive_style>
     </driver>
     <driver livery_name="McLaren-Ford Cosworth #8 P. Tambay"> 
         <name>Patrick Tambay</name>   
@@ -169,6 +197,10 @@
         <power_scalar>0.94</power_scalar>
         <weight_scalar>0.98</weight_scalar>
         <drag_scalar>0.90</drag_scalar>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.55</brake_skill>
+        <line_skill>0.50</line_skill>
+        <overdrive_style>0.55</overdrive_style>
     </driver>
     <driver livery_name="ATS-Ford Cosworth #9 J. Mass"> 
         <name>Jochen Mass</name>   
@@ -190,6 +222,10 @@
         <power_scalar>0.94</power_scalar>
         <weight_scalar>1.04</weight_scalar>
         <drag_scalar>1.09</drag_scalar>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.50</line_skill>
+        <overdrive_style>0.50</overdrive_style>
     </driver>
     <driver livery_name="ATS-Ford Cosworth #10 K. Rosberg"> 
         <name>Keke Rosberg</name>   
@@ -211,6 +247,10 @@
         <power_scalar>0.94</power_scalar>
         <weight_scalar>1.04</weight_scalar>
         <drag_scalar>1.09</drag_scalar>
+        <traction_skill>0.60</traction_skill>
+        <brake_skill>0.65</brake_skill>
+        <line_skill>0.40</line_skill>
+        <overdrive_style>0.80</overdrive_style>
     </driver>    
     <driver livery_name="Ferrari #11 C. Reutemann"> 
         <name>Carlos Reutemann</name>     
@@ -232,6 +272,10 @@
         <power_scalar>0.98</power_scalar>
         <weight_scalar>0.97</weight_scalar>
         <drag_scalar>0.90</drag_scalar>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.45</brake_skill>
+        <line_skill>0.60</line_skill>
+        <overdrive_style>0.45</overdrive_style>
     </driver>
     <driver livery_name="Ferrari #12 G. Villeneuve"> 
         <name>Gilles Villeneuve</name>  
@@ -253,6 +297,10 @@
         <power_scalar>0.98</power_scalar>
         <weight_scalar>0.97</weight_scalar>
         <drag_scalar>0.90</drag_scalar>
+        <traction_skill>0.60</traction_skill>
+        <brake_skill>0.60</brake_skill>
+        <line_skill>0.35</line_skill>
+        <overdrive_style>0.85</overdrive_style>
     </driver>
     <driver livery_name="Copersucar-Ford Cosworth #14 E. Fittipaldi"> 
         <name>Emerson Fittipaldi</name>     
@@ -274,6 +322,10 @@
         <power_scalar>0.94</power_scalar>
         <weight_scalar>0.99</weight_scalar>
         <drag_scalar>1.00</drag_scalar>
+        <traction_skill>0.55</traction_skill>
+        <brake_skill>0.45</brake_skill>
+        <line_skill>0.65</line_skill>
+        <overdrive_style>0.40</overdrive_style>
     </driver>
     <driver livery_name="Renault #15 J-P. Jabouille"> 
         <name>Jean-Pierre Jabouille</name>     
@@ -295,6 +347,10 @@
         <power_scalar>1.00</power_scalar>
         <weight_scalar>1.07</weight_scalar>
         <drag_scalar>1.06</drag_scalar>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.50</line_skill>
+        <overdrive_style>0.50</overdrive_style>
     </driver>
     <driver livery_name="Shadow-Ford Cosworth #16 H-J. Stuck"> 
         <name>Hans-Joachim Stuck</name>     
@@ -316,6 +372,10 @@
         <power_scalar>0.94</power_scalar>
         <weight_scalar>1.00</weight_scalar>
         <drag_scalar>1.04</drag_scalar>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.50</line_skill>
+        <overdrive_style>0.50</overdrive_style>
     </driver>
     <driver livery_name="Shadow-Ford Cosworth #17 C. Regazzoni"> 
         <name>Clay Regazzoni</name>     
@@ -337,6 +397,10 @@
         <power_scalar>0.94</power_scalar>
         <weight_scalar>1.00</weight_scalar>
         <drag_scalar>1.04</drag_scalar>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.60</brake_skill>
+        <line_skill>0.40</line_skill>
+        <overdrive_style>0.60</overdrive_style>
     </driver>
     <driver livery_name="Surtees-Ford Cosworth #19 V. Brambilla"> 
         <name>Vittorio Brambilla</name>     
@@ -358,6 +422,10 @@
         <power_scalar>0.94</power_scalar>
         <weight_scalar>1.03</weight_scalar>
         <drag_scalar>1.07</drag_scalar>
+        <traction_skill>0.55</traction_skill>
+        <brake_skill>0.55</brake_skill>
+        <line_skill>0.35</line_skill>
+        <overdrive_style>0.65</overdrive_style>
     </driver>
     <driver livery_name="Wolf-Ford Cosworth #20 J. Scheckter"> 
         <name>Jody Scheckter</name>     
@@ -379,6 +447,10 @@
         <power_scalar>0.94</power_scalar>
         <weight_scalar>0.97</weight_scalar>
         <drag_scalar>0.98</drag_scalar>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.55</brake_skill>
+        <line_skill>0.50</line_skill>
+        <overdrive_style>0.55</overdrive_style>
     </driver>
     <driver livery_name="Lotus-Ford Cosworth #25 H. Rebaque"> 
         <name>Hector Rebaque</name>   
@@ -400,6 +472,10 @@
         <power_scalar>0.97</power_scalar>
         <weight_scalar>0.91</weight_scalar>
         <drag_scalar>0.90</drag_scalar>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.50</line_skill>
+        <overdrive_style>0.50</overdrive_style>
     </driver>
     <driver livery_name="Ligier-Matra #26 J. Laffite"> 
         <name>Jacques Laffite</name>     
@@ -421,6 +497,10 @@
         <power_scalar>0.90</power_scalar>
         <weight_scalar>1.03</weight_scalar>
         <drag_scalar>0.99</drag_scalar>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.50</line_skill>
+        <overdrive_style>0.50</overdrive_style>
     </driver>
     <driver livery_name="Williams-Ford Cosworth #27 A. Jones"> 
         <name>Alan Jones</name>     
@@ -442,6 +522,10 @@
         <power_scalar>0.94</power_scalar>
         <weight_scalar>0.98</weight_scalar>
         <drag_scalar>0.90</drag_scalar>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.60</brake_skill>
+        <line_skill>0.50</line_skill>
+        <overdrive_style>0.55</overdrive_style>
     </driver>
     <driver livery_name="Martini-Ford Cosworth #31 R. Arnoux"> 
         <name>Rene Arnoux</name>     
@@ -463,6 +547,10 @@
         <power_scalar>0.94</power_scalar>
         <weight_scalar>1.04</weight_scalar>
         <drag_scalar>1.10</drag_scalar>
+        <traction_skill>0.55</traction_skill>
+        <brake_skill>0.60</brake_skill>
+        <line_skill>0.45</line_skill>
+        <overdrive_style>0.60</overdrive_style>
     </driver>
     <driver livery_name="Arrows-Ford Cosworth #35 R. Patrese"> 
         <name>Riccardo Patrese</name>    
@@ -484,6 +572,10 @@
         <power_scalar>0.94</power_scalar>
         <weight_scalar>0.99</weight_scalar>
         <drag_scalar>1.02</drag_scalar>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.60</brake_skill>
+        <line_skill>0.40</line_skill>
+        <overdrive_style>0.60</overdrive_style>
     </driver>
     <driver livery_name="Arrows-Ford Cosworth #36 R. Stommelen"> 
         <name>Rolf Stommelen</name>     
@@ -505,6 +597,10 @@
         <power_scalar>0.94</power_scalar>
         <weight_scalar>0.99</weight_scalar>
         <drag_scalar>1.02</drag_scalar>
+        <traction_skill>0.50</traction_skill>
+        <brake_skill>0.50</brake_skill>
+        <line_skill>0.50</line_skill>
+        <overdrive_style>0.50</overdrive_style>
     </driver>
 
 </custom_ai_drivers>

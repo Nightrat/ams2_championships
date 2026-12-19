@@ -1041,7 +1041,7 @@ span.champ-list-status { cursor: default; padding: 0.1rem 0.4rem; }
 }
 /* ── Driver Performance tab ─────────────────────────────────────────────────── */
 #driverperf-container { padding: 1rem; }
-/* 15 attribute columns will not fit most windows — scroll the table, not the page. */
+/* 22 attribute columns will not fit most windows — scroll the table, not the page. */
 .driverperf-scroll { overflow-x: auto; }
 .driverperf-table { min-width: 100%; }
 .driverperf-table th { white-space: nowrap; }

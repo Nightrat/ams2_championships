@@ -352,6 +352,128 @@ fn test_a_season_with_no_manifest_edit_never_drifts() {
 }
 
 #[test]
+fn test_no_shipped_car_gets_more_power_than_reiza_gave_it_but_the_formula_junior() {
+    // The rosters' own cap: power_scalar stops at 1.00. The F1 1961-1965 pack lifts every Junior
+    // to 1.04-1.10 to reach 1.5-litre F1 pace, and its seasons keep that — the one exception.
+    for p in PREFABS {
+        let text = p.roster_text();
+        let max = text
+            .split("<power_scalar>")
+            .skip(1)
+            .filter_map(|rest| rest.split('<').next()?.trim().parse::<f32>().ok())
+            .fold(0.0f32, f32::max);
+        let cap = if p.class == "F-Junior" { custom_ai::SCALAR_MAX } else { 1.0 };
+        assert!(max <= cap + 1e-6, "{}: power_scalar {max} above {cap}", p.id);
+    }
+}
+
+/// The fake F1 1961-1965 pack: a manifest per season beside the main one, which holds `main`.
+fn junior_pack(ai_dir: &Path, main: Option<&str>) -> PathBuf {
+    let dir = liveries::overrides_dir(ai_dir).unwrap().join("formula_junior");
+    fs::create_dir_all(&dir).unwrap();
+    for year in 1961..=1965 {
+        let p = find(&format!("F1_{year}")).unwrap();
+        let body: String = liveries_of(p)
+            .iter()
+            .enumerate()
+            .map(|(i, n)| format!("<LIVERY_OVERRIDE LIVERY=\"{}\" NAME=\"{n}\" BASELIVERY=\"Default\"></LIVERY_OVERRIDE>\n", 51 + i))
+            .collect();
+        fs::write(dir.join(format!("formula_junior{year}.xml")), format!("<USER_OVERRIDES>\n{body}</USER_OVERRIDES>")).unwrap();
+    }
+    if let Some(main) = main {
+        let text = if main.starts_with('<') {
+            main.to_string()
+        } else {
+            fs::read_to_string(dir.join(main)).unwrap()
+        };
+        fs::write(dir.join("formula_junior.xml"), text).unwrap();
+    }
+    dir
+}
+
+#[test]
+fn test_every_formula_junior_season_is_twenty_cars_in_their_own_seats() {
+    for year in 1961..=1965 {
+        let p = find(&format!("F1_{year}")).unwrap();
+        assert_eq!(p.class, "F-Junior");
+        let seats = custom_ai::parse_seats_str(p.roster_text());
+        // Every livery is named for its driver alone, so only the annotations make teams and
+        // numbers: without them two cars of a team would be one seat.
+        assert_eq!(p.cars(), 20, "{}", p.id);
+        assert!(seats.iter().all(|s| !s.team.ends_with(&year.to_string())), "{}: unannotated block", p.id);
+        assert!(seats.iter().all(|s| s.livery.ends_with(&format!(" {year}"))), "{}", p.id);
+        let s = p.selection.as_ref().unwrap();
+        assert_eq!(s.source, format!("formula_junior{year}.xml"));
+    }
+}
+
+#[test]
+fn test_a_selection_makes_the_seasons_manifest_the_main_one_as_the_packs_selector_does() {
+    let p = find("F1_1961").unwrap();
+    let s = p.selection.as_ref().unwrap();
+    let (root, ai_dir) = install("select");
+    let dir = junior_pack(&ai_dir, Some("formula_junior1962.xml"));
+    let main = dir.join("formula_junior.xml");
+    let overrides = liveries::overrides_dir(&ai_dir).unwrap();
+    assert_eq!(s.state(&overrides), ManifestState::Original);
+    // The 1962 grid is what the game has; installing will make 1961's, so nothing is missing.
+    assert_eq!(p.missing_liveries(&ai_dir), Some(0));
+
+    p.install(&ai_dir).unwrap();
+    assert_eq!(fs::read(&main).unwrap(), fs::read(dir.join("formula_junior1961.xml")).unwrap());
+    assert_eq!(s.state(&overrides), ManifestState::Applied);
+    assert_eq!(p.livery_drift(&ai_dir), Some(vec![]));
+
+    // The selector run again for another season: said, and put back.
+    fs::copy(dir.join("formula_junior1965.xml"), &main).unwrap();
+    let drift = p.livery_drift(&ai_dir).unwrap();
+    assert_eq!(
+        drift,
+        vec![LiveryDrift::Unselected {
+            path: "formula_junior/formula_junior.xml".into(),
+            season: "formula_junior/formula_junior1961.xml".into(),
+        }]
+    );
+    assert!(drift[0].restorable());
+    p.restore_liveries(&ai_dir).unwrap();
+    assert_eq!(p.livery_drift(&ai_dir), Some(vec![]));
+
+    // No main manifest at all, with the season's there: written, as the selector would.
+    fs::remove_file(&main).unwrap();
+    p.restore_liveries(&ai_dir).unwrap();
+    assert_eq!(s.state(&overrides), ManifestState::Applied);
+    fs::remove_dir_all(&root).ok();
+}
+
+#[test]
+fn test_a_selection_never_writes_over_a_main_manifest_that_is_none_of_the_packs() {
+    let p = find("F1_1963").unwrap();
+    let (root, ai_dir) = install("select_foreign");
+    let dir = junior_pack(&ai_dir, Some("<USER_OVERRIDES>edited by hand</USER_OVERRIDES>"));
+    p.install(&ai_dir).unwrap();
+    let main = dir.join("formula_junior.xml");
+    assert!(fs::read_to_string(&main).unwrap().contains("edited by hand"));
+    let drift = p.livery_drift(&ai_dir).unwrap();
+    assert_eq!(drift, vec![LiveryDrift::Replaced { path: "formula_junior/formula_junior.xml".into(), missing: false }]);
+    assert!(!drift[0].restorable());
+    fs::remove_dir_all(&root).ok();
+
+    // The pack without this season's manifest: nothing to select, and the pack is what is missing.
+    let (root, ai_dir) = install("select_nosource");
+    let dir = junior_pack(&ai_dir, Some("formula_junior1961.xml"));
+    fs::remove_file(dir.join("formula_junior1963.xml")).unwrap();
+    p.install(&ai_dir).unwrap();
+    assert_eq!(fs::read(dir.join("formula_junior.xml")).unwrap(), fs::read(dir.join("formula_junior1961.xml")).unwrap());
+    assert_eq!(
+        p.livery_drift(&ai_dir).unwrap(),
+        vec![LiveryDrift::Replaced { path: "formula_junior/formula_junior1963.xml".into(), missing: true }]
+    );
+    // None of its liveries can be fielded: the picker says it needs its livery mod.
+    assert_eq!(p.missing_liveries(&ai_dir), None);
+    fs::remove_dir_all(&root).ok();
+}
+
+#[test]
 fn test_every_manifest_edit_is_checked_for_drift_not_only_the_textured_ones() {
     // 1984 ships a manifest edit with no textures (the BT52's stock white liveries named for RAM):
     // the manifest alone has to be watched.

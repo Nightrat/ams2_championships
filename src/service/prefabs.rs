@@ -37,6 +37,13 @@ impl PrefabRosterView {
             "Installs this grid as the game's {file}. A roster of your own there is kept as \
              {file}.prev."
         );
+        if let Some(s) = &p.selection {
+            note.push_str(&format!(
+                " It also makes the livery pack's {} the main {}.xml, as the pack's selector \
+                 does — restart AMS2 afterwards: it reads liveries when it starts.",
+                s.source, s.model
+            ));
+        }
         match ai_dir.map(|d| p.missing_liveries(d)) {
             None => {}
             Some(Some(0)) => {}
@@ -122,6 +129,11 @@ impl LiveryMismatch {
                 LiveryDrift::File { path, missing: false } => {
                     format!("Overrides/{path} is not the one the season ships")
                 }
+                LiveryDrift::Unselected { path, season } => format!(
+                    "Overrides/{path} is another season's grid of the livery pack (its selector \
+                     was run, or the pack reinstalled), so this season's cars have no livery and \
+                     will not race; putting it back copies Overrides/{season} over it"
+                ),
             })
             .collect();
         let restorable = drift.iter().any(LiveryDrift::restorable);

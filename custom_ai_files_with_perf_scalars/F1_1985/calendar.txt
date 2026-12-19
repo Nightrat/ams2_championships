@@ -8,15 +8,17 @@
 # location given here (case and punctuation ignored) and, if layouts are listed, its layout is one
 # of them. The layouts are the ones closest to the 1985 circuit.
 #
-# AMS2 has no Paul Ricard of its own: the French GP needs a track mod that reports location
-# "Le_Castellet", layout "Formula One". Monaco is the Azure Circuit, Estoril is Cascais.
+# AMS2 has no 1985 Paul Ricard: the only one there is (a track mod) is the modern F1 layout,
+# with the Mistral chicane. The French GP is raced at Hockenheim 1988 instead — flat, fast,
+# long straights into a slow stadium section, the right era, and not raced elsewhere in 1985
+# (the German GP was at the Nürburgring). Monaco is the Azure Circuit, Estoril is Cascais.
 Brazilian GP | Jacarepaguá | Jacarepagua | Jacarepagua_Historic
 Portuguese GP | Estoril (Cascais) | Cascais | Cascais_1988
 San Marino GP | Imola | Imola | Imola_GP_1988
 Monaco GP | Monaco (Azure Circuit) | Azure_Circuit | Azure_Circuit_2021
 Canadian GP | Montréal | Montreal | Montreal_Historic
 Detroit GP | Detroit | Detroit | detroit1991
-French GP | Paul Ricard | Le_Castellet | Formula One
+French GP | Hockenheim 1988 (for Paul Ricard) | Hockenheim | Hockenheim_1988
 British GP | Silverstone | Silverstone | Silverstone_1975
 German GP | Nürburgring | Nurburgring | Nurb_GP_2020
 Austrian GP | Österreichring | Spielberg | Spielberg_Historic

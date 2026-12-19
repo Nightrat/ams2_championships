@@ -144,6 +144,28 @@ fn block_team(livery: &str, raw_block: &str) -> String {
         .unwrap_or_else(|| extract_team_name(livery))
 }
 
+/// The car number a raw `<driver>` block races under: its `<!-- number: 34 -->` annotation, else
+/// the number its livery names ([`extract_car_number`]).
+///
+/// The partner of the team annotation. Some packs name a livery for its driver alone
+/// ("Jim Clark 1961", the F1 1961-1965 pack), so the name carries neither team nor number; once
+/// two such cars are annotated into one team, a number is all that keeps them two seats. An
+/// annotation that is not a number is no annotation.
+fn block_number(livery: &str, raw_block: &str) -> Option<String> {
+    annotation(raw_block, "number")
+        .filter(|n| n.bytes().all(|b| b.is_ascii_digit()))
+        .map(str::to_string)
+        .or_else(|| extract_car_number(livery))
+}
+
+/// A seat's name: the team, and its car number when it has one.
+fn seat_name(team: &str, number: Option<&str>) -> String {
+    match number {
+        Some(num) => format!("{team} #{num}"),
+        None => team.to_string(),
+    }
+}
+
 /// One `<driver>` block: the livery it binds to, the team it drives for, its text, and the
 /// `tracks` attribute when it carries one.
 ///
@@ -155,6 +177,8 @@ struct DriverBlock {
     livery: String,
     /// See [`block_team`]. Always ask this, never the livery: the two differ when annotated.
     team: String,
+    /// See [`block_number`].
+    number: Option<String>,
     /// The block's text with its comments stripped.
     block: String,
     /// `Some` for a per-track override, whether or not it renames the driver.
@@ -171,6 +195,7 @@ fn all_driver_blocks(xml: &str) -> Vec<DriverBlock> {
         .map(|span| DriverBlock {
             block: strip_comments(&xml[span.range]),
             team: span.team,
+            number: span.number,
             livery: span.livery,
             tracks: span.tracks,
         })
@@ -359,6 +384,7 @@ fn driver_spans(xml: &str) -> Vec<DriverSpan> {
             out.push(DriverSpan {
                 range: at..at + block_len,
                 team: block_team(livery, block),
+                number: block_number(livery, block),
                 livery: livery.to_string(),
                 tracks: attr_value(tag, "tracks")
                     .map(str::trim)
@@ -379,6 +405,8 @@ struct DriverSpan {
     livery: String,
     /// See [`block_team`].
     team: String,
+    /// See [`block_number`].
+    number: Option<String>,
     /// `Some` for a per-track override — see [`DriverBlock::tracks`].
     tracks: Option<String>,
     /// Whether the block declares its own `<name>`.
@@ -567,10 +595,24 @@ pub fn set_baseline(path: &Path) -> Result<(), String> {
 /// The AI behaviour tags a driver entry can carry, in the order the Driver Performance table
 /// shows them. This is the whole editable set: anything outside it is refused rather than
 /// written, so a typo in a request cannot invent a tag AMS2 will not read.
-pub const DRIVER_ATTRS: [&str; 15] = [
+///
+/// Every tag Reiza's "Information for Customizing AI drivers" documents per driver except the
+/// three car scalars (Car Performance edits those) and `name` / `country`. Added since the first
+/// list: `line_skill` (V1.6.9.95: how closely the AI holds its line), `setup_downforce` and
+/// `setup_downforce_randomness` (V1.6.9.8: the AI's own wing choice), and V1.7.0's
+/// `traction_skill` and `brake_skill` (0.5 is average, applied on top of the game's AI Traction
+/// and Brake Skill sliders), `overdrive_style` (how often and how far the AI slides; 0.5 is
+/// neutral, scaled by the AI Mistakes slider) and `primary_path` (0 = the track's main dry line,
+/// 1 = its alternative one where the layout has one, between = a blend). None of them reaches
+/// the player's car: they steer the AI only.
+pub const DRIVER_ATTRS: [&str; 22] = [
     "race_skill",
     "qualifying_skill",
+    "traction_skill",
+    "brake_skill",
+    "line_skill",
     "aggression",
+    "overdrive_style",
     "defending",
     "stamina",
     "consistency",
@@ -582,6 +624,9 @@ pub const DRIVER_ATTRS: [&str; 15] = [
     "weather_tyre_changes",
     "avoidance_of_mistakes",
     "avoidance_of_forced_mistakes",
+    "primary_path",
+    "setup_downforce",
+    "setup_downforce_randomness",
     "vehicle_reliability",
 ];
 
@@ -599,8 +644,9 @@ pub const ATTR_MAX: f32 = 1.0;
 pub const RELIABILITY_MIN: f32 = -1.0;
 pub const RELIABILITY_MAX: f32 = 2.0;
 
-/// The accepted range for one attribute — [`ATTR_MIN`]..=[`ATTR_MAX`] for the fourteen
-/// personality tags, the wider reliability range for `vehicle_reliability`.
+/// The accepted range for one attribute — [`ATTR_MIN`]..=[`ATTR_MAX`] for every personality
+/// tag (the downforce pair and `primary_path` are documented 0–1 as well), the wider reliability
+/// range for `vehicle_reliability`.
 pub fn attr_range(field: &str) -> (f32, f32) {
     if field == "vehicle_reliability" {
         (RELIABILITY_MIN, RELIABILITY_MAX)
@@ -631,12 +677,18 @@ const WET_SKILL_ALT: &str = "wet_skills";
 /// Pace dominates because that is what AMS2 actually scales an AI's speed by; the rest adjusts
 /// for how reliably that pace is delivered over a race.
 ///
-/// Four attributes are deliberately absent, because "higher" does not mean "better driver":
+/// Several attributes are deliberately absent, because "higher" does not mean "better driver":
 /// - `aggression` is a driving *style*. A maximally aggressive AI is not a stronger one.
+/// - `overdrive_style` is a style too: Reiza calls it "a style trait, not a skill".
+/// - `primary_path` picks a line, and `setup_downforce` / `setup_downforce_randomness` a wing
+///   setting; neither end of either is the better one.
 /// - `blue_flag_conceding` is courtesy toward faster cars, not ability.
 /// - `weather_tyre_changes` is a pit-strategy trigger.
 /// - `vehicle_reliability` is a property of the car, and track overrides carry it as a negative
 ///   offset (the shipped 1986 Prost has -0.25 at Jacarepagua), which no rating should absorb.
+///
+/// `traction_skill`, `brake_skill` and `line_skill` *are* skills, but are centred on 0.5 rather
+/// than on a grid's level, so they count through [`STYLE_BONUS`] instead.
 ///
 /// The weights total 100, so a driver at 1.00 across the board rates 100. That puts this on the
 /// same nominal scale as the player reputation in the Car Performance tab — which already treats
@@ -667,6 +719,8 @@ pub const RATING_WEIGHTS: [(&str, f32); 11] = [
 /// `None` unless `race_skill` is present. It is the single largest term and the one AMS2 leans on
 /// hardest; without it there is no pace to rate, and a number built from the trimmings would look
 /// authoritative while meaning very little.
+///
+/// Then [`STYLE_BONUS`] is added on top, and the result is held to 0–100.
 pub fn rate_driver(attrs: &BTreeMap<String, f32>) -> Option<f32> {
     attrs.get("race_skill")?;
     let (sum, weight) = RATING_WEIGHTS
@@ -676,7 +730,51 @@ pub fn rate_driver(attrs: &BTreeMap<String, f32>) -> Option<f32> {
     if weight <= 0.0 {
         return None;
     }
-    Some((100.0 * sum / weight).clamp(0.0, 100.0))
+    Some((100.0 * sum / weight + style_bonus(attrs)).clamp(0.0, 100.0))
+}
+
+/// The three V1.6.9.95/V1.7.0 skills, as rating points per unit away from 0.5.
+///
+/// They cannot join [`RATING_WEIGHTS`]: Reiza defines 0.5 as *average* for them, while the
+/// other skills of a real grid sit around 0.8–0.95, so a driver who is unremarkable at the brake
+/// pedal would lose 2–4 points to a scale mismatch, not to anything about him. As a bonus around
+/// 0.5 the neutral value changes nothing, the scale stays where it was, and the full range of one
+/// tag is ±4 points (±2 for line).
+pub const STYLE_BONUS: [(&str, f32); 3] = [
+    ("traction_skill", 8.0),
+    ("brake_skill", 8.0),
+    ("line_skill", 4.0),
+];
+
+/// Points [`STYLE_BONUS`] adds (or takes) for the tags `attrs` declares; an absent tag adds 0.
+pub fn style_bonus(attrs: &BTreeMap<String, f32>) -> f32 {
+    STYLE_BONUS
+        .iter()
+        .filter_map(|(field, w)| attrs.get(*field).map(|v| w * (v - 0.5)))
+        .sum()
+}
+
+/// The Rating column's explanation, written from [`RATING_WEIGHTS`] and [`STYLE_BONUS`] so it
+/// cannot drift from the maths. Tags appear under their XML names.
+pub fn rating_explanation() -> String {
+    let weights: Vec<String> = RATING_WEIGHTS
+        .iter()
+        .map(|(f, w)| format!("{f} {w}%"))
+        .collect();
+    let bonus: Vec<String> = STYLE_BONUS
+        .iter()
+        .map(|(f, w)| format!("{f} {w} per unit"))
+        .collect();
+    format!(
+        "Weighted composite of this entry's declared attributes: {}. Averaged over only the \
+         attributes the entry declares, so a sparse entry is rated on what it says rather than \
+         punished for silence. Then points are added or taken for distance from the neutral \
+         0.5: {} (0.5 or absent changes nothing). Aggression, slides, line choice, downforce, \
+         blue flags, weather stops and reliability are excluded: higher is not better for \
+         those. Blank when the entry declares no race_skill.",
+        weights.join(", "),
+        bonus.join(", ")
+    )
 }
 
 /// The tag name to actually read or write in `block` for the attribute `field`.
@@ -1376,12 +1474,9 @@ pub fn parse_seats_str(xml: &str) -> Vec<SeatEntry> {
     // The same blocks `named_driver_blocks` yields, walked directly so `tracks` survives.
     all_driver_blocks(xml)
         .into_iter()
-        .filter_map(|DriverBlock { livery, team, block, tracks }| {
+        .filter_map(|DriverBlock { livery, team, number, block, tracks }| {
             let driver = element_text(&block, "name")?.to_string();
-            let seat = match extract_car_number(&livery) {
-                Some(num) => format!("{team} #{num}"),
-                None => team.clone(),
-            };
+            let seat = seat_name(&team, number.as_deref());
             Some(SeatEntry {
                 seat,
                 team,
@@ -1410,13 +1505,10 @@ pub struct StandIn {
 pub fn stand_ins_str(xml: &str) -> Vec<StandIn> {
     all_driver_blocks(xml)
         .into_iter()
-        .filter_map(|DriverBlock { livery, team, block, tracks }| {
+        .filter_map(|DriverBlock { team, number, block, tracks, .. }| {
             let tracks = tracks?;
             let driver = element_text(&block, "name")?.trim().to_string();
-            let seat = match extract_car_number(&livery) {
-                Some(num) => format!("{team} #{num}"),
-                None => team,
-            };
+            let seat = seat_name(&team, number.as_deref());
             Some(StandIn {
                 driver,
                 seat,
@@ -1525,17 +1617,27 @@ pub fn infer_player_seat(entries: &[SeatEntry], grid: &[GridEntry]) -> PlayerSea
 
     let mut occupied: HashSet<&str> = HashSet::new();
     for (g, es) in &matched {
-        if es.len() == 1 {
-            occupied.insert(es[0].seat.as_str());
+        // Counted by seat, not by entry: a per-track block under the driver's own name (the
+        // F1 1961-1965 pack retunes Moss at Monaco) is a second entry for the same car.
+        let mut seats: Vec<&str> = Vec::new();
+        for e in es.iter() {
+            if !seats.contains(&e.seat.as_str()) {
+                seats.push(&e.seat);
+            }
+        }
+        if let [only] = seats.as_slice() {
+            occupied.insert(only);
             continue;
         }
         // Two seats share this driver — the car model says which one they actually raced.
-        let fits: Vec<&&SeatEntry> = es
-            .iter()
-            .filter(|e| team_model.get(e.team.as_str()) == Some(&g.car_name))
-            .collect();
+        let mut fits: Vec<&str> = Vec::new();
+        for e in es.iter().filter(|e| team_model.get(e.team.as_str()) == Some(&g.car_name)) {
+            if !fits.contains(&e.seat.as_str()) {
+                fits.push(&e.seat);
+            }
+        }
         if let [only] = fits.as_slice() {
-            occupied.insert(only.seat.as_str());
+            occupied.insert(only);
         }
     }
 

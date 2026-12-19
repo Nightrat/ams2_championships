@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- season: 1990 -->
-<!--Custom AI by jusk - IMMERSION Modding Group - F1 1990 Season (F-Classic_Gen3)
+<!--Custom AI by jusk - IMMERSION Modding Group - F1 1990 Season (F-Classic_Gen4; F-Classic_Gen3 before AMS2 V1.7)
 
 Changelog 
 v1.4 (25/11/25): Added drivers for 'What-if' scenario presets, re-scaled vehicle reliability  
@@ -78,6 +78,10 @@ higher power = stronger engine, lower weight and lower drag = faster car.
 		<power_scalar>0.99</power_scalar>
 		<weight_scalar>1.009</weight_scalar>
 		<drag_scalar>0.929</drag_scalar>
+		<traction_skill>0.65</traction_skill>
+		<brake_skill>0.45</brake_skill>
+		<line_skill>0.75</line_skill>
+		<overdrive_style>0.25</overdrive_style>
 	</driver>	
 	<driver livery_name="Ferrari #2 N. Mansell">
 		<name>Nigel Mansell</name>
@@ -100,6 +104,10 @@ higher power = stronger engine, lower weight and lower drag = faster car.
 		<power_scalar>0.99</power_scalar>
 		<weight_scalar>1.009</weight_scalar>
 		<drag_scalar>0.929</drag_scalar>
+		<traction_skill>0.55</traction_skill>
+		<brake_skill>0.60</brake_skill>
+		<line_skill>0.45</line_skill>
+		<overdrive_style>0.60</overdrive_style>
 	</driver>	
 	<driver livery_name="Tyrrell-Ford #3 S. Nakajima">
 		<name>Satoru Nakajima</name>
@@ -122,6 +130,10 @@ higher power = stronger engine, lower weight and lower drag = faster car.
 		<power_scalar>0.93</power_scalar>
 		<weight_scalar>0.980</weight_scalar>
 		<drag_scalar>0.980</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>	
 	<driver livery_name="Tyrrell-Ford #4 J. Alesi">
 		<name>Jean Alesi</name>
@@ -144,6 +156,10 @@ higher power = stronger engine, lower weight and lower drag = faster car.
 		<power_scalar>0.93</power_scalar>
 		<weight_scalar>0.980</weight_scalar>
 		<drag_scalar>0.980</drag_scalar>
+		<traction_skill>0.60</traction_skill>
+		<brake_skill>0.65</brake_skill>
+		<line_skill>0.40</line_skill>
+		<overdrive_style>0.80</overdrive_style>
 	</driver>	
 	<driver livery_name="Williams-Renault #5 T. Boutsen">
 		<name>Thierry Boutsen</name>
@@ -166,6 +182,10 @@ higher power = stronger engine, lower weight and lower drag = faster car.
 		<power_scalar>0.97</power_scalar>
 		<weight_scalar>0.995</weight_scalar>
 		<drag_scalar>0.955</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.45</brake_skill>
+		<line_skill>0.65</line_skill>
+		<overdrive_style>0.40</overdrive_style>
 	</driver>	
 	<driver livery_name="Williams-Renault #6 R. Patrese">
 		<name>Riccardo Patrese</name>
@@ -188,6 +208,10 @@ higher power = stronger engine, lower weight and lower drag = faster car.
 		<power_scalar>0.97</power_scalar>
 		<weight_scalar>0.995</weight_scalar>
 		<drag_scalar>0.955</drag_scalar>
+		<traction_skill>0.55</traction_skill>
+		<brake_skill>0.55</brake_skill>
+		<line_skill>0.55</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>	
 	<driver livery_name="Brabham-Judd #7 G. Foitek">
 		<name>David Brabham</name>
@@ -210,6 +234,10 @@ higher power = stronger engine, lower weight and lower drag = faster car.
 		<power_scalar>0.93</power_scalar>
 		<weight_scalar>0.988</weight_scalar>
 		<drag_scalar>1.008</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>	
 	<driver livery_name="Brabham-Judd #8 S. Modena">
 		<name>Stefano Modena</name>
@@ -232,6 +260,10 @@ higher power = stronger engine, lower weight and lower drag = faster car.
 		<power_scalar>0.93</power_scalar>
 		<weight_scalar>0.988</weight_scalar>
 		<drag_scalar>1.008</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.55</brake_skill>
+		<line_skill>0.45</line_skill>
+		<overdrive_style>0.55</overdrive_style>
 	</driver>	
 	<driver livery_name="Arrows-Ford #9 M. Alboreto">
 		<name>Michele Alboreto</name>
@@ -254,6 +286,10 @@ higher power = stronger engine, lower weight and lower drag = faster car.
 		<power_scalar>0.92</power_scalar>
 		<weight_scalar>0.993</weight_scalar>
 		<drag_scalar>0.993</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>	
 	<driver livery_name="Arrows-Ford #10 B. Schneider">
 		<name>Alex Caffi</name>
@@ -276,6 +312,10 @@ higher power = stronger engine, lower weight and lower drag = faster car.
 		<power_scalar>0.92</power_scalar>
 		<weight_scalar>0.993</weight_scalar>
 		<drag_scalar>0.993</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.45</brake_skill>
+		<line_skill>0.60</line_skill>
+		<overdrive_style>0.45</overdrive_style>
 	</driver>	
 	<driver livery_name="Lotus-Lamborghini #11 D. Warwick">
 		<name>Derek Warwick</name>
@@ -298,6 +338,10 @@ higher power = stronger engine, lower weight and lower drag = faster car.
 		<power_scalar>0.94</power_scalar>
 		<weight_scalar>1.009</weight_scalar>
 		<drag_scalar>0.969</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.55</brake_skill>
+		<line_skill>0.45</line_skill>
+		<overdrive_style>0.55</overdrive_style>
 	</driver>	
 	<driver livery_name="Lotus-Lamborghini #12 M. Donnelly">
 		<name>Martin Donnelly</name>
@@ -320,6 +364,10 @@ higher power = stronger engine, lower weight and lower drag = faster car.
 		<power_scalar>0.94</power_scalar>
 		<weight_scalar>1.009</weight_scalar>
 		<drag_scalar>0.969</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>	
 	<driver livery_name="Osella-Ford #14 O. Grouillard">
 		<name>Olivier Grouillard</name>
@@ -342,6 +390,10 @@ higher power = stronger engine, lower weight and lower drag = faster car.
 		<power_scalar>0.91</power_scalar>
 		<weight_scalar>0.991</weight_scalar>
 		<drag_scalar>1.011</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.40</line_skill>
+		<overdrive_style>0.55</overdrive_style>
 	</driver>
 	<driver livery_name="Leyton House-Judd #15 M. Gugelmin">
 		<name>Maurício Gugelmin</name>
@@ -364,6 +416,10 @@ higher power = stronger engine, lower weight and lower drag = faster car.
 		<power_scalar>0.93</power_scalar>
 		<weight_scalar>0.991</weight_scalar>
 		<drag_scalar>0.971</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>	
 	<driver livery_name="Leyton House-Judd #16 I. Capelli">
 		<name>Ivan Capelli</name>
@@ -386,6 +442,10 @@ higher power = stronger engine, lower weight and lower drag = faster car.
 		<power_scalar>0.93</power_scalar>
 		<weight_scalar>0.991</weight_scalar>
 		<drag_scalar>0.971</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>	
 	<driver livery_name="AGS-Ford #17 G. Tarquini">
 		<name>Gabriele Tarquini</name>
@@ -408,6 +468,10 @@ higher power = stronger engine, lower weight and lower drag = faster car.
 		<power_scalar>0.91</power_scalar>
 		<weight_scalar>0.984</weight_scalar>
 		<drag_scalar>1.014</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>
 	<driver livery_name="Benetton-Ford #19 A. Nannini">
 		<name>Alessandro Nannini</name>
@@ -430,6 +494,10 @@ higher power = stronger engine, lower weight and lower drag = faster car.
 		<power_scalar>0.95</power_scalar>
 		<weight_scalar>0.992</weight_scalar>
 		<drag_scalar>0.952</drag_scalar>
+		<traction_skill>0.55</traction_skill>
+		<brake_skill>0.55</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.55</overdrive_style>
 	</driver>	
 	<driver livery_name="Benetton-Ford #20 N. Piquet">
 		<name>Nelson Piquet</name>
@@ -452,6 +520,10 @@ higher power = stronger engine, lower weight and lower drag = faster car.
 		<power_scalar>0.95</power_scalar>
 		<weight_scalar>0.992</weight_scalar>
 		<drag_scalar>0.952</drag_scalar>
+		<traction_skill>0.55</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.60</line_skill>
+		<overdrive_style>0.45</overdrive_style>
 	</driver>	
 	<driver livery_name="Minardi-Ford #23 P. Martini">
 		<name>Pierluigi Martini</name>
@@ -474,6 +546,10 @@ higher power = stronger engine, lower weight and lower drag = faster car.
 		<power_scalar>0.92</power_scalar>
 		<weight_scalar>0.984</weight_scalar>
 		<drag_scalar>0.994</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.70</line_skill>
+		<overdrive_style>0.40</overdrive_style>
 	</driver>	
 	<driver livery_name="Minardi-Ford #24 P. Barilla">
 		<name>Paolo Barilla</name>
@@ -496,6 +572,10 @@ higher power = stronger engine, lower weight and lower drag = faster car.
 		<power_scalar>0.92</power_scalar>
 		<weight_scalar>0.984</weight_scalar>
 		<drag_scalar>0.994</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>	
 	<driver livery_name="Ligier-Ford #25 N. Larini">
 		<name>Nicola Larini</name>
@@ -518,6 +598,10 @@ higher power = stronger engine, lower weight and lower drag = faster car.
 		<power_scalar>0.92</power_scalar>
 		<weight_scalar>0.990</weight_scalar>
 		<drag_scalar>1.000</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>	
 	<driver livery_name="Ligier-Ford #26 P. Alliot">
 		<name>Philippe Alliot</name>
@@ -540,6 +624,10 @@ higher power = stronger engine, lower weight and lower drag = faster car.
 		<power_scalar>0.92</power_scalar>
 		<weight_scalar>0.990</weight_scalar>
 		<drag_scalar>1.000</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.55</brake_skill>
+		<line_skill>0.40</line_skill>
+		<overdrive_style>0.60</overdrive_style>
 	</driver>	
 	<driver livery_name="McLaren-Honda #27 A. Senna">
 		<name>Ayrton Senna</name>
@@ -562,6 +650,10 @@ higher power = stronger engine, lower weight and lower drag = faster car.
 		<power_scalar>1.00</power_scalar>
 		<weight_scalar>0.996</weight_scalar>
 		<drag_scalar>0.946</drag_scalar>
+		<traction_skill>0.55</traction_skill>
+		<brake_skill>0.70</brake_skill>
+		<line_skill>0.65</line_skill>
+		<overdrive_style>0.65</overdrive_style>
 	</driver>	
 	<driver livery_name="McLaren-Honda #28 G. Berger">
 		<name>Gerhard Berger</name>
@@ -584,6 +676,10 @@ higher power = stronger engine, lower weight and lower drag = faster car.
 		<power_scalar>1.00</power_scalar>
 		<weight_scalar>0.996</weight_scalar>
 		<drag_scalar>0.946</drag_scalar>
+		<traction_skill>0.55</traction_skill>
+		<brake_skill>0.60</brake_skill>
+		<line_skill>0.45</line_skill>
+		<overdrive_style>0.55</overdrive_style>
 	</driver>	
 	<driver livery_name="Lola-Lamborghini #29 E. Bernard">
 		<name>Éric Bernard</name>
@@ -606,6 +702,10 @@ higher power = stronger engine, lower weight and lower drag = faster car.
 		<power_scalar>0.94</power_scalar>
 		<weight_scalar>0.997</weight_scalar>
 		<drag_scalar>0.967</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>	
 	<driver livery_name="Lola-Lamborghini #30 A. Suzuki">
 		<name>Aguri Suzuki</name>
@@ -628,5 +728,9 @@ higher power = stronger engine, lower weight and lower drag = faster car.
 		<power_scalar>0.94</power_scalar>
 		<weight_scalar>0.997</weight_scalar>
 		<drag_scalar>0.967</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>	
 </custom_ai_drivers>

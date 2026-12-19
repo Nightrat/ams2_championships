@@ -23,6 +23,10 @@
     <vehicle_reliability>0.91</vehicle_reliability>
     <weather_tyre_changes>0.86</weather_tyre_changes>
     <wet_skill>0.60</wet_skill>
+    <traction_skill>0.65</traction_skill>
+    <brake_skill>0.45</brake_skill>
+    <line_skill>0.75</line_skill>
+    <overdrive_style>0.25</overdrive_style>
   </driver>
   <driver livery_name="1986 McLaren #2 - K. Rosberg">
     <name>Keke Rosberg</name>
@@ -45,6 +49,10 @@
     <vehicle_reliability>0.69</vehicle_reliability>
     <weather_tyre_changes>0.86</weather_tyre_changes>
     <wet_skill>0.76</wet_skill>
+    <traction_skill>0.60</traction_skill>
+    <brake_skill>0.65</brake_skill>
+    <line_skill>0.40</line_skill>
+    <overdrive_style>0.80</overdrive_style>
   </driver>
   <driver livery_name="1986 Tyrrell #3 - M. Brundle">
     <name>Martin Brundle</name>
@@ -67,6 +75,10 @@
     <vehicle_reliability>0.80</vehicle_reliability>
     <weather_tyre_changes>0.75</weather_tyre_changes>
     <wet_skill>0.76</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.55</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.55</overdrive_style>
   </driver>
   <driver livery_name="1986 Tyrrell #4 - P. Streiff">
     <name>Philippe Streiff</name>
@@ -89,6 +101,10 @@
     <vehicle_reliability>0.87</vehicle_reliability>
     <weather_tyre_changes>0.75</weather_tyre_changes>
     <wet_skill>0.56</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.50</overdrive_style>
   </driver>
   <driver livery_name="1986 Williams #5 - N. Mansell">
     <name>Nigel Mansell</name>
@@ -111,6 +127,10 @@
     <vehicle_reliability>0.98</vehicle_reliability>
     <weather_tyre_changes>0.70</weather_tyre_changes>
     <wet_skill>0.80</wet_skill>
+    <traction_skill>0.55</traction_skill>
+    <brake_skill>0.60</brake_skill>
+    <line_skill>0.45</line_skill>
+    <overdrive_style>0.60</overdrive_style>
   </driver>
   <driver livery_name="1986 Williams #6 - N. Piquet">
     <name>Nelson Piquet</name>
@@ -133,6 +153,10 @@
     <vehicle_reliability>0.97</vehicle_reliability>
     <weather_tyre_changes>0.58</weather_tyre_changes>
     <wet_skill>0.65</wet_skill>
+    <traction_skill>0.55</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.60</line_skill>
+    <overdrive_style>0.45</overdrive_style>
   </driver>
   <driver livery_name="1986 Brabham #7 - R. Patrese">
     <name>Riccardo Patrese</name>
@@ -155,6 +179,10 @@
     <vehicle_reliability>0.87</vehicle_reliability>
     <weather_tyre_changes>0.66</weather_tyre_changes>
     <wet_skill>0.51</wet_skill>
+    <traction_skill>0.55</traction_skill>
+    <brake_skill>0.55</brake_skill>
+    <line_skill>0.55</line_skill>
+    <overdrive_style>0.50</overdrive_style>
   </driver>
   <driver livery_name="1986 Ferrari #27 - M. Alboreto">
     <name>Michele Alboreto</name>
@@ -177,6 +205,10 @@
     <vehicle_reliability>0.84</vehicle_reliability>
     <weather_tyre_changes>0.36</weather_tyre_changes>
     <wet_skill>0.54</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.50</overdrive_style>
   </driver>
   <driver livery_name="1986 Ferrari #28 - S. Johansson">
     <name>Stefan Johansson</name>
@@ -199,6 +231,10 @@
     <vehicle_reliability>0.88</vehicle_reliability>
     <weather_tyre_changes>0.37</weather_tyre_changes>
     <wet_skill>0.55</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.50</overdrive_style>
   </driver>
   <driver livery_name="1986 Lotus #11 - J. Dumfries">
     <name>Johnny Dumfries</name>
@@ -221,6 +257,10 @@
     <vehicle_reliability>0.82</vehicle_reliability>
     <weather_tyre_changes>0.81</weather_tyre_changes>
     <wet_skill>0.18</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.50</overdrive_style>
   </driver>
   <driver livery_name="1986 Lotus #12 - A. Senna">
     <name>Ayrton Senna</name>
@@ -243,6 +283,10 @@
     <vehicle_reliability>0.68</vehicle_reliability>
     <weather_tyre_changes>0.78</weather_tyre_changes>
     <wet_skill>0.93</wet_skill>
+    <traction_skill>0.55</traction_skill>
+    <brake_skill>0.70</brake_skill>
+    <line_skill>0.65</line_skill>
+    <overdrive_style>0.65</overdrive_style>
   </driver>
   <driver livery_name="1986 Zakspeed #14 - J. Palmer">
     <name>Jonathan Palmer</name>
@@ -265,6 +309,10 @@
     <vehicle_reliability>0.25</vehicle_reliability>
     <weather_tyre_changes>0.83</weather_tyre_changes>
     <wet_skill>0.36</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.50</overdrive_style>
   </driver>
   <driver livery_name="1986 Zakspeed #29 - H. Rothengatter">
     <name>Huub Rothengatter</name>
@@ -287,6 +335,10 @@
     <vehicle_reliability>0.22</vehicle_reliability>
     <weather_tyre_changes>0.87</weather_tyre_changes>
     <wet_skill>0.12</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.50</overdrive_style>
   </driver>
   <driver livery_name="1986 Lola #15 - A. Jones">
     <name>Alan Jones</name>
@@ -309,6 +361,10 @@
     <vehicle_reliability>0.44</vehicle_reliability>
     <weather_tyre_changes>0.71</weather_tyre_changes>
     <wet_skill>0.39</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.60</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.55</overdrive_style>
   </driver>
   <driver livery_name="1986 Lola #16 - P. Tambay">
     <name>Patrick Tambay</name>
@@ -331,6 +387,10 @@
     <vehicle_reliability>0.45</vehicle_reliability>
     <weather_tyre_changes>0.80</weather_tyre_changes>
     <wet_skill>0.59</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.55</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.55</overdrive_style>
   </driver>
   <driver livery_name="1986 Arrows #18 - T. Boutsen">
     <name>Thierry Boutsen</name>
@@ -353,6 +413,10 @@
     <vehicle_reliability>0.68</vehicle_reliability>
     <weather_tyre_changes>0.69</weather_tyre_changes>
     <wet_skill>0.59</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.45</brake_skill>
+    <line_skill>0.65</line_skill>
+    <overdrive_style>0.40</overdrive_style>
   </driver>
   <driver livery_name="1986 Benetton #19 - T. Fabi">
     <name>Teo Fabi</name>
@@ -375,6 +439,10 @@
     <vehicle_reliability>0.84</vehicle_reliability>
     <weather_tyre_changes>0.34</weather_tyre_changes>
     <wet_skill>0.57</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.50</overdrive_style>
   </driver>
   <driver livery_name="1986 Benetton #20 - G. Berger">
     <name>Gerhard Berger</name>
@@ -397,6 +465,10 @@
     <vehicle_reliability>0.84</vehicle_reliability>
     <weather_tyre_changes>0.61</weather_tyre_changes>
     <wet_skill>0.75</wet_skill>
+    <traction_skill>0.55</traction_skill>
+    <brake_skill>0.60</brake_skill>
+    <line_skill>0.45</line_skill>
+    <overdrive_style>0.55</overdrive_style>
   </driver>
   <driver livery_name="1986 Osella #21 - P. Ghinzani">
     <name>Piercarlo Ghinzani</name>
@@ -419,6 +491,10 @@
     <vehicle_reliability>0.48</vehicle_reliability>
     <weather_tyre_changes>0.49</weather_tyre_changes>
     <wet_skill>0.37</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.50</overdrive_style>
   </driver>
   <driver livery_name="1986 Minardi #23 - A. De Cesaris">
     <name>Andrea de Cesaris</name>
@@ -441,6 +517,10 @@
     <vehicle_reliability>0.45</vehicle_reliability>
     <weather_tyre_changes>0.71</weather_tyre_changes>
     <wet_skill>0.38</wet_skill>
+    <traction_skill>0.55</traction_skill>
+    <brake_skill>0.60</brake_skill>
+    <line_skill>0.30</line_skill>
+    <overdrive_style>0.70</overdrive_style>
   </driver>
   <driver livery_name="1986 Minardi #24 - A. Nannini">
     <name>Alessandro Nannini</name>
@@ -463,6 +543,10 @@
     <vehicle_reliability>0.43</vehicle_reliability>
     <weather_tyre_changes>0.68</weather_tyre_changes>
     <wet_skill>0.58</wet_skill>
+    <traction_skill>0.55</traction_skill>
+    <brake_skill>0.55</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.55</overdrive_style>
   </driver>
   <driver livery_name="1986 Ligier #25 - R. Arnoux">
     <name>René Arnoux</name>
@@ -485,6 +569,10 @@
     <vehicle_reliability>0.85</vehicle_reliability>
     <weather_tyre_changes>0.47</weather_tyre_changes>
     <wet_skill>0.54</wet_skill>
+    <traction_skill>0.55</traction_skill>
+    <brake_skill>0.60</brake_skill>
+    <line_skill>0.45</line_skill>
+    <overdrive_style>0.60</overdrive_style>
   </driver>
   <driver livery_name="1986 Ligier #26 - J. Laffite">
     <name>Jacques Laffite</name>
@@ -507,6 +595,10 @@
     <vehicle_reliability>0.86</vehicle_reliability>
     <weather_tyre_changes>0.42</weather_tyre_changes>
     <wet_skill>0.38</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.50</overdrive_style>
   </driver>
   <driver livery_name="1986 Brabham #8 - E. De Angelis">
     <name>Derek Warwick</name>
@@ -529,6 +621,10 @@
     <vehicle_reliability>0.87</vehicle_reliability>
     <weather_tyre_changes>0.64</weather_tyre_changes>
     <wet_skill>0.75</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.55</brake_skill>
+    <line_skill>0.45</line_skill>
+    <overdrive_style>0.55</overdrive_style>
   </driver>
   <driver livery_name="1986 Arrows #17 - M. Surer">
     <name>Christian Danner</name>
@@ -551,6 +647,10 @@
     <vehicle_reliability>0.68</vehicle_reliability>
     <weather_tyre_changes>0.85</weather_tyre_changes>
     <wet_skill>0.16</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.50</overdrive_style>
   </driver>
   <driver livery_name="1986 Osella #22 - C. Danner">
     <name>Allen Berg</name>
@@ -573,6 +673,10 @@
     <vehicle_reliability>0.48</vehicle_reliability>
     <weather_tyre_changes>0.52</weather_tyre_changes>
     <wet_skill>0.11</wet_skill>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.50</overdrive_style>
   </driver>
   <driver livery_name="1986 Williams #6 - N. Piquet" tracks="Jacarepagua_Historic">
     <qualifying_skill>0.987</qualifying_skill>
@@ -3916,6 +4020,10 @@
     <wet_skill>0.39</wet_skill>
     <setup_downforce>0.506</setup_downforce>
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.50</overdrive_style>
   </driver>
   <!-- stand-in, R2 Jerez: Elio de Angelis for Warwick -->
   <driver livery_name="1986 Brabham #8 - E. De Angelis" tracks="Jerez_GP1988,Jerez_GP2019,Jerez_Standard">
@@ -3941,6 +4049,10 @@
     <wet_skill>0.40</wet_skill>
     <setup_downforce>0.527</setup_downforce>
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.50</overdrive_style>
   </driver>
   <!-- stand-in, R3 Imola: Elio de Angelis for Warwick -->
   <driver livery_name="1986 Brabham #8 - E. De Angelis" tracks="Imola_GP_2018,Imola_GP_1988,Imola_GP_2001,Imola_GP_2005">
@@ -3966,6 +4078,10 @@
     <wet_skill>0.40</wet_skill>
     <setup_downforce>0.254</setup_downforce>
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.50</overdrive_style>
   </driver>
   <!-- stand-in, R4 Monaco: Elio de Angelis for Warwick -->
   <driver livery_name="1986 Brabham #8 - E. De Angelis" tracks="Azure_Circuit_2021">
@@ -3991,6 +4107,10 @@
     <wet_skill>0.40</wet_skill>
     <setup_downforce>0.693</setup_downforce>
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.50</overdrive_style>
   </driver>
   <!-- stand-in, R1 Jacarepagua: Marc Surer for Danner -->
   <driver livery_name="1986 Arrows #17 - M. Surer" tracks="Jacarepagua_Historic">
@@ -4016,6 +4136,10 @@
     <wet_skill>0.18</wet_skill>
     <setup_downforce>0.548</setup_downforce>
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.50</overdrive_style>
   </driver>
   <!-- stand-in, R2 Jerez: Marc Surer for Danner -->
   <driver livery_name="1986 Arrows #17 - M. Surer" tracks="Jerez_GP1988,Jerez_GP2019,Jerez_Standard">
@@ -4041,6 +4165,10 @@
     <wet_skill>0.18</wet_skill>
     <setup_downforce>0.490</setup_downforce>
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.50</overdrive_style>
   </driver>
   <!-- stand-in, R3 Imola: Marc Surer for Danner -->
   <driver livery_name="1986 Arrows #17 - M. Surer" tracks="Imola_GP_2018,Imola_GP_1988,Imola_GP_2001,Imola_GP_2005">
@@ -4066,6 +4194,10 @@
     <wet_skill>0.31</wet_skill>
     <setup_downforce>0.324</setup_downforce>
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.50</overdrive_style>
   </driver>
   <!-- stand-in, R4 Monaco: Marc Surer for Danner -->
   <driver livery_name="1986 Arrows #17 - M. Surer" tracks="Azure_Circuit_2021">
@@ -4091,6 +4223,10 @@
     <wet_skill>0.39</wet_skill>
     <setup_downforce>0.648</setup_downforce>
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.50</overdrive_style>
   </driver>
   <!-- stand-in, R5 Spa: Marc Surer for Danner -->
   <driver livery_name="1986 Arrows #17 - M. Surer" tracks="Spa_Francorchamps_1993,Spa_Francorchamps_2005,Spa_Francorchamps_2020,Spa_Francorchamps_2022">
@@ -4116,6 +4252,10 @@
     <wet_skill>0.43</wet_skill>
     <setup_downforce>0.193</setup_downforce>
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.50</overdrive_style>
   </driver>
   <!-- stand-in, R1 Jacarepagua: Christian Danner for Berg -->
   <driver livery_name="1986 Osella #22 - C. Danner" tracks="Jacarepagua_Historic">
@@ -4141,6 +4281,10 @@
     <wet_skill>0.14</wet_skill>
     <setup_downforce>0.500</setup_downforce>
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.50</overdrive_style>
   </driver>
   <!-- stand-in, R2 Jerez: Christian Danner for Berg -->
   <driver livery_name="1986 Osella #22 - C. Danner" tracks="Jerez_GP1988,Jerez_GP2019,Jerez_Standard">
@@ -4166,6 +4310,10 @@
     <wet_skill>0.14</wet_skill>
     <setup_downforce>0.492</setup_downforce>
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.50</overdrive_style>
   </driver>
   <!-- stand-in, R3 Imola: Christian Danner for Berg -->
   <driver livery_name="1986 Osella #22 - C. Danner" tracks="Imola_GP_2018,Imola_GP_1988,Imola_GP_2001,Imola_GP_2005">
@@ -4191,6 +4339,10 @@
     <wet_skill>0.14</wet_skill>
     <setup_downforce>0.855</setup_downforce>
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.50</overdrive_style>
   </driver>
   <!-- stand-in, R4 Monaco: Christian Danner for Berg -->
   <driver livery_name="1986 Osella #22 - C. Danner" tracks="Azure_Circuit_2021">
@@ -4216,6 +4368,10 @@
     <wet_skill>0.14</wet_skill>
     <setup_downforce>0.644</setup_downforce>
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.50</overdrive_style>
   </driver>
   <!-- stand-in, R5 Spa: Christian Danner for Berg -->
   <driver livery_name="1986 Osella #22 - C. Danner" tracks="Spa_Francorchamps_1993,Spa_Francorchamps_2005,Spa_Francorchamps_2020,Spa_Francorchamps_2022">
@@ -4241,6 +4397,10 @@
     <wet_skill>0.14</wet_skill>
     <setup_downforce>0.147</setup_downforce>
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.50</overdrive_style>
   </driver>
   <!-- stand-in, R6 Montreal: Christian Danner for Berg -->
   <driver livery_name="1986 Osella #22 - C. Danner" tracks="Montreal_Historic,Montreal_Historic_1991,Montreal_Modern">
@@ -4266,6 +4426,10 @@
     <wet_skill>0.14</wet_skill>
     <setup_downforce>0.587</setup_downforce>
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.50</line_skill>
+    <overdrive_style>0.50</overdrive_style>
   </driver>
   <!-- stand-in, R7 Detroit: Eddie Cheever for Tambay -->
   <driver livery_name="1986 Lola #16 - P. Tambay" tracks="Detroit_1988">
@@ -4291,6 +4455,10 @@
     <wet_skill>0.55</wet_skill>
     <setup_downforce>0.635</setup_downforce>
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.50</brake_skill>
+    <line_skill>0.45</line_skill>
+    <overdrive_style>0.55</overdrive_style>
   </driver>
   <!-- stand-in, R10 Hockenheim: Philippe Alliot for Laffite -->
   <driver livery_name="1986 Ligier #26 - J. Laffite" tracks="Hockenheim_2001,Hockenheim_1988,Hockenheim_1977">
@@ -4316,6 +4484,10 @@
     <wet_skill>0.36</wet_skill>
     <setup_downforce>0.429</setup_downforce>
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.55</brake_skill>
+    <line_skill>0.40</line_skill>
+    <overdrive_style>0.60</overdrive_style>
   </driver>
   <!-- stand-in, R11 Hungaroring: Philippe Alliot for Laffite -->
   <driver livery_name="1986 Ligier #26 - J. Laffite" tracks="Hungaroring_GP_2025">
@@ -4341,6 +4513,10 @@
     <wet_skill>0.34</wet_skill>
     <setup_downforce>0.579</setup_downforce>
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.55</brake_skill>
+    <line_skill>0.40</line_skill>
+    <overdrive_style>0.60</overdrive_style>
   </driver>
   <!-- stand-in, R12 Osterreichring: Philippe Alliot for Laffite -->
   <driver livery_name="1986 Ligier #26 - J. Laffite" tracks="Spielberg_Historic,Spielberg_Vintage,Spielberg_Modern,Spielberg_2001">
@@ -4366,6 +4542,10 @@
     <wet_skill>0.36</wet_skill>
     <setup_downforce>0.338</setup_downforce>
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.55</brake_skill>
+    <line_skill>0.40</line_skill>
+    <overdrive_style>0.60</overdrive_style>
   </driver>
   <!-- stand-in, R13 Monza: Philippe Alliot for Laffite -->
   <driver livery_name="1986 Ligier #26 - J. Laffite" tracks="Monza_1991,Monza_2020,Monza_2005">
@@ -4391,6 +4571,10 @@
     <wet_skill>0.36</wet_skill>
     <setup_downforce>0.431</setup_downforce>
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.55</brake_skill>
+    <line_skill>0.40</line_skill>
+    <overdrive_style>0.60</overdrive_style>
   </driver>
   <!-- stand-in, R14 Estoril: Philippe Alliot for Laffite -->
   <driver livery_name="1986 Ligier #26 - J. Laffite" tracks="Cascais_1988">
@@ -4416,6 +4600,10 @@
     <wet_skill>0.36</wet_skill>
     <setup_downforce>0.500</setup_downforce>
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.55</brake_skill>
+    <line_skill>0.40</line_skill>
+    <overdrive_style>0.60</overdrive_style>
   </driver>
   <!-- stand-in, R15 Mexico (Ibarra): Philippe Alliot for Laffite -->
   <driver livery_name="1986 Ligier #26 - J. Laffite" tracks="Ibarra2">
@@ -4441,6 +4629,10 @@
     <wet_skill>0.67</wet_skill>
     <setup_downforce>0.800</setup_downforce>
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.55</brake_skill>
+    <line_skill>0.40</line_skill>
+    <overdrive_style>0.60</overdrive_style>
   </driver>
   <!-- stand-in, R16 Adelaide: Philippe Alliot for Laffite -->
   <driver livery_name="1986 Ligier #26 - J. Laffite" tracks="Adelaide_Historic">
@@ -4466,5 +4658,9 @@
     <wet_skill>0.45</wet_skill>
     <setup_downforce>0.696</setup_downforce>
     <setup_downforce_randomness>0.000</setup_downforce_randomness>
+    <traction_skill>0.50</traction_skill>
+    <brake_skill>0.55</brake_skill>
+    <line_skill>0.40</line_skill>
+    <overdrive_style>0.60</overdrive_style>
   </driver>
 </custom_ai_drivers>

@@ -109,8 +109,8 @@ fn test_the_1985_calendar_takes_the_circuits_as_the_game_reports_them() {
         (3, "Azure_Circuit", "Azure_Circuit_2021"),
         (4, "Montreal", "Montreal_Historic"),
         (5, "Detroit", "detroit1991"),
-        // A track mod: AMS2 has no Paul Ricard of its own.
-        (6, "Le_Castellet", "Formula One"),
+        // A stand-in: AMS2 has no 1985 Paul Ricard (the mod is the modern layout).
+        (6, "Hockenheim", "Hockenheim_1988"),
         (7, "Silverstone", "Silverstone_1975"),
         (8, "Nurburgring_2020", "Nurb_GP_2020"),
         (9, "Spielberg", "Spielberg_Historic"),
@@ -265,6 +265,48 @@ fn test_the_1987_stand_ins_are_all_raced_on_the_shipped_calendar() {
     let stand_ins = crate::roster::custom_ai::stand_ins_str(p.roster_text());
     assert_eq!(stand_ins.len(), 4);
     assert_eq!(stand_in_warnings(&shipped("F1_1987"), &stand_ins), Vec::<String>::new());
+}
+
+#[test]
+fn test_the_1961_stand_ins_are_all_raced_on_the_shipped_calendar() {
+    // The pack's per-track blocks for base cars: Moss and Graham Hill at Monaco, Brabham's V8 at
+    // Monza, Watkins Glen and the Nürburgring, Burgess in Gregory's car at the Nürburgring.
+    let p = crate::roster::prefab::find("F1_1961").unwrap();
+    let stand_ins = crate::roster::custom_ai::stand_ins_str(p.roster_text());
+    assert_eq!(stand_ins.len(), 4);
+    assert_eq!(stand_in_warnings(&shipped("F1_1961"), &stand_ins), Vec::<String>::new());
+}
+
+#[test]
+fn test_the_1960s_calendars_race_the_period_circuits_and_say_their_stand_ins() {
+    let cal = |id: &str| of_season(&season(Some(id), vec![]), &no_overrides());
+    // Names the game reports where they were read (1985): the Azure Circuit, Zandvoort's mod,
+    // Kyalami, Silverstone, Brands Hatch; the rest as the server lists their layouts.
+    let c61 = cal("F1_1961");
+    assert!(c61[0].matches("Azure_Circuit", "Azure_Circuit_2021"));
+    assert!(c61[1].matches("Zandvoort_Netherlands", "GP"));
+    assert!(c61[6].matches("Monza", "Monza_1971_10knc"), "1961 Monza ran the banking");
+    assert!(!c61[6].matches("Monza", "Monza_1971"));
+    assert!(c61[7].matches("Watkins_Glen", "Watkins_Glen_S"));
+    assert!(!c61[7].matches("Watkins_Glen", "Watkins_Glen_GP"), "the short course of the 1960s");
+    let c62 = cal("F1_1962");
+    assert!(c62[6].matches("Monza", "Monza_1971"));
+    assert!(c62[8].matches("Kyalami", "Kyalami_Historic"));
+    assert!(c62[8].name.contains("South African"));
+    // Rouen is a mod whose names are unread: any layout there.
+    assert!(c62[3].matches("Rouen", "anything"));
+    let c63 = cal("F1_1963");
+    assert!(c63[4].matches("Silverstone", "Silverstone_1975_No_Chicane"));
+    assert!(!c63[4].matches("Silverstone", "Silverstone_1975"), "no Woodcote chicane yet");
+    let c64 = cal("F1_1964");
+    assert!(c64[4].matches("BrandsHatch", "BrandsHatch_GP"));
+    assert!(c64[6].matches("Spielberg", "Spielberg_Vintage"));
+    let c65 = cal("F1_1965");
+    assert!(c65[0].matches("Kyalami", "Kyalami_Historic"));
+    // The two Nürburgring rounds of 1965 are told apart by layout.
+    assert!(c65[3].matches("Nurburgring_1971", "Nurb_1971_Suds"));
+    assert!(!c65[6].matches("Nurburgring_1971", "Nurb_1971_Suds"));
+    assert!(c65[6].matches("Nurburgring_1971", "Nurb_1971_Nords"));
 }
 
 #[test]

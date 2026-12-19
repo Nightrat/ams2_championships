@@ -48,6 +48,10 @@ Changelog v0.1:
 		<power_scalar>0.97</power_scalar>
 		<weight_scalar>0.92</weight_scalar>
 		<drag_scalar>0.98</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>
 	<driver livery_name="Lotus-Ford Cosworth #2 J. Rindt">
 		<name>Jochen Rindt</name>
@@ -69,6 +73,10 @@ Changelog v0.1:
 		<power_scalar>0.97</power_scalar>
 		<weight_scalar>0.92</weight_scalar>
 		<drag_scalar>0.98</drag_scalar>
+		<traction_skill>0.55</traction_skill>
+		<brake_skill>0.70</brake_skill>
+		<line_skill>0.40</line_skill>
+		<overdrive_style>0.70</overdrive_style>
 	</driver>
 	<driver livery_name="Lotus-Ford Cosworth #9 M. Andretti">
 		<name>Mario Andretti</name>
@@ -90,6 +98,10 @@ Changelog v0.1:
 		<power_scalar>0.97</power_scalar>
 		<weight_scalar>0.92</weight_scalar>
 		<drag_scalar>0.98</drag_scalar>
+		<traction_skill>0.55</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.60</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>
 	<driver livery_name="Lotus-Ford Cosworth #10 J. Siffert">
 		<name>Jo Siffert</name>
@@ -111,6 +123,10 @@ Changelog v0.1:
 		<power_scalar>0.97</power_scalar>
 		<weight_scalar>0.92</weight_scalar>
 		<drag_scalar>0.98</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>
 	<driver livery_name="McLaren-Ford Cosworth #5 D. Hulme">
 		<name>Denny Hulme</name>
@@ -132,6 +148,10 @@ Changelog v0.1:
 		<power_scalar>0.97</power_scalar>
 		<weight_scalar>0.97</weight_scalar>
 		<drag_scalar>0.96</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>
 	<driver livery_name="McLaren-Ford Cosworth #6 B. McLaren">
 		<name>Bruce McLaren</name>
@@ -153,6 +173,10 @@ Changelog v0.1:
 		<power_scalar>0.97</power_scalar>
 		<weight_scalar>0.97</weight_scalar>
 		<drag_scalar>0.96</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.45</brake_skill>
+		<line_skill>0.65</line_skill>
+		<overdrive_style>0.40</overdrive_style>
 	</driver>
 	<driver livery_name="Matra-Ford Cosworth #7 J. Stewart">
 		<name>Jackie Stewart</name>
@@ -174,6 +198,10 @@ Changelog v0.1:
 		<power_scalar>0.97</power_scalar>
 		<weight_scalar>0.94</weight_scalar>
 		<drag_scalar>0.90</drag_scalar>
+		<traction_skill>0.55</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.70</line_skill>
+		<overdrive_style>0.35</overdrive_style>
 	</driver>
 	<driver livery_name="Matra-Ford Cosworth #8 J-P. Beltoise">
 		<name>Jean-Pierre Beltoise</name>
@@ -195,6 +223,10 @@ Changelog v0.1:
 		<power_scalar>0.97</power_scalar>
 		<weight_scalar>0.94</weight_scalar>
 		<drag_scalar>0.90</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>
 	<driver livery_name="Ferrari #11 C. Amon">
 		<name>Chris Amon</name>
@@ -216,6 +248,10 @@ Changelog v0.1:
 		<power_scalar>0.98</power_scalar>
 		<weight_scalar>1.00</weight_scalar>
 		<drag_scalar>1.02</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>
 	<driver livery_name="Ferrari #12 P. Rodriguez">
 		<name>Pedro Rodríguez</name>
@@ -237,6 +273,10 @@ Changelog v0.1:
 		<power_scalar>0.98</power_scalar>
 		<weight_scalar>1.00</weight_scalar>
 		<drag_scalar>1.02</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.65</line_skill>
+		<overdrive_style>0.45</overdrive_style>
 	</driver>
 	<driver livery_name="BRM #14 J. Surtees">
 		<name>John Surtees</name>
@@ -258,6 +298,10 @@ Changelog v0.1:
 		<power_scalar>1.00</power_scalar>
 		<weight_scalar>1.02</weight_scalar>
 		<drag_scalar>1.05</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>
 	<driver livery_name="BRM #15 J. Oliver">
 		<name>Jackie Oliver</name>
@@ -279,6 +323,10 @@ Changelog v0.1:
 		<power_scalar>1.00</power_scalar>
 		<weight_scalar>1.02</weight_scalar>
 		<drag_scalar>1.05</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>
 	<driver livery_name="Brabham-Ford Cosworth #3 J. Brabham">
 		<name>Jack Brabham</name>
@@ -300,6 +348,10 @@ Changelog v0.1:
 		<power_scalar>0.97</power_scalar>
 		<weight_scalar>0.95</weight_scalar>
 		<drag_scalar>0.93</drag_scalar>
+		<traction_skill>0.60</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.45</line_skill>
+		<overdrive_style>0.65</overdrive_style>
 	</driver>
 	<driver livery_name="Brabham-Ford Cosworth #4 J. Ickx">
 		<name>Jacky Ickx</name>
@@ -321,6 +373,10 @@ Changelog v0.1:
 		<power_scalar>0.97</power_scalar>
 		<weight_scalar>0.95</weight_scalar>
 		<drag_scalar>0.93</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.60</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>
 	<driver livery_name="Brabham-Ford Cosworth #32 P. Courage">
 		<name>Piers Courage</name>
@@ -342,6 +398,10 @@ Changelog v0.1:
 		<power_scalar>0.97</power_scalar>
 		<weight_scalar>0.95</weight_scalar>
 		<drag_scalar>0.93</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.55</brake_skill>
+		<line_skill>0.35</line_skill>
+		<overdrive_style>0.70</overdrive_style>
 	</driver>
 	<driver livery_name="McLaren-Ford Cosworth #18 V. Elford">
 		<name>Vic Elford</name>
@@ -363,6 +423,10 @@ Changelog v0.1:
 		<power_scalar>0.97</power_scalar>
 		<weight_scalar>0.97</weight_scalar>
 		<drag_scalar>0.96</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>
 	<driver livery_name="Brabham-Ford Cosworth #17 S. Moser">
 		<name>Silvio Moser</name>
@@ -384,6 +448,10 @@ Changelog v0.1:
 		<power_scalar>0.97</power_scalar>
 		<weight_scalar>0.95</weight_scalar>
 		<drag_scalar>0.93</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>
 	<driver livery_name="Lotus-Ford Cosworth #16 J. Bonnier">
 		<name>Jo Bonnier</name>
@@ -405,6 +473,10 @@ Changelog v0.1:
 		<power_scalar>0.97</power_scalar>
 		<weight_scalar>0.92</weight_scalar>
 		<drag_scalar>0.98</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>
 	<driver livery_name="Brabham-Repco #19 P. de Klerk">
 		<name>Peter de Klerk</name>
@@ -426,6 +498,10 @@ Changelog v0.1:
 		<power_scalar>0.92</power_scalar>
 		<weight_scalar>1.03</weight_scalar>
 		<drag_scalar>1.06</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>
 	<driver livery_name="McLaren-Ford Cosworth #20 D. Bell">
 		<name>Derek Bell</name>
@@ -447,6 +523,10 @@ Changelog v0.1:
 		<power_scalar>0.97</power_scalar>
 		<weight_scalar>0.97</weight_scalar>
 		<drag_scalar>0.96</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>
 	<driver livery_name="Lotus-Ford Cosworth #25 P. Lovely">
 		<name>Pete Lovely</name>
@@ -468,6 +548,10 @@ Changelog v0.1:
 		<power_scalar>0.97</power_scalar>
 		<weight_scalar>0.92</weight_scalar>
 		<drag_scalar>0.98</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>
 	<driver livery_name="BRM #22 G. Eaton">
 		<name>George Eaton</name>
@@ -489,6 +573,10 @@ Changelog v0.1:
 		<power_scalar>1.00</power_scalar>
 		<weight_scalar>1.02</weight_scalar>
 		<drag_scalar>1.05</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>
 	<driver livery_name="Brabham-Ford Cosworth #29 R. Attwood">
 		<name>Richard Attwood</name>
@@ -510,6 +598,10 @@ Changelog v0.1:
 		<power_scalar>0.97</power_scalar>
 		<weight_scalar>0.95</weight_scalar>
 		<drag_scalar>0.93</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>
 	<driver livery_name="BMW #24 G. Mitter">
 		<name>Gerhard Mitter</name>
@@ -531,6 +623,10 @@ Changelog v0.1:
 		<power_scalar>0.90</power_scalar>
 		<weight_scalar>1.05</weight_scalar>
 		<drag_scalar>1.08</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>
 	<driver livery_name="Matra-Ford Cosworth #26 H. Pescarolo">
 		<name>Henri Pescarolo</name>
@@ -552,6 +648,10 @@ Changelog v0.1:
 		<power_scalar>0.97</power_scalar>
 		<weight_scalar>0.94</weight_scalar>
 		<drag_scalar>0.90</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>
 	<driver livery_name="Tecno-Ford Cosworth #28 F. Cevert">
 		<name>François Cevert</name>
@@ -573,5 +673,9 @@ Changelog v0.1:
 		<power_scalar>0.97</power_scalar>
 		<weight_scalar>1.06</weight_scalar>
 		<drag_scalar>1.10</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.50</brake_skill>
+		<line_skill>0.50</line_skill>
+		<overdrive_style>0.50</overdrive_style>
 	</driver>
 </custom_ai_drivers>

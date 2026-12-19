@@ -22,7 +22,11 @@ function driverPerfRange(field) {
 var DRIVERPERF_LABELS = {
   race_skill: 'Race',
   qualifying_skill: 'Qual',
+  traction_skill: 'Trac',
+  brake_skill: 'Brake',
+  line_skill: 'Line',
   aggression: 'Aggr',
+  overdrive_style: 'Slide',
   defending: 'Def',
   stamina: 'Stam',
   consistency: 'Cons',
@@ -34,6 +38,9 @@ var DRIVERPERF_LABELS = {
   weather_tyre_changes: 'Wthr',
   avoidance_of_mistakes: 'Mist',
   avoidance_of_forced_mistakes: 'F.Mist',
+  primary_path: 'Path',
+  setup_downforce: 'DF',
+  setup_downforce_randomness: 'DF±',
   vehicle_reliability: 'Relia'
 };
 
@@ -41,18 +48,8 @@ function driverPerfLabel(field) {
   return DRIVERPERF_LABELS[field] || field;
 }
 
-// Filled from the server's own weights so the tooltip can never drift from the maths.
+// The server writes the formula in words, so the tooltip can never drift from the maths.
 var driverPerfRatingTitle = 'Weighted composite of the declared attributes.';
-
-function driverPerfBuildRatingTitle(weights) {
-  if (!weights || !weights.length) return;
-  var parts = weights.map(function (w) { return driverPerfLabel(w[0]) + ' ' + w[1] + '%'; });
-  driverPerfRatingTitle = 'Weighted composite of this entry’s declared attributes: ' +
-    parts.join(', ') + '. Averaged over only the attributes the entry declares, so a sparse ' +
-    'entry is rated on what it says rather than punished for silence. Aggression, blue flags, ' +
-    'weather stops and reliability are excluded — higher is not better for those. Blank when ' +
-    'the entry declares no race_skill.';
-}
 
 // 0–100, or blank when there is no race_skill to build on.
 function driverPerfRatingCell(rating) {
@@ -281,7 +278,7 @@ function renderDriverPerformance(data) {
   var classes = (data && data.classes) || [];
   var attrs = (data && data.attrs) || [];
   driverPerfSetLimits(data);
-  driverPerfBuildRatingTitle(data && data.rating_weights);
+  if (data && data.rating_title) driverPerfRatingTitle = data.rating_title;
   var container = document.getElementById('driverperf-container');
   if (!container) return;
   if (!classes.length) {

@@ -1,0 +1,38 @@
+# The 1965 Formula One calendar, one round per line, in order:
+#
+#   round | circuit as shown | AMS2 track location | accepted layouts (blank: any)
+#
+# Location and layouts are what AMS2 reports while the session runs (mTrackLocation and
+# mTrackVariation in shared memory), which is not always the id a Custom AI file's tracks= uses.
+# A session counts for a round when its location contains the location given here (case and
+# punctuation ignored) and, if layouts are listed, its layout is one of them. The layouts are the
+# ones closest to the 1965 circuit, named as the AMS2 Dedicated Server lists them, which are the
+# names the game reports. Locations are kept short ("Spa", "Watkins", "Nurburgring") where the
+# game's own has not been read from a session yet; a location only has to be contained.
+#
+# Monaco is the Azure Circuit, in the only layout AMS2 has. Zandvoort is a track mod, the modern
+# circuit, reporting location "Zandvoort_Netherlands", layout "GP". Spa, the Nürburgring, Monza
+# and Watkins Glen are the period circuits: Spa's 14 km of 1970, the 1971 Nordschleife, Monza of
+# 1971 without chicanes and Watkins Glen's short course without the inner loop, the 1960s one.
+#
+# East London is not in AMS2: the South African GP is raced at Kyalami, in its historic
+# layout.
+#
+# Clermont-Ferrand (Charade), a twisting mountain road, is not in AMS2 and no mod of it exists:
+# the French GP is raced on the Nürburgring's Südschleife, the hilly, twisting loop of the
+# 1971 Nürburgring.
+#
+# Silverstone is its 1975 circuit without the Woodcote chicane, the 1960s one.
+#
+# AMS2 has no Mexico City, and no mod of it exists: the Mexican GP is raced at Ibarra
+# (Ecuador), at much the same altitude, as in 1986 and 1987. Its location is not read yet.
+South African GP | Kyalami (for East London) | Kyalami | Kyalami_Historic
+Monaco GP | Monaco (Azure Circuit) | Azure_Circuit | Azure_Circuit_2021
+Belgian GP | Spa-Francorchamps | Spa | Spa_Francorchamps_1970
+French GP | Nürburgring Südschleife (for Clermont-Ferrand) | Nurburgring | Nurb_1971_Suds
+British GP | Silverstone | Silverstone | Silverstone_1975_No_Chicane
+Dutch GP | Zandvoort | Zandvoort | GP
+German GP | Nürburgring Nordschleife | Nurburgring | Nurb_1971_Nords
+Italian GP | Monza | Monza | Monza_1971
+United States GP | Watkins Glen | Watkins | Watkins_Glen_S
+Mexican GP | Ibarra (for Mexico City) | Ibarra | Ibarra2

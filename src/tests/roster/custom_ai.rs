@@ -210,6 +210,32 @@ fn test_infer_derives_single_empty_seat() {
 }
 
 #[test]
+fn test_a_per_track_block_under_the_drivers_own_name_still_rules_their_car_out() {
+    // The 1961 roster retunes Moss and Graham Hill at Monaco in blocks naming them again: two
+    // entries, one car. On track they occupy it, like anyone else; read as two cars they left
+    // both "free", and the seat proof saw four empty cars on a full grid.
+    let xml = r#"<custom_ai_drivers>
+        <driver livery_name="Stirling Moss 1961"><!-- team: Rob Walker Racing --><!-- number: 14 --><name>Stirling Moss</name></driver>
+        <driver livery_name="Stirling Moss 1961" tracks="Azure_Circuit_2021"><!-- team: Rob Walker Racing --><!-- number: 14 --><name>Stirling Moss</name></driver>
+        <driver livery_name="Graham Hill 1961"><!-- team: BRM-Climax --><!-- number: 38 --><name>Graham Hill</name></driver>
+        <driver livery_name="Graham Hill 1961" tracks="Azure_Circuit_2021"><!-- team: BRM-Climax --><!-- number: 38 --><name>Graham Hill</name></driver>
+        <driver livery_name="Jackie Lewis 1961"><!-- team: H&L Motors --><!-- number: 40 --><name>Jackie Lewis</name></driver>
+    </custom_ai_drivers>"#;
+    let seats = parse_seats_str(xml);
+    let g = grid(&[
+        ("Nightrat", "Formula Junior", true),
+        ("Stirling Moss", "Formula Junior", false),
+        ("Graham Hill", "Formula Junior", false),
+    ]);
+    match infer_player_seat(&seats, &g) {
+        PlayerSeat::Derived(seat) => assert_eq!(seat.seat, "H&L Motors #40"),
+        other => panic!("expected Derived, got {other:?}"),
+    }
+    let check = check_locked_seat(&seats, &g, "H&L Motors #40", "Jackie Lewis", SeatProof::Exact);
+    assert!(matches!(check, TeamCheck::Passed(_)), "{check:?}");
+}
+
+#[test]
 fn test_infer_resolves_dual_livery_driver_by_car_model() {
     let seats = parse_seats_str(ROSTER);
     // Danner on Model1 must be read as Osella #22, leaving Arrows #17 free rather than Osella.
@@ -1445,6 +1471,10 @@ fn test_rating_weights_exclude_non_skill_attributes() {
     // Higher is not better for these, so they must never move the rating.
     for field in [
         "aggression",
+        "overdrive_style",
+        "primary_path",
+        "setup_downforce",
+        "setup_downforce_randomness",
         "blue_flag_conceding",
         "weather_tyre_changes",
         "vehicle_reliability",
@@ -1545,6 +1575,91 @@ fn test_attr_range_is_zero_to_one_for_personality_values() {
             continue;
         }
         assert_eq!(attr_range(field), (0.0, 1.0), "{field}");
+    }
+}
+
+#[test]
+fn test_style_skills_at_neutral_or_absent_leave_the_rating_alone() {
+    let base = [("race_skill", 0.9), ("qualifying_skill", 0.8), ("consistency", 0.85)];
+    let plain = rate_driver(&attrs_of(&base)).unwrap();
+    let mut neutral = base.to_vec();
+    neutral.extend([("traction_skill", 0.5), ("brake_skill", 0.5), ("line_skill", 0.5)]);
+    assert_eq!(rate_driver(&attrs_of(&neutral)).unwrap(), plain);
+}
+
+#[test]
+fn test_style_skills_add_points_for_distance_from_neutral() {
+    let base = [("race_skill", 0.8)];
+    let plain = rate_driver(&attrs_of(&base)).unwrap();
+    // Senna's shipped values: 8 * 0.05 + 8 * 0.20 + 4 * 0.15 = 2.6.
+    let senna = attrs_of(&[
+        ("race_skill", 0.8),
+        ("traction_skill", 0.55),
+        ("brake_skill", 0.7),
+        ("line_skill", 0.65),
+    ]);
+    assert!((rate_driver(&senna).unwrap() - plain - 2.6).abs() < 1e-3);
+    // And below 0.5 takes points: the whole range of one tag is ±4.
+    let timid = attrs_of(&[("race_skill", 0.8), ("brake_skill", 0.0)]);
+    assert!((rate_driver(&timid).unwrap() - plain + 4.0).abs() < 1e-3);
+}
+
+#[test]
+fn test_style_bonus_keeps_the_rating_within_0_to_100() {
+    let mut top: Vec<(&str, f32)> = RATING_WEIGHTS.iter().map(|(f, _)| (*f, 1.0)).collect();
+    top.extend(STYLE_BONUS.iter().map(|(f, _)| (*f, 1.0)));
+    assert_eq!(rate_driver(&attrs_of(&top)), Some(100.0));
+    let mut bottom: Vec<(&str, f32)> = RATING_WEIGHTS.iter().map(|(f, _)| (*f, 0.0)).collect();
+    bottom.extend(STYLE_BONUS.iter().map(|(f, _)| (*f, 0.0)));
+    assert_eq!(rate_driver(&attrs_of(&bottom)), Some(0.0));
+}
+
+#[test]
+fn test_style_bonus_does_not_rate_an_entry_without_race_skill() {
+    assert_eq!(rate_driver(&attrs_of(&[("brake_skill", 0.9)])), None);
+}
+
+#[test]
+fn test_style_bonus_only_counts_skills_and_never_a_weighted_tag() {
+    for (field, w) in STYLE_BONUS {
+        assert!(DRIVER_ATTRS.contains(&field), "{field}");
+        assert!(w > 0.0, "{field}");
+        assert!(!RATING_WEIGHTS.iter().any(|(f, _)| *f == field), "{field} counted twice");
+    }
+}
+
+#[test]
+fn test_rating_explanation_names_every_term() {
+    let text = rating_explanation();
+    for (field, _) in RATING_WEIGHTS.iter().chain(STYLE_BONUS.iter()) {
+        assert!(text.contains(field), "{field} missing from: {text}");
+    }
+}
+
+#[test]
+fn test_the_v1_7_and_line_and_downforce_tags_are_read_and_written() {
+    // Reiza's doc, V1.6.9.8 to V1.7.0: each is per driver and 0-1.
+    let fields = [
+        "traction_skill",
+        "brake_skill",
+        "line_skill",
+        "overdrive_style",
+        "primary_path",
+        "setup_downforce",
+        "setup_downforce_randomness",
+    ];
+    let mut xml = SAMPLE_DRIVER_ATTRS.to_string();
+    for (i, field) in fields.iter().enumerate() {
+        assert!(DRIVER_ATTRS.contains(field), "{field}");
+        assert_eq!(attr_range(field), (0.0, 1.0), "{field}");
+        let value = 0.3 + 0.05 * i as f32;
+        xml = set_driver_attr_str(&xml, 0, "Carlos Pace", field, value).unwrap();
+        assert!(set_driver_attr_str(&xml, 0, "Carlos Pace", field, 1.2).is_err());
+    }
+    let pace = &parse_driver_attributes_str(&xml)[0];
+    for (i, field) in fields.iter().enumerate() {
+        let got = pace.attrs[*field];
+        assert!((got - (0.3 + 0.05 * i as f32)).abs() < 1e-4, "{field}: {got}");
     }
 }
 
@@ -2188,6 +2303,60 @@ fn test_annotated_seats_keep_their_own_car_number() {
     let rows = parse_driver_attributes_str(ANNOTATED_ROSTER);
     assert_eq!(rows[1].team, "Lotus-Renault");
     assert_eq!(rows[1].livery, "Lotus-Ford #12 Mansell");
+}
+
+/// A pack that names each livery for its driver alone (the F1 1961-1965 pack): neither team nor
+/// number is in the name, so the roster gives both.
+const NUMBERED_ROSTER: &str = r#"<custom_ai_drivers>
+    <driver livery_name="Jim Clark 1961">
+        <!-- team: Lotus-Climax -->
+        <!-- number: 34 -->
+        <name>Jim Clark</name>
+    </driver>
+    <driver livery_name="Innes Ireland 1961">
+        <!-- team: Lotus-Climax -->
+        <!-- Number: 32 -->
+        <name>Innes Ireland</name>
+    </driver>
+    <driver livery_name="Masten Gregory 1961">
+        <!-- team: Camoradi -->
+        <!-- number: 44 -->
+        <name>Masten Gregory</name>
+    </driver>
+    <driver livery_name="Masten Gregory 1961" tracks="Nurb_1971_Nords">
+        <!-- team: Camoradi -->
+        <!-- number: 44 -->
+        <name>Ian Burgess</name>
+    </driver>
+    <driver livery_name="Carel Godin de Beaufort 1961">
+        <!-- team: Ecurie Maarsbergen -->
+        <!-- number: one -->
+        <name>Carel Godin de Beaufort</name>
+    </driver>
+    <driver livery_name="Lotus-Ford #12 Mansell">
+        <!-- number: 5 -->
+        <name>Nigel Mansell</name>
+    </driver>
+</custom_ai_drivers>
+"#;
+
+#[test]
+fn test_a_number_annotation_keeps_two_annotated_cars_two_seats() {
+    let seats = parse_seats_str(NUMBERED_ROSTER);
+    let seat = |driver: &str| seats.iter().find(|s| s.driver == driver).unwrap().seat.clone();
+    assert_eq!(seat("Jim Clark"), "Lotus-Climax #34");
+    assert_eq!(seat("Innes Ireland"), "Lotus-Climax #32");
+    // A stand-in sits in the car they stand in for.
+    assert_eq!(seat("Ian Burgess"), "Camoradi #44");
+    // Not a number: no annotation, and the livery has none either.
+    assert_eq!(seat("Carel Godin de Beaufort"), "Ecurie Maarsbergen");
+    // The annotation wins over the livery's own number, as the team annotation does.
+    assert_eq!(seat("Nigel Mansell"), "Lotus-Ford #5");
+    assert_eq!(car_count(&seats), 5);
+
+    let stand_ins = stand_ins_str(NUMBERED_ROSTER);
+    assert_eq!(stand_ins.len(), 1);
+    assert_eq!(stand_ins[0].seat, "Camoradi #44");
 }
 
 #[test]

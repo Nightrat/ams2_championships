@@ -76,6 +76,8 @@ pub struct DriverPerformance {
     /// What each attribute contributes to the Rating column, so the table can show its own
     /// formula instead of asking the reader to take the number on trust.
     pub rating_weights: Vec<(&'static str, f32)>,
+    /// The Rating column's tooltip: the whole formula, weights and style bonus, in words.
+    pub rating_title: String,
     /// Per-attribute accepted range, since vehicle_reliability is documented as the one that may
     /// leave 0–1. Each is (field, min, max).
     pub attr_ranges: Vec<(&'static str, f32, f32)>,
@@ -350,6 +352,7 @@ impl App {
         DriverPerformance {
             attrs: custom_ai::DRIVER_ATTRS.to_vec(),
             rating_weights: custom_ai::RATING_WEIGHTS.to_vec(),
+            rating_title: custom_ai::rating_explanation(),
             attr_ranges: custom_ai::attr_ranges(),
             active_classes: crate::career::data_store::active_classes(&self.data().championships),
             classes,
