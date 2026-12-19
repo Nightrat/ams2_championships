@@ -6,6 +6,8 @@ Each season keeps only the entries whose livery its base manifest (formula_junio
 declares - the 20 cars AMS2 fields once that manifest is the main one - and every block of them,
 per-track ones included, gets a team and number annotation. Driving style goes on regular entries
 and named stand-ins (a per-track block naming someone else), never on a per-track retune.
+Every <aggression> above AGGRESSION_CAP is lowered to it, as cap_aggression.py does for the other
+seasons: AMS2 1.7's AI divebombs the player on corner entry with the pack's higher values.
 """
 import re
 import sys
@@ -89,6 +91,17 @@ def styles():
 
 STYLE_TAGS = ["traction_skill", "brake_skill", "line_skill", "overdrive_style"]
 
+AGGRESSION_CAP = 0.60
+AGGRESSION = re.compile(r"(<aggression>\s*)([0-9]*\.?[0-9]+)(\s*</aggression>)")
+
+def cap_aggression(block):
+    # Same rule as cap_aggression.py: only values above the cap change, written as 0.60.
+    return AGGRESSION.sub(
+        lambda m: m.group(0) if float(m.group(2)) <= AGGRESSION_CAP
+        else f"{m.group(1)}{AGGRESSION_CAP:.2f}{m.group(3)}",
+        block,
+    )
+
 def style_of(name, year, table):
     # Season-qualified rows (Name@1991+, Name@-1980) win where they apply.
     for key, vals in table.items():
@@ -142,7 +155,7 @@ for year, teams in TEAMS.items():
             tags = "".join(f"\t\t<{t}>{v}</{t}>\n" for t, v in zip(STYLE_TAGS, vals))
             close = b.rindex("\t</driver>")
             b = b[:close] + tags + b[close:]
-        out.append(b)
+        out.append(cap_aggression(b))
     head = header.replace(
         '<?xml version="1.0" encoding="UTF-8"?>\n',
         '<?xml version="1.0" encoding="UTF-8"?>\n'
