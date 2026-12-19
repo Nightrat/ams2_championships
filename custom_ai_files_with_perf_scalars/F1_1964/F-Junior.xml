@@ -76,7 +76,7 @@
 		<vehicle_name>Brabham-Climax</vehicle_name>
 		<race_skill>0.819</race_skill>
 		<qualifying_skill>0.836</qualifying_skill>
-		<aggression>0.67</aggression>
+		<aggression>0.60</aggression>
 		<defending>0.255</defending>
 		<stamina>0.42</stamina>
 		<consistency>0.719</consistency>
@@ -231,7 +231,7 @@
 		<vehicle_name>BRM</vehicle_name>
 		<race_skill>0.696</race_skill>
 		<qualifying_skill>0.697</qualifying_skill>
-		<aggression>0.77</aggression>
+		<aggression>0.60</aggression>
 		<defending>0.375</defending>
 		<stamina>0.42</stamina>
 		<consistency>0.596</consistency>
@@ -541,7 +541,7 @@
 		<vehicle_name>BRM</vehicle_name>
 		<race_skill>0.483</race_skill>
 		<qualifying_skill>0.407</qualifying_skill>
-		<aggression>0.69</aggression>
+		<aggression>0.60</aggression>
 		<defending>0.515</defending>
 		<stamina>0.74</stamina>
 		<consistency>0.383</consistency>

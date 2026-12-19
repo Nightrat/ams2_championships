@@ -48,7 +48,7 @@ To recreate the races with historical weather use the dates below with a 2pm rac
 		 <country>BRA</country>
 		 <race_skill>0.99</race_skill>
 		 <qualifying_skill>1.00</qualifying_skill>
-		 <aggression>0.70</aggression>
+		 <aggression>0.60</aggression>
 		 <defending>0.73</defending>
 		 <stamina>0.94</stamina>
 		 <consistency>0.97</consistency>
@@ -152,7 +152,7 @@ To recreate the races with historical weather use the dates below with a 2pm rac
 		 <country>GBR</country>
 		 <race_skill>0.98</race_skill>
 		 <qualifying_skill>0.99</qualifying_skill>
-		 <aggression>0.67</aggression>
+		 <aggression>0.60</aggression>
 		 <defending>0.66</defending>
 		 <stamina>0.91</stamina>
 		 <consistency>0.92</consistency>
@@ -230,7 +230,7 @@ To recreate the races with historical weather use the dates below with a 2pm rac
 		 <country>GBR</country>
 		 <race_skill>0.82</race_skill>
 		 <qualifying_skill>0.84</qualifying_skill>
-		 <aggression>0.66</aggression>
+		 <aggression>0.60</aggression>
 		 <defending>0.22</defending>
 		 <stamina>0.68</stamina>
 		 <consistency>0.62</consistency>
@@ -386,7 +386,7 @@ To recreate the races with historical weather use the dates below with a 2pm rac
 		 <country>BRA</country>
 		 <race_skill>0.91</race_skill>
 		 <qualifying_skill>0.92</qualifying_skill>
-		 <aggression>0.63</aggression>
+		 <aggression>0.60</aggression>
 		 <defending>0.59</defending>
 		 <stamina>0.76</stamina>
 		 <consistency>0.79</consistency>
@@ -594,7 +594,7 @@ To recreate the races with historical weather use the dates below with a 2pm rac
 		 <country>FRA</country>
 		 <race_skill>0.93</race_skill>
 		 <qualifying_skill>0.94</qualifying_skill>
-		 <aggression>0.68</aggression>
+		 <aggression>0.60</aggression>
 		 <defending>0.63</defending>
 		 <stamina>0.89</stamina>
 		 <consistency>0.79</consistency>
@@ -698,7 +698,7 @@ To recreate the races with historical weather use the dates below with a 2pm rac
 		 <country>ITA</country>
 		 <race_skill>0.83</race_skill>
 		 <qualifying_skill>0.84</qualifying_skill>
-		 <aggression>0.63</aggression>
+		 <aggression>0.60</aggression>
 		 <defending>0.41</defending>
 		 <stamina>0.83</stamina>
 		 <consistency>0.71</consistency>

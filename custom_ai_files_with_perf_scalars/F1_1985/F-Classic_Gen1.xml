@@ -63,7 +63,7 @@ the season, unused, so RAM can be put back by restoring its two driver blocks.
     <weight_scalar>0.943</weight_scalar>
     <power_scalar>0.996</power_scalar>
     <drag_scalar>0.959</drag_scalar>
-    <aggression>0.70</aggression>
+    <aggression>0.60</aggression>
     <avoidance_of_forced_mistakes>0.77</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.88</avoidance_of_mistakes>
     <blue_flag_conceding>1.00</blue_flag_conceding>
@@ -118,7 +118,7 @@ the season, unused, so RAM can be put back by restoring its two driver blocks.
     <weight_scalar>0.989</weight_scalar>
     <power_scalar>1.000</power_scalar>
     <drag_scalar>0.990</drag_scalar>
-    <aggression>0.92</aggression>
+    <aggression>0.60</aggression>
     <avoidance_of_forced_mistakes>0.49</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.66</avoidance_of_mistakes>
     <blue_flag_conceding>0.50</blue_flag_conceding>
@@ -145,7 +145,7 @@ the season, unused, so RAM can be put back by restoring its two driver blocks.
     <weight_scalar>0.989</weight_scalar>
     <power_scalar>1.000</power_scalar>
     <drag_scalar>0.990</drag_scalar>
-    <aggression>0.99</aggression>
+    <aggression>0.60</aggression>
     <avoidance_of_forced_mistakes>0.45</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.67</avoidance_of_mistakes>
     <blue_flag_conceding>0.59</blue_flag_conceding>
@@ -200,7 +200,7 @@ the season, unused, so RAM can be put back by restoring its two driver blocks.
     <weight_scalar>1.000</weight_scalar>
     <power_scalar>0.977</power_scalar>
     <drag_scalar>1.015</drag_scalar>
-    <aggression>0.97</aggression>
+    <aggression>0.60</aggression>
     <avoidance_of_forced_mistakes>0.87</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.89</avoidance_of_mistakes>
     <blue_flag_conceding>0.91</blue_flag_conceding>
@@ -283,7 +283,7 @@ the season, unused, so RAM can be put back by restoring its two driver blocks.
     <weight_scalar>1.005</weight_scalar>
     <power_scalar>0.990</power_scalar>
     <drag_scalar>1.010</drag_scalar>
-    <aggression>0.93</aggression>
+    <aggression>0.60</aggression>
     <avoidance_of_forced_mistakes>0.89</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.87</avoidance_of_mistakes>
     <blue_flag_conceding>0.93</blue_flag_conceding>
@@ -365,7 +365,7 @@ the season, unused, so RAM can be put back by restoring its two driver blocks.
     <weight_scalar>0.960</weight_scalar>
     <power_scalar>0.977</power_scalar>
     <drag_scalar>0.971</drag_scalar>
-    <aggression>0.78</aggression>
+    <aggression>0.60</aggression>
     <avoidance_of_forced_mistakes>0.22</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.58</avoidance_of_mistakes>
     <blue_flag_conceding>0.36</blue_flag_conceding>
@@ -449,7 +449,7 @@ the season, unused, so RAM can be put back by restoring its two driver blocks.
     <weight_scalar>1.000</weight_scalar>
     <power_scalar>0.978</power_scalar>
     <drag_scalar>1.011</drag_scalar>
-    <aggression>0.90</aggression>
+    <aggression>0.60</aggression>
     <avoidance_of_forced_mistakes>0.45</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.55</avoidance_of_mistakes>
     <blue_flag_conceding>0.31</blue_flag_conceding>
@@ -504,7 +504,7 @@ the season, unused, so RAM can be put back by restoring its two driver blocks.
     <weight_scalar>1.003</weight_scalar>
     <power_scalar>0.952</power_scalar>
     <drag_scalar>1.021</drag_scalar>
-    <aggression>0.73</aggression>
+    <aggression>0.60</aggression>
     <avoidance_of_forced_mistakes>0.66</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.77</avoidance_of_mistakes>
     <blue_flag_conceding>0.71</blue_flag_conceding>
@@ -669,7 +669,7 @@ the season, unused, so RAM can be put back by restoring its two driver blocks.
     <weight_scalar>1.009</weight_scalar>
     <power_scalar>0.935</power_scalar>
     <drag_scalar>1.031</drag_scalar>
-    <aggression>0.78</aggression>
+    <aggression>0.60</aggression>
     <avoidance_of_forced_mistakes>0.63</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.80</avoidance_of_mistakes>
     <blue_flag_conceding>0.76</blue_flag_conceding>
@@ -696,7 +696,7 @@ the season, unused, so RAM can be put back by restoring its two driver blocks.
     <weight_scalar>1.009</weight_scalar>
     <power_scalar>0.935</power_scalar>
     <drag_scalar>1.031</drag_scalar>
-    <aggression>0.95</aggression>
+    <aggression>0.60</aggression>
     <avoidance_of_forced_mistakes>0.55</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.70</avoidance_of_mistakes>
     <blue_flag_conceding>0.70</blue_flag_conceding>
@@ -724,7 +724,7 @@ the season, unused, so RAM can be put back by restoring its two driver blocks.
     <weight_scalar>1.024</weight_scalar>
     <power_scalar>0.947</power_scalar>
     <drag_scalar>1.036</drag_scalar>
-    <aggression>0.70</aggression>
+    <aggression>0.60</aggression>
     <avoidance_of_forced_mistakes>0.50</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.62</avoidance_of_mistakes>
     <blue_flag_conceding>0.85</blue_flag_conceding>
@@ -780,7 +780,7 @@ the season, unused, so RAM can be put back by restoring its two driver blocks.
     <weight_scalar>0.943</weight_scalar>
     <power_scalar>0.996</power_scalar>
     <drag_scalar>0.959</drag_scalar>
-    <aggression>0.85</aggression>
+    <aggression>0.60</aggression>
     <avoidance_of_forced_mistakes>0.75</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.70</avoidance_of_mistakes>
     <blue_flag_conceding>1.00</blue_flag_conceding>

@@ -169,7 +169,7 @@
 		<vehicle_name>Lotus-Climax</vehicle_name>
 		<race_skill>0.803</race_skill>
 		<qualifying_skill>0.870</qualifying_skill>
-		<aggression>0.69</aggression>
+		<aggression>0.60</aggression>
 		<defending>0.53</defending>
 		<stamina>0.585</stamina>
 		<consistency>0.753</consistency>
@@ -200,7 +200,7 @@
 		<vehicle_name>Brabham-Climax</vehicle_name>
 		<race_skill>0.801</race_skill>
 		<qualifying_skill>0.834</qualifying_skill>
-		<aggression>0.67</aggression>
+		<aggression>0.60</aggression>
 		<defending>0.26</defending>
 		<stamina>0.395</stamina>
 		<consistency>0.751</consistency>
@@ -231,7 +231,7 @@
 		<vehicle_name>Honda</vehicle_name>
 		<race_skill>0.800</race_skill>
 		<qualifying_skill>0.865</qualifying_skill>
-		<aggression>0.77</aggression>
+		<aggression>0.60</aggression>
 		<defending>0.38</defending>
 		<stamina>0.395</stamina>
 		<consistency>0.750</consistency>

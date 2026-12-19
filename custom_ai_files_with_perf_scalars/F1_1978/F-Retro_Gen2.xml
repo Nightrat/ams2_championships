@@ -7,7 +7,7 @@
 	<country>AUT</country>   
         <race_skill>0.88</race_skill> 
         <qualifying_skill>0.90</qualifying_skill>
-        <aggression>0.85</aggression>
+        <aggression>0.60</aggression>
         <defending>0.71</defending> 
         <stamina>0.82</stamina>
         <consistency>0.85</consistency>
@@ -32,7 +32,7 @@
 	<country>GBR</country>   
         <race_skill>0.85</race_skill> 
         <qualifying_skill>0.83</qualifying_skill>
-        <aggression>0.65</aggression>
+        <aggression>0.60</aggression>
         <defending>0.71</defending> 
         <stamina>0.85</stamina>
         <consistency>0.80</consistency>
@@ -57,7 +57,7 @@
 	<country>FRA</country>   
         <race_skill>0.77</race_skill> 
         <qualifying_skill>0.76</qualifying_skill>
-        <aggression>0.65</aggression>
+        <aggression>0.60</aggression>
         <defending>0.85</defending> 
         <stamina>0.93</stamina>
         <consistency>0.97</consistency>
@@ -82,7 +82,7 @@
 	<country>FRA</country>   
         <race_skill>0.92</race_skill> 
         <qualifying_skill>0.87</qualifying_skill>
-        <aggression>0.65</aggression>
+        <aggression>0.60</aggression>
         <defending>0.95</defending> 
         <stamina>0.90</stamina>
         <consistency>0.80</consistency>
@@ -107,7 +107,7 @@
 	<country>USA</country>   
         <race_skill>0.99</race_skill> 
         <qualifying_skill>0.99</qualifying_skill>
-        <aggression>0.80</aggression>
+        <aggression>0.60</aggression>
         <defending>0.80</defending> 
         <stamina>0.82</stamina>
         <consistency>0.90</consistency>
@@ -132,7 +132,7 @@
 	<country>SWE</country>   
         <race_skill>0.98</race_skill> 
         <qualifying_skill>0.95</qualifying_skill>
-        <aggression>0.75</aggression>
+        <aggression>0.60</aggression>
         <defending>0.75</defending> 
         <stamina>0.75</stamina>
         <consistency>0.85</consistency>
@@ -157,7 +157,7 @@
 	<country>GBR</country>      
         <race_skill>0.79</race_skill> 
         <qualifying_skill>0.75</qualifying_skill>
-        <aggression>0.65</aggression>
+        <aggression>0.60</aggression>
         <defending>0.90</defending> 
         <stamina>0.93</stamina>
         <consistency>0.95</consistency>
@@ -182,7 +182,7 @@
 	<country>FRA</country>     
         <race_skill>0.78</race_skill> 
         <qualifying_skill>0.72</qualifying_skill>
-        <aggression>0.65</aggression>
+        <aggression>0.60</aggression>
         <defending>0.80</defending> 
         <stamina>0.90</stamina>
         <consistency>0.90</consistency>
@@ -207,7 +207,7 @@
 	<country>DEU</country>     
         <race_skill>0.70</race_skill> 
         <qualifying_skill>0.65</qualifying_skill>
-        <aggression>0.65</aggression>
+        <aggression>0.60</aggression>
         <defending>0.70</defending> 
         <stamina>0.80</stamina>
         <consistency>0.80</consistency>
@@ -232,7 +232,7 @@
 	<country>FIN</country>     
         <race_skill>0.68</race_skill> 
         <qualifying_skill>0.64</qualifying_skill>
-        <aggression>0.70</aggression>
+        <aggression>0.60</aggression>
         <defending>0.75</defending> 
         <stamina>0.82</stamina>
         <consistency>0.85</consistency>
@@ -257,7 +257,7 @@
 	<country>ARG</country>   
         <race_skill>0.95</race_skill> 
         <qualifying_skill>0.85</qualifying_skill>
-        <aggression>0.80</aggression>
+        <aggression>0.60</aggression>
         <defending>0.70</defending> 
         <stamina>0.82</stamina>
         <consistency>0.90</consistency>
@@ -282,7 +282,7 @@
 	<country>CAN</country>     
         <race_skill>0.92</race_skill> 
         <qualifying_skill>0.86</qualifying_skill>
-        <aggression>0.95</aggression>
+        <aggression>0.60</aggression>
         <defending>0.85</defending> 
         <stamina>0.82</stamina>
         <consistency>0.82</consistency>
@@ -307,7 +307,7 @@
 	<country>BRA</country>   
         <race_skill>0.78</race_skill> 
         <qualifying_skill>0.78</qualifying_skill>
-        <aggression>0.65</aggression>
+        <aggression>0.60</aggression>
         <defending>0.85</defending> 
         <stamina>0.85</stamina>
         <consistency>0.93</consistency>
@@ -332,7 +332,7 @@
 	<country>FRA</country>   
         <race_skill>0.79</race_skill> 
         <qualifying_skill>0.88</qualifying_skill>
-        <aggression>0.65</aggression>
+        <aggression>0.60</aggression>
         <defending>0.84</defending> 
         <stamina>0.70</stamina>
         <consistency>0.70</consistency>
@@ -357,7 +357,7 @@
 	<country>DEU</country>   
         <race_skill>0.76</race_skill> 
         <qualifying_skill>0.73</qualifying_skill>
-        <aggression>0.65</aggression>
+        <aggression>0.60</aggression>
         <defending>0.71</defending> 
         <stamina>0.82</stamina>
         <consistency>0.90</consistency>
@@ -407,7 +407,7 @@
 	<country>ITA</country>   
         <race_skill>0.69</race_skill> 
         <qualifying_skill>0.68</qualifying_skill>
-        <aggression>0.90</aggression>
+        <aggression>0.60</aggression>
         <defending>0.80</defending> 
         <stamina>0.82</stamina>
         <consistency>0.90</consistency>
@@ -432,7 +432,7 @@
 	<country>ZAF</country>   
         <race_skill>0.86</race_skill> 
         <qualifying_skill>0.82</qualifying_skill>
-        <aggression>0.65</aggression>
+        <aggression>0.60</aggression>
         <defending>0.82</defending> 
         <stamina>0.82</stamina>
         <consistency>0.80</consistency>
@@ -457,7 +457,7 @@
 	<country>MEX</country>     
         <race_skill>0.61</race_skill> 
         <qualifying_skill>0.61</qualifying_skill>
-        <aggression>0.65</aggression>
+        <aggression>0.60</aggression>
         <defending>0.71</defending> 
         <stamina>0.82</stamina>
         <consistency>0.90</consistency>
@@ -482,7 +482,7 @@
 	<country>FRA</country>   
         <race_skill>0.85</race_skill> 
         <qualifying_skill>0.84</qualifying_skill>
-        <aggression>0.75</aggression>
+        <aggression>0.60</aggression>
         <defending>0.75</defending> 
         <stamina>0.85</stamina>
         <consistency>0.75</consistency>
@@ -507,7 +507,7 @@
 	<country>AUS</country>   
         <race_skill>0.84</race_skill> 
         <qualifying_skill>0.80</qualifying_skill>
-        <aggression>0.65</aggression>
+        <aggression>0.60</aggression>
         <defending>0.80</defending> 
         <stamina>0.82</stamina>
         <consistency>0.90</consistency>
@@ -532,7 +532,7 @@
 	<country>FRA</country>   
         <race_skill>0.72</race_skill> 
         <qualifying_skill>0.70</qualifying_skill>
-        <aggression>0.66</aggression>
+        <aggression>0.60</aggression>
         <defending>0.96</defending> 
         <stamina>0.80</stamina>
         <consistency>0.88</consistency>
@@ -557,7 +557,7 @@
 	<country>ITA</country>    
         <race_skill>0.78</race_skill> 
         <qualifying_skill>0.80</qualifying_skill>
-        <aggression>0.65</aggression>
+        <aggression>0.60</aggression>
         <defending>0.78</defending> 
         <stamina>0.82</stamina>
         <consistency>0.90</consistency>
@@ -582,7 +582,7 @@
 	<country>DEU</country>   
         <race_skill>0.73</race_skill> 
         <qualifying_skill>0.70</qualifying_skill>
-        <aggression>0.65</aggression>
+        <aggression>0.60</aggression>
         <defending>0.98</defending> 
         <stamina>0.82</stamina>
         <consistency>0.90</consistency>

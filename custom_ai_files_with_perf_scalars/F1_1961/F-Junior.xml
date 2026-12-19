@@ -12,7 +12,7 @@
 		<country>DEU</country>
 		<race_skill>0.942</race_skill>
 		<qualifying_skill>0.946</qualifying_skill>
-		<aggression>0.61</aggression>
+		<aggression>0.60</aggression>
 		<defending>0.39</defending>
 		<stamina>0.42</stamina>
 		<consistency>1.002</consistency>
@@ -111,7 +111,7 @@
 		<country>USA</country>
 		<race_skill>0.824</race_skill>
 		<qualifying_skill>0.878</qualifying_skill>
-		<aggression>0.77</aggression>
+		<aggression>0.60</aggression>
 		<defending>0.36</defending>
 		<stamina>0.44</stamina>
 		<consistency>0.884</consistency>
@@ -141,7 +141,7 @@
 		<country>AUS</country>
 		<race_skill>1.000</race_skill>
 		<qualifying_skill>0.928</qualifying_skill>
-		<aggression>0.67</aggression>
+		<aggression>0.60</aggression>
 		<defending>0.24</defending>
 		<stamina>0.32</stamina>
 		<consistency>0.875</consistency>
@@ -426,7 +426,7 @@
 		<country>GBR</country>
 		<race_skill>0.886</race_skill>
 		<qualifying_skill>0.794</qualifying_skill>
-		<aggression>0.76</aggression>
+		<aggression>0.60</aggression>
 		<defending>0.51</defending>
 		<stamina>0.34</stamina>
 		<consistency>0.746</consistency>
@@ -516,7 +516,7 @@
 		<country>GBR</country>
 		<race_skill>0.745</race_skill>
 		<qualifying_skill>0.575</qualifying_skill>
-		<aggression>0.7</aggression>
+		<aggression>0.60</aggression>
 		<defending>0.49</defending>
 		<stamina>0.62</stamina>
 		<consistency>0.605</consistency>

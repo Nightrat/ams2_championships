@@ -312,7 +312,7 @@ differently sponsored cars each. Scalars: each team's 1974 qualifying pace, and 
 		 <country>ITA</country>
 		 <race_skill>0.75</race_skill>
 		 <qualifying_skill>0.74</qualifying_skill>
-		 <aggression>0.66</aggression>
+		 <aggression>0.60</aggression>
 		 <defending>0.51</defending>
 		 <stamina>0.72</stamina>
 		 <consistency>0.66</consistency>
@@ -339,7 +339,7 @@ differently sponsored cars each. Scalars: each team's 1974 qualifying pace, and 
 		 <country>NZL</country>
 		 <race_skill>0.74</race_skill>
 		 <qualifying_skill>0.73</qualifying_skill>
-		 <aggression>0.64</aggression>
+		 <aggression>0.60</aggression>
 		 <defending>0.56</defending>
 		 <stamina>0.78</stamina>
 		 <consistency>0.67</consistency>

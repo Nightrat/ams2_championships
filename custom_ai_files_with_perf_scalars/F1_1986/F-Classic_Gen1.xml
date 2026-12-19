@@ -8,7 +8,7 @@
     <weight_scalar>0.976</weight_scalar>
     <power_scalar>0.996</power_scalar>
     <drag_scalar>0.993</drag_scalar>
-    <aggression>0.70</aggression>
+    <aggression>0.60</aggression>
     <avoidance_of_forced_mistakes>0.77</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.88</avoidance_of_mistakes>
     <blue_flag_conceding>1.00</blue_flag_conceding>
@@ -34,7 +34,7 @@
     <weight_scalar>0.976</weight_scalar>
     <power_scalar>0.996</power_scalar>
     <drag_scalar>0.993</drag_scalar>
-    <aggression>0.99</aggression>
+    <aggression>0.60</aggression>
     <avoidance_of_forced_mistakes>0.45</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.67</avoidance_of_mistakes>
     <blue_flag_conceding>0.59</blue_flag_conceding>
@@ -60,7 +60,7 @@
     <weight_scalar>0.988</weight_scalar>
     <power_scalar>0.951</power_scalar>
     <drag_scalar>1.007</drag_scalar>
-    <aggression>0.78</aggression>
+    <aggression>0.60</aggression>
     <avoidance_of_forced_mistakes>0.63</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.80</avoidance_of_mistakes>
     <blue_flag_conceding>0.76</blue_flag_conceding>
@@ -112,7 +112,7 @@
     <weight_scalar>0.977</weight_scalar>
     <power_scalar>1.000</power_scalar>
     <drag_scalar>0.977</drag_scalar>
-    <aggression>0.92</aggression>
+    <aggression>0.60</aggression>
     <avoidance_of_forced_mistakes>0.49</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.66</avoidance_of_mistakes>
     <blue_flag_conceding>0.50</blue_flag_conceding>
@@ -138,7 +138,7 @@
     <weight_scalar>0.977</weight_scalar>
     <power_scalar>1.000</power_scalar>
     <drag_scalar>0.977</drag_scalar>
-    <aggression>0.93</aggression>
+    <aggression>0.60</aggression>
     <avoidance_of_forced_mistakes>0.89</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.87</avoidance_of_mistakes>
     <blue_flag_conceding>0.93</blue_flag_conceding>
@@ -268,7 +268,7 @@
     <weight_scalar>0.966</weight_scalar>
     <power_scalar>0.977</power_scalar>
     <drag_scalar>0.981</drag_scalar>
-    <aggression>0.97</aggression>
+    <aggression>0.60</aggression>
     <avoidance_of_forced_mistakes>0.87</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.89</avoidance_of_mistakes>
     <blue_flag_conceding>0.91</blue_flag_conceding>
@@ -450,7 +450,7 @@
     <weight_scalar>0.978</weight_scalar>
     <power_scalar>0.985</power_scalar>
     <drag_scalar>0.986</drag_scalar>
-    <aggression>0.73</aggression>
+    <aggression>0.60</aggression>
     <avoidance_of_forced_mistakes>0.66</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.77</avoidance_of_mistakes>
     <blue_flag_conceding>0.71</blue_flag_conceding>
@@ -502,7 +502,7 @@
     <weight_scalar>1.009</weight_scalar>
     <power_scalar>0.954</power_scalar>
     <drag_scalar>1.020</drag_scalar>
-    <aggression>0.88</aggression>
+    <aggression>0.60</aggression>
     <avoidance_of_forced_mistakes>0.32</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.53</avoidance_of_mistakes>
     <blue_flag_conceding>0.31</blue_flag_conceding>
@@ -606,7 +606,7 @@
     <weight_scalar>0.990</weight_scalar>
     <power_scalar>0.971</power_scalar>
     <drag_scalar>1.002</drag_scalar>
-    <aggression>0.78</aggression>
+    <aggression>0.60</aggression>
     <avoidance_of_forced_mistakes>0.22</avoidance_of_forced_mistakes>
     <avoidance_of_mistakes>0.58</avoidance_of_mistakes>
     <blue_flag_conceding>0.36</blue_flag_conceding>

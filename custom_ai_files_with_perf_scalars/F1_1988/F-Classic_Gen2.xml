@@ -29,7 +29,7 @@
         <overdrive_style>0.45</overdrive_style>
     </driver>
     <driver livery_name="1988 Lotus #2 - S. Nakajima">
-        <aggression>0.96</aggression>
+        <aggression>0.60</aggression>
         <avoidance_of_forced_mistakes>0.4</avoidance_of_forced_mistakes>
         <avoidance_of_mistakes>0.4</avoidance_of_mistakes>
         <blue_flag_conceding>0.52</blue_flag_conceding>
@@ -107,7 +107,7 @@
         <overdrive_style>0.50</overdrive_style>
     </driver>
     <driver livery_name="1988 Williams #5 - N. Mansell">
-        <aggression>0.7</aggression>
+        <aggression>0.60</aggression>
         <avoidance_of_forced_mistakes>0.47</avoidance_of_forced_mistakes>
         <avoidance_of_mistakes>0.47</avoidance_of_mistakes>
         <blue_flag_conceding>0.33</blue_flag_conceding>
@@ -211,7 +211,7 @@
         <overdrive_style>0.50</overdrive_style>
     </driver>
     <driver livery_name="1988 McLaren #11 - A. Prost">
-        <aggression>0.74</aggression>
+        <aggression>0.60</aggression>
         <avoidance_of_forced_mistakes>0.77</avoidance_of_forced_mistakes>
         <avoidance_of_mistakes>0.77</avoidance_of_mistakes>
         <blue_flag_conceding>0.3</blue_flag_conceding>
@@ -237,7 +237,7 @@
         <overdrive_style>0.25</overdrive_style>
     </driver>
     <driver livery_name="1988 McLaren #12 - A. Senna">
-        <aggression>0.94</aggression>
+        <aggression>0.60</aggression>
         <avoidance_of_forced_mistakes>0.79</avoidance_of_forced_mistakes>
         <avoidance_of_mistakes>0.79</avoidance_of_mistakes>
         <blue_flag_conceding>0.14</blue_flag_conceding>
@@ -393,7 +393,7 @@
         <overdrive_style>0.55</overdrive_style>
     </driver>
     <driver livery_name="1988 Benetton #19 - A. Nannini">
-        <aggression>0.77</aggression>
+        <aggression>0.60</aggression>
         <avoidance_of_forced_mistakes>0.65</avoidance_of_forced_mistakes>
         <avoidance_of_mistakes>0.65</avoidance_of_mistakes>
         <blue_flag_conceding>0.34</blue_flag_conceding>
@@ -419,7 +419,7 @@
         <overdrive_style>0.55</overdrive_style>
     </driver>
     <driver livery_name="1988 Benetton #20 - T. Boutsen">
-        <aggression>0.71</aggression>
+        <aggression>0.60</aggression>
         <avoidance_of_forced_mistakes>0.63</avoidance_of_forced_mistakes>
         <avoidance_of_mistakes>0.63</avoidance_of_mistakes>
         <blue_flag_conceding>0.39</blue_flag_conceding>
@@ -445,7 +445,7 @@
         <overdrive_style>0.40</overdrive_style>
     </driver>
     <driver livery_name="1988 Rial #22 - A. De Cesaris">
-        <aggression>0.77</aggression>
+        <aggression>0.60</aggression>
         <avoidance_of_forced_mistakes>0.22</avoidance_of_forced_mistakes>
         <avoidance_of_mistakes>0.22</avoidance_of_mistakes>
         <blue_flag_conceding>0.3</blue_flag_conceding>
@@ -575,7 +575,7 @@
         <overdrive_style>0.50</overdrive_style>
     </driver>
     <driver livery_name="1988 Ferrari #28 - G. Berger">
-        <aggression>0.74</aggression>
+        <aggression>0.60</aggression>
         <avoidance_of_forced_mistakes>0.5</avoidance_of_forced_mistakes>
         <avoidance_of_mistakes>0.5</avoidance_of_mistakes>
         <blue_flag_conceding>0.34</blue_flag_conceding>

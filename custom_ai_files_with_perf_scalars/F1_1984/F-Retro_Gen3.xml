@@ -59,7 +59,7 @@ and vehicle_reliability. power_scalar is kept within 0.90-1.00.
         <weight_scalar>0.980</weight_scalar>
         <race_skill>0.95</race_skill>
         <qualifying_skill>1.00</qualifying_skill>
-        <aggression>0.85</aggression>
+        <aggression>0.60</aggression>
         <defending>0.88</defending>
         <stamina>0.80</stamina>
         <consistency>0.80</consistency>
@@ -86,7 +86,7 @@ and vehicle_reliability. power_scalar is kept within 0.90-1.00.
         <weight_scalar>0.980</weight_scalar>
         <race_skill>0.82</race_skill>
         <qualifying_skill>0.85</qualifying_skill>
-        <aggression>0.70</aggression>
+        <aggression>0.60</aggression>
         <defending>0.70</defending>
         <stamina>0.80</stamina>
         <consistency>0.75</consistency>
@@ -116,7 +116,7 @@ and vehicle_reliability. power_scalar is kept within 0.90-1.00.
         <weight_scalar>0.900</weight_scalar>
         <race_skill>1.00</race_skill>
         <qualifying_skill>0.98</qualifying_skill>
-        <aggression>0.85</aggression>
+        <aggression>0.60</aggression>
         <defending>0.92</defending>
         <stamina>0.95</stamina>
         <consistency>0.95</consistency>
@@ -144,7 +144,7 @@ and vehicle_reliability. power_scalar is kept within 0.90-1.00.
         <weight_scalar>0.900</weight_scalar>
         <race_skill>0.98</race_skill>
         <qualifying_skill>0.90</qualifying_skill>
-        <aggression>0.80</aggression>
+        <aggression>0.60</aggression>
         <defending>0.90</defending>
         <stamina>0.95</stamina>
         <consistency>0.97</consistency>
@@ -178,7 +178,7 @@ and vehicle_reliability. power_scalar is kept within 0.90-1.00.
         <weight_scalar>0.960</weight_scalar>
         <race_skill>0.93</race_skill>
         <qualifying_skill>0.95</qualifying_skill>
-        <aggression>0.70</aggression>
+        <aggression>0.60</aggression>
         <defending>0.80</defending>
         <stamina>0.88</stamina>
         <consistency>0.96</consistency>
@@ -206,7 +206,7 @@ and vehicle_reliability. power_scalar is kept within 0.90-1.00.
         <weight_scalar>0.920</weight_scalar>
         <race_skill>0.92</race_skill>
         <qualifying_skill>0.95</qualifying_skill>
-        <aggression>0.95</aggression>
+        <aggression>0.60</aggression>
         <defending>0.85</defending>
         <stamina>0.85</stamina>
         <consistency>0.70</consistency>
@@ -235,7 +235,7 @@ and vehicle_reliability. power_scalar is kept within 0.90-1.00.
         <weight_scalar>0.970</weight_scalar>
         <race_skill>0.89</race_skill>
         <qualifying_skill>0.93</qualifying_skill>
-        <aggression>0.85</aggression>
+        <aggression>0.60</aggression>
         <defending>0.85</defending>
         <stamina>0.85</stamina>
         <consistency>0.80</consistency>
@@ -262,7 +262,7 @@ and vehicle_reliability. power_scalar is kept within 0.90-1.00.
         <weight_scalar>0.970</weight_scalar>
         <race_skill>0.91</race_skill>
         <qualifying_skill>0.91</qualifying_skill>
-        <aggression>0.85</aggression>
+        <aggression>0.60</aggression>
         <defending>0.85</defending>
         <stamina>0.90</stamina>
         <consistency>0.85</consistency>
@@ -292,7 +292,7 @@ and vehicle_reliability. power_scalar is kept within 0.90-1.00.
         <weight_scalar>0.900</weight_scalar>
         <race_skill>0.94</race_skill>
         <qualifying_skill>0.97</qualifying_skill>
-        <aggression>0.95</aggression>
+        <aggression>0.60</aggression>
         <defending>0.88</defending>
         <stamina>0.90</stamina>
         <consistency>0.78</consistency>
@@ -320,7 +320,7 @@ and vehicle_reliability. power_scalar is kept within 0.90-1.00.
         <weight_scalar>0.900</weight_scalar>
         <race_skill>0.84</race_skill>
         <qualifying_skill>0.82</qualifying_skill>
-        <aggression>0.75</aggression>
+        <aggression>0.60</aggression>
         <defending>0.80</defending>
         <stamina>0.82</stamina>
         <consistency>0.82</consistency>
@@ -349,7 +349,7 @@ and vehicle_reliability. power_scalar is kept within 0.90-1.00.
         <weight_scalar>1.010</weight_scalar>
         <race_skill>0.93</race_skill>
         <qualifying_skill>0.93</qualifying_skill>
-        <aggression>0.85</aggression>
+        <aggression>0.60</aggression>
         <defending>0.85</defending>
         <stamina>0.88</stamina>
         <consistency>0.86</consistency>
@@ -376,7 +376,7 @@ and vehicle_reliability. power_scalar is kept within 0.90-1.00.
         <weight_scalar>1.010</weight_scalar>
         <race_skill>0.91</race_skill>
         <qualifying_skill>0.86</qualifying_skill>
-        <aggression>0.95</aggression>
+        <aggression>0.60</aggression>
         <defending>0.90</defending>
         <stamina>0.90</stamina>
         <consistency>0.80</consistency>
@@ -405,7 +405,7 @@ and vehicle_reliability. power_scalar is kept within 0.90-1.00.
         <weight_scalar>1.000</weight_scalar>
         <race_skill>0.96</race_skill>
         <qualifying_skill>0.95</qualifying_skill>
-        <aggression>0.95</aggression>
+        <aggression>0.60</aggression>
         <defending>0.92</defending>
         <stamina>0.95</stamina>
         <consistency>0.85</consistency>
@@ -434,7 +434,7 @@ and vehicle_reliability. power_scalar is kept within 0.90-1.00.
         <weight_scalar>1.100</weight_scalar>
         <race_skill>0.82</race_skill>
         <qualifying_skill>0.90</qualifying_skill>
-        <aggression>0.80</aggression>
+        <aggression>0.60</aggression>
         <defending>0.65</defending>
         <stamina>0.80</stamina>
         <consistency>0.75</consistency>
@@ -463,7 +463,7 @@ and vehicle_reliability. power_scalar is kept within 0.90-1.00.
         <weight_scalar>1.030</weight_scalar>
         <race_skill>0.86</race_skill>
         <qualifying_skill>0.87</qualifying_skill>
-        <aggression>0.75</aggression>
+        <aggression>0.60</aggression>
         <defending>0.80</defending>
         <stamina>0.82</stamina>
         <consistency>0.80</consistency>
@@ -490,7 +490,7 @@ and vehicle_reliability. power_scalar is kept within 0.90-1.00.
         <weight_scalar>1.030</weight_scalar>
         <race_skill>0.85</race_skill>
         <qualifying_skill>0.86</qualifying_skill>
-        <aggression>0.80</aggression>
+        <aggression>0.60</aggression>
         <defending>0.82</defending>
         <stamina>0.85</stamina>
         <consistency>0.82</consistency>
@@ -548,7 +548,7 @@ and vehicle_reliability. power_scalar is kept within 0.90-1.00.
         <weight_scalar>1.000</weight_scalar>
         <race_skill>0.84</race_skill>
         <qualifying_skill>0.86</qualifying_skill>
-        <aggression>0.95</aggression>
+        <aggression>0.60</aggression>
         <defending>0.85</defending>
         <stamina>0.82</stamina>
         <consistency>0.65</consistency>
@@ -635,7 +635,7 @@ and vehicle_reliability. power_scalar is kept within 0.90-1.00.
         <weight_scalar>0.940</weight_scalar>
         <race_skill>0.88</race_skill>
         <qualifying_skill>0.84</qualifying_skill>
-        <aggression>0.80</aggression>
+        <aggression>0.60</aggression>
         <defending>0.80</defending>
         <stamina>0.85</stamina>
         <consistency>0.82</consistency>
@@ -662,7 +662,7 @@ and vehicle_reliability. power_scalar is kept within 0.90-1.00.
         <weight_scalar>0.940</weight_scalar>
         <race_skill>0.90</race_skill>
         <qualifying_skill>0.86</qualifying_skill>
-        <aggression>0.92</aggression>
+        <aggression>0.60</aggression>
         <defending>0.80</defending>
         <stamina>0.85</stamina>
         <consistency>0.75</consistency>
@@ -692,7 +692,7 @@ and vehicle_reliability. power_scalar is kept within 0.90-1.00.
         <weight_scalar>1.050</weight_scalar>
         <race_skill>0.75</race_skill>
         <qualifying_skill>0.76</qualifying_skill>
-        <aggression>0.70</aggression>
+        <aggression>0.60</aggression>
         <defending>0.65</defending>
         <stamina>0.80</stamina>
         <consistency>0.72</consistency>
@@ -754,7 +754,7 @@ and vehicle_reliability. power_scalar is kept within 0.90-1.00.
         <weight_scalar>1.100</weight_scalar>
         <race_skill>0.60</race_skill>
         <qualifying_skill>0.60</qualifying_skill>
-        <aggression>0.75</aggression>
+        <aggression>0.60</aggression>
         <defending>0.60</defending>
         <stamina>0.78</stamina>
         <consistency>0.65</consistency>

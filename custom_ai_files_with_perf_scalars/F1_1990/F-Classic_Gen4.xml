@@ -88,7 +88,7 @@ higher power = stronger engine, lower weight and lower drag = faster car.
 		<country>GBR</country>
 		<race_skill>0.97</race_skill>
 		<qualifying_skill>0.98</qualifying_skill>
-		<aggression>0.67</aggression>
+		<aggression>0.60</aggression>
 		<defending>0.66</defending>
 		<stamina>0.91</stamina>
 		<consistency>0.92</consistency>
@@ -140,7 +140,7 @@ higher power = stronger engine, lower weight and lower drag = faster car.
 		<country>FRA</country>
 		<race_skill>0.91</race_skill>
 		<qualifying_skill>0.92</qualifying_skill>
-		<aggression>0.68</aggression>
+		<aggression>0.60</aggression>
 		<defending>0.63</defending>
 		<stamina>0.89</stamina>
 		<consistency>0.79</consistency>
@@ -478,7 +478,7 @@ higher power = stronger engine, lower weight and lower drag = faster car.
 		<country>ITA</country>
 		<race_skill>0.91</race_skill>
 		<qualifying_skill>0.92</qualifying_skill>
-		<aggression>0.62</aggression>
+		<aggression>0.60</aggression>
 		<defending>0.52</defending>
 		<stamina>0.81</stamina>
 		<consistency>0.74</consistency>
@@ -504,7 +504,7 @@ higher power = stronger engine, lower weight and lower drag = faster car.
 		<country>BRA</country>
 		<race_skill>0.93</race_skill>
 		<qualifying_skill>0.92</qualifying_skill>
-		<aggression>0.63</aggression>
+		<aggression>0.60</aggression>
 		<defending>0.59</defending>
 		<stamina>0.76</stamina>
 		<consistency>0.79</consistency>
@@ -634,7 +634,7 @@ higher power = stronger engine, lower weight and lower drag = faster car.
 		<country>BRA</country>
 		<race_skill>0.99</race_skill>
 		<qualifying_skill>1.00</qualifying_skill>
-		<aggression>0.70</aggression>
+		<aggression>0.60</aggression>
 		<defending>0.73</defending>
 		<stamina>0.94</stamina>
 		<consistency>0.97</consistency>

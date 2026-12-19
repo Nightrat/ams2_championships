@@ -118,7 +118,7 @@ To recreate the races with historical weather use the dates below with a 2pm rac
 		<country>ITA</country>
 		<race_skill>0.83</race_skill>
 		<qualifying_skill>0.84</qualifying_skill>
-		<aggression>0.63</aggression>
+		<aggression>0.60</aggression>
 		<defending>0.41</defending>
 		<stamina>0.83</stamina>
 		<consistency>0.52</consistency>
@@ -144,7 +144,7 @@ To recreate the races with historical weather use the dates below with a 2pm rac
 		<country>DEU</country>
 		<race_skill>0.96</race_skill>
 		<qualifying_skill>0.96</qualifying_skill>
-		<aggression>0.72</aggression>
+		<aggression>0.60</aggression>
 		<defending>0.54</defending>
 		<stamina>0.95</stamina>
 		<consistency>0.66</consistency>
@@ -196,7 +196,7 @@ To recreate the races with historical weather use the dates below with a 2pm rac
 		<country>USA</country>
 		<race_skill>0.85</race_skill>
 		<qualifying_skill>0.85</qualifying_skill>
-		<aggression>0.69</aggression>
+		<aggression>0.60</aggression>
 		<defending>0.51</defending>
 		<stamina>0.72</stamina>
 		<consistency>0.46</consistency>
@@ -222,7 +222,7 @@ To recreate the races with historical weather use the dates below with a 2pm rac
 		<country>BRA</country>
 		<race_skill>0.99</race_skill>
 		<qualifying_skill>0.99</qualifying_skill>
-		<aggression>0.70</aggression>
+		<aggression>0.60</aggression>
 		<defending>0.73</defending>
 		<stamina>0.94</stamina>
 		<consistency>0.74</consistency>
@@ -300,7 +300,7 @@ To recreate the races with historical weather use the dates below with a 2pm rac
 		<country>ITA</country>
 		<race_skill>0.84</race_skill>
 		<qualifying_skill>0.84</qualifying_skill>
-		<aggression>0.70</aggression>
+		<aggression>0.60</aggression>
 		<defending>0.35</defending>
 		<stamina>0.72</stamina>
 		<consistency>0.42</consistency>
@@ -352,7 +352,7 @@ To recreate the races with historical weather use the dates below with a 2pm rac
 		<country>BRA</country>
 		<race_skill>0.85</race_skill>
 		<qualifying_skill>0.86</qualifying_skill>
-		<aggression>0.69</aggression>
+		<aggression>0.60</aggression>
 		<defending>0.52</defending>
 		<stamina>0.88</stamina>
 		<consistency>0.59</consistency>
@@ -482,7 +482,7 @@ To recreate the races with historical weather use the dates below with a 2pm rac
 		<country>ITA</country>
 		<race_skill>0.78</race_skill>
 		<qualifying_skill>0.77</qualifying_skill>
-		<aggression>0.61</aggression>
+		<aggression>0.60</aggression>
 		<defending>0.48</defending>
 		<stamina>0.78</stamina>
 		<consistency>0.48</consistency>
@@ -586,7 +586,7 @@ To recreate the races with historical weather use the dates below with a 2pm rac
 		<country>GBR</country>
 		<race_skill>0.87</race_skill>
 		<qualifying_skill>0.87</qualifying_skill>
-		<aggression>0.66</aggression>
+		<aggression>0.60</aggression>
 		<defending>0.22</defending>
 		<stamina>0.68</stamina>
 		<consistency>0.61</consistency>
@@ -612,7 +612,7 @@ To recreate the races with historical weather use the dates below with a 2pm rac
 		<country>FRA</country>
 		<race_skill>0.93</race_skill>
 		<qualifying_skill>0.93</qualifying_skill>
-		<aggression>0.68</aggression>
+		<aggression>0.60</aggression>
 		<defending>0.63</defending>
 		<stamina>0.89</stamina>
 		<consistency>0.66</consistency>
@@ -664,7 +664,7 @@ To recreate the races with historical weather use the dates below with a 2pm rac
 		<country>AUT</country>
 		<race_skill>0.87</race_skill>
 		<qualifying_skill>0.88</qualifying_skill>
-		<aggression>0.61</aggression>
+		<aggression>0.60</aggression>
 		<defending>0.25</defending>
 		<stamina>0.75</stamina>
 		<consistency>0.50</consistency>

@@ -9,7 +9,7 @@
         <weight_scalar>0.920</weight_scalar>
         <race_skill>1</race_skill>
         <qualifying_skill>1</qualifying_skill>
-        <aggression>0.88</aggression>
+        <aggression>0.60</aggression>
         <defending>0.88</defending>
         <stamina>0.9</stamina>
         <consistency>0.85</consistency>
@@ -36,7 +36,7 @@
         <weight_scalar>0.920</weight_scalar>
         <race_skill>0.94</race_skill>
         <qualifying_skill>0.92</qualifying_skill>
-        <aggression>0.81</aggression>
+        <aggression>0.60</aggression>
         <defending>0.81</defending>
         <stamina>0.82</stamina>
         <consistency>0.85</consistency>
@@ -64,7 +64,7 @@
         <weight_scalar>0.965</weight_scalar>
         <race_skill>0.9</race_skill>
         <qualifying_skill>0.91</qualifying_skill>
-        <aggression>0.81</aggression>
+        <aggression>0.60</aggression>
         <defending>0.81</defending>
         <stamina>0.82</stamina>
         <consistency>0.84</consistency>
@@ -119,7 +119,7 @@
         <weight_scalar>0.996</weight_scalar>
         <race_skill>0.86</race_skill>
         <qualifying_skill>0.89</qualifying_skill>
-        <aggression>0.8</aggression>
+        <aggression>0.60</aggression>
         <defending>0.90</defending>
         <stamina>0.70</stamina>
         <consistency>0.75</consistency>
@@ -146,7 +146,7 @@
         <weight_scalar>0.996</weight_scalar>
         <race_skill>0.75</race_skill>
         <qualifying_skill>0.82</qualifying_skill>
-        <aggression>0.7</aggression>
+        <aggression>0.60</aggression>
         <defending>0.8</defending>
         <stamina>0.80</stamina>
         <consistency>0.75</consistency>
@@ -174,7 +174,7 @@
         <weight_scalar>0.950</weight_scalar>
         <race_skill>0.83</race_skill>
         <qualifying_skill>0.87</qualifying_skill>
-        <aggression>0.85</aggression>
+        <aggression>0.60</aggression>
         <defending>0.85</defending>
         <stamina>0.9</stamina>
         <consistency>0.8</consistency>
@@ -201,7 +201,7 @@
         <weight_scalar>0.950</weight_scalar>
         <race_skill>0.89</race_skill>
         <qualifying_skill>0.85</qualifying_skill>
-        <aggression>0.82</aggression>
+        <aggression>0.60</aggression>
         <defending>0.82</defending>
         <stamina>0.82</stamina>
         <consistency>0.9</consistency>
@@ -229,7 +229,7 @@
         <weight_scalar>0.998</weight_scalar>
         <race_skill>0.75</race_skill>
         <qualifying_skill>0.89</qualifying_skill>
-        <aggression>0.75</aggression>
+        <aggression>0.60</aggression>
         <defending>0.6</defending>
         <stamina>0.8</stamina>
         <consistency>0.88</consistency>
@@ -257,7 +257,7 @@
         <weight_scalar>1.000</weight_scalar>
         <race_skill>0.8</race_skill>
         <qualifying_skill>0.8</qualifying_skill>
-        <aggression>0.7</aggression>
+        <aggression>0.60</aggression>
         <defending>0.7</defending>
         <stamina>0.82</stamina>
         <consistency>0.90</consistency>
@@ -284,7 +284,7 @@
         <weight_scalar>0.950</weight_scalar>
         <race_skill>0.9</race_skill>
         <qualifying_skill>0.88</qualifying_skill>
-        <aggression>0.75</aggression>
+        <aggression>0.60</aggression>
         <defending>0.75</defending>
         <stamina>0.82</stamina>
         <consistency>0.84</consistency>
@@ -312,7 +312,7 @@
         <weight_scalar>1.000</weight_scalar>
         <race_skill>1.0</race_skill>
         <qualifying_skill>1.0</qualifying_skill>
-        <aggression>0.9</aggression>
+        <aggression>0.60</aggression>
         <defending>1.0</defending>
         <stamina>0.9</stamina>
         <consistency>1.0</consistency>
@@ -340,7 +340,7 @@
         <weight_scalar>1.000</weight_scalar>
         <race_skill>0.90</race_skill>
         <qualifying_skill>0.90</qualifying_skill>
-        <aggression>0.85</aggression>
+        <aggression>0.60</aggression>
         <defending>0.86</defending>
         <stamina>0.86</stamina>
         <consistency>0.90</consistency>
@@ -368,7 +368,7 @@
         <weight_scalar>0.990</weight_scalar>
         <race_skill>0.87</race_skill>
         <qualifying_skill>0.87</qualifying_skill>
-        <aggression>0.85</aggression>
+        <aggression>0.60</aggression>
         <defending>0.85</defending>
         <stamina>0.84</stamina>
         <consistency>0.88</consistency>
@@ -478,7 +478,7 @@
 		<weight_scalar>1.002</weight_scalar>
         <race_skill>0.96</race_skill>
         <qualifying_skill>1</qualifying_skill>
-        <aggression>0.94</aggression>
+        <aggression>0.60</aggression>
         <defending>0.92</defending>
         <stamina>0.9</stamina>
         <consistency>0.90</consistency>
@@ -505,7 +505,7 @@
 		<weight_scalar>1.002</weight_scalar>
         <race_skill>0.98</race_skill>
         <qualifying_skill>1</qualifying_skill>
-        <aggression>1.0</aggression>
+        <aggression>0.60</aggression>
         <defending>0.95</defending>
         <stamina>0.92</stamina>
         <consistency>0.92</consistency>
@@ -698,7 +698,7 @@
         <weight_scalar>1.030</weight_scalar>
         <race_skill>0.70</race_skill>
         <qualifying_skill>0.70</qualifying_skill>
-        <aggression>0.70</aggression>
+        <aggression>0.60</aggression>
         <defending>0.5</defending>
         <stamina>0.70</stamina>
         <consistency>0.8</consistency>

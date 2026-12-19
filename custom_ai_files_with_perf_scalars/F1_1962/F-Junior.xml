@@ -170,7 +170,7 @@
 		<vehicle_name>Ferrari</vehicle_name>
 		<race_skill>0.762</race_skill>
 		<qualifying_skill>0.646</qualifying_skill>
-		<aggression>0.67</aggression>
+		<aggression>0.60</aggression>
 		<defending>0.325</defending>
 		<stamina>0.79</stamina>
 		<consistency>0.762</consistency>
@@ -200,7 +200,7 @@
 		<vehicle_name>Lotus-Climax</vehicle_name>
 		<race_skill>0.752</race_skill>
 		<qualifying_skill>0.707</qualifying_skill>
-		<aggression>0.67</aggression>
+		<aggression>0.60</aggression>
 		<defending>0.245</defending>
 		<stamina>0.47</stamina>
 		<consistency>0.752</consistency>
@@ -293,7 +293,7 @@
 		<vehicle_name>BRM</vehicle_name>
 		<race_skill>0.672</race_skill>
 		<qualifying_skill>0.762</qualifying_skill>
-		<aggression>0.77</aggression>
+		<aggression>0.60</aggression>
 		<defending>0.365</defending>
 		<stamina>0.47</stamina>
 		<consistency>0.672</consistency>
@@ -324,7 +324,7 @@
 		<vehicle_name>Ferrari</vehicle_name>
 		<race_skill>0.672</race_skill>
 		<qualifying_skill>0.572</qualifying_skill>
-		<aggression>0.69</aggression>
+		<aggression>0.60</aggression>
 		<defending>0.505</defending>
 		<stamina>0.79</stamina>
 		<consistency>0.672</consistency>
@@ -602,7 +602,7 @@
 		<vehicle_name>Lola</vehicle_name>
 		<race_skill>0.677</race_skill>
 		<qualifying_skill>0.363</qualifying_skill>
-		<aggression>0.76</aggression>
+		<aggression>0.60</aggression>
 		<defending>0.515</defending>
 		<stamina>0.44</stamina>
 		<consistency>0.677</consistency>

@@ -39,7 +39,7 @@ To recreate the races with historical weather use the dates below with a 2pm rac
 		<country>BRA</country>
 		<race_skill>0.99</race_skill>
 		<qualifying_skill>1.00</qualifying_skill>
-		<aggression>0.70</aggression>
+		<aggression>0.60</aggression>
 		<defending>0.73</defending>
 		<stamina>0.94</stamina>
 		<consistency>0.79</consistency>
@@ -117,7 +117,7 @@ To recreate the races with historical weather use the dates below with a 2pm rac
 		<country>ITA</country>
 		<race_skill>0.84</race_skill>
 		<qualifying_skill>0.84</qualifying_skill>
-		<aggression>0.63</aggression>
+		<aggression>0.60</aggression>
 		<defending>0.41</defending>
 		<stamina>0.83</stamina>
 		<consistency>0.58</consistency>
@@ -143,7 +143,7 @@ To recreate the races with historical weather use the dates below with a 2pm rac
 		<country>GBR</country>
 		<race_skill>0.98</race_skill>
 		<qualifying_skill>0.99</qualifying_skill>
-		<aggression>0.67</aggression>
+		<aggression>0.60</aggression>
 		<defending>0.66</defending>
 		<stamina>0.91</stamina>
 		<consistency>0.75</consistency>
@@ -351,7 +351,7 @@ To recreate the races with historical weather use the dates below with a 2pm rac
 		<country>AUT</country>
 		<race_skill>0.86</race_skill>
 		<qualifying_skill>0.87</qualifying_skill>
-		<aggression>0.61</aggression>
+		<aggression>0.60</aggression>
 		<defending>0.25</defending>
 		<stamina>0.75</stamina>
 		<consistency>0.39</consistency>
@@ -403,7 +403,7 @@ To recreate the races with historical weather use the dates below with a 2pm rac
 		<country>DEU</country>
 		<race_skill>0.94</race_skill>
 		<qualifying_skill>0.95</qualifying_skill>
-		<aggression>0.72</aggression>
+		<aggression>0.60</aggression>
 		<defending>0.54</defending>
 		<stamina>0.95</stamina>
 		<consistency>0.66</consistency>
@@ -611,7 +611,7 @@ To recreate the races with historical weather use the dates below with a 2pm rac
 		<country>FRA</country>
 		<race_skill>0.93</race_skill>
 		<qualifying_skill>0.94</qualifying_skill>
-		<aggression>0.68</aggression>
+		<aggression>0.60</aggression>
 		<defending>0.63</defending>
 		<stamina>0.89</stamina>
 		<consistency>0.64</consistency>
