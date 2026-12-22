@@ -100,6 +100,11 @@ var liveRosterRestored = false;
 // The banner saying the game will not load the roster the active season was signed on, with the
 // button that copies it back. The sentence is the server's.
 function renderRosterStatus(roster) {
+  renderRosterBox(roster);
+  updateLiveChecks();
+}
+
+function renderRosterBox(roster) {
   var box = document.getElementById('live-roster-warning');
   if (!box) return;
   if (roster && roster.text) {
@@ -134,6 +139,11 @@ var liveLiveriesRestored = false;
 // season ships, with the button that writes them back when the app can. The sentence is the
 // server's.
 function renderLiveryStatus(liveries) {
+  renderLiveryBox(liveries);
+  updateLiveChecks();
+}
+
+function renderLiveryBox(liveries) {
   var box = document.getElementById('live-livery-warning');
   if (!box) return;
   if (liveries && liveries.text) {
@@ -228,13 +238,43 @@ function renderGridStatus(status) {
 function renderStatusBox(id, status, badClass) {
   var box = document.getElementById(id);
   if (!box) return;
-  if (!status || !status.text) { box.hidden = true; box.textContent = ''; return; }
+  if (!status || !status.text) { box.hidden = true; box.textContent = ''; updateLiveChecks(); return; }
   box.hidden = false;
   box.className = 'live-grid-warning ' + (status.ok ? 'live-grid-ok' : badClass);
   box.innerHTML = '<span class="live-grid-warning-icon">' +
       (status.ok ? '&#10003;' : '&#9888;') +
     '</span>' +
     '<span class="live-grid-warning-text">' + esc(status.text) + '</span>';
+  updateLiveChecks();
+}
+
+// The checks' fold. Folded when every banner shown is green with nothing to press — the
+// restart reminders after a copy-back are green but carry an OK button, so they stay open;
+// opened, with no summary to fold it by, the moment one is not. It folds only on the change
+// to all-green, so a driver who opens it to read the checks is not shut on every lookup.
+var liveChecksState = null; // 'none' | 'ok' | 'bad' at the last update
+
+function updateLiveChecks() {
+  var details = document.getElementById('live-checks');
+  var summary = document.getElementById('live-checks-summary');
+  if (!details || !summary) return;
+  var shown = Array.from(details.querySelectorAll('.live-grid-warning'))
+    .filter(function (b) { return !b.hidden; });
+  var allOk = shown.every(function (b) {
+    return b.classList.contains('live-grid-ok') && !b.querySelector('button');
+  });
+  var state = shown.length === 0 ? 'none' : (allOk ? 'ok' : 'bad');
+  details.hidden = state === 'none';
+  if (state === 'ok') {
+    summary.hidden = false;
+    summary.innerHTML = '<span class="live-grid-warning-icon">&#10003;</span> All checks OK' +
+      ' <span class="live-checks-count">(' + shown.length + ')</span>';
+    if (liveChecksState !== 'ok') details.open = false;
+  } else {
+    summary.hidden = true;
+    details.open = true;
+  }
+  liveChecksState = state;
 }
 
 // ── A career that could not be saved ──────────────────────────────────────────

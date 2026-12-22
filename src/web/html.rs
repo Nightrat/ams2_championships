@@ -79,6 +79,10 @@ fn generate_html() -> String {
            disconnects — and first among the banners, because closing the server loses what
            it holds. -->
       <div id="live-save-warning" class="live-grid-warning live-seat-wrong live-save-warning" hidden></div>
+      <!-- The checks below, folded into one line while every one shown is green and has
+           nothing to press; opened by live.js (`updateLiveChecks`) the moment one is not. -->
+      <details id="live-checks" class="live-checks" open hidden>
+      <summary id="live-checks-summary" class="live-checks-summary" hidden></summary>
       <!-- Filled by live.js from /api/live-teams. This is the one moment a grid problem can
            still be fixed — quit to the menu, set the opponent count, start again — so it sits
            above the timing table rather than in a tab the user would have to go looking in. -->
@@ -99,6 +103,7 @@ fn generate_html() -> String {
            Same shape as the roster banner: the server's sentence, the fix, then the reminder
            that AMS2 reads liveries when it starts. -->
       <div id="live-livery-warning" class="live-grid-warning live-roster-warning" hidden></div>
+      </details>
       <!-- Where the player stands in the title fight of the season being raced — the stakes of
            the session about to start. Filled by story.js when the tab opens. -->
       <div id="live-title-line" class="live-title-line" hidden></div>
