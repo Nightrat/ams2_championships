@@ -1,22 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- season: 1989 -->
-<!--F1 1989 Season (F-Classic_Gen3) for ams2_career, built on the F1 1990 Season livery pack.
+<!--F1 1989 Season (F-Classic_Gen3) for ams2_career, on the game's own liveries.
 
-AMS2 V1.7 added the 1989 cars as F-Classic_Gen3 (the 1990 cars became F-Classic_Gen4), so the
-season runs on the real 1989 cars. No 1989 livery pack exists, so - as the 1985 season runs on
-1986 paint - each 1989 team races the 1990 livery of the same team (March as Leyton House,
-Larrousse as Lola-Lamborghini, Lotus on the Lotus-Lamborghini): the 1990 pack's manifests in the
-formula_classic_g3m* folders reach the 1989 cars. McLaren races Reiza's own MP4/5 liveries
-(#1 Senna, #2 Prost). The other livery names are the 1990 ones; a team: comment gives
-Lotus and March their 1989 names (AMS2 ignores comments). Driver profiles are those of jusk -
-IMMERSION Modding Group, taken from their 1988, 1990 and 1991 rosters; race and qualifying skill
-are set on a driver-only scale, and the scalars give each car its 1989 pace (qualifying gap to
-pole) and its engine's power.
+AMS2 V1.7 added the 1989 cars as F-Classic_Gen3, and Reiza gave them one livery for each car
+of the real 1989 grid that the class carries, under made-up team names but with the real race
+numbers: McLaren MP4/5 #1-#2 (McLaren), Scuderia Forza #27-#28 (Ferrari, Model1), AntLar
+Racing #29-#30 (Lola, Model2), Didcot Racing #5-#6 (Williams, Model3), and on Model4 Surrey
+Racing #3-#4 (Tyrrell), Bradley Motorsports #7-#8 (Brabham), Bolt-Work G.P. #9-#10 (Arrows),
+Team Hornsey #11-#12 (Lotus), Newcyan Racing #15-#16 (March), United Racing #19-#20
+(Benetton), DLA Scuderia Italia #21-#22 (Dallara), Scuderia Faenza Girardi #23-#24 (Minardi)
+and Lione G.P. #25-#26 (Ligier). This roster binds each to its 1989 driver by that name, so
+it needs no livery mod - and no override manifest on these cars: one would rename the
+liveries it binds to. A team: comment gives each car its real team, and a livery: stock
+comment tells ams2_career which car model's own livery it is (Model1 and Model2 both read
+formula_classic_g3m1's manifest, so both are marked with that folder). AMS2 ignores
+comments.
 
-26 cars, one per race number with its main driver, to fit Monaco's grid. Left out: AGS's second car (it never pre-qualified), Dallara,
-Onyx, Rial, Zakspeed, Coloni and EuroBrun, which have no 1990 car to race; with them the
-pre-qualifiers and stand-ins. Capelli's March races the Leyton House #16, which the pack fields
-only once its main manifest is edited (the same edit the 1990 season installs).
+26 cars, one per race number with its main driver - every livery the class has, so a grid
+with every car needs 25 opponents. Left out: AGS, Osella, Onyx, Rial, Zakspeed, Coloni and
+EuroBrun, which have no car in the class; with them the pre-qualifiers and stand-ins.
+
+Driver profiles are those of jusk - IMMERSION Modding Group, taken from their 1988, 1990 and
+1991 rosters; race and qualifying skill are set on a driver-only scale, and the scalars give
+each car its 1989 pace (qualifying gap to pole) and its engine's power.
 
 *** 1989 Season Calendar ***
 1 Brazil, 2 San Marino, 3 Monaco, 4 Mexico, 5 USA (Phoenix), 6 Canada, 7 France, 8 Britain,
@@ -24,6 +30,7 @@ only once its main manifest is edited (the same edit the 1990 season installs).
 -->
 <custom_ai_drivers>	<driver livery_name="McLaren MP4/5 #1">
 		<!-- team: McLaren-Honda -->
+		<!-- livery: stock mclaren_mp45 -->
 		<name>Ayrton Senna</name>
 		<country>BRA</country>
 		<race_skill>0.99</race_skill>
@@ -51,6 +58,7 @@ only once its main manifest is edited (the same edit the 1990 season installs).
 	</driver>
 	<driver livery_name="McLaren MP4/5 #2">
 		<!-- team: McLaren-Honda -->
+		<!-- livery: stock mclaren_mp45 -->
 		<name>Alain Prost</name>
 		<country>FRA</country>
 		<race_skill>0.99</race_skill>
@@ -76,7 +84,9 @@ only once its main manifest is edited (the same edit the 1990 season installs).
 		<line_skill>0.75</line_skill>
 		<overdrive_style>0.25</overdrive_style>
 	</driver>
-	<driver livery_name="Tyrrell-Ford #3 S. Nakajima">
+	<driver livery_name="Surrey Racing #3">
+		<!-- team: Tyrrell-Ford -->
+		<!-- livery: stock formula_classic_g3m4 -->
         <aggression>0.36</aggression>
         <avoidance_of_forced_mistakes>0.39</avoidance_of_forced_mistakes>
         <avoidance_of_mistakes>0.39</avoidance_of_mistakes>
@@ -102,7 +112,9 @@ only once its main manifest is edited (the same edit the 1990 season installs).
         <line_skill>0.50</line_skill>
         <overdrive_style>0.50</overdrive_style>
     </driver>
-	<driver livery_name="Tyrrell-Ford #4 J. Alesi">
+	<driver livery_name="Surrey Racing #4">
+		<!-- team: Tyrrell-Ford -->
+		<!-- livery: stock formula_classic_g3m4 -->
 		<name>Jean Alesi</name>
 		<country>FRA</country>
 		<race_skill>0.88</race_skill>
@@ -128,7 +140,9 @@ only once its main manifest is edited (the same edit the 1990 season installs).
 		<line_skill>0.40</line_skill>
 		<overdrive_style>0.80</overdrive_style>
 	</driver>
-	<driver livery_name="Williams-Renault #5 T. Boutsen">
+	<driver livery_name="Didcot Racing #5">
+		<!-- team: Williams-Renault -->
+		<!-- livery: stock formula_classic_g3m3 -->
 		<name>Thierry Boutsen</name>
 		<country>BEL</country>
 		<race_skill>0.90</race_skill>
@@ -154,7 +168,9 @@ only once its main manifest is edited (the same edit the 1990 season installs).
 		<line_skill>0.65</line_skill>
 		<overdrive_style>0.40</overdrive_style>
 	</driver>
-	<driver livery_name="Williams-Renault #6 R. Patrese">
+	<driver livery_name="Didcot Racing #6">
+		<!-- team: Williams-Renault -->
+		<!-- livery: stock formula_classic_g3m3 -->
 		<name>Riccardo Patrese</name>
 		<country>ITA</country>
 		<race_skill>0.91</race_skill>
@@ -180,7 +196,9 @@ only once its main manifest is edited (the same edit the 1990 season installs).
 		<line_skill>0.55</line_skill>
 		<overdrive_style>0.50</overdrive_style>
 	</driver>
-	<driver livery_name="Brabham-Judd #7 G. Foitek">
+	<driver livery_name="Bradley Motorsports #7">
+		<!-- team: Brabham-Judd -->
+		<!-- livery: stock formula_classic_g3m4 -->
 		 <name>Martin Brundle</name>
 		 <country>GBR</country>
 		 <race_skill>0.89</race_skill>
@@ -206,7 +224,9 @@ only once its main manifest is edited (the same edit the 1990 season installs).
 		 <line_skill>0.50</line_skill>
 		 <overdrive_style>0.55</overdrive_style>
 	</driver>
-	<driver livery_name="Brabham-Judd #8 S. Modena">
+	<driver livery_name="Bradley Motorsports #8">
+		<!-- team: Brabham-Judd -->
+		<!-- livery: stock formula_classic_g3m4 -->
 		<name>Stefano Modena</name>
 		<country>ITA</country>
 		<race_skill>0.85</race_skill>
@@ -232,7 +252,9 @@ only once its main manifest is edited (the same edit the 1990 season installs).
 		<line_skill>0.45</line_skill>
 		<overdrive_style>0.55</overdrive_style>
 	</driver>
-	<driver livery_name="Arrows-Ford #9 M. Alboreto">
+	<driver livery_name="Bolt-Work G.P. #9">
+		<!-- team: Arrows-Ford -->
+		<!-- livery: stock formula_classic_g3m4 -->
 		<name>Derek Warwick</name>
 		<country>GBR</country>
 		<race_skill>0.89</race_skill>
@@ -258,7 +280,9 @@ only once its main manifest is edited (the same edit the 1990 season installs).
 		<line_skill>0.45</line_skill>
 		<overdrive_style>0.55</overdrive_style>
 	</driver>
-	<driver livery_name="Arrows-Ford #10 B. Schneider">
+	<driver livery_name="Bolt-Work G.P. #10">
+		<!-- team: Arrows-Ford -->
+		<!-- livery: stock formula_classic_g3m4 -->
         <aggression>0.53</aggression>
         <avoidance_of_forced_mistakes>0.7</avoidance_of_forced_mistakes>
         <avoidance_of_mistakes>0.7</avoidance_of_mistakes>
@@ -284,8 +308,9 @@ only once its main manifest is edited (the same edit the 1990 season installs).
         <line_skill>0.45</line_skill>
         <overdrive_style>0.55</overdrive_style>
     </driver>
-	<driver livery_name="Lotus-Lamborghini #11 D. Warwick">
+	<driver livery_name="Team Hornsey #11">
 		<!-- team: Lotus-Judd -->
+		<!-- livery: stock formula_classic_g3m4 -->
 		<name>Nelson Piquet</name>
 		<country>BRA</country>
 		<race_skill>0.90</race_skill>
@@ -311,8 +336,9 @@ only once its main manifest is edited (the same edit the 1990 season installs).
 		<line_skill>0.60</line_skill>
 		<overdrive_style>0.45</overdrive_style>
 	</driver>
-	<driver livery_name="Lotus-Lamborghini #12 M. Donnelly">
+	<driver livery_name="Team Hornsey #12">
 		<!-- team: Lotus-Judd -->
+		<!-- livery: stock formula_classic_g3m4 -->
 		<name>Satoru Nakajima</name>
 		<country>JPN</country>
 		<race_skill>0.82</race_skill>
@@ -338,34 +364,9 @@ only once its main manifest is edited (the same edit the 1990 season installs).
 		<line_skill>0.50</line_skill>
 		<overdrive_style>0.50</overdrive_style>
 	</driver>
-	<driver livery_name="Osella-Ford #14 O. Grouillard">
-		<name>Nicola Larini</name>
-		<country>ITA</country>
-		<race_skill>0.83</race_skill>
-		<qualifying_skill>0.84</qualifying_skill>
-		<aggression>0.41</aggression>
-		<defending>0.36</defending>
-		<stamina>0.79</stamina>
-		<consistency>0.68</consistency>
-		<start_reactions>0.71</start_reactions>
-		<wet_skill>0.68</wet_skill>
-		<tyre_management>0.72</tyre_management>
-		<fuel_management>0.51</fuel_management>
-		<blue_flag_conceding>0.93</blue_flag_conceding>
-		<weather_tyre_changes>0.65</weather_tyre_changes>
-		<avoidance_of_mistakes>0.43</avoidance_of_mistakes>
-		<avoidance_of_forced_mistakes>0.29</avoidance_of_forced_mistakes>
-		<vehicle_reliability>0.35</vehicle_reliability>
-		<power_scalar>0.910</power_scalar>
-		<weight_scalar>0.984</weight_scalar>
-		<drag_scalar>0.984</drag_scalar>
-		<traction_skill>0.50</traction_skill>
-		<brake_skill>0.50</brake_skill>
-		<line_skill>0.50</line_skill>
-		<overdrive_style>0.50</overdrive_style>
-	</driver>
-	<driver livery_name="Leyton House-Judd #15 M. Gugelmin">
+	<driver livery_name="Newcyan Racing #15">
 		<!-- team: March-Judd -->
+		<!-- livery: stock formula_classic_g3m4 -->
 		<name>Maurício Gugelmin</name>
 		<country>BRA</country>
 		<race_skill>0.86</race_skill>
@@ -391,8 +392,9 @@ only once its main manifest is edited (the same edit the 1990 season installs).
 		<line_skill>0.50</line_skill>
 		<overdrive_style>0.50</overdrive_style>
 	</driver>
-	<driver livery_name="Leyton House-Judd #16 I. Capelli">
+	<driver livery_name="Newcyan Racing #16">
 		<!-- team: March-Judd -->
+		<!-- livery: stock formula_classic_g3m4 -->
 		<name>Ivan Capelli</name>
 		<country>ITA</country>
 		<race_skill>0.89</race_skill>
@@ -418,33 +420,9 @@ only once its main manifest is edited (the same edit the 1990 season installs).
 		<line_skill>0.50</line_skill>
 		<overdrive_style>0.50</overdrive_style>
 	</driver>
-	<driver livery_name="AGS-Ford #17 G. Tarquini">
-		<name>Gabriele Tarquini</name>
-		<country>ITA</country>
-		<race_skill>0.82</race_skill>
-		<qualifying_skill>0.84</qualifying_skill>
-		<aggression>0.43</aggression>
-		<defending>0.22</defending>
-		<stamina>0.69</stamina>
-		<consistency>0.37</consistency>
-		<start_reactions>0.72</start_reactions>
-		<wet_skill>0.44</wet_skill>
-		<tyre_management>0.44</tyre_management>
-		<fuel_management>0.29</fuel_management>
-		<blue_flag_conceding>0.97</blue_flag_conceding>
-		<weather_tyre_changes>0.81</weather_tyre_changes>
-		<avoidance_of_mistakes>0.32</avoidance_of_mistakes>
-		<avoidance_of_forced_mistakes>0.17</avoidance_of_forced_mistakes>
-		<vehicle_reliability>0.18</vehicle_reliability>
-		<power_scalar>0.910</power_scalar>
-		<weight_scalar>0.990</weight_scalar>
-		<drag_scalar>0.990</drag_scalar>
-		<traction_skill>0.50</traction_skill>
-		<brake_skill>0.50</brake_skill>
-		<line_skill>0.50</line_skill>
-		<overdrive_style>0.50</overdrive_style>
-	</driver>
-	<driver livery_name="Benetton-Ford #19 A. Nannini">
+	<driver livery_name="United Racing #19">
+		<!-- team: Benetton-Ford -->
+		<!-- livery: stock formula_classic_g3m4 -->
 		<name>Alessandro Nannini</name>
 		<country>ITA</country>
 		<race_skill>0.90</race_skill>
@@ -470,7 +448,9 @@ only once its main manifest is edited (the same edit the 1990 season installs).
 		<line_skill>0.50</line_skill>
 		<overdrive_style>0.55</overdrive_style>
 	</driver>
-	<driver livery_name="Benetton-Ford #20 N. Piquet">
+	<driver livery_name="United Racing #20">
+		<!-- team: Benetton-Ford -->
+		<!-- livery: stock formula_classic_g3m4 -->
 		<name>Emanuele Pirro</name>
 		<country>ITA</country>
 		<race_skill>0.82</race_skill>
@@ -496,7 +476,65 @@ only once its main manifest is edited (the same edit the 1990 season installs).
 		<line_skill>0.50</line_skill>
 		<overdrive_style>0.50</overdrive_style>
 	</driver>
-	<driver livery_name="Minardi-Ford #23 P. Martini">
+	<driver livery_name="DLA Scuderia Italia #21">
+		<!-- team: Dallara-Ford -->
+		<!-- livery: stock formula_classic_g3m4 -->
+		<name>Alex Caffi</name>
+		<country>ITA</country>
+		<race_skill>0.83</race_skill>
+		<qualifying_skill>0.84</qualifying_skill>
+		<aggression>0.53</aggression>
+		<defending>0.16</defending>
+		<stamina>0.59</stamina>
+		<consistency>0.43</consistency>
+		<start_reactions>0.74</start_reactions>
+		<wet_skill>0.56</wet_skill>
+		<tyre_management>0.68</tyre_management>
+		<fuel_management>0.33</fuel_management>
+		<blue_flag_conceding>0.98</blue_flag_conceding>
+		<weather_tyre_changes>0.82</weather_tyre_changes>
+		<avoidance_of_mistakes>0.38</avoidance_of_mistakes>
+		<avoidance_of_forced_mistakes>0.22</avoidance_of_forced_mistakes>
+		<vehicle_reliability>0.53</vehicle_reliability>
+		<power_scalar>0.910</power_scalar>
+		<weight_scalar>0.979</weight_scalar>
+		<drag_scalar>0.979</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.45</brake_skill>
+		<line_skill>0.60</line_skill>
+		<overdrive_style>0.45</overdrive_style>
+	</driver>
+	<driver livery_name="DLA Scuderia Italia #22">
+		<!-- team: Dallara-Ford -->
+		<!-- livery: stock formula_classic_g3m4 -->
+		<name>Andrea de Cesaris</name>
+		<country>ITA</country>
+		<race_skill>0.82</race_skill>
+		<qualifying_skill>0.83</qualifying_skill>
+		<aggression>0.60</aggression>
+		<defending>0.41</defending>
+		<stamina>0.83</stamina>
+		<consistency>0.71</consistency>
+		<start_reactions>0.72</start_reactions>
+		<wet_skill>0.56</wet_skill>
+		<tyre_management>0.78</tyre_management>
+		<fuel_management>0.41</fuel_management>
+		<blue_flag_conceding>0.91</blue_flag_conceding>
+		<weather_tyre_changes>0.73</weather_tyre_changes>
+		<avoidance_of_mistakes>0.42</avoidance_of_mistakes>
+		<avoidance_of_forced_mistakes>0.24</avoidance_of_forced_mistakes>
+		<vehicle_reliability>0.50</vehicle_reliability>
+		<power_scalar>0.910</power_scalar>
+		<weight_scalar>0.979</weight_scalar>
+		<drag_scalar>0.979</drag_scalar>
+		<traction_skill>0.50</traction_skill>
+		<brake_skill>0.55</brake_skill>
+		<line_skill>0.45</line_skill>
+		<overdrive_style>0.60</overdrive_style>
+	</driver>
+	<driver livery_name="Scuderia Faenza Girardi #23">
+		<!-- team: Minardi-Ford -->
+		<!-- livery: stock formula_classic_g3m4 -->
 		<name>Pierluigi Martini</name>
 		<country>ITA</country>
 		<race_skill>0.86</race_skill>
@@ -522,7 +560,9 @@ only once its main manifest is edited (the same edit the 1990 season installs).
 		<line_skill>0.70</line_skill>
 		<overdrive_style>0.40</overdrive_style>
 	</driver>
-	<driver livery_name="Minardi-Ford #24 P. Barilla">
+	<driver livery_name="Scuderia Faenza Girardi #24">
+		<!-- team: Minardi-Ford -->
+		<!-- livery: stock formula_classic_g3m4 -->
         <aggression>0.17</aggression>
         <avoidance_of_forced_mistakes>0.28</avoidance_of_forced_mistakes>
         <avoidance_of_mistakes>0.28</avoidance_of_mistakes>
@@ -548,7 +588,9 @@ only once its main manifest is edited (the same edit the 1990 season installs).
         <line_skill>0.50</line_skill>
         <overdrive_style>0.50</overdrive_style>
     </driver>
-	<driver livery_name="Ligier-Ford #25 N. Larini">
+	<driver livery_name="Lione G.P. #25">
+		<!-- team: Ligier-Ford -->
+		<!-- livery: stock formula_classic_g3m4 -->
         <aggression>0.17</aggression>
         <avoidance_of_forced_mistakes>0.5</avoidance_of_forced_mistakes>
         <avoidance_of_mistakes>0.5</avoidance_of_mistakes>
@@ -574,7 +616,9 @@ only once its main manifest is edited (the same edit the 1990 season installs).
         <line_skill>0.45</line_skill>
         <overdrive_style>0.60</overdrive_style>
     </driver>
-	<driver livery_name="Ligier-Ford #26 P. Alliot">
+	<driver livery_name="Lione G.P. #26">
+		<!-- team: Ligier-Ford -->
+		<!-- livery: stock formula_classic_g3m4 -->
 		<name>Olivier Grouillard</name>
 		<country>FRA</country>
 		<race_skill>0.79</race_skill>
@@ -600,7 +644,9 @@ only once its main manifest is edited (the same edit the 1990 season installs).
 		<line_skill>0.40</line_skill>
 		<overdrive_style>0.55</overdrive_style>
 	</driver>
-	<driver livery_name="Ferrari #1 A. Prost">
+	<driver livery_name="Scuderia Forza #27">
+		<!-- team: Ferrari -->
+		<!-- livery: stock formula_classic_g3m1 -->
 		<name>Nigel Mansell</name>
 		<country>GBR</country>
 		<race_skill>0.96</race_skill>
@@ -626,7 +672,9 @@ only once its main manifest is edited (the same edit the 1990 season installs).
 		<line_skill>0.45</line_skill>
 		<overdrive_style>0.60</overdrive_style>
 	</driver>
-	<driver livery_name="Ferrari #2 N. Mansell">
+	<driver livery_name="Scuderia Forza #28">
+		<!-- team: Ferrari -->
+		<!-- livery: stock formula_classic_g3m1 -->
 		<name>Gerhard Berger</name>
 		<country>AUT</country>
 		<race_skill>0.93</race_skill>
@@ -652,7 +700,9 @@ only once its main manifest is edited (the same edit the 1990 season installs).
 		<line_skill>0.45</line_skill>
 		<overdrive_style>0.55</overdrive_style>
 	</driver>
-	<driver livery_name="Lola-Lamborghini #29 E. Bernard">
+	<driver livery_name="AntLar Racing #29">
+		<!-- team: Lola-Lamborghini -->
+		<!-- livery: stock formula_classic_g3m1 -->
 		<name>Philippe Alliot</name>
 		<country>FRA</country>
 		<race_skill>0.83</race_skill>
@@ -678,7 +728,9 @@ only once its main manifest is edited (the same edit the 1990 season installs).
 		<line_skill>0.40</line_skill>
 		<overdrive_style>0.60</overdrive_style>
 	</driver>
-	<driver livery_name="Lola-Lamborghini #30 A. Suzuki">
+	<driver livery_name="AntLar Racing #30">
+		<!-- team: Lola-Lamborghini -->
+		<!-- livery: stock formula_classic_g3m1 -->
 		<name>Michele Alboreto</name>
 		<country>ITA</country>
 		<race_skill>0.89</race_skill>

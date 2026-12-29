@@ -2810,3 +2810,208 @@ fn test_saving_the_ai_tab_switches_the_engineer_on_the_radio() {
     assert!(!app.spotter_focus.lock().unwrap().engineer);
     std::fs::remove_dir_all(&root).ok();
 }
+
+// ── Config → Livery packs ───────────────────────────────────────────────────────────────────
+
+/// A fake AMS2 install under `root`: `Vehicles/` and `UserData/CustomAIDrivers`, with the app's
+/// config pointed at it. Answers the install's `Overrides` folder (not created).
+fn livery_install(app: &App, root: &Path) -> PathBuf {
+    let ai_dir = root.join("UserData").join("CustomAIDrivers");
+    std::fs::create_dir_all(&ai_dir).unwrap();
+    std::fs::create_dir_all(root.join("Vehicles")).unwrap();
+    std::fs::write(
+        &app.config_path,
+        format!("{{\"custom_ai_dir\":{}}}", serde_json::to_string(&ai_dir.display().to_string()).unwrap()),
+    )
+    .unwrap();
+    root.join("Vehicles").join("Textures").join("CustomLiveries").join("Overrides")
+}
+
+fn wait_for_livery_job(app: &App) -> LiveryJobView {
+    for _ in 0..500 {
+        let job = app.livery_job().unwrap();
+        if !job.running {
+            return job;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(20));
+    }
+    panic!("the livery job did not finish");
+}
+
+#[test]
+fn test_livery_packs_export_from_one_install_and_import_into_another() {
+    let (app, root) = test_app("livery_packs", CareerMode::Singleplayer);
+    let old = livery_install(&app, &root.join("old_game"));
+    let l1983 = crate::roster::custom_ai::parse_seats_str(crate::roster::prefab::find("F1_1983").unwrap().roster_text())[0]
+        .livery
+        .clone();
+    let model = old.join("formula_retro_g3m1");
+    std::fs::create_dir_all(model.join("F1_1983")).unwrap();
+    std::fs::write(
+        model.join("formula_retro_g3m1.xml"),
+        format!("<USER_OVERRIDES><LIVERY_OVERRIDE LIVERY=\"51\" NAME=\"{l1983}\"></LIVERY_OVERRIDE></USER_OVERRIDES>"),
+    )
+    .unwrap();
+    std::fs::write(model.join("F1_1983").join("body1.dds"), b"paint").unwrap();
+    std::fs::write(model.join("formula_retro_g3m1_dist.xml"), "reiza").unwrap();
+    std::fs::create_dir_all(old.join("unrelated_car")).unwrap();
+    std::fs::write(old.join("unrelated_car").join("unrelated_car.xml"), "<LIVERY_OVERRIDE NAME=\"x\">").unwrap();
+
+    let view = app.livery_packs();
+    assert!(view.can_export, "{}", view.note);
+    let models: Vec<&str> = view.packs.iter().map(|p| p.model.as_str()).collect();
+    assert_eq!(models, ["formula_retro_g3m1"]);
+    assert!(view.packs[0].seasons.contains("1983"));
+    assert!(view.missing.iter().any(|m| m.starts_with("F1 1995")), "{:?}", view.missing);
+
+    let file = |p: &Path| LiveryPackFile { file: p.display().to_string() };
+    // Never into the game, never over a file of the user's, always a .zip or a folder for one.
+    let inside = root.join("old_game").join("liveries.zip");
+    assert!(matches!(app.export_livery_packs(&file(&inside)), Err(AppError::BadRequest(_))));
+    let theirs = root.join("theirs.zip");
+    std::fs::write(&theirs, "mine").unwrap();
+    assert!(matches!(app.export_livery_packs(&file(&theirs)), Err(AppError::Conflict(_))));
+    assert!(matches!(app.export_livery_packs(&file(&root.join("liveries.7z"))), Err(AppError::BadRequest(_))));
+    assert!(matches!(
+        app.export_livery_packs(&LiveryPackFile { file: "relative\\liveries.zip".into() }),
+        Err(AppError::BadRequest(_))
+    ));
+
+    // A folder takes the zip's usual name; quotes from "Copy as path" are dropped.
+    let zip = root.join("ams2_liveries.zip");
+    let req = LiveryPackFile { file: format!("\"{}\"", root.display()) };
+    app.export_livery_packs(&req).unwrap();
+    let job = wait_for_livery_job(&app);
+    assert!(!job.failed, "{}", job.says);
+    assert_eq!(job.percent, 100);
+    let names: Vec<String> = crate::zip::Archive::open(&zip).unwrap().entries.into_iter().map(|e| e.name).collect();
+    assert_eq!(names, ["livery_packs.json", "Overrides/formula_retro_g3m1/F1_1983/body1.dds", "Overrides/formula_retro_g3m1/formula_retro_g3m1.xml"]);
+    // An earlier export can be written over.
+    app.export_livery_packs(&file(&zip)).unwrap();
+    assert!(!wait_for_livery_job(&app).failed);
+
+    // A new install, with one file of its own where the export has one.
+    let new = livery_install(&app, &root.join("new_game"));
+    assert!(app.livery_packs().can_import);
+    std::fs::create_dir_all(new.join("formula_retro_g3m1")).unwrap();
+    std::fs::write(new.join("formula_retro_g3m1").join("formula_retro_g3m1.xml"), "its own").unwrap();
+    assert!(matches!(app.import_livery_packs(&file(&theirs)), Err(AppError::Conflict(_))));
+    assert!(matches!(app.import_livery_packs(&file(&root.join("none.zip"))), Err(AppError::BadRequest(_))));
+    app.import_livery_packs(&file(&zip)).unwrap();
+    let job = wait_for_livery_job(&app);
+    assert!(!job.failed, "{}", job.says);
+    assert!(job.says.contains("formula_retro_g3m1/formula_retro_g3m1.xml"), "{}", job.says);
+    assert_eq!(
+        std::fs::read(new.join("formula_retro_g3m1").join("F1_1983").join("body1.dds")).unwrap(),
+        b"paint"
+    );
+    assert_eq!(std::fs::read_to_string(new.join("formula_retro_g3m1").join("formula_retro_g3m1.xml")).unwrap(), "its own");
+    std::fs::remove_dir_all(&root).ok();
+}
+
+#[test]
+fn test_livery_packs_need_the_custom_ai_folder() {
+    let (app, root) = test_app("livery_packs_unset", CareerMode::Singleplayer);
+    let view = app.livery_packs();
+    assert!(!view.can_export && !view.can_import);
+    assert!(view.note.contains("Custom AI Drivers"));
+    let req = LiveryPackFile { file: root.join("x.zip").display().to_string() };
+    assert!(matches!(app.export_livery_packs(&req), Err(AppError::BadRequest(_))));
+    assert!(matches!(app.import_livery_packs(&req), Err(AppError::BadRequest(_))));
+    std::fs::remove_dir_all(&root).ok();
+}
+
+// ── A roster written while AMS2 runs (explain_stale_roster) ─────────────────
+
+/// Six cars; the season's is Team F #6.
+fn stale_seats(drivers: [&str; 6]) -> Vec<crate::roster::custom_ai::SeatEntry> {
+    let rows: String = drivers
+        .iter()
+        .zip(["A #1", "B #2", "C #3", "D #4", "E #5", "F #6"])
+        .map(|(d, s)| format!(r#"<driver livery_name="Team {s}"><name>{d}</name></driver>"#))
+        .collect();
+    crate::roster::custom_ai::parse_seats_str(&format!("<custom_ai_drivers>{rows}</custom_ai_drivers>"))
+}
+
+/// The live verdict on `ai` as the grid warning leaves it, before the dates are looked at.
+fn stale_live(ai: &[&str]) -> LiveTeams {
+    let seats = stale_seats(["Prost", "Rosberg", "Streiff", "Arnoux", "Senna", "Dumfries"]);
+    let mut grid = vec![crate::roster::custom_ai::GridEntry { name: "Me", car_name: "Car", is_player: true }];
+    grid.extend(ai.iter().map(|&name| crate::roster::custom_ai::GridEntry {
+        name,
+        car_name: "Car",
+        is_player: false,
+    }));
+    let fit = crate::roster::custom_ai::GridFit::measure(&seats, &grid);
+    LiveTeams {
+        grid: Some(GridStatus { ok: fit.is_full(), text: "as before".into() }),
+        fit: Some(fit),
+        seat: Some(GridStatus { ok: false, text: "WRONG CAR.".into() }),
+        ..Default::default()
+    }
+}
+
+#[test]
+fn test_a_roster_newer_than_the_running_game_asks_for_a_restart() {
+    let champ: Championship = serde_json::from_value(serde_json::json!({
+        "id": "c1", "name": "1986", "points_system": [9], "custom_ai_file": "F-Classic_Gen1.xml",
+    }))
+    .unwrap();
+    let started = std::time::SystemTime::now();
+    let later = Some(started + std::time::Duration::from_secs(60));
+    let started = Some(started);
+    let text = |l: &LiveTeams| l.grid.as_ref().unwrap().text.clone();
+    // Last season's Lauda and Bellof where Streiff and Arnoux should be.
+    let old_grid = ["Prost", "Rosberg", "Senna", "Lauda", "Bellof"];
+
+    let mut live = stale_live(&old_grid);
+    explain_stale_roster(&mut live, &champ, later, started);
+    let said = text(&live);
+    assert!(said.starts_with("RESTART AMS2"), "{said}");
+    assert!(said.contains("2 of the 5 AI on track are not in the roster of “1986”"), "{said}");
+    assert!(said.contains("F-Classic_Gen1.xml"), "{said}");
+    assert!(live.seat.unwrap().text.contains("see the grid banner"));
+
+    // Read at launch, or either time unknown: the grid's own warning stands.
+    for (written, at) in [(started, later), (None, started), (later, None)] {
+        let mut live = stale_live(&old_grid);
+        explain_stale_roster(&mut live, &champ, written, at);
+        assert_eq!(text(&live), "as before");
+    }
+
+    // Newer, but the grid is this roster's: complete, short, or padded with stock AI.
+    for ai in [
+        &["Prost", "Rosberg", "Streiff", "Arnoux", "Senna"][..],
+        &["Prost", "Rosberg", "Streiff"],
+        &["Prost", "Rosberg", "Streiff", "Arnoux", "Senna", "Pereira"],
+    ] {
+        let mut live = stale_live(ai);
+        explain_stale_roster(&mut live, &champ, later, started);
+        assert_eq!(text(&live), "as before", "{ai:?}");
+    }
+
+    // The game's file is not the season's: restarting would only load the wrong one.
+    let mut live = stale_live(&old_grid);
+    live.roster = Some(RosterMismatch::default());
+    explain_stale_roster(&mut live, &champ, later, started);
+    assert_eq!(text(&live), "as before");
+}
+
+#[test]
+fn test_putting_a_roster_back_leaves_it_dated_now() {
+    let root = std::env::temp_dir().join(format!("ams2_stale_{}", std::process::id()));
+    std::fs::create_dir_all(&root).unwrap();
+    let file = root.join("F.xml");
+    std::fs::write(&file, "old").unwrap();
+    crate::roster::custom_ai::ensure_baseline(&file).unwrap();
+    let long_ago = std::time::SystemTime::now() - std::time::Duration::from_secs(86_400);
+    let backup = crate::roster::custom_ai::baseline_path(&file);
+    std::fs::File::options().write(true).open(backup).unwrap().set_modified(long_ago).unwrap();
+    std::fs::write(&file, "tuned").unwrap();
+
+    crate::roster::custom_ai::reset_from_baseline(&file).unwrap();
+    assert_eq!(std::fs::read_to_string(&file).unwrap(), "old");
+    let age = std::fs::metadata(&file).unwrap().modified().unwrap().duration_since(long_ago).unwrap();
+    assert!(age.as_secs() > 80_000, "{age:?}");
+    std::fs::remove_dir_all(&root).ok();
+}

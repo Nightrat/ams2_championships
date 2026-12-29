@@ -11,6 +11,7 @@
 //! - [`llm`] — the optional language models (race engineer, story), over an OpenAI-compatible API.
 //! - [`service`] — every operation a user can perform, as typed calls on `service::App`.
 //! - [`web`] — transport for the HTTP front end: request parsing, the WebSocket, the page.
+//! - [`zip`] — zip archives of stored entries (ZIP64), for the livery-pack export.
 pub mod career;
 pub mod config;
 pub mod format;
@@ -19,3 +20,4 @@ pub mod llm;
 pub mod roster;
 pub mod service;
 pub mod web;
+pub mod zip;

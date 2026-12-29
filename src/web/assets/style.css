@@ -1224,6 +1224,13 @@ header { display: flex; flex-wrap: wrap; align-items: flex-end; column-gap: 1rem
 .cal-warnings { border: 1px solid #8a6d1f; background: #2a2414; color: #e0c070; border-radius: 4px; padding: 0.4rem 0.75rem; margin: 0.25rem 0 0.75rem; font-size: 0.82rem; }
 .cal-warnings p { margin: 0.2rem 0; }
 .cal-warnings ul { margin: 0.25rem 0 0.2rem 1.2rem; padding: 0; }
+
+/* Config → Livery packs: the model folders an export holds. */
+.lp-table { width: 100%; border-collapse: collapse; margin: 0.5rem 0 0.25rem; font-size: 0.85rem; }
+.lp-table th { text-align: left; color: #888; font-weight: 600; padding: 0.25rem 0.35rem; border-bottom: 1px solid #2a2a4a; }
+.lp-table td { padding: 0.2rem 0.35rem; border-bottom: 1px solid #1e1e34; }
+.lp-table td:nth-child(3), .lp-table td:nth-child(4) { text-align: right; white-space: nowrap; }
+#lp-progress { width: 16rem; }
 .cal-warn-icon { color: #f0b030; }
 .saves-actions .manage-btn { padding: 0.25rem 0.55rem; font-size: 0.78rem; }
 .carperf-req-none { color: #777; }

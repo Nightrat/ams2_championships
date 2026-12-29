@@ -16,7 +16,7 @@ use ams2_championship::web::http::{
 use ams2_championship::game::server_setups::ServerSetup;
 use ams2_championship::service::{
     exe_dir, startup, AiPatch, App, AppError, AppResult, CalendarEdit, ChampionshipPatch,
-    ConfigPatch, DriverAttrEdit, LineagePatch, NewChampionship, NewServerSetup,
+    ConfigPatch, DriverAttrEdit, LineagePatch, LiveryPackFile, NewChampionship, NewServerSetup,
     ServerMachinePatch, SignRequest, SpotterPatch, TeamScalarsEdit,
 };
 use ams2_championship::web::websocket::handle_websocket;
@@ -216,6 +216,18 @@ fn handle(mut stream: TcpStream, html: Arc<Vec<u8>>, app: &App, poll_ms: u64) {
         }
         ("GET", "/api/prefab-rosters") => return reply(&mut stream, Ok(app.prefab_rosters())),
         ("GET", "/api/calendars") => return reply(&mut stream, Ok(app.calendars())),
+        ("GET", "/api/livery-packs") => return reply(&mut stream, Ok(app.livery_packs())),
+        ("GET", "/api/livery-packs/job") => return reply(&mut stream, Ok(app.livery_job())),
+        ("POST", "/api/livery-packs/export") => {
+            let parsed = parse::<LiveryPackFile>(body);
+            with_body!(stream, parsed, |b| reply(&mut stream, app.export_livery_packs(&b)));
+            return;
+        }
+        ("POST", "/api/livery-packs/import") => {
+            let parsed = parse::<LiveryPackFile>(body);
+            with_body!(stream, parsed, |b| reply(&mut stream, app.import_livery_packs(&b)));
+            return;
+        }
 
         ("GET", "/api/car-performance") => return reply(&mut stream, Ok(app.car_performance())),
         ("PATCH", "/api/car-performance") => {

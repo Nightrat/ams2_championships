@@ -227,6 +227,7 @@ fn generate_html() -> String {
       <button class="sub-tab-btn" type="button" data-cfg-sub="rating">Driver rating</button>
       <button class="sub-tab-btn" type="button" data-cfg-sub="classes">Class years</button>
       <button class="sub-tab-btn" type="button" data-cfg-sub="calendars">Calendars</button>
+      <button class="sub-tab-btn" type="button" data-cfg-sub="liveries">Livery packs</button>
     </div>
     <!-- Careers sits outside the settings form: its inputs act at once and must not submit it. -->
     <div id="config-sub-saves" class="config-panel config-panel-wide cfg-sub-panel">
@@ -277,6 +278,36 @@ fn generate_html() -> String {
         <button id="cal-save" class="manage-btn manage-btn-primary" type="button">Save calendar</button>
         <button id="cal-reset" class="manage-btn manage-btn-danger" type="button" hidden>Reset to shipped</button>
         <span id="cal-msg" class="config-save-msg"></span>
+      </div>
+    </div>
+    <!-- Livery packs, like Calendars, sits outside the settings form: it copies files and saves
+         nothing. Filled by config.js; every sentence is the server's. -->
+    <div id="config-sub-liveries" class="config-panel config-panel-wide cfg-sub-panel sub-tab-panel-hidden">
+      <h2 class="config-heading">Livery Packs</h2>
+      <p class="config-note">The prepared F1 seasons race on livery mods that are not part of AMS2: without them
+         their cars do not race. Export packs every livery-mod folder they use out of this game into one zip
+         file, so a new AMS2 installation can get them all with one Import. To import into another
+         installation, set its Custom AI Drivers folder under <em>General</em> first.</p>
+      <p id="lp-note" class="config-note"></p>
+      <div id="lp-missing" class="cal-warnings" hidden></div>
+      <table class="lp-table">
+        <thead><tr><th>Folder</th><th>Seasons</th><th>Files</th><th>Size</th></tr></thead>
+        <tbody id="lp-rows"></tbody>
+      </table>
+      <p id="lp-total" class="config-hint"></p>
+      <h3 class="config-subheading">Export</h3>
+      <div class="config-actions">
+        <input class="config-input config-input-wide" id="lp-export-file" type="text" placeholder="Zip file to write, e.g. E:\ams2_liveries.zip" />
+        <button id="lp-export" class="manage-btn manage-btn-primary" type="button">Export</button>
+      </div>
+      <h3 class="config-subheading">Import</h3>
+      <div class="config-actions">
+        <input class="config-input config-input-wide" id="lp-import-file" type="text" placeholder="Zip file an export wrote, e.g. E:\ams2_liveries.zip" />
+        <button id="lp-import" class="manage-btn" type="button">Import</button>
+      </div>
+      <div class="config-actions">
+        <progress id="lp-progress" max="100" value="0" hidden></progress>
+        <span id="lp-msg" class="config-save-msg"></span>
       </div>
     </div>
     <!-- AI, like Careers, sits outside the settings form: it saves on its own, so the API key

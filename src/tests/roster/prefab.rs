@@ -501,3 +501,31 @@ fn test_every_manifest_edit_is_checked_for_drift_not_only_the_textured_ones() {
     }
     assert!(find("F1_1984").unwrap().manifests.iter().any(|m| m.model == "brabham_bt52"));
 }
+
+#[test]
+fn test_the_1989_season_races_the_games_own_liveries_and_fields_all_26_cars() {
+    // Reiza's names as the dedicated server lists them (/api/list/liveries), one per real car.
+    let p = find("F1_1989").unwrap();
+    assert!(p.manifests.is_empty(), "no livery mod, so no manifest edit");
+    assert_eq!(p.cars(), 26);
+    let seats = custom_ai::parse_seats_str(p.roster_text());
+    assert_eq!(custom_ai::grid_cars(&seats), 26, "no twins on the game's own liveries");
+    let stock = custom_ai::stock_liveries_str(p.roster_text());
+    assert_eq!(stock.len(), 26, "every entry says whose stock livery it is");
+    let teams: Vec<&str> = seats.iter().map(|s| s.team.as_str()).collect();
+    assert!(teams.contains(&"Dallara-Ford") && teams.contains(&"Lola-Lamborghini"));
+    assert!(seats.iter().any(|s| s.seat == "Ferrari #27"), "real numbers from Reiza's names");
+
+    // An install with Reiza's templates only: every car is there.
+    let (root, ai_dir) = install("vanilla_1989");
+    let overrides = liveries::overrides_dir(&ai_dir).unwrap();
+    for model in ["formula_classic_g3m1", "formula_classic_g3m4", "mclaren_mp45"] {
+        fs::create_dir_all(overrides.join(model)).unwrap();
+        fs::write(overrides.join(model).join(format!("{model}_dist.xml")), "<USER_OVERRIDES/>").unwrap();
+    }
+    assert_eq!(p.missing_liveries(&ai_dir), Some(0));
+    // A livery mod's manifest on a model takes its cars' word back: g3m1 carries Ferrari and Lola.
+    livery_mod(&ai_dir, "formula_classic_g3m1", &["Ferrari #1 A. Prost".to_string()]);
+    assert_eq!(p.missing_liveries(&ai_dir), Some(4));
+    fs::remove_dir_all(&root).ok();
+}

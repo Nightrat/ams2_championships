@@ -2370,3 +2370,67 @@ fn test_team_scalars_reach_annotated_entries_and_keep_the_annotation() {
     // The livery's own team is no longer a team of this file.
     assert!(set_team_scalars_str(ANNOTATED_ROSTER, "Lotus-Ford", scalars(1.0, 1.0, 1.0)).is_err());
 }
+
+#[test]
+fn test_a_twin_the_roster_declares_is_a_car_on_the_grid_not_a_fault() {
+    // As the 1989 grid saved at Monza, while a livery pack made the second Ferrari model show
+    // the first one's names: opponents drawn from more cars than seats ran Berger and Mansell
+    // twice and left Boutsen and Warwick out — AMS2's draw, not a roster fault. Here 8 seats are
+    // 10 cars, and 7 opponents are drawn from the 9 the player leaves.
+    let roster = "<custom_ai_drivers>\
+        <driver livery_name=\"Ferrari #27\"><!-- cars: 2 --><name>Nigel Mansell</name></driver>\
+        <driver livery_name=\"Ferrari #28\"><!-- cars: 2 --><name>Gerhard Berger</name></driver>\
+        <driver livery_name=\"Williams-Renault #5\"><name>Thierry Boutsen</name></driver>\
+        <driver livery_name=\"Williams-Renault #6\"><name>Riccardo Patrese</name></driver>\
+        <driver livery_name=\"Arrows-Ford #9\"><name>Derek Warwick</name></driver>\
+        <driver livery_name=\"Arrows-Ford #10\"><name>Eddie Cheever</name></driver>\
+        <driver livery_name=\"Minardi-Ford #23\"><name>Pierluigi Martini</name></driver>\
+        <driver livery_name=\"Minardi-Ford #24\"><name>Luis Perez-Sala</name></driver>\
+        </custom_ai_drivers>";
+    let seats = parse_seats_str(roster);
+    assert_eq!(car_count(&seats), 8);
+    assert_eq!(grid_cars(&seats), 10);
+    let ferraris: Vec<&str> =
+        seats.iter().filter(|s| s.extra_cars == 1).map(|s| s.driver.as_str()).collect();
+    assert_eq!(ferraris, ["Nigel Mansell", "Gerhard Berger"]);
+
+    let driver_of = |seat: &str| seats.iter().find(|s| s.seat == seat).unwrap().driver.clone();
+    let out = [driver_of("Williams-Renault #5"), driver_of("Arrows-Ford #9"), driver_of("Minardi-Ford #24")];
+    let mut names: Vec<String> = seats
+        .iter()
+        .filter(|s| !s.stand_in && !out.contains(&s.driver))
+        .map(|s| s.driver.clone())
+        .collect();
+    names.extend(ferraris.iter().map(|s| s.to_string()));
+    assert_eq!(names.len(), 7);
+    let mut rows: Vec<(&str, &str, bool)> = names.iter().map(|n| (n.as_str(), "car", false)).collect();
+    rows.push(("Nightrat", "car", true));
+    let monza = grid(&rows);
+    assert_eq!(roster_fault(&seats, &monza, Some("Minardi-Ford #24"), "F-Classic_Gen3.xml"), None);
+    let fit = GridFit::measure(&seats, &monza);
+    assert_eq!(fit.short_by(), 2, "10 cars fit, 8 raced");
+
+    // 25 opponents: every car, the twins included, is a full grid.
+    let mut full = names.clone();
+    full.extend(out[..2].iter().cloned());
+    let mut rows: Vec<(&str, &str, bool)> = full.iter().map(|n| (n.as_str(), "car", false)).collect();
+    rows.push(("Nightrat", "car", true));
+    let full_grid = grid(&rows);
+    assert!(GridFit::measure(&seats, &full_grid).is_full());
+    assert_eq!(roster_fault(&seats, &full_grid, Some("Minardi-Ford #24"), "F-Classic_Gen3.xml"), None);
+}
+
+#[test]
+fn test_a_cars_annotation_counts_only_a_number_of_two_or_more() {
+    let xml = "<custom_ai_drivers>\
+        <driver livery_name=\"A #1\"><!-- cars: 3 --><name>A</name></driver>\
+        <driver livery_name=\"B #2\"><!-- cars: two --><name>B</name></driver>\
+        <driver livery_name=\"C #3\"><!-- cars: 1 --><name>C</name></driver>\
+        <driver livery_name=\"C #3\" tracks=\"monza\"><!-- cars: 5 --><name>D</name></driver>\
+        </custom_ai_drivers>";
+    let seats = parse_seats_str(xml);
+    let extra: Vec<usize> = seats.iter().map(|s| s.extra_cars).collect();
+    assert_eq!(extra, [2, 0, 0, 4]);
+    // A stand-in's annotation is not the car's.
+    assert_eq!(grid_cars(&seats), 3 + 2);
+}

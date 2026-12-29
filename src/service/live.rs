@@ -3,6 +3,7 @@
 
 use std::collections::HashMap;
 use std::path::Path;
+use std::time::SystemTime;
 
 use serde::Serialize;
 
@@ -157,6 +158,18 @@ impl App {
                     sp,
                     proof,
                 );
+                if let Some(champ) = data
+                    .championships
+                    .iter()
+                    .find(|c| c.status == ChampionshipStatus::Active)
+                {
+                    let written = champ
+                        .custom_ai_file
+                        .as_deref()
+                        .and_then(|f| std::fs::metadata(dir.join(f)).ok()?.modified().ok());
+                    let started = crate::game::process::game_started();
+                    explain_stale_roster(&mut teams, champ, written, started);
+                }
                 teams.circuit = data
                     .championships
                     .iter()
@@ -189,6 +202,57 @@ impl App {
         }
     }
 }
+
+/// Replaces the grid warning when its real cause is that AMS2 has not read the roster yet.
+///
+/// The game reads its Custom AI files only when it starts, so a roster written after that (a new
+/// season signed with the game open) leaves the *previous* one on track. Two seasons raced on the
+/// same cars share liveries and most drivers, so that grid looks like the new roster with a few
+/// dead entries, and [`custom_ai::roster_fault`] would have the user edit a file that is right.
+///
+/// `written` is when the game's roster file last changed, `started` when AMS2 did; either unknown
+/// says nothing. The dates alone are not enough: a roster only tuned since fields the same
+/// drivers, and a grid that shows every roster car beside stock AI just has too many opponents.
+/// So the grid must hold strangers *and* lack roster cars. A game file that is not the season's
+/// is left to its own banner ([`LiveTeams::roster`]), since a restart would load the wrong file.
+pub fn explain_stale_roster(
+    live: &mut LiveTeams,
+    champ: &Championship,
+    written: Option<SystemTime>,
+    started: Option<SystemTime>,
+) {
+    let (Some(written), Some(started), Some(fit)) = (written, started, &live.fit) else {
+        return;
+    };
+    // One roster car is always missing: the player's.
+    let strangers = fit.stock_fill();
+    if written <= started || strangers == 0 || fit.matched + 1 >= fit.seats {
+        return;
+    }
+    if live.roster.is_some() || live.grid.as_ref().is_none_or(|g| g.ok) {
+        return;
+    }
+    let file = champ.custom_ai_file.as_deref().unwrap_or("the roster");
+    live.grid = GridStatus::warn(format!(
+        "RESTART AMS2 — it is still running the roster it loaded when it started. {file} was \
+         changed after that, and the game reads its Custom AI files only when it starts, so \
+         {strangers} of the {} AI on track {} not in the roster of “{}”. Close AMS2 completely \
+         and start it again before you race: restarting the session is not enough. Do not edit \
+         the roster because of this grid.",
+        fit.ai,
+        if strangers == 1 { "is" } else { "are" },
+        champ.name
+    ));
+    if let Some(seat) = live.seat.as_mut().filter(|s| !s.ok) {
+        if !seat.text.ends_with(SEE_GRID_BANNER) {
+            seat.text.push_str(SEE_GRID_BANNER);
+        }
+    }
+}
+
+/// Added to a WRONG CAR banner that the roster on track, not the driver, may have caused.
+const SEE_GRID_BANNER: &str =
+    " If you did pick that car, the roster is the cause — see the grid banner.";
 
 /// Which car on the live grid is the human's.
 ///
@@ -304,9 +368,7 @@ pub fn resolve_live_teams(
     // many and may blame the driver for the roster's fault.
     if let (Some(s), true) = (seat.as_mut(), fault.is_some()) {
         if !s.ok {
-            s.text.push_str(
-                " If you did pick that car, the roster is the cause — see the grid banner.",
-            );
+            s.text.push_str(SEE_GRID_BANNER);
         }
     }
     LiveTeams {

@@ -131,7 +131,7 @@ pub(crate) fn utc(unix_secs: i64) -> Civil {
 /// [`utc`] moved into the machine's time zone, with the daylight-saving rule in force on that
 /// date rather than today — a race recorded in July still reads as summer time in December.
 #[cfg(windows)]
-fn local(unix_secs: i64) -> Civil {
+pub(crate) fn local(unix_secs: i64) -> Civil {
     use windows_sys::Win32::Foundation::SYSTEMTIME;
     use windows_sys::Win32::System::Time::SystemTimeToTzSpecificLocalTime;
 
@@ -165,7 +165,7 @@ fn local(unix_secs: i64) -> Civil {
 
 /// Elsewhere there is no zone lookup without a dependency, and nothing here is recorded there.
 #[cfg(not(windows))]
-fn local(unix_secs: i64) -> Civil {
+pub(crate) fn local(unix_secs: i64) -> Civil {
     utc(unix_secs)
 }
 

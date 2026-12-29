@@ -30,6 +30,7 @@ mod export;
 mod live;
 mod lineage;
 mod live_frame;
+mod livery_packs;
 mod performance;
 mod prefabs;
 mod settings;
@@ -50,7 +51,7 @@ pub use championships::{
     SessionEligibility, TeamEligibilityView,
 };
 pub use lineage::{LineagePatch, LineageView, LinkView, PreviousSeason};
-pub use live::{live_seat_status, resolve_live_teams, GridStatus, LiveTeams, RosterMismatch};
+pub use live::{explain_stale_roster, live_seat_status, resolve_live_teams, GridStatus, LiveTeams, RosterMismatch};
 pub use live_frame::{
     on_track, sector_cells, session_bests, LiveFrame, RideSeen, SectorCell, SectorMark,
     SessionBests,
@@ -59,6 +60,7 @@ pub use performance::{
     CarPerformance, CarPerformanceClass, CarRow, DriverAttrEdit, DriverPerformance,
     DriverPerformanceClass, PlayerRating, TeamScalarsEdit,
 };
+pub use livery_packs::{LiveryJobView, LiveryPackFile, LiveryPackRow, LiveryPacksView};
 pub use prefabs::{LiveryMismatch, PrefabRosterView};
 pub use settings::{
     class_year_rows, AiModels, AiPatch, AiView, ClassYearRow, ConfigPatch, ConfigPatched,
@@ -152,6 +154,9 @@ pub struct App {
     /// The engineer's last setup advice — see [`App::setup_note`]. Shared by every clone: the
     /// engineer's thread writes it, the live frame reads it.
     setup_note: std::sync::Arc<std::sync::Mutex<Option<engineer::SetupNote>>>,
+    /// Config → Livery packs' export or import — see [`livery_packs`]. Shared by every clone:
+    /// one copy at a time.
+    livery_jobs: std::sync::Arc<livery_packs::LiveryJobs>,
 }
 
 impl App {
@@ -174,6 +179,7 @@ impl App {
             server: Default::default(),
             story_writer: Default::default(),
             setup_note: Default::default(),
+            livery_jobs: Default::default(),
         }
     }
     /// The currently active save file. Cloned out of the shared lock so the guard is never held

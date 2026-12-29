@@ -19,8 +19,10 @@
 //! the 1985 RAM cars are painted onto the Lotus 98T's stock liveries. (The 1985 grid has since
 //! dropped RAM to fit Monaco's 26 slots; the edit and paint still install, unused.) Or it can
 //! name textures the mod ships but its main manifest does not use ([`Manifest::mod_files`]):
-//! the 1990 Leyton House #16, which the pack only fields from its per-round manifests. The 1989
-//! season shares that edit: no 1989 pack exists, so its cars wear the 1990 paint.
+//! the 1990 Leyton House #16, which the pack only fields from its per-round manifests.
+//!
+//! A season can also need **no mod at all**: 1989 races the game's own liveries, every entry
+//! marked `<!-- livery: stock <model> -->` (see [`liveries::stock_names`]).
 //!
 //! A pack can also carry **one manifest per season** and a selector script that copies the
 //! chosen one over its main manifest — the F1 1961-1965 pack for the Formula Junior. A season on
@@ -134,10 +136,9 @@ macro_rules! junior {
 /// manifest leaves Capelli's Leyton House #16 out; the edit puts it in slot 61. Kept in `F1_1990/`.
 ///
 /// The pack was made for `formula_classic_g3m4`, which AMS2 V1.7 turned into a **1989** car (the
-/// new F-Classic_Gen3); the 1990 car became `formula_classic_g4m4` (F-Classic_Gen4). So the same
-/// edit is wanted in two folders: 1989, whose March runs as Leyton House, takes it where the pack
-/// was installed, and 1990 where the pack has to be copied for the 1990 cars to wear it. The
-/// manifest's texture paths are relative to its own folder, so the bytes are the same in both.
+/// new F-Classic_Gen3); the 1990 car became `formula_classic_g4m4` (F-Classic_Gen4), where the
+/// pack has to be copied for the 1990 cars to wear it — hence the model argument. The manifest's
+/// texture paths are relative to its own folder, so the bytes are the same in any.
 const fn leyton_house_16(model: &'static str) -> Manifest {
     Manifest {
         model,
@@ -207,9 +208,10 @@ pub const PREFABS: &[Prefab] = &[
     // No 1987 livery pack exists: the season races the 1986 pack's cars, as 1985 does.
     prefab!("F1_1987", 1987, "F-Classic_Gen1", 16),
     prefab!("F1_1988", 1988, "F-Classic_Gen2", 16),
-    // No 1989 livery pack exists: the real 1989 cars (AMS2 V1.7) wear the 1990 pack's paint, as
-    // 1985 races 1986's; McLaren races Reiza's own MP4/5 liveries.
-    prefab!("F1_1989", 1989, "F-Classic_Gen3", 16, &[leyton_house_16("formula_classic_g3m4")]),
+    // On the game's own liveries: Reiza gave the 1989 cars (AMS2 V1.7) one livery per car of the
+    // real grid, under made-up team names but the real numbers, and every entry is marked
+    // `livery: stock`. No livery mod, so no manifest edit.
+    prefab!("F1_1989", 1989, "F-Classic_Gen3", 16),
     prefab!("F1_1990", 1990, "F-Classic_Gen4", 16, &[leyton_house_16("formula_classic_g4m4")]),
     prefab!("F1_1991", 1991, "F-Classic_Gen5", 16),
     prefab!("F1_1992", 1992, "F-Hitech_Gen1", 16),
@@ -451,6 +453,8 @@ impl Prefab {
     pub fn missing_liveries(&self, ai_dir: &Path) -> Option<usize> {
         let mut installed = liveries::installed_livery_names(ai_dir)?;
         if let Some(overrides) = liveries::overrides_dir(ai_dir) {
+            // Not installed yet, so the Custom AI folder cannot vouch for its stock liveries.
+            installed.extend(liveries::stock_names(&overrides, self.roster_text()));
             for m in self.manifests {
                 if m.state(&overrides) == ManifestState::Original {
                     let text = String::from_utf8_lossy(m.edited);

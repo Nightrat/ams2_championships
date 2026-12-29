@@ -285,6 +285,21 @@ pub fn expected_positions(
             distinct.push((&s.seat, &s.team));
         }
     }
+    // A twin AMS2 fields under the same livery name races too, at its team's pace, so it takes
+    // a place in the order like any car ([`crate::roster::custom_ai::grid_cars`]).
+    let twins: Vec<(&str, &str)> = distinct
+        .iter()
+        .flat_map(|&(seat, team)| {
+            let n = seats
+                .iter()
+                .filter(|s| s.seat == seat && !s.stand_in)
+                .map(|s| s.extra_cars)
+                .max()
+                .unwrap_or(0);
+            std::iter::repeat_n((seat, team), n)
+        })
+        .collect();
+    distinct.extend(twins);
     distinct.sort_by(|a, b| {
         let (x, y) = (pace.get(a.1).copied(), pace.get(b.1).copied());
         // Teams with no pace figure sort last rather than poisoning the order.

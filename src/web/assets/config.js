@@ -66,7 +66,7 @@ function flagMissingAiDir(dir) {
 }
 
 // ── Sub-tabs ─────────────────────────────────────────────────────────────────
-// Careers, Calendars and AI stand outside the settings form; every other sub-tab is one part
+// Careers, Calendars, Livery packs and AI stand outside the settings form; every other sub-tab is one part
 // of that form, so the form's note and its single Save show with any of them and hide with those.
 function cfgShowSub(name) {
   document.querySelectorAll('#tab-config .sub-tab-btn').forEach(function (b) {
@@ -76,8 +76,9 @@ function cfgShowSub(name) {
     p.classList.toggle('sub-tab-panel-hidden', p.id !== 'config-sub-' + name);
   });
   document.getElementById('config-settings').classList.toggle('sub-tab-panel-hidden',
-    name === 'saves' || name === 'calendars' || name === 'ai');
+    name === 'saves' || name === 'calendars' || name === 'ai' || name === 'liveries');
   if (name === 'calendars') loadCalendars();
+  if (name === 'liveries') loadLiveryPacks();
   if (name === 'ai') loadAi();
 }
 
@@ -416,6 +417,93 @@ document.getElementById('cal-reset').addEventListener('click', function () {
       : 'Remove the calendar of ' + season.title + '? Its rounds then take any circuit.'))) return;
   calendarRequest('DELETE');
 });
+// ── Livery packs ─────────────────────────────────────────────────────────────
+// Export and import of the livery mods the prepared seasons race on. The server says what an
+// export holds and writes or unpacks the zip in the background; the page asks how it is going once a second
+// while it runs and shows the server's sentence.
+var lpTimer = null;
+
+function loadLiveryPacks() {
+  fetch('/api/livery-packs').then(function (r) { return r.json(); })
+    .then(function (v) {
+      document.getElementById('lp-note').textContent = v.note;
+      var missing = document.getElementById('lp-missing');
+      missing.hidden = !v.missing.length;
+      missing.innerHTML = v.missing.length
+        ? '<p>Not complete here, so not complete in an export either:</p><ul>' +
+          v.missing.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul>'
+        : '';
+      document.getElementById('lp-rows').innerHTML = v.packs.map(function (p) {
+        return '<tr><td><code>' + esc(p.model) + '</code></td><td>' + esc(p.seasons) +
+          '</td><td>' + p.files + '</td><td>' + esc(p.size) + '</td></tr>';
+      }).join('');
+      document.getElementById('lp-total').textContent = v.total;
+      var box = document.getElementById('lp-export-file');
+      if (!box.value) box.value = v.default_file;
+      document.getElementById('lp-export').disabled = !v.can_export;
+      document.getElementById('lp-import').disabled = !v.can_import;
+      showLiveryJob(v.job);
+    })
+    .catch(function () { document.getElementById('lp-note').textContent = 'Could not read the livery folders.'; });
+}
+
+function showLiveryJob(job) {
+  var bar = document.getElementById('lp-progress');
+  var msg = document.getElementById('lp-msg');
+  bar.hidden = !job;
+  msg.className = 'config-save-msg';
+  if (!job) { msg.textContent = ''; return; }
+  bar.value = job.percent;
+  msg.textContent = job.says;
+  if (!job.running) msg.classList.add(job.failed ? 'config-save-msg-error' : 'config-save-msg-ok');
+  if (job.running) {
+    document.getElementById('lp-export').disabled = true;
+    document.getElementById('lp-import').disabled = true;
+  }
+  clearTimeout(lpTimer);
+  if (job.running) lpTimer = setTimeout(pollLiveryJob, 1000);
+}
+
+function pollLiveryJob() {
+  fetch('/api/livery-packs/job').then(function (r) { return r.json(); })
+    .then(function (job) {
+      if (job && !job.running) loadLiveryPacks();
+      else showLiveryJob(job);
+    })
+    .catch(function () { lpTimer = setTimeout(pollLiveryJob, 2000); });
+}
+
+function liveryPackRequest(kind, file) {
+  var msg = document.getElementById('lp-msg');
+  msg.className = 'config-save-msg';
+  msg.textContent = '';
+  fetch('/api/livery-packs/' + kind, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ file: file })
+  }).then(function (r) {
+    return r.json().then(function (b) { return { ok: r.ok, body: b }; });
+  }).then(function (r) {
+    if (!r.ok) {
+      msg.textContent = r.body.error || 'Not started.';
+      msg.classList.add('config-save-msg-error');
+      return;
+    }
+    showLiveryJob(r.body);
+  }).catch(function () { msg.textContent = 'Not started.'; });
+}
+
+document.getElementById('lp-export').addEventListener('click', function () {
+  liveryPackRequest('export', document.getElementById('lp-export-file').value);
+});
+
+document.getElementById('lp-import').addEventListener('click', function () {
+  var file = document.getElementById('lp-import-file').value;
+  if (!confirm('Unpack the livery packs in ' + file + ' into the game set under General? ' +
+      'Files already there with other contents are left as they are.')) return;
+  liveryPackRequest('import', file);
+});
+
 // ── AI ───────────────────────────────────────────────────────────────────────
 // Saved on its own through /api/ai, never with the settings form. The server never sends the key
 // back, only whether one is set, so the key box always starts empty: blank on Save keeps the

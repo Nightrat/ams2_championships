@@ -137,6 +137,27 @@ fn annotation<'a>(raw_block: &'a str, key: &str) -> Option<&'a str> {
     None
 }
 
+/// The liveries a roster marks as the game's own, `(livery_name, model)`: each block carrying
+/// `<!-- livery: stock mclaren_mp45 -->`, which names the car model (its folder under
+/// `Overrides`) whose stock livery the entry binds to by the name the game's livery screen
+/// shows. Only a plain model name counts (letters, digits, `_` and `-`); anything else is no
+/// annotation. Whether to believe it is [`crate::roster::liveries::stock_names`]'s question.
+pub fn stock_liveries_str(xml: &str) -> Vec<(String, String)> {
+    driver_spans(xml)
+        .into_iter()
+        .filter_map(|span| {
+            let value = annotation(&xml[span.range.clone()], "livery")?;
+            let mut words = value.split_whitespace();
+            let (Some(kind), Some(model), None) = (words.next(), words.next(), words.next()) else {
+                return None;
+            };
+            let plain = model.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_' || b == b'-');
+            (kind.eq_ignore_ascii_case("stock") && plain)
+                .then(|| (span.livery, model.to_string()))
+        })
+        .collect()
+}
+
 /// The team a raw `<driver>` block drives for: its annotation, else the team its livery names.
 fn block_team(livery: &str, raw_block: &str) -> String {
     team_annotation(raw_block)
@@ -156,6 +177,21 @@ fn block_number(livery: &str, raw_block: &str) -> Option<String> {
         .filter(|n| n.bytes().all(|b| b.is_ascii_digit()))
         .map(str::to_string)
         .or_else(|| extract_car_number(livery))
+}
+
+/// Cars beyond the first that AMS2 fields under a raw `<driver>` block's livery name: its
+/// `<!-- cars: 2 -->` annotation, less one. 0 without one, or with anything but a number of 2 or
+/// more.
+///
+/// A livery name AMS2 shows on two car models puts the same driver on the grid twice. In AMS2
+/// V1.7 the 1989 class's second Ferrari model shows the first one's two names (both read from
+/// `formula_classic_g3m1`), so its 24 entries field 26 cars: a grid with room for every car needs
+/// 25 opponents, and Berger and Mansell on track twice is the roster working, not AMS2 running
+/// short. The twin is not a seat — nobody can sign for it — only a car on the grid.
+fn block_extra_cars(raw_block: &str) -> usize {
+    annotation(raw_block, "cars")
+        .and_then(|n| n.parse::<usize>().ok())
+        .map_or(0, |n| n.saturating_sub(1))
 }
 
 /// A seat's name: the team, and its car number when it has one.
@@ -179,6 +215,8 @@ struct DriverBlock {
     team: String,
     /// See [`block_number`].
     number: Option<String>,
+    /// See [`block_extra_cars`].
+    extra_cars: usize,
     /// The block's text with its comments stripped.
     block: String,
     /// `Some` for a per-track override, whether or not it renames the driver.
@@ -193,6 +231,7 @@ fn all_driver_blocks(xml: &str) -> Vec<DriverBlock> {
     driver_spans(xml)
         .into_iter()
         .map(|span| DriverBlock {
+            extra_cars: block_extra_cars(&xml[span.range.clone()]),
             block: strip_comments(&xml[span.range]),
             team: span.team,
             number: span.number,
@@ -568,9 +607,15 @@ pub fn reset_from_baseline(path: &Path) -> Result<(), String> {
             path.display()
         ));
     }
-    fs::copy(&backup, path)
-        .map(|_| ())
-        .map_err(|e| format!("cannot write {}: {e}", path.display()))
+    overwrite_with(&backup, path)
+}
+
+/// Writes `from`'s contents over a roster the game reads. Not `fs::copy`: on Windows that carries
+/// the source's modification time along, and that time is how the live tab knows the running AMS2
+/// has not read the file yet (see `service::live::explain_stale_roster`).
+pub(crate) fn overwrite_with(from: &Path, to: &Path) -> Result<(), String> {
+    let bytes = fs::read(from).map_err(|e| format!("cannot read {}: {e}", from.display()))?;
+    fs::write(to, bytes).map_err(|e| format!("cannot write {}: {e}", to.display()))
 }
 
 /// Replace the baseline with the file as it stands now.
@@ -1398,6 +1443,9 @@ pub struct SeatEntry {
     /// A per-track substitute rather than the driver who holds the seat. Kept in the list for
     /// matching names (see [`parse_seats_str`]), but never the driver a player replaces.
     pub stand_in: bool,
+    /// Cars beyond the first AMS2 fields under this livery name (`<!-- cars: 2 -->` gives 1) —
+    /// see [`block_extra_cars`]. Counted by [`grid_cars`], never by [`car_count`].
+    pub extra_cars: usize,
     /// The entry's `race_skill`, when the file declares one — on the 0–1 scale the team bar is
     /// built from. See [`seat_choices`].
     pub skill: Option<f32>,
@@ -1474,7 +1522,7 @@ pub fn parse_seats_str(xml: &str) -> Vec<SeatEntry> {
     // The same blocks `named_driver_blocks` yields, walked directly so `tracks` survives.
     all_driver_blocks(xml)
         .into_iter()
-        .filter_map(|DriverBlock { livery, team, number, block, tracks }| {
+        .filter_map(|DriverBlock { livery, team, number, extra_cars, block, tracks }| {
             let driver = element_text(&block, "name")?.to_string();
             let seat = seat_name(&team, number.as_deref());
             Some(SeatEntry {
@@ -1483,6 +1531,7 @@ pub fn parse_seats_str(xml: &str) -> Vec<SeatEntry> {
                 driver,
                 livery,
                 stand_in: tracks.is_some(),
+                extra_cars,
                 skill: element_text(&block, "race_skill").and_then(|s| s.trim().parse().ok()),
                 quali_skill: element_text(&block, "qualifying_skill")
                     .and_then(|s| s.trim().parse().ok()),
@@ -1714,8 +1763,8 @@ fn seat_list(seats: &[Seat]) -> String {
 pub struct GridFit {
     /// Cars on track, the player included. A full grid has one per seat.
     pub cars: usize,
-    /// Seats the roster can actually field — phantom liveries already removed, since a car AMS2
-    /// cannot spawn was never going to be on the grid.
+    /// Cars the roster can actually field ([`grid_cars`]: its seats and their twins) — phantom
+    /// liveries already removed, since a car AMS2 cannot spawn was never going to be on the grid.
     pub seats: usize,
     /// AI on track, i.e. everyone but the player.
     pub ai: usize,
@@ -1734,7 +1783,7 @@ impl GridFit {
             .count();
         Self {
             cars: grid.len(),
-            seats: car_count(seats),
+            seats: grid_cars(seats),
             ai,
             matched,
         }
@@ -1859,15 +1908,24 @@ pub fn roster_fault(
     for key in &ai {
         *seen.entry(key.as_str()).or_default() += 1;
     }
-    let roster_keys: HashSet<String> = seats.iter().map(|e| name_key(&e.driver)).collect();
+    // How many cars each roster driver may fill: one, plus the twins their entry declares.
+    let mut allowed: HashMap<String, usize> = HashMap::new();
+    for e in seats {
+        let n = allowed.entry(name_key(&e.driver)).or_default();
+        *n = (*n).max(1 + e.extra_cars);
+    }
     let mut twice: Vec<&str> = Vec::new();
     let mut strangers: Vec<&str> = Vec::new();
     for g in grid.iter().filter(|g| !g.is_player) {
         let key = name_key(g.name);
-        if !roster_keys.contains(&key) {
-            strangers.push(g.name);
-        } else if seen.get(key.as_str()).copied().unwrap_or(0) > 1 && !twice.contains(&g.name) {
-            twice.push(g.name);
+        match allowed.get(&key) {
+            None => strangers.push(g.name),
+            Some(&n) if seen.get(key.as_str()).copied().unwrap_or(0) > n
+                && !twice.contains(&g.name) =>
+            {
+                twice.push(g.name)
+            }
+            Some(_) => {}
         }
     }
     // Without room for every car a missing one may simply have been left out.
@@ -1924,7 +1982,13 @@ pub fn roster_fault(
     if !yours_missing {
         text.push_str(" — unless you are driving one of them");
     }
-    text.push_str(&format!(". {} no livery AMS2 has. ", if dead == 1 { "Its livery_name matches" } else { "Their livery_name matches" }));
+    // A livery mod can declare a name in a slot the car does not have (the 1990 pack's slots
+    // 53-56 on the 1989 cars), so "no livery AMS2 has" would be wrong as often as right.
+    text.push_str(&format!(
+        ". AMS2 fields no car under {}: the name matches none of its liveries, or a livery mod \
+         gives it a slot the car does not have. ",
+        if dead == 1 { "that livery_name" } else { "those livery_names" }
+    ));
     let s = strangers.len().min(dead);
     let stock = join(strangers.iter().map(|s| s.to_string()).collect());
     let pick = "copy the exact livery name from the game's livery picker";
@@ -1960,8 +2024,8 @@ pub fn roster_fault(
 /// Cars a roster can put on the grid: distinct `seat` values, i.e. team plus car number.
 ///
 /// **This must agree with `driver_rating::expected_positions`**, which ranks the same distinct
-/// seats to decide where a car is expected to finish. A count derived any other way would
-/// contradict the thing it is used to judge.
+/// seats to decide where a car is expected to finish — and adds their twins, as [`grid_cars`]
+/// does. A count derived any other way would contradict the thing it is used to judge.
 ///
 /// It is also why nothing should count `parse_seats` entries with `len()`: the list holds one
 /// entry per *driver*, so a car with two skins across a season, or a per-track stand-in, adds
@@ -1972,6 +2036,19 @@ pub fn car_count(seats: &[SeatEntry]) -> usize {
         .map(|e| e.seat.as_str())
         .collect::<HashSet<&str>>()
         .len()
+}
+
+/// Cars a roster puts on a grid with room for all of them: its seats ([`car_count`]) plus the
+/// twins AMS2 fields under a livery name it shows on two car models ([`SeatEntry::extra_cars`],
+/// the regular entry's, not a stand-in's). The grid size every "race with N opponents" and
+/// [`GridFit`] measure against; the seats alone are what can be signed for and ranked.
+pub fn grid_cars(seats: &[SeatEntry]) -> usize {
+    let mut extra: HashMap<&str, usize> = HashMap::new();
+    for e in seats.iter().filter(|e| !e.stand_in) {
+        let n = extra.entry(e.seat.as_str()).or_default();
+        *n = (*n).max(e.extra_cars);
+    }
+    car_count(seats) + extra.values().sum::<usize>()
 }
 
 /// Checks a recorded grid against the team the player declared for a championship.
@@ -2205,10 +2282,10 @@ pub fn check_locked_seat(
                 TeamCheck::Failed(format!(
                     "the grid left {} cars empty ({}), so it cannot show you drove {want}. Race \
                      with {} opponents so every other car of the roster is on track. If one of \
-                     those cars is empty on every grid, its livery_name matches no livery AMS2 has",
+                     those cars is empty on every grid, AMS2 fields no car under its livery_name",
                     seats.len(),
                     seat_list(&seats),
-                    car_count(entries).saturating_sub(1)
+                    grid_cars(entries).saturating_sub(1)
                 ))
             } else {
                 TeamCheck::Passed(format!("consistent with the free seats: {}", seat_list(&seats)))

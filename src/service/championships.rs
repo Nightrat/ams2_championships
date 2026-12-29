@@ -979,7 +979,8 @@ impl App {
         // Cars, not roster entries: a seat with a stand-in or a second livery is still one car,
         // and this number has to be the one `GridFit` measures against or the panel and the
         // notes under it would state different grid sizes.
-        body.seats = custom_ai::car_count(&seats);
+        // Twins included (`grid_cars`): the size of a grid with room for every car.
+        body.seats = custom_ai::grid_cars(&seats);
 
         if body.checked {
             let assigned: Vec<&str> = champ

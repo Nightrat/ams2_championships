@@ -20,5 +20,7 @@ windows-sys = { version = "0.52", features = [
     "Win32_System_Console",
     "Win32_System_JobObjects",
     "Win32_System_Threading",
+    # When the running AMS2 was started.
+    "Win32_System_Diagnostics_ToolHelp",
     "Win32_Security",
 ] }

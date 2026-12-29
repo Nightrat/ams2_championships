@@ -853,6 +853,40 @@ fn test_route_calendars_list_save_and_reset() {
     assert!(status_line(&resp).contains("404"), "{resp}");
     std::fs::remove_dir_all(&dir).ok();
 }
+
+// ── /api/livery-packs ────────────────────────────────────────────────────────
+
+#[test]
+fn test_route_livery_packs_view_job_and_refusals() {
+    let (store, path) = make_test_store();
+    let dir = std::env::temp_dir().join(format!(
+        "ams2_srv_livery_packs_{}",
+        std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos()
+    ));
+    std::fs::create_dir_all(&dir).unwrap();
+    let config = dir.join("config.json");
+    let send = |method: &str, route: &str, body: &[u8]| {
+        let mut req = format!(
+            "{method} {route} HTTP/1.1\r\nHost: localhost\r\nContent-Length: {}\r\n\r\n",
+            body.len()
+        )
+        .into_bytes();
+        req.extend_from_slice(body);
+        call_with_config(store.clone(), path.clone(), req, Some(config.clone()))
+    };
+    let resp = send("GET", "/api/livery-packs", b"");
+    assert!(status_line(&resp).contains("200"), "{resp}");
+    assert_eq!(body_json(&resp)["can_export"], false);
+    let resp = send("GET", "/api/livery-packs/job", b"");
+    assert_eq!(body(&resp), "null");
+    // No Custom AI Drivers folder is set, so there is no game to export from or import into.
+    let file = serde_json::json!({ "file": dir.join("out.zip").display().to_string() }).to_string();
+    let resp = send("POST", "/api/livery-packs/export", file.as_bytes());
+    assert!(status_line(&resp).contains("400"), "{resp}");
+    let resp = send("POST", "/api/livery-packs/import", b"not json");
+    assert!(status_line(&resp).contains("400"), "{resp}");
+    std::fs::remove_dir_all(&dir).ok();
+}
 // ── GET /api/championships/:id/session-eligibility ───────────────────────────
 
 #[test]

@@ -45,12 +45,13 @@ HTTP request
 
 | Folder | Subject | Modules |
 |---|---|---|
-| `game/` | The running AMS2 process — and the AMS2 Dedicated Server the Server tab runs; the only Windows-specific and `unsafe` code | `shared_memory`, `recorder`, `spotter`, `engineer`, `speech`, `dedicated_server`, `server_api`, `server_setups` |
-| `roster/` | The AI grid AMS2 can field, read from its install — plus the prepared season rosters compiled in (`prefab`) | `custom_ai`, `liveries`, `livery_image`, `season_years`, `prefab` |
+| `game/` | The running AMS2 process — and the AMS2 Dedicated Server the Server tab runs; the only Windows-specific and `unsafe` code | `shared_memory`, `process` (when AMS2 was started), `recorder`, `spotter`, `engineer`, `speech`, `dedicated_server`, `server_api`, `server_setups` |
+| `roster/` | The AI grid AMS2 can field, read from its install — plus the prepared season rosters compiled in (`prefab`) | `custom_ai`, `liveries`, `livery_image`, `livery_packs`, `season_years`, `prefab` |
 | `career/` | The save and everything judged on it | `data_store`, `lap_charts`, `saves`, `signed_rosters`, `driver_rating`, `contracts`, `lineage`, `story`, `seed`, `calendar`, `written_story` |
 | `config.rs` | `config.json` — top-level because every folder reads it | |
 | `format.rs` | How dates (local time), lap times, credits and track names are written — for anything rendered in Rust (the HTML export), matching `utils.js` | |
 | `llm.rs` | The optional language models (race engineer, story) over an OpenAI-compatible API (OpenRouter, Ollama, LM Studio), via `minreq`; the API key goes only into the `Authorization` header | |
+| `zip.rs` | Zip archives of stored (uncompressed) entries with ZIP64, written and read by hand — the livery-pack export; its CRC-32 is the PNG writer's too | |
 | `service/` | Every user operation as `App` methods — see below | |
 | `web/` | The HTTP front end only: transport, plus the browser UI it serves (`web/assets/`, embedded by `html`) | `http`, `websocket`, `html` |
 | `bin/` | The HTTP front end executable | |
@@ -63,7 +64,7 @@ HTTP request
 
 - Methods answer `AppResult<T>`; `AppError` is `BadRequest | NotFound | Conflict | Unsupported | Internal`, and the binary's `status_of` is the **only** place those become 400/404/409/415/500. Write the sentence once, in the service; never format an HTTP status there.
 - **Request and view types live in the service and are the wire format** (`NewChampionship`, `OffersView`, `SeasonStory`, …): the JSON is defined once. Views are returned *owned*, so a caller is not tied to the store's lock.
-- By subject: `championships.rs` (seasons, rounds, session assignment, seat checks, grid check), `signing.rs` (offers, sign/unsign, roster restore, finances), `lineage.rs` (teams carried over between seasons), `career_saves.rs`, `performance.rs` (both performance tabs, livery preview), `live.rs` (live teams, banners), `live_frame.rs` (what `/ws` streams), `settings.rs` (config, rating adoption, spotter, the optional language models (engineer, story), track layouts), `engineer.rs` (the race engineer's words from its model), `prefabs.rs` (the prepared F1 seasons a singleplayer season can be created on), `calendars.rs` (Config → Calendars: the circuit of each round of a prepared season, as shipped or corrected), `story.rs` (the Paddock), `story_writer.rs` (the optional story in a model's words: the background writer and its pieces), `export.rs` (HTML export), `dedicated_server.rs` (the Server tab: this computer's server settings, named setups, start/stop, status and log). Shared roster/rating helpers (`champ_roster_file`, `champ_eligibility`, …) sit in `service.rs`.
+- By subject: `championships.rs` (seasons, rounds, session assignment, seat checks, grid check), `signing.rs` (offers, sign/unsign, roster restore, finances), `lineage.rs` (teams carried over between seasons), `career_saves.rs`, `performance.rs` (both performance tabs, livery preview), `live.rs` (live teams, banners), `live_frame.rs` (what `/ws` streams), `settings.rs` (config, rating adoption, spotter, the optional language models (engineer, story), track layouts), `engineer.rs` (the race engineer's words from its model), `prefabs.rs` (the prepared F1 seasons a singleplayer season can be created on), `calendars.rs` (Config → Calendars: the circuit of each round of a prepared season, as shipped or corrected), `livery_packs.rs` (Config → Livery packs: the prepared seasons' livery mods exported and imported, copied in the background), `story.rs` (the Paddock), `story_writer.rs` (the optional story in a model's words: the background writer and its pieces), `export.rs` (HTML export), `dedicated_server.rs` (the Server tab: this computer's server settings, named setups, start/stop, status and log). Shared roster/rating helpers (`champ_roster_file`, `champ_eligibility`, …) sit in `service.rs`.
 - A route that answers a fixed body (`{"ok":true}`, `{"removed":N}`) keeps that literal in the binary; the service returns `()` / the count.
 - `src/tests/service.rs` drives `App` directly with no TCP; routes are covered end to end in `src/tests/server.rs`.
 
@@ -85,7 +86,7 @@ All JS files are concatenated into a single `<script>` block each — no bundler
 6. `manage.js` — championship management tab
 7. `contracts.js` — team lineage and seat offers (Manage), the Finances sub-tab
 8. `story.js` — Career → Paddock: the season's story, the career, the Live tab's title/target lines
-9. `config.js` — server config tab, including the Calendars and AI sub-tabs
+9. `config.js` — server config tab, including the Calendars, Livery packs and AI sub-tabs
 10. `saves.js` — career save switcher (header dropdown + Config tab list), `applyCareerMode()`
 11. `server.js` — Server tab (dedicated server: setups, start/stop, status and log polling)
 12. `car_performance.js` — Car Performance tab (per-class scalars, baseline/reset)
@@ -104,7 +105,7 @@ Test files live in `src/tests/` and are wired into their parent module with `#[p
 
 - `src/tests/career/` — `data_store` (standings, countback, track stats), `saves`, `lap_charts`, `signed_rosters`, `driver_rating` (incl. `test_reference_career_rating_snapshot`), `contracts` (incl. the reference-career offer tests), `lineage`, `seed` (`hash64`, pinned: salaries and headline wording hang off it), `calendar` (a prepared season's circuits per round), `written_story` (the model's text kept in the career folder)
 - `src/tests/career/story/` — one file per story module; facts are built by hand through `story::test_support` (`support.rs`), no roster file
-- `src/tests/roster/`, `src/tests/game/recorder.rs`, `src/tests/game/spotter.rs`, `src/tests/game/engineer/{race,car}.rs` (the engineer's moments in a race, the car's readings), `src/tests/game/speech.rs`, `src/tests/game/{dedicated_server,server_api,server_setups}.rs` (stand-in processes; never the real server), `src/tests/config.rs`, `src/tests/format.rs`, `src/tests/llm.rs` (a stand-in endpoint on loopback; never a real one), `src/tests/web/assets.rs` (every script loads)
+- `src/tests/roster/`, `src/tests/game/recorder.rs`, `src/tests/game/spotter.rs`, `src/tests/game/engineer/{race,car}.rs` (the engineer's moments in a race, the car's readings), `src/tests/game/speech.rs`, `src/tests/game/{dedicated_server,server_api,server_setups}.rs` (stand-in processes; never the real server), `src/tests/config.rs`, `src/tests/format.rs`, `src/tests/llm.rs` (a stand-in endpoint on loopback; never a real one), `src/tests/zip.rs` (ZIP64 forced on through `Writer::create_with_limits`, never 4 GB written), `src/tests/web/assets.rs` (every script loads)
 - `src/tests/service.rs` — `App` called directly; `src/tests/server.rs` — HTTP routes over real TCP loopback (`TcpListener::bind("127.0.0.1:0")`)
 
 ## Career mode (`CareerMode` in `career/data_store.rs`)
@@ -141,7 +142,7 @@ Read the matching file before changing its subject — each holds the reasoning 
 | File | Read when touching |
 |---|---|
 | `dev-notes/saves-and-persistence.md` | startup and the saves-folder lock, save layouts and names, deleting saves (Google Drive), `persist`, switching/renaming careers, lap-chart files, `config.json`, career mode in full |
-| `dev-notes/rosters.md` | Custom AI files, prepared seasons and their calendars (circuit per round), signed roster copies, liveries and phantom entries, livery previews, team annotations, per-track overrides, the grid check (`GridFit`), the season's car (`player_seat`), roster baselines, season years |
+| `dev-notes/rosters.md` | Custom AI files, prepared seasons and their calendars (circuit per round), signed roster copies, liveries and phantom entries, livery previews, exporting and importing the livery packs, team annotations, per-track overrides, the grid check (`GridFit`), the season's car (`player_seat`), roster baselines, season years |
 | `dev-notes/rating.md` | the driver rating, its calibration and tuning, team requirements, standings order and the countback |
 | `dev-notes/contracts.md` | offers, signing, salaries, prizes, sealing, renewals, pay drivers, team lineage, the economy settings, the Finances UI |
 | `dev-notes/story.md` | anything under `career/story/` or `service/story.rs`: the Paddock, headlines, templates, title fight, rival, targets, mood, interest, season review, career biography |

@@ -108,9 +108,7 @@ pub fn restore(career_file: &Path, ai_dir: &Path, champ: &Championship) -> Resul
     if target.is_file() {
         crate::roster::custom_ai::ensure_baseline(&target)?;
     }
-    fs::copy(&copy, &target)
-        .map(|_| ())
-        .map_err(|e| format!("cannot write {}: {e}", target.display()))
+    crate::roster::custom_ai::overwrite_with(&copy, &target)
 }
 
 #[cfg(test)]

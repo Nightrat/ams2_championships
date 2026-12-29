@@ -261,3 +261,50 @@ fn test_a_roster_name_nothing_declares_has_no_preview() {
     assert!(!previews.contains_key("Nobody At All"));
     std::fs::remove_dir_all(&root).ok();
 }
+
+#[test]
+fn test_a_stock_livery_counts_only_while_its_model_has_no_manifest() {
+    // The 1989 McLarens bind to Reiza's own "McLaren MP4/5 #1/#2" (seen in game): their model
+    // has no manifest. The BT52's "Brabham BT52 #5" did not, under the 1984 pack's manifest.
+    let roster = "<custom_ai_drivers>\
+        <driver livery_name=\"McLaren MP4/5 #1\"><!-- livery: stock mclaren_mp45 --><name>A</name></driver>\
+        <driver livery_name=\"Brabham BT52 #5\"><!-- livery: stock brabham_bt52 --><name>B</name></driver>\
+        <driver livery_name=\"Lola #29\"><!-- livery: stock ../evil --><name>C</name></driver>\
+        <driver livery_name=\"Lola #30\"><!-- livery: stock --><name>D</name></driver>\
+        <driver livery_name=\"Ferrari #1\"><name>E</name></driver>\
+        </custom_ai_drivers>";
+    assert_eq!(
+        crate::roster::custom_ai::stock_liveries_str(roster),
+        vec![
+            ("McLaren MP4/5 #1".to_string(), "mclaren_mp45".to_string()),
+            ("Brabham BT52 #5".to_string(), "brabham_bt52".to_string()),
+        ]
+    );
+
+    let (ai_dir, root) = install_with(&[
+        ("brabham_bt52", &manifest_of(&[("RAM #9", "ram9.dds")])),
+        ("ferrari", &manifest_of(&[("Ferrari #1", "f1.dds")])),
+    ]);
+    // Reiza's template beside an otherwise empty model folder is not a manifest.
+    let mp45 = overrides_dir(&ai_dir).unwrap().join("mclaren_mp45");
+    std::fs::create_dir_all(&mp45).unwrap();
+    std::fs::write(mp45.join("mclaren_mp45_dist.xml"), "<USER_OVERRIDES/>").unwrap();
+    let overrides = overrides_dir(&ai_dir).unwrap();
+    assert_eq!(stock_names(&overrides, roster), vec!["McLaren MP4/5 #1".to_string()]);
+
+    // A roster in the Custom AI folder vouches for its stock liveries in the installed index,
+    // so the phantom check passes the McLaren and still flags the BT52's name.
+    std::fs::write(ai_dir.join("F-Classic_Gen3.xml"), roster).unwrap();
+    std::fs::write(ai_dir.join("F-Classic_Gen3.xml.bak"), roster.replace("MP4/5 #1", "MP4/5 #9"))
+        .unwrap();
+    let names = installed_livery_names(&ai_dir).unwrap();
+    assert!(names.contains("McLaren MP4/5 #1"));
+    assert!(!names.contains("McLaren MP4/5 #9"), "only *.xml rosters are read");
+    let phantoms = phantom_liveries(
+        Some(&names),
+        &["McLaren MP4/5 #1".to_string(), "Brabham BT52 #5".to_string(), "Ferrari #1".to_string()],
+    )
+    .unwrap();
+    assert_eq!(phantoms, set(&["Brabham BT52 #5"]));
+    std::fs::remove_dir_all(&root).ok();
+}

@@ -192,7 +192,51 @@ pub fn installed_liveries(custom_ai_dir: &Path) -> Option<InstalledLiveries> {
             });
         }
     }
+    // The stock liveries the rosters in the Custom AI folder vouch for (see `stock_names`).
+    // A signed season reads its own copy of its roster, but that copy was taken from the file
+    // here, so the two carry the same annotations unless the game's file was replaced since.
+    if let Ok(files) = fs::read_dir(custom_ai_dir) {
+        for file in files.flatten() {
+            let path = file.path();
+            let is_xml = path
+                .extension()
+                .is_some_and(|e| e.eq_ignore_ascii_case("xml"));
+            let Some(text) = is_xml.then(|| fs::read_to_string(&path).ok()).flatten() else {
+                continue;
+            };
+            for (name, model) in stock_entries(&dir, &text) {
+                by_name
+                    .entry(name)
+                    .or_default()
+                    .push(Declared { model, preview: None });
+            }
+        }
+    }
     Some(InstalledLiveries { by_name })
+}
+
+/// The `livery_name`s of `roster` (a Custom AI file's text) that are a car model's **stock**
+/// livery, as its `<!-- livery: stock <model> -->` annotations say — believed only while the
+/// model has no override manifest, `Overrides/<model>/<model>.xml` (Reiza's `<model>_dist.xml`
+/// template does not count).
+///
+/// The game's own liveries are sealed in its paks, so nothing here can confirm the name; the
+/// annotation is the roster author's word for it. Where a livery mod's manifest is in place the
+/// word is not taken: AMS2 did not bind an entry to the BT52's stock "Brabham BT52 #5" while the
+/// 1984 pack's manifest sat on that model, and the 1989 McLarens bind to Reiza's
+/// "McLaren MP4/5 #1/#2" on a model with none (both seen in game).
+pub fn stock_names(overrides: &Path, roster: &str) -> Vec<String> {
+    stock_entries(overrides, roster)
+        .into_iter()
+        .map(|(name, _)| name)
+        .collect()
+}
+
+fn stock_entries(overrides: &Path, roster: &str) -> Vec<(String, String)> {
+    crate::roster::custom_ai::stock_liveries_str(roster)
+        .into_iter()
+        .filter(|(_, model)| !overrides.join(model).join(format!("{model}.xml")).exists())
+        .collect()
 }
 
 /// Every livery name declared by every installed manifest under `Overrides`.

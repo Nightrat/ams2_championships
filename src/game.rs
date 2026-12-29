@@ -3,6 +3,7 @@
 
 pub mod dedicated_server;
 pub mod engineer;
+pub mod process;
 pub mod recorder;
 pub mod server_api;
 pub mod server_setups;
