@@ -1113,6 +1113,60 @@ fn test_each_qualifying_run_gets_setup_advice_against_the_run_before() {
 }
 
 #[test]
+fn test_a_qualifying_run_is_told_where_it_stands_and_where_the_time_is() {
+    let t0 = Instant::now();
+    let field = |laps: u32, in_pits: bool| {
+        let mut d = qualifying(GAME_STATE_IN_GAME);
+        d.player_telemetry = driven(SESSION_QUALIFY, laps, false).player_telemetry;
+        for (p, s) in d.participants.iter_mut().zip([[30.0, 30.0, 30.0], [30.1, 29.9, 30.2], [30.1, 30.3, 29.9]]) {
+            [p.best_s1, p.best_s2, p.best_s3] = s;
+        }
+        let me = &mut d.participants[2];
+        me.laps_completed = laps;
+        me.last_lap_time = 90.5;
+        me.in_pits = in_pits;
+        d
+    };
+    let mut s = warmed(&field(0, false), t0);
+    s.set_brief(Some(full_brief()));
+    s.engineer = true;
+    for (laps, in_pits) in [(0, false), (1, false), (2, false), (2, true)] {
+        say(&mut s, &field(laps, in_pits), t0);
+    }
+    let asks = s.take_asks();
+    assert_eq!(triggers(&asks), ["setup_advice"]);
+    let p = facts_of(&asks[0]);
+    assert_eq!(p["facts"]["flying_laps"], 1);
+    let standing = &p["facts"]["standing"];
+    assert_eq!(standing["qualified"], 3);
+    assert_eq!(standing["gap_to_pole"], "0.500");
+    let sectors = &standing["sectors"];
+    assert_eq!(sectors["sector_1"]["slower_than_best_by"], "0.100");
+    assert_eq!(sectors["sector_2"]["slower_than_best_by"], "0.400");
+    assert_eq!(sectors["sector_3"]["fastest_of_all"], true);
+    assert_eq!(sectors["most_time_lost_in_sector"], 2);
+    assert_eq!(sectors["own_best_sectors_in_one_lap_would_gain"], "0.200");
+}
+
+#[test]
+fn test_places_lost_in_the_garage_are_asked_of_the_engineer_only_when_it_is_on() {
+    let t0 = Instant::now();
+    for on in [true, false] {
+        let mut s = qualifying_with_engineer(on, t0);
+        say(&mut s, &qualifying(GAME_STATE_IN_GAME), t0);
+        let mut lost = qualifying(GAME_STATE_MENU_TIME_TICKING);
+        lost.participants[2].race_position = 4;
+        lost.participants[3].race_position = 3;
+        lost.participants[3].fastest_lap_time = 90.4;
+        for at in [10.0, 15.0] {
+            say(&mut s, &lost, secs(t0, at));
+        }
+        let expected: &[&str] = if on { &["places_lost"] } else { &[] };
+        assert_eq!(triggers(&s.take_asks()), expected);
+    }
+}
+
+#[test]
 fn test_no_setup_advice_with_the_engineer_off() {
     let t0 = Instant::now();
     let mut s = warmed(&driven(1, 0, false), t0);

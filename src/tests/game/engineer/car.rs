@@ -98,6 +98,57 @@ fn test_a_run_too_short_to_judge_is_nothing() {
     assert!(log.frame(&frame(GAME_STATE_MENU_TIME_TICKING, 0.0, 4.0), &me(2, false, 90.5)).is_none());
 }
 
+/// Drives `log` as AMS2 counts practice and qualifying: a 4 km lap, the out-lap not counted, then
+/// `flying` flying laps. `counted` counts the out-lap too, one frame after the line.
+fn drive_from_the_garage(log: &mut CarLog, session: u32, flying: u32, counted: bool) -> Option<Run> {
+    let mut step = |laps: u32, distance: f32, in_pits: bool| {
+        let mut d = frame(GAME_STATE_IN_GAME, 0.0, 4.0);
+        d.session_state = session;
+        d.track_length = 4000.0;
+        let mut p = me(laps, in_pits, if laps > 0 { 90.5 } else { 0.0 });
+        p.current_lap_distance = distance;
+        log.frame(&d, &p)
+    };
+    for distance in [200.0, 2000.0, 3900.0] {
+        assert!(step(0, distance, false).is_none());
+    }
+    let first = u32::from(counted);
+    assert!(step(0, 20.0, false).is_none());
+    for lap in 0..flying {
+        for distance in [50.0, 2000.0, 3900.0] {
+            assert!(step(first + lap, distance, false).is_none());
+        }
+    }
+    assert!(step(first + flying, 30.0, false).is_none());
+    step(first + flying, 100.0, true)
+}
+
+#[test]
+fn test_one_flying_lap_is_a_qualifying_run_though_the_out_lap_is_not_counted() {
+    let run = drive_from_the_garage(&mut CarLog::default(), SESSION_QUALIFY, 1, false).expect("a run");
+    assert_eq!(run.lap_times, [90.5]);
+    assert_eq!(run.readings.laps, 1);
+    // Practice wants two for the setup.
+    assert!(drive_from_the_garage(&mut CarLog::default(), SESSION_PRACTICE, 1, false).is_none());
+    let run = drive_from_the_garage(&mut CarLog::default(), SESSION_PRACTICE, 2, false).expect("a run");
+    assert_eq!(run.lap_times.len(), 2);
+}
+
+#[test]
+fn test_an_out_lap_is_no_flying_lap_even_when_it_is_counted() {
+    assert!(drive_from_the_garage(&mut CarLog::default(), SESSION_QUALIFY, 0, false).is_none());
+    assert!(drive_from_the_garage(&mut CarLog::default(), SESSION_QUALIFY, 0, true).is_none());
+    let run = drive_from_the_garage(&mut CarLog::default(), SESSION_QUALIFY, 1, true).expect("a run");
+    assert_eq!(run.readings.laps, 1);
+}
+
+#[test]
+fn test_the_races_first_lap_stays_out_of_the_readings() {
+    let mut log = CarLog::default();
+    drive_from_the_garage(&mut log, SESSION_RACE, 1, false);
+    assert!(log.recent().is_none());
+}
+
 #[test]
 fn test_a_pause_does_not_end_the_run_and_the_garage_does() {
     let mut log = CarLog::default();

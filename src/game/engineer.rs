@@ -8,7 +8,8 @@
 //!
 //! Phase 2 — the engineer during the race (fuel, rival news, the title run-in, strategy) — is
 //! [`race`]; the car's telemetry, condensed for setup advice after a practice or qualifying run
-//! and for the race's moments, is [`car`].
+//! and for the race's moments, is [`car`]; the places lost while parked in qualifying are
+//! [`garage`].
 
 use std::time::{Duration, Instant};
 
@@ -19,6 +20,7 @@ use crate::game::shared_memory::{LiveSessionData, ParticipantData};
 use crate::game::spotter::{same_driver, RaceBrief};
 
 pub(crate) mod car;
+pub(crate) mod garage;
 pub(crate) mod race;
 
 /// How the engineer sounds, as the model is told it.
@@ -43,6 +45,8 @@ pub enum Moment {
     Strategy,
     /// After a run in practice or qualifying: setup advice from the car's readings.
     SetupAdvice,
+    /// In qualifying, in the garage: others' laps have pushed the player down the order.
+    PlacesLost,
 }
 
 impl Moment {
@@ -57,6 +61,7 @@ impl Moment {
             Moment::TitleRunIn => "title_run_in",
             Moment::Strategy => "strategy",
             Moment::SetupAdvice => "setup_advice",
+            Moment::PlacesLost => "places_lost",
         }
     }
 
@@ -67,6 +72,8 @@ impl Moment {
             Moment::Briefing | Moment::Debrief | Moment::QualifyingDebrief => Duration::from_secs(45),
             // Said in the garage, where there is time.
             Moment::SetupAdvice => Duration::from_secs(60),
+            // The order goes on changing.
+            Moment::PlacesLost => Duration::from_secs(30),
             Moment::FuelShort | Moment::RivalNews | Moment::TitleRunIn | Moment::Strategy => Duration::from_secs(15),
         }
     }
@@ -254,14 +261,65 @@ fn gap(secs: f32) -> String {
     format!("{secs:.3}")
 }
 
-/// The debrief when the player's qualifying is over: the grid slot against the weekend's target,
-/// the gaps to pole and to the car ahead, and where the teammates and the rival qualified.
+/// Where the player's qualifying pace goes: per sector, the player's best against the best of the
+/// others, the sector that costs most, and what a lap of the player's own best sectors would gain.
+/// `None` until the player has a best in all three sectors.
+fn sectors(data: &LiveSessionData, player: &ParticipantData) -> Option<Value> {
+    let bests = |p: &ParticipantData| [p.best_s1, p.best_s2, p.best_s3];
+    let own = bests(player);
+    if own.iter().any(|t| *t <= 0.0) {
+        return None;
+    }
+    let mut out = json!({});
+    let mut most: Option<(usize, f32)> = None;
+    for (i, mine) in own.iter().enumerate() {
+        let others = data.participants.iter().filter(|p| p.name != player.name).map(|p| bests(p)[i]);
+        let Some(best) = others.filter(|t| *t > 0.0).reduce(f32::min) else {
+            continue;
+        };
+        let lost = mine - best;
+        out[format!("sector_{}", i + 1)] = if lost > 0.0 {
+            json!({ "slower_than_best_by": gap(lost) })
+        } else {
+            json!({ "fastest_of_all": true })
+        };
+        if lost > 0.0 && most.is_none_or(|(_, l)| lost > l) {
+            most = Some((i + 1, lost));
+        }
+    }
+    if let Some((sector, _)) = most {
+        out["most_time_lost_in_sector"] = sector.into();
+    }
+    let gain = player.fastest_lap_time - own.iter().sum::<f32>();
+    if player.fastest_lap_time > 0.0 && gain >= 0.05 {
+        out["own_best_sectors_in_one_lap_would_gain"] = gap(gain).into();
+    }
+    Some(out)
+}
+
+/// The debrief when the player's qualifying is over, from [`qualifying_standing`] at its end.
 pub(crate) fn qualifying_debrief(
     brief: Option<&RaceBrief>,
     data: &LiveSessionData,
     player: &ParticipantData,
     at: Instant,
 ) -> EngineerAsk {
+    EngineerAsk {
+        moment: Moment::QualifyingDebrief,
+        at,
+        prompt: document(
+            Moment::QualifyingDebrief,
+            session("qualifying", brief, data, player),
+            qualifying_standing(brief, data, player),
+            Vec::new(),
+        ),
+        fallback: None,
+    }
+}
+
+/// Qualifying as it stands for the player: the grid slot against the weekend's target, the gaps
+/// to pole and to the car ahead, the sectors, and where the teammates and the rival are.
+fn qualifying_standing(brief: Option<&RaceBrief>, data: &LiveSessionData, player: &ParticipantData) -> Value {
     let pos = player.race_position;
     let mut facts = json!({ "qualified": place(Some(player)) });
     let best = player.fastest_lap_time;
@@ -283,6 +341,7 @@ pub(crate) fn qualifying_debrief(
                 "gap": gap((best - a.fastest_lap_time).max(0.0)),
             });
         }
+        facts["sectors"] = sectors(data, player).into();
     } else {
         facts["best_lap"] = Value::Null;
     }
@@ -310,17 +369,7 @@ pub(crate) fn qualifying_debrief(
             facts["rival"] = json!({ "name": r, "qualified": place(find(data, r)) });
         }
     }
-    EngineerAsk {
-        moment: Moment::QualifyingDebrief,
-        at,
-        prompt: document(
-            Moment::QualifyingDebrief,
-            session("qualifying", brief, data, player),
-            facts,
-            Vec::new(),
-        ),
-        fallback: None,
-    }
+    facts
 }
 
 /// `prompt` with the engineer's own last lines (oldest first) put at the front of its

@@ -76,6 +76,14 @@ given, the player may have changed the setup since: say first what moved against
 and readings, and whether that looks like progress. In qualifying the setup is also the one the \
 player races with: weigh each change for the race too, and say so when it buys one-lap pace \
 with tyre life.
+- In qualifying, \"facts.standing\" is the timing screen as it stands, the session still running: \
+say first where the lap puts the driver and the gap that matters most, then where the time is \
+from \"sectors\", and only then the setup. After a single flying lap the car's readings are \
+thin: at most one change, and only when a reading is clearly off.
+- places_lost: in qualifying, while the driver sits in the garage, others have gone quicker. Say \
+the new position, who came past when it is one car, and the gap to the car ahead from \
+\"facts.standing\"; when \"dropped_out_of_target\" is true, that matters most. Never say how much \
+time is left: nobody knows.
 
 THE CAR
 - \"facts.car\", when given, is the car's readings over whole laps at racing speed, per corner: \

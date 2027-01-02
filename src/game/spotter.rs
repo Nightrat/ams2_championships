@@ -421,6 +421,8 @@ pub struct SpotterState {
     race_watch: engineer::race::RaceWatch,
     /// The player's car, lap by lap: setup advice after a run, the car's state in the race.
     car_log: engineer::car::CarLog,
+    /// The places lost in qualifying while the player is in the garage.
+    garage_watch: engineer::garage::GarageWatch,
     /// What the spotter said lately, so the engineer neither repeats nor contradicts it.
     radio: VecDeque<(Instant, String)>,
 }
@@ -470,6 +472,7 @@ impl SpotterState {
             last_qualifying: None,
             race_watch: Default::default(),
             car_log: Default::default(),
+            garage_watch: Default::default(),
             radio: VecDeque::new(),
         }
     }
@@ -675,6 +678,8 @@ impl SpotterState {
                     self.asks.push(engineer::car::setup_advice(kind, brief, data, player, &run, self.car_log.run_before(), now));
                 }
             }
+            let lost = self.garage_watch.frame(self.brief.as_ref(), data, player, now);
+            self.asks.extend(lost);
         }
 
         if !driving {

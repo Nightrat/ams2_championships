@@ -3,8 +3,8 @@
 //! ride height, wear a lap — over whole laps at racing speed.
 //!
 //! In practice and qualifying a **run** ends when the car leaves the track (pit lane, garage,
-//! Return to pits) and, with two flying laps or more, its readings go to the engineer for setup
-//! advice ([`setup_advice`]). In the race the last laps' readings ride along with every in-race
+//! Return to pits) and, with flying laps enough ([`run_laps`]), its readings go to the engineer
+//! for setup advice ([`setup_advice`]). In the race the last laps' readings ride along with every in-race
 //! moment ([`CarLog::recent`]), so the model can weigh the car when it judges the race. The
 //! model is given measurements, never raw frames.
 //!
@@ -16,8 +16,8 @@ use std::time::Instant;
 
 use serde_json::{json, Value};
 
-use super::{document, session, EngineerAsk, Moment};
-use crate::game::recorder::ams2::{GAME_STATE_IN_GAME, GAME_STATE_PAUSED};
+use super::{document, qualifying_standing, session, EngineerAsk, Moment};
+use crate::game::recorder::ams2::{GAME_STATE_IN_GAME, GAME_STATE_PAUSED, SESSION_QUALIFY, SESSION_RACE};
 use crate::game::shared_memory::{LiveSessionData, ParticipantData, PlayerTelemetry};
 use crate::game::spotter::RaceBrief;
 
@@ -27,8 +27,16 @@ mod tests;
 
 /// FL, FR, RL, RR — the order of every per-wheel array.
 const CORNERS: [&str; 4] = ["front_left", "front_right", "rear_left", "rear_right"];
-/// Flying laps a run needs before its readings say anything about the setup.
-const RUN_LAPS: usize = 2;
+/// Flying laps a run needs before the engineer speaks about it. A qualifying run is often an
+/// out-lap, one flying lap and back to the garage, and where that lap stands is worth hearing;
+/// practice is about the setup, which one lap says too little of.
+fn run_laps(session_state: u32) -> u32 {
+    if session_state == SESSION_QUALIFY {
+        1
+    } else {
+        2
+    }
+}
 /// The race's readings are the last this many laps.
 const RECENT_LAPS: usize = 2;
 /// Below this (m/s) a frame is the car crawling — leaving the box, or stopped — not driving.
@@ -165,6 +173,10 @@ pub(crate) struct CarLog {
     laps_seen: u32,
     /// Past the out-lap: the laps from here are flying laps.
     flying: bool,
+    /// The distance into the lap at the last frame on track, metres.
+    distance: f32,
+    /// The furthest into the lap the car has been since it last started one.
+    furthest: f32,
     lap: Readings,
     run: Readings,
     lap_times: Vec<f32>,
@@ -178,8 +190,13 @@ pub(crate) struct CarLog {
 
 impl CarLog {
     /// One frame of `player`, whose car the telemetry describes. Returns the run that just ended,
-    /// when the car left the track with [`RUN_LAPS`] flying laps or more. A pause changes
+    /// when the car left the track with [`run_laps`] flying laps or more. A pause changes
     /// nothing.
+    ///
+    /// AMS2 does not count the out-lap of practice and qualifying in the completed laps, so there
+    /// the first flying lap starts where the lap distance falls back to the line; a rise of the
+    /// count would come a lap late and throw that lap away as the out-lap. The race's first lap
+    /// starts behind the line and stays out of the readings.
     pub(crate) fn frame(&mut self, data: &LiveSessionData, player: &ParticipantData) -> Option<Run> {
         if data.game_state == GAME_STATE_PAUSED || !player.is_player {
             return None;
@@ -193,7 +210,7 @@ impl CarLog {
             let run = std::mem::take(&mut self.run);
             let lap_times = std::mem::take(&mut self.lap_times);
             self.lap = Readings::default();
-            if lap_times.len() < RUN_LAPS {
+            if run.laps < run_laps(data.session_state) {
                 return None;
             }
             let run = Run { readings: run, lap_times, compound: self.compound.clone() };
@@ -207,10 +224,23 @@ impl CarLog {
             self.laps_seen = player.laps_completed;
             self.lap = Readings::default();
             self.recent.clear();
+            self.distance = player.current_lap_distance;
+            self.furthest = 0.0;
+        }
+        let half = data.track_length / 2.0;
+        let crossed = half > 0.0 && self.distance - player.current_lap_distance > half;
+        self.distance = player.current_lap_distance;
+        if crossed && !self.flying && data.session_state != SESSION_RACE {
+            self.flying = true;
+            self.furthest = 0.0;
         }
         if player.laps_completed > self.laps_seen {
             self.laps_seen = player.laps_completed;
-            if self.flying {
+            // Should the count rise for the out-lap after all, a poll behind the distance, the
+            // lap it ends has only just begun and is none.
+            let driven = self.furthest >= half;
+            self.furthest = 0.0;
+            if self.flying && driven {
                 let mut lap = std::mem::take(&mut self.lap);
                 lap.laps = 1;
                 self.run.merge(&lap);
@@ -225,6 +255,7 @@ impl CarLog {
             self.flying = true;
             self.lap = Readings::default();
         }
+        self.furthest = self.furthest.max(player.current_lap_distance);
         let t = &data.player_telemetry;
         if self.flying && t.speed >= MOVING && t.tyre_temp_center.iter().all(|c| *c > 0.0) {
             self.lap.add(t);
@@ -259,7 +290,8 @@ fn compound(t: &PlayerTelemetry) -> String {
 }
 
 /// Setup advice after a run in practice or qualifying: its lap times and the car's readings, and
-/// the run before it in the session (`previous`) to compare them with.
+/// the run before it in the session (`previous`) to compare them with — and in qualifying, where
+/// the player stands on the timing screen.
 pub(crate) fn setup_advice(
     kind: &str,
     brief: Option<&RaceBrief>,
@@ -273,6 +305,9 @@ pub(crate) fn setup_advice(
     if let Some(previous) = previous {
         facts["previous_run"] = run_facts(previous);
     }
+    if data.session_state == SESSION_QUALIFY {
+        facts["standing"] = qualifying_standing(brief, data, player);
+    }
     EngineerAsk {
         moment: Moment::SetupAdvice,
         at,
@@ -285,7 +320,7 @@ fn run_facts(run: &Run) -> Value {
     let times: Vec<String> = run.lap_times.iter().map(|t| crate::format::lap_time(*t)).collect();
     let best = run.lap_times.iter().copied().reduce(f32::min).map(crate::format::lap_time);
     json!({
-        "flying_laps": run.lap_times.len(),
+        "flying_laps": run.readings.laps,
         "lap_times": times,
         "best_lap": best,
         "car": run.readings.summary(&run.compound),
